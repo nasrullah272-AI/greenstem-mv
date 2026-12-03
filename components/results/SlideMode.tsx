@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/lib/i18n";
+import { downloadPptx } from "@/lib/pptx";
 import type { Slide } from "@/lib/slides";
 
 /** One slide, sized 16:9. Used on screen and in the landscape PDF. */
@@ -40,6 +41,7 @@ export default function SlideMode({
   onPrint: () => void;
 }) {
   const [i, setI] = useState(0);
+  const [pptx, setPptx] = useState<"idle" | "busy" | "failed">("idle");
   const dialog = useRef<HTMLDivElement>(null);
   const slide = slides[i]!;
 
@@ -73,6 +75,22 @@ export default function SlideMode({
           {t.counter} {i + 1} / {slides.length}
         </p>
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            disabled={pptx === "busy"}
+            onClick={async () => {
+              setPptx("busy");
+              try {
+                await downloadPptx(slides);
+                setPptx("idle");
+              } catch {
+                setPptx("failed");
+              }
+            }}
+            className="rounded-lg border border-white/40 px-3 py-1.5 text-sm hover:bg-white/10 disabled:opacity-50"
+          >
+            {pptx === "busy" ? t.preparingPptx : t.downloadPptx}
+          </button>
           <button type="button" onClick={onPrint} className="rounded-lg border border-white/40 px-3 py-1.5 text-sm hover:bg-white/10">
             {t.printPdf}
           </button>
@@ -81,6 +99,12 @@ export default function SlideMode({
           </button>
         </div>
       </div>
+
+      {pptx === "failed" && (
+        <p role="alert" className="mx-auto w-full max-w-6xl rounded-lg bg-red-50 p-3 text-sm text-red-800">
+          {t.pptxFailed}
+        </p>
+      )}
 
       <div className="mx-auto w-full max-w-6xl">
         <SlideFrame slide={slide} index={i} total={slides.length} />
