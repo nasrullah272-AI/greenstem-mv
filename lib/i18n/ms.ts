@@ -8,6 +8,7 @@ const ms = {
     sampleNote: "Data dalam prototaip ini ialah SAMPEL",
     footer: "Prototaip capstone PRESTIJ CPS-SC · Pusat Pendidikan STEM, KPM",
     back: "Kembali ke Laman Utama",
+    skip: "Langkau ke kandungan utama",
   },
   steps: {
     label: "Langkah",
@@ -182,6 +183,23 @@ const ms = {
     reasoning: "Penaakulan",
     warnings: "Perhatian",
     stage: "Peringkat",
+    printTitle: "Cetak atau simpan",
+    printParts: {
+      summary: "Ringkasan (1 muka surat A4)",
+      guide: "Panduan mengajar 5E",
+      worksheet: "Lembaran kerja murid (tanpa jawapan)",
+      rubric: "Rubrik PBD",
+      answers: "Panduan jawapan (guru sahaja, dicetak berasingan)",
+    },
+    printPartLabel: "Pilih bahagian untuk dicetak, disimpan atau disalin",
+    print: "Cetak",
+    savePdf: "Simpan PDF",
+    pdfHint: "Dalam tetingkap cetak, pilih destinasi \u201cSimpan sebagai PDF\u201d.",
+    copy: "Salin teks",
+    copied: "Teks disalin.",
+    copyFailed: "Tidak dapat menyalin. Sila pilih dan salin teks secara manual.",
+    notSaved: "Pelajaran tidak disimpan. Simpan sebagai PDF sebelum menutup halaman ini.",
+    aiDraftShort: "Draf AI: semak sebelum digunakan",
   },
 };
 

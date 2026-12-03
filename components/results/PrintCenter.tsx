@@ -1,0 +1,185 @@
+"use client";
+
+import { useState } from "react";
+import { flushSync } from "react-dom";
+import { PRINT_PARTS, partText, type PrintPart } from "@/lib/export";
+import type { Dictionary, Lang } from "@/lib/i18n";
+import { studentWorksheet } from "@/lib/results";
+import type { Lesson, LessonInput } from "@/lib/schema";
+import { AnswersCard, FormativeCard, RubricCard } from "./AssessmentTab";
+import GuideTab from "./GuideTab";
+import PrintSummary from "./PrintSummary";
+import StudentWorksheet from "./StudentWorksheet";
+
+type Props = {
+  lesson: Lesson;
+  input: LessonInput;
+  lang: Lang;
+  t: Dictionary;
+};
+
+/**
+ * "Cetak atau simpan" from mockups/review-teach.html (F09).
+ * Each part prints on its own; the browser's print dialog also saves as PDF.
+ * The worksheet part renders studentWorksheet() only, so it never prints answers.
+ */
+export function PrintPanel({ lesson, lang, t, onPrint }: Props & { onPrint: (part: PrintPart) => void }) {
+  const r = t.results;
+  const [part, setPart] = useState<PrintPart>("summary");
+  const [status, setStatus] = useState<string | null>(null);
+
+  async function copy() {
+    const text = partText(lesson, part, r, lang);
+    setStatus((await copyText(text)) ? r.copied : r.copyFailed);
+  }
+
+  return (
+    <section aria-labelledby="print-title" className="rounded-2xl border border-line bg-paper p-5 print:hidden">
+      <h2 id="print-title" className="text-sm font-semibold uppercase tracking-wide text-brand">
+        {r.printTitle}
+      </h2>
+      <fieldset className="mt-3">
+        <legend className="sr-only">{r.printPartLabel}</legend>
+        <div className="flex flex-col gap-2">
+          {PRINT_PARTS.map((p) => (
+            <label key={p} className="flex cursor-pointer items-center gap-2">
+              <input
+                type="radio"
+                name="print-part"
+                value={p}
+                checked={part === p}
+                onChange={() => {
+                  setPart(p);
+                  setStatus(null);
+                }}
+                className="h-4 w-4 accent-brand"
+              />
+              {r.printParts[p]}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => onPrint(part)}
+          className="rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:opacity-90"
+        >
+          {r.print}
+        </button>
+        <button
+          type="button"
+          onClick={() => onPrint(part)}
+          aria-describedby="pdf-hint"
+          className="rounded-lg border border-brand px-4 py-2 font-semibold text-brand hover:bg-brand-soft"
+        >
+          {r.savePdf}
+        </button>
+        <button
+          type="button"
+          onClick={copy}
+          className="rounded-lg border border-line bg-white px-4 py-2 font-semibold hover:bg-brand-soft"
+        >
+          {r.copy}
+        </button>
+      </div>
+      <p id="pdf-hint" className="mt-2 text-xs text-muted">
+        {r.pdfHint}
+      </p>
+      <p role="status" className="mt-1 text-sm">
+        {status}
+      </p>
+      <p className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{r.notSaved}</p>
+    </section>
+  );
+}
+
+/**
+ * Copies text, using the clipboard API where the browser allows it, and the
+ * older selection-based method where it does not (some embedded browsers and
+ * managed school machines block the clipboard API).
+ */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fall through to the older method
+  }
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  }
+  area.remove();
+  return ok;
+}
+
+/** Print-only copies of each part. Hidden on screen; only the chosen part prints. */
+export function PrintArea({ lesson, input, lang, t, part }: Props & { part: PrintPart | null }) {
+  const r = t.results;
+  const teacherHeader = (
+    <p className="mb-3 border-b border-line pb-2 text-[9pt] text-muted">
+      GreenSTEM · {lesson.title} · {r.aiDraftShort}
+      {lesson.curriculum.validationStatus === "sample" && ` · ${t.create.sampleLabel}`}
+    </p>
+  );
+  const show = (p: PrintPart) => (part === p ? "hidden print:block" : "hidden");
+  return (
+    <div data-print-area>
+      <section data-part="summary" className={show("summary")}>
+        <PrintSummary
+          lesson={lesson}
+          input={input}
+          lang={lang}
+          t={r}
+          labels={{
+            theme: t.create.themeOptions[input.theme],
+            ability: t.create.proficiencyOptions[input.proficiency],
+            language: t.create.languageOptions[input.language],
+            sample: t.create.sampleLabel,
+          }}
+        />
+      </section>
+      <section data-part="guide" className={show("guide")}>
+        {teacherHeader}
+        <GuideTab lesson={lesson} t={r} />
+      </section>
+      <section data-part="worksheet" className={show("worksheet")}>
+        <StudentWorksheet sheet={studentWorksheet(lesson)} t={r} formLabel={r.form} />
+      </section>
+      <section data-part="rubric" className={show("rubric")}>
+        {teacherHeader}
+        <div className="flex flex-col gap-4">
+          <RubricCard lesson={lesson} t={r} />
+          <FormativeCard lesson={lesson} t={r} />
+        </div>
+      </section>
+      <section data-part="answers" className={show("answers")}>
+        {teacherHeader}
+        <AnswersCard lesson={lesson} t={r} />
+      </section>
+    </div>
+  );
+}
+
+/** Renders the chosen part, opens the print dialog, then clears it. */
+export function usePrint() {
+  const [part, setPart] = useState<PrintPart | null>(null);
+  const print = (p: PrintPart) => {
+    flushSync(() => setPart(p)); // the chosen part must be in the page before the dialog opens
+    window.print();
+    setPart(null);
+  };
+  return { part, print };
+}

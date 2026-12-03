@@ -20,3 +20,22 @@ html {
   outline: 3px solid var(--color-brand);
   outline-offset: 2px;
 }
+
+/* Printing (T06): A4, clean margins, colours kept, nothing but the chosen part. */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}

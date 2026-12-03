@@ -9,6 +9,7 @@ const en: Dictionary = {
     sampleNote: "Data in this prototype is SAMPLE data",
     footer: "PRESTIJ CPS-SC capstone prototype · STEM Education Centre, Ministry of Education Malaysia",
     back: "Back to Home",
+    skip: "Skip to main content",
   },
   steps: {
     label: "Step",
@@ -183,6 +184,23 @@ const en: Dictionary = {
     reasoning: "Reasoning",
     warnings: "Note",
     stage: "Stage",
+    printTitle: "Print or save",
+    printParts: {
+      summary: "Summary (1 A4 page)",
+      guide: "5E teaching guide",
+      worksheet: "Student worksheet (no answers)",
+      rubric: "PBD rubric",
+      answers: "Answer guide (teacher only, printed separately)",
+    },
+    printPartLabel: "Choose a part to print, save or copy",
+    print: "Print",
+    savePdf: "Save as PDF",
+    pdfHint: "In the print window, choose the \u201cSave as PDF\u201d destination.",
+    copy: "Copy text",
+    copied: "Text copied.",
+    copyFailed: "Could not copy. Please select and copy the text by hand.",
+    notSaved: "This lesson is not saved. Save it as a PDF before closing this page.",
+    aiDraftShort: "AI draft: check before use",
   },
 };
 

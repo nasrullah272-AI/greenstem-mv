@@ -24,7 +24,7 @@ export default async function CreatePage({ searchParams }: Props) {
     <div className="flex min-h-screen flex-col" lang={lang}>
       <SiteHeader lang={lang} path="/create" t={t.common} />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
         <StepHeader current={1} t={t.steps} />
         <h1 className="mt-6 text-3xl font-semibold">{c.title}</h1>
 
