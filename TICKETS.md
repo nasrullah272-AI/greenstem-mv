@@ -1,10 +1,10 @@
 # TICKETS: GreenSTEM Lesson Builder — MVP
 
-Version 2.1, 4 December 2026. Aligned with BRIEF.md v1.4, SPEC.md v1.7, ARCHITECTURE.md v0.6, AGENTS.md and the Round 1 mockups in `mockups/`.
+Version 2.2, 4 December 2026. Aligned with BRIEF.md v1.5, SPEC.md v1.8, ARCHITECTURE.md v0.7, AGENTS.md and the Round 1 mockups in `mockups/`.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
-**Count:** T00 (owner decisions) + **11 build tickets**. Outside the build: one data task (D1) and one pilot-preparation task (P1).
+**Count:** T00 (owner decisions) + **11 build tickets** + 3 added on 4 Dec 2026 (T06a–T06c: slides and video links). Outside the build: one data task (D1) and one pilot-preparation task (P1).
 **January capstone guaranteed line:** T00–T06 (working screens on a mock lesson). **Stretch:** T07–T10 (real AI, editing and regeneration). **Before any teacher uses it:** T11, D1, P1.
 
 **How tickets are built.** These are larger than *Build With Me*'s one-hour tickets (owner decision, 3 Dec 2026). To keep review useful, each ticket lists its **commits in order**. Build and commit them one at a time; Codex reviews the ticket commit by commit. Every ticket follows the loop and definition of done in SPEC 14.1 (main-path and failure-path tests, server-side validation, safe errors with reference code, no secrets, plain-English commit messages with a "why").
@@ -108,6 +108,32 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 
 ---
 
+## Added 4 Dec 2026 (owner decision, SPEC 5.2)
+
+### T06a · Teaching slides in the browser
+**Outcome:** A teacher projects a ready-made slide deck for the lesson, or saves it as a PDF.
+**Commits:**
+1. `lib/slides.ts`: builds the slides from the lesson object (title, objectives, one slide per 5E stage with teacher actions as notes, decision task and dimensions, systems/future question and action/reflection, worksheet prompts, homework). Tests prove no teacher answer appears.
+2. Slide mode on /results: full screen, arrow keys and buttons, Esc to leave, slide counter; teacher notes shown below the slide on screen only.
+3. Print the slides as a landscape A4 PDF, one slide per page.
+**Out:** Editing slides in the app. **Risk:** L. **Needs:** T05
+
+### T06b · Download the slides as PowerPoint
+**Outcome:** A teacher downloads an editable .pptx to adapt in PowerPoint, Google Slides or Canva.
+**Commits:**
+1. pptxgenjs 4.0.1 (approved), loaded only when the teacher asks for the file.
+2. The same slides as T06a, with teacher actions as speaker notes, GreenSTEM colours, file named after the lesson.
+**Out:** Templates or themes per school. **Risk:** M (new library). **Needs:** T06a
+
+### T06c · Related videos as YouTube search links
+**Outcome:** A teacher finds a suitable video quickly, without the app ever inventing a link.
+**Commits:**
+1. `videoSearchTerms` (0–3) added to the lesson schema; the sample lesson carries two.
+2. "Video berkaitan (carian YouTube)" on the teaching guide: one search link per term, opening in a new tab, with "preview before showing; prefer trusted channels". Tests prove only youtube.com search URLs are produced.
+**Out:** An approved video list (consider before the pilot); any automatic video search. **Risk:** L. **Needs:** T05. T08 makes the AI suggest the terms.
+
+---
+
 ## M4–M5: Stretch
 
 ### T07 · Spending and abuse limits (before any AI call)
@@ -122,7 +148,7 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 **Outcome:** The server asks OpenAI for a lesson built from the selected curriculum and the teacher's choices, and we know how long a teacher waits.
 **Commits:**
 1. `lib/ai/openai.ts`, the only file that knows OpenAI; key and model from server-only variables; timeout and token cap. Owner creates separate dev, preview and production keys; the agent never sees production; nothing touches the public repo.
-2. `lib/prompts.ts`: fixed rules (Science first), selected DSKP records, ESD and SDG extracts, one exemplar; BM and English; asks for the materials to prepare for the topic (low-cost, with quantities and alternatives); the T10 regenerate instruction goes in a marked data field (injection test proves it stays data); structured output against the lesson schema.
+2. `lib/prompts.ts`: fixed rules (Science first), selected DSKP records, ESD and SDG extracts, one exemplar; BM and English; asks for the materials to prepare for the topic (low-cost, with quantities and alternatives); the T10 regenerate instruction goes in a marked data field (injection test proves it stays data); structured output against the lesson schema; 0–3 YouTube search terms, never URLs (SPEC 5.2).
 3. One timed real call recorded (seconds, tokens). If well over 60 s, stop and decide on streaming or a two-step design.
 **Risk:** H — secrets and money. **Needs:** T07
 
@@ -189,6 +215,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 2.2 | 4 Dec 2026 | Owner decision: T06a slide mode, T06b PowerPoint download, T06c YouTube search links added after the January line (SPEC 5.2) |
 | 2.1 | 4 Dec 2026 | Owner decision: no materials input. T02, T03 and T08 updated; the form has seven fields and the lesson lists the materials to prepare |
 | 2.0 | 3 Dec 2026 | **MVP cut.** 38 tickets reduced to 11, each with ordered commits for review. Mapping from v1.2: T01 ← T01–T04, T12; T02 ← T05–T07, T09, T10; T03 ← T08, T11, T13; T04 ← T14, T15, T22; T05 ← T16–T18; T06 ← T19, T20, T32; T07 ← T21; T08 ← T23, T24; T09 ← T25–T27; T10 ← T29–T31, T33; T11 ← T28, T34, T36, T37. T35 → data task D1; T38 → pilot preparation P1; T13a and mockup extras → After the MVP (A1–A5). Decision 8 added. Nothing required by BRIEF or tests F01–F12 removed |
 | 1.2 | 3 Dec 2026 | Built on the repo's mockups: each screen ticket named its mockup; T13a conditional; public-repo safeguards |

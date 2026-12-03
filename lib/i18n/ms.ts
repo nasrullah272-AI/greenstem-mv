@@ -200,6 +200,23 @@ const ms = {
     copyFailed: "Tidak dapat menyalin. Sila pilih dan salin teks secara manual.",
     notSaved: "Pelajaran tidak disimpan. Simpan sebagai PDF sebelum menutup halaman ini.",
     aiDraftShort: "Draf AI: semak sebelum digunakan",
+    slides: {
+      open: "Paparan slaid",
+      objectives: "Objektif pembelajaran",
+      success: "Kriteria kejayaan",
+      decide: "Timbang dan pertahankan",
+      dimensionsLead: "Timbang setiap pilihan dari segi",
+      evidence: "Gunakan bukti",
+      thinkFurther: "Fikir lebih jauh",
+      homework: "Kerja rumah dan lanjutan",
+      close: "Tutup",
+      previous: "Sebelumnya",
+      next: "Seterusnya",
+      notes: "Nota guru (tidak dipaparkan kepada murid)",
+      counter: "Slaid",
+      printPdf: "Simpan PDF (landskap)",
+      help: "Gunakan kekunci anak panah untuk beralih dan Esc untuk keluar.",
+    },
   },
 };
 

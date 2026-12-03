@@ -8,6 +8,8 @@ import AssessmentTab from "./AssessmentTab";
 import DecisionWorksheetTab from "./DecisionWorksheetTab";
 import GuideTab from "./GuideTab";
 import { PrintArea, PrintPanel, usePrint } from "./PrintCenter";
+import SlideMode from "./SlideMode";
+import { buildSlides } from "@/lib/slides";
 import SummaryTab from "./SummaryTab";
 import { Badge } from "./ui";
 
@@ -20,6 +22,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
   const [tab, setTab] = useState<Tab>("summary");
   const tabRefs = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({});
   const { part: printPart, print } = usePrint();
+  const [slidesOpen, setSlidesOpen] = useState(false);
   const t = dictionary(lang);
   const r = t.results;
   const createHref = lang === "en" ? "/create?lang=en" : "/create";
@@ -80,6 +83,15 @@ export default function ResultsView({ lang }: { lang: Lang }) {
           </Badge>
           <Badge>{t.create.languageOptions[input.language]}</Badge>
           {lesson.curriculum.validationStatus === "sample" && <Badge tone="sample">{t.create.sampleLabel}</Badge>}
+        </p>
+        <p className="mt-3">
+          <button
+            type="button"
+            onClick={() => setSlidesOpen(true)}
+            className="rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:opacity-90"
+          >
+            {r.slides.open}
+          </button>
         </p>
         {lesson.warnings.length > 0 && (
           <ul className="mt-3 text-sm text-muted">
@@ -143,6 +155,14 @@ export default function ResultsView({ lang }: { lang: Lang }) {
         {r.newLesson}
       </Link>
     </div>
+    {slidesOpen && (
+      <SlideMode
+        slides={buildSlides(lesson, input, t)}
+        t={r.slides}
+        onClose={() => setSlidesOpen(false)}
+        onPrint={() => print("slides")}
+      />
+    )}
     <PrintArea lesson={lesson} input={input} lang={lang} t={t} part={printPart} />
     </>
   );

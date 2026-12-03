@@ -6,9 +6,11 @@ import { PRINT_PARTS, partText, type PrintPart } from "@/lib/export";
 import type { Dictionary, Lang } from "@/lib/i18n";
 import { studentWorksheet } from "@/lib/results";
 import type { Lesson, LessonInput } from "@/lib/schema";
+import { buildSlides } from "@/lib/slides";
 import { AnswersCard, FormativeCard, RubricCard } from "./AssessmentTab";
 import GuideTab from "./GuideTab";
 import PrintSummary from "./PrintSummary";
+import { SlideFrame } from "./SlideMode";
 import StudentWorksheet from "./StudentWorksheet";
 
 type Props = {
@@ -125,8 +127,10 @@ async function copyText(text: string): Promise<boolean> {
   return ok;
 }
 
+export type PrintTarget = PrintPart | "slides";
+
 /** Print-only copies of each part. Hidden on screen; only the chosen part prints. */
-export function PrintArea({ lesson, input, lang, t, part }: Props & { part: PrintPart | null }) {
+export function PrintArea({ lesson, input, lang, t, part }: Props & { part: PrintTarget | null }) {
   const r = t.results;
   const teacherHeader = (
     <p className="mb-3 border-b border-line pb-2 text-[9pt] text-muted">
@@ -134,7 +138,8 @@ export function PrintArea({ lesson, input, lang, t, part }: Props & { part: Prin
       {lesson.curriculum.validationStatus === "sample" && ` · ${t.create.sampleLabel}`}
     </p>
   );
-  const show = (p: PrintPart) => (part === p ? "hidden print:block" : "hidden");
+  const show = (p: PrintTarget) => (part === p ? "hidden print:block" : "hidden");
+  const slides = part === "slides" ? buildSlides(lesson, input, t) : [];
   return (
     <div data-print-area>
       <section data-part="summary" className={show("summary")}>
@@ -169,14 +174,21 @@ export function PrintArea({ lesson, input, lang, t, part }: Props & { part: Prin
         {teacherHeader}
         <AnswersCard lesson={lesson} t={r} />
       </section>
+      <section data-part="slides" className={show("slides")}>
+        {slides.map((s, i) => (
+          <div key={s.id} className="slide-page">
+            <SlideFrame slide={s} index={i} total={slides.length} />
+          </div>
+        ))}
+      </section>
     </div>
   );
 }
 
 /** Renders the chosen part, opens the print dialog, then clears it. */
 export function usePrint() {
-  const [part, setPart] = useState<PrintPart | null>(null);
-  const print = (p: PrintPart) => {
+  const [part, setPart] = useState<PrintTarget | null>(null);
+  const print = (p: PrintTarget) => {
     flushSync(() => setPart(p)); // the chosen part must be in the page before the dialog opens
     window.print();
     setPart(null);

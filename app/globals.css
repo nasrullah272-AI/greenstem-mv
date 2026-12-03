@@ -39,3 +39,18 @@ html {
     max-width: none !important;
   }
 }
+
+/* Slides print one per page on landscape A4 (T06a). */
+@page slides {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
+.slide-page {
+  page: slides;
+  break-after: page;
+}
+
+.slide-page:last-child {
+  break-after: auto;
+}
