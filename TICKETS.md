@@ -74,6 +74,7 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 2. `GET /api/curriculum`: validated lists with edition; 400 on unknown values; edge-cached.
 3. The 8 fields in three groups; topic filters by form, standard by topic (code, text, edition shown); incompatible choices reset (F01, F02); materials as checkboxes plus short optional text.
 4. Inline validation (mobile error state as in the mockup), SAMPLE labels, "you will receive" list, privacy note.
+**Wording (owner, 4 Dec 2026):** page heading **"Cipta Rancangan Pengajaran"** and submit button **"Jana Rancangan Pengajaran"**, replacing the mockup's "Bina pelajaran" and "Jana pelajaran", to match the Home page button.
 **Out:** *Konteks tempatan*. **Risk:** M. **Needs:** T02
 
 ### T04 · Generate a lesson (mock AI)
