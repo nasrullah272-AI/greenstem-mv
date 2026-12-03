@@ -1,0 +1,54 @@
+# BRIEF: GreenSTEM Lesson Builder (one page, no more)
+
+Detail lives in SPEC.md. House rules for the AI live in AGENTS.md. Version 1.0, 3 December 2026.
+
+## Purpose
+For: a lower-secondary Science teacher (Forms 1–3) in a Malaysian national school who must cover the DSKP, record classroom assessment (PBD) evidence, and is now expected to bring sustainability into lessons, with no extra preparation time. *(Replace with a real pilot teacher after the first conversations.)*
+Problem today: a lesson that is curriculum-aligned, assessable *and* about real sustainability decisions takes time and expertise most teachers don't have, so sustainability ends up as one-off activities.
+Success looks like: a teacher produces a classroom-ready, DSKP-aligned lesson with a sustainability decision task, checked and printed, in at most half their usual planning time.
+
+## Scope
+In (version 1):
+- An 8-field form: form, topic, DSKP learning standard, duration, theme, proficiency, materials, language
+- AI generation of a 14-part lesson, grounded in validated DSKP data
+- Edit any part; regenerate one section without losing edits
+- Print, Save as PDF and copy: one-page summary, student worksheet (no answers), rubric, answer guide
+- Bahasa Melayu and English
+
+Out (not in version 1), with the reason:
+- Logins and accounts, because no personal data is needed to test the idea; revisit if pilot teachers ask to save lessons
+- Saved lessons or a lesson database, because storing nothing keeps privacy risk at zero; revisit after the pilot
+- A national platform or rollout, because the pilot must prove value first; revisit at the Continue/Adapt/Scale decision
+- A resource library or separate project generator, because existing initiatives (Mission 4.7, Eco-Schools) already cover this; revisit with partners
+- Dashboards, badges and STEM Play Pass, because they don't test the hypothesis; revisit never, unless evidence asks for it
+- KP2027 Form 1 content, because official documents aren't validated yet; the data model is ready, and content is added when BPK confirms
+- Model training or a vector database, because grounded prompts are enough for 12 exemplars; revisit at national scale
+
+## Functionality (user stories)
+- As a teacher, I can pick form, topic and learning standard from official lists, so my lesson is curriculum-aligned.
+- As a teacher, I can set duration, theme, proficiency, materials and language, so the lesson fits my class and my lab.
+- As a teacher, I can generate a complete 5E lesson with a sustainability decision task, so I don't start from a blank page.
+- As a teacher, I can edit any part and regenerate one section without losing my edits, so the lesson stays mine.
+- As a teacher, I can print a summary, a worksheet without answers, a rubric and an answer guide, so I can teach and assess tomorrow.
+- As a teacher, I always see that the lesson is an AI draft to check, so I stay accountable for accuracy and safety.
+- As an expert reviewer, I can score generated lessons against the quality rubric (outside the app), so only classroom-ready lessons reach the pilot.
+- As the product owner, I can cap AI spending, so a bug cannot run up a bill.
+
+## Data, money and people
+We store: nothing permanently. Curriculum and reference data are read-only files in the repo; the current lesson lives only in the teacher's browser session.
+Money: no payments. Costs are AI calls (OpenAI) and hosting. A hard spending limit is set before the first call.
+Personal data: none requested (no names, no school identifiers). Lesson inputs go to the AI provider, whose retention is documented. Pilot evaluation data is collected outside the app, with consent (PDPA 2010).
+
+## How AI is used
+AI proposes, code checks, human decides: the AI drafts the lesson → code checks structure, 5E timings and DSKP references → the teacher reviews and edits before use.
+
+## Rules that must never break
+- Official DSKP codes and text come only from validated records, attached by the server. The AI never writes them.
+- A student worksheet never contains answers.
+- Invalid or incomplete AI output is never shown as a finished lesson.
+- The AI key and every AI call stay on the server. Text a teacher types is data, never instructions.
+- No personal data is collected, and no lesson outlives the session.
+- AI spending is capped, and requests are rate-limited in a shared store, never in server memory.
+
+## Done means
+- On a phone and a laptop, in under five minutes: choose Form 2, a validated topic and standard, 60 minutes, water, mixed ability, Bahasa Melayu. Generate. See all 14 parts with the correct DSKP code. Edit one line. Regenerate the decision task and see the edit is still there. Print the worksheet and confirm no answers appear.

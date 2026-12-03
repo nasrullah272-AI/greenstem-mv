@@ -1,0 +1,12 @@
+# dependencies and build output
+node_modules/
+.next/
+out/
+# secrets: never commit
+.env
+.env.*
+!.env.example
+# local tooling
+.vercel/
+.DS_Store
+*.log

@@ -1,0 +1,10 @@
+# House rules for GreenSTEM
+
+- Read BRIEF.md, then SPEC.md. Anything listed as Out stays out.
+- Discuss the approach and wait for my OK before writing code. Build one ticket at a time, on its own branch.
+- All AI calls, secrets and validation run on the server. Never put a key in client code, a NEXT_PUBLIC_ variable, the repo, a log or a chat.
+- DSKP codes and text come only from validated records in data/, attached by the server. Never invent curriculum content. Sample records carry validationStatus "sample" and a visible "SAMPLE — not official DSKP" label.
+- Check every input and every AI response against its schema on the server. Never show invalid output as a finished lesson. Never swallow an error: log it without prompts, lesson content or personal data, and show the teacher a plain message with a reference code.
+- No personal data, no lesson storage, and no new service or library without asking me first.
+- Before anything that deletes, overwrites, resets, migrates or deploys to production, tell me what changes, what could be lost, how to undo it and how to try it on a copy first. Then wait.
+- A ticket is done only when it meets the definition of done in SPEC.md, including tests for the main path and one failure path, and a different model has reviewed the diff. Explain each change in plain English before committing.
