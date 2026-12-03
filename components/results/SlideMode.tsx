@@ -66,7 +66,7 @@ export default function SlideMode({
       aria-modal="true"
       aria-label={t.open}
       tabIndex={-1}
-      className="fixed inset-0 z-50 flex flex-col gap-3 overflow-y-auto bg-ink/95 p-3 outline-none sm:p-6 print:hidden"
+      className="fixed inset-0 z-50 flex flex-col gap-3 overflow-y-auto bg-ink p-3 outline-none sm:p-6 print:hidden"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 text-white">
         <p className="text-sm" aria-live="polite">
