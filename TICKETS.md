@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM Lesson Builder — MVP
 
-Version 2.0, 3 December 2026. Aligned with BRIEF.md v1.3, SPEC.md v1.6, ARCHITECTURE.md v0.5, AGENTS.md and the Round 1 mockups in `mockups/`.
+Version 2.1, 4 December 2026. Aligned with BRIEF.md v1.4, SPEC.md v1.7, ARCHITECTURE.md v0.6, AGENTS.md and the Round 1 mockups in `mockups/`.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -61,9 +61,9 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 **Outcome:** The curriculum the teacher sees can never be sample data in production, and every part of the app agrees on what a complete lesson is.
 **Commits:**
 1. Zod schema for DSKP records (all SPEC 8.2 fields); data test that fails the build on a bad record or duplicate ID.
-2. Sample data, clearly labelled: `dskp-form1/2/3.json` (`validationStatus: "sample"`, `[KOD SAMPEL 0.0.0]` style), `materials.json` (the mockup's checkbox list), `esd-framework.json` (eight UNESCO competencies, BM/English), minimal `sdg-mapping.json`, one sample exemplar; `config.json` (active edition per form, input limits, max retries 2, max tokens).
+2. Sample data, clearly labelled: `dskp-form1/2/3.json` (`validationStatus: "sample"`, `[KOD SAMPEL 0.0.0]` style), `esd-framework.json` (eight UNESCO competencies, BM/English), minimal `sdg-mapping.json`, one sample exemplar; `config.json` (active edition per form, input limits, max retries 2, max tokens).
 3. `lib/curriculum.ts`: topics by form, standards by topic, lookup by ID, active edition only; production loads `validated` only (test proves sample excluded); a fake KP2027 record proves editions are data-only.
-4. `lib/schema.ts`: input schema (8 fields) and lesson schema (SPEC 9.2: 14 parts, five 5E stages, 2–3 ESD competencies, Science bridge, `sources`, separate `teacherAnswers`); mock lesson built from the mockups' sample ("Kenapa Kelas 2 Bestari lebih panas?") passes; a broken one fails.
+4. `lib/schema.ts`: input schema (7 fields) and lesson schema (SPEC 9.2: 14 parts, five 5E stages, 2–3 ESD competencies, Science bridge, `sources`, separate `teacherAnswers`); mock lesson built from the mockups' sample ("Kenapa Kelas 2 Bestari lebih panas?") passes; a broken one fails.
 **Out:** Official DSKP text (D1). **Risk:** H — curriculum accuracy. **Needs:** T01
 
 ### T03 · Create form
@@ -72,7 +72,7 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 **Commits:**
 1. `lib/i18n/` with BM and English text from the mockups; BM | EN switch; default as confirmed in T00; three-step header (*Pilih → AI mendraf → Semak & ajar*).
 2. `GET /api/curriculum`: validated lists with edition; 400 on unknown values; edge-cached.
-3. The 8 fields in three groups; topic filters by form, standard by topic (code, text, edition shown); incompatible choices reset (F01, F02); materials as checkboxes plus short optional text.
+3. The 8 fields in three groups; topic filters by form, standard by topic (code, text, edition shown); incompatible choices reset (F01, F02). No materials input (owner decision, 4 Dec 2026): the lesson lists what to prepare.
 4. Inline validation (mobile error state as in the mockup), SAMPLE labels, "you will receive" list, privacy note.
 **Wording (owner, 4 Dec 2026):** page heading **"Cipta Rancangan Pengajaran"** and submit button **"Jana Rancangan Pengajaran"**, replacing the mockup's "Bina pelajaran" and "Jana pelajaran", to match the Home page button.
 **Out:** *Konteks tempatan*. **Risk:** M. **Needs:** T02
@@ -122,7 +122,7 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 **Outcome:** The server asks OpenAI for a lesson built from the selected curriculum and the teacher's choices, and we know how long a teacher waits.
 **Commits:**
 1. `lib/ai/openai.ts`, the only file that knows OpenAI; key and model from server-only variables; timeout and token cap. Owner creates separate dev, preview and production keys; the agent never sees production; nothing touches the public repo.
-2. `lib/prompts.ts`: fixed rules (Science first), selected DSKP records, ESD and SDG extracts, one exemplar; BM and English; teacher text in a marked data field (injection test proves it stays data); structured output against the lesson schema.
+2. `lib/prompts.ts`: fixed rules (Science first), selected DSKP records, ESD and SDG extracts, one exemplar; BM and English; asks for the materials to prepare for the topic (low-cost, with quantities and alternatives); the T10 regenerate instruction goes in a marked data field (injection test proves it stays data); structured output against the lesson schema.
 3. One timed real call recorded (seconds, tokens). If well over 60 s, stop and decide on streaming or a two-step design.
 **Risk:** H — secrets and money. **Needs:** T07
 
@@ -189,6 +189,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 2.1 | 4 Dec 2026 | Owner decision: no materials input. T02, T03 and T08 updated; the form has seven fields and the lesson lists the materials to prepare |
 | 2.0 | 3 Dec 2026 | **MVP cut.** 38 tickets reduced to 11, each with ordered commits for review. Mapping from v1.2: T01 ← T01–T04, T12; T02 ← T05–T07, T09, T10; T03 ← T08, T11, T13; T04 ← T14, T15, T22; T05 ← T16–T18; T06 ← T19, T20, T32; T07 ← T21; T08 ← T23, T24; T09 ← T25–T27; T10 ← T29–T31, T33; T11 ← T28, T34, T36, T37. T35 → data task D1; T38 → pilot preparation P1; T13a and mockup extras → After the MVP (A1–A5). Decision 8 added. Nothing required by BRIEF or tests F01–F12 removed |
 | 1.2 | 3 Dec 2026 | Built on the repo's mockups: each screen ticket named its mockup; T13a conditional; public-repo safeguards |
 | 1.1 | 3 Dec 2026 | Owner approved decisions 1–5; pilot Forms 2–3 added |

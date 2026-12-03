@@ -9,14 +9,13 @@ const validInput: LessonInput = {
   durationMinutes: 60,
   theme: "energy",
   proficiency: "mixed",
-  materials: { selected: ["thermometer", "stopwatch"], other: "Kipas meja" },
   language: "ms",
 };
 
 const mockLesson = (exemplarsJson as unknown as { lesson: Lesson }[])[0]!.lesson;
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
 
-describe("teacher input (the eight fields)", () => {
+describe("teacher input (the seven fields)", () => {
   it("accepts a complete, valid form", () => {
     expect(lessonInputSchema.safeParse(validInput).success).toBe(true);
   });
@@ -30,9 +29,7 @@ describe("teacher input (the eight fields)", () => {
     ["an unknown proficiency", { proficiency: "expert" }],
     ["an unknown language", { language: "fr" }],
     ["an empty topic", { topicId: "" }],
-    ["an unknown material", { materials: { selected: ["laser"], other: "" } }],
-    ["a duplicated material", { materials: { selected: ["thermometer", "thermometer"], other: "" } }],
-    ["materials text over the limit", { materials: { selected: [], other: "x".repeat(201) } }],
+    ["a materials list (materials are an output, not an input)", { materials: { selected: ["thermometer"], other: "" } }],
     ["an extra field (e.g. a student name)", { studentName: "Aisyah" }],
   ])("rejects %s", (_label, change) => {
     expect(lessonInputSchema.safeParse({ ...validInput, ...change }).success).toBe(false);

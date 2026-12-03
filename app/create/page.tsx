@@ -4,9 +4,9 @@ import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
 import StepHeader from "@/components/StepHeader";
 import { CONFIG, hasCurriculum } from "@/lib/curriculum";
 import { dictionary, parseLang } from "@/lib/i18n";
-import { MATERIALS } from "@/lib/schema";
 
 // Follows mockups/create.html and create-mobile.html (MVP parts only; no "Konteks tempatan").
+// Owner decision, 4 Dec 2026: no materials input. The lesson lists what to prepare for the topic.
 
 export const metadata: Metadata = { title: "Cipta Rancangan Pengajaran · GreenSTEM" };
 
@@ -36,9 +36,7 @@ export default async function CreatePage({ searchParams }: Props) {
               min: CONFIG.durationMinutes.min,
               max: CONFIG.durationMinutes.max,
               defaultMinutes: CONFIG.durationMinutes.default,
-              materialsMaxChars: CONFIG.materialsMaxChars,
             }}
-            materials={MATERIALS.map((m) => ({ id: m.id, name: m.name[lang] }))}
           />
 
           <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">

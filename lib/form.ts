@@ -17,12 +17,10 @@ export type FormValues = {
   durationMinutes: string; // as typed by the teacher
   proficiency: Proficiency | "";
   theme: Theme | "";
-  materialsSelected: string[];
-  materialsOther: string;
   language: Lang;
 };
 
-export type FormLimits = { min: number; max: number; defaultMinutes: number; materialsMaxChars: number };
+export type FormLimits = { min: number; max: number; defaultMinutes: number };
 
 export type FieldKey =
   | "form"
@@ -31,7 +29,6 @@ export type FieldKey =
   | "duration"
   | "proficiency"
   | "theme"
-  | "materialsOther"
   | "language";
 
 /** Field order on the page; the error summary lists problems in this order. */
@@ -42,7 +39,6 @@ export const FIELD_ORDER: FieldKey[] = [
   "duration",
   "proficiency",
   "theme",
-  "materialsOther",
   "language",
 ];
 
@@ -54,8 +50,6 @@ export function initialValues(lang: Lang, limits: FormLimits): FormValues {
     durationMinutes: String(limits.defaultMinutes),
     proficiency: "mixed",
     theme: "",
-    materialsSelected: [],
-    materialsOther: "",
     language: lang,
   };
 }
@@ -84,7 +78,6 @@ export function validateForm(values: FormValues, limits: FormLimits): FieldKey[]
 
   if (!values.proficiency) problems.add("proficiency");
   if (!values.theme) problems.add("theme");
-  if (values.materialsOther.trim().length > limits.materialsMaxChars) problems.add("materialsOther");
   if (values.language !== "ms" && values.language !== "en") problems.add("language");
 
   return FIELD_ORDER.filter((k) => problems.has(k));
@@ -102,7 +95,6 @@ export function toLessonInput(values: FormValues): LessonInput {
     durationMinutes: Number(values.durationMinutes.trim()),
     theme: values.theme,
     proficiency: values.proficiency,
-    materials: { selected: values.materialsSelected, other: values.materialsOther.trim() },
     language: values.language,
   };
 }

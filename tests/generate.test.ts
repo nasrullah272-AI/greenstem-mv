@@ -14,7 +14,6 @@ const input = {
   durationMinutes: 45,
   theme: "energy",
   proficiency: "mixed",
-  materials: { selected: ["thermometer"], other: "" },
   language: "en",
 };
 
@@ -108,7 +107,7 @@ describe("POST /api/generate: refused requests (failure paths)", () => {
     await expectError(await post(null, "{not json"), 400, "bad_input");
   });
 
-  it("400 for a field outside the eight (e.g. a student name)", async () => {
+  it("400 for a field outside the seven (e.g. a student name)", async () => {
     await expectError(await post({ ...input, studentName: "Aisyah" }), 400, "bad_input");
   });
 
@@ -117,7 +116,7 @@ describe("POST /api/generate: refused requests (failure paths)", () => {
   });
 
   it("413 for an oversized request", async () => {
-    const huge = { ...input, materials: { selected: [], other: "x".repeat(CONFIG.requestMaxBytes) } };
+    const huge = { ...input, padding: "x".repeat(CONFIG.requestMaxBytes) };
     await expectError(await post(huge), 413, "too_large");
   });
 

@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM Lesson Builder
 
-Version 0.5 (approved for build), 3 December 2026. Reads with BRIEF.md v1.3 (what and why), SPEC.md v1.6 (full detail), TICKETS.md v2.0 (build order), AGENTS.md (house rules) and the Round 1 mockups in `mockups/` (how the screens look).
+Version 0.6 (approved for build), 4 December 2026. Reads with BRIEF.md v1.4 (what and why), SPEC.md v1.7 (full detail), TICKETS.md v2.1 (build order), AGENTS.md (house rules) and the Round 1 mockups in `mockups/` (how the screens look).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -33,7 +33,7 @@ There are five parts: browser, Vercel firewall, server, data files and AI provid
 
 | Arrow | What travels on it | Never travels on it |
 |---|---|---|
-| Browser → server | Form choices (IDs and options), the materials text, the current lesson when regenerating a section | Curriculum text the server should trust; any key |
+| Browser → server | Form choices (IDs and options only; no free text), the current lesson and an optional short instruction when regenerating a section | Curriculum text the server should trust; any key |
 | Server → browser | The validated lesson (with `sources` for the "Built from" panel), or a plain error with a reference code | Raw AI output, prompts, stack traces, keys |
 | Server → AI provider | The grounding prompt: rules, the selected DSKP records, framework extracts, one exemplar, the teacher's choices | Personal data (none is collected) |
 | AI provider → server | Structured JSON draft of the lesson or section | (Treated as untrusted until checked) |
@@ -69,7 +69,7 @@ Each page follows its Round 1 mockup, building only the MVP parts; items marked 
 | Page / state | Path | Mockup | What it does |
 |---|---|---|---|
 | Home | `/` | `home.html` | Purpose statement; **Create a Lesson** button. No unmeasured claims |
-| Create | `/create` | `create.html`, `create-mobile.html` | The 8-field form in three groups (A Kurikulum, B Kelas anda, C Bahasa); dynamic dropdowns showing code, text and edition; materials as checkboxes plus optional text; inline validation; SAMPLE labels; "you will receive" list; privacy note; duplicate-submit protection. *Konteks tempatan* after MVP, and only if approved (SPEC 4) |
+| Create | `/create` | `create.html`, `create-mobile.html` | The 7-field form in three groups (A Kurikulum, B Kelas anda, C Bahasa); no materials input; dynamic dropdowns showing code, text and edition; materials as checkboxes plus optional text; inline validation; SAMPLE labels; "you will receive" list; privacy note; duplicate-submit protection. *Konteks tempatan* after MVP, and only if approved (SPEC 4) |
 | Generating | state of `/create` | `generating.html` | MVP: waiting state with the teacher's choices; no duplicate submits. *After MVP:* progress steps, cancel button, "Built from" panel |
 | Results | `/results` | `summary.html`, `guide.html`, `decision-worksheet.html`, `assessment.html` | Tabs: **Ringkasan · Panduan Mengajar · Aktiviti Keputusan & Lembaran Kerja · Pentaksiran**. Edit in place; copy. Persistent "AI draft: check before use" notice |
 | Review and teach | `/results` (review panel) | `review-teach.html` | Regenerate one section with an optional instruction, and a plain warning if it clashes; print/save/copy for each part; "lesson is not saved" warning. *After MVP:* the three conflict choices and the teacher checklist |
@@ -96,7 +96,7 @@ Returns only **validated** topics and learning standards (with edition) for the 
 | 400 | Unknown form, topic or language |
 
 ### `POST /api/generate`
-Input: `form`, `topicId`, `learningStandardId`, `durationMinutes`, `theme`, `proficiency`, `materials` (selections plus short free text), `language`. Returns a complete lesson object, including `sources`.
+Input: `form`, `topicId`, `learningStandardId`, `durationMinutes`, `theme`, `proficiency`, `language`. Returns a complete lesson object, including `sources`.
 
 ### `POST /api/regenerate`
 Input: the same validated inputs, one allowed `sectionId`, the current lesson as context, and an optional short teacher instruction. Returns **only** the replacement section, plus a list of conflicts with the rest of the lesson (for example: new total 65 minutes against 60 chosen; worksheet needs an extra row). The browser offers the choices from SPEC 6. The server re-derives the curriculum from the IDs; it never trusts curriculum text sent back by the browser.
@@ -127,8 +127,7 @@ Read-only JSON in `data/`, deployed with the code. Changing data means a reviewe
 | `esd-framework.json` | UNESCO ESD extracts used for grounding, and the eight ESD competencies (SPEC.md 5.1) | `id`, `dimension`, `text`, `source`; competencies: `id`, `nameBm`, `nameEn`, `source` |
 | `sdg-mapping.json` | SDG targets mapped to themes and topics | `sdg`, `target`, `themes`, `topicIds` |
 | `exemplars.json` | The 12 reviewed GreenSTEM lessons | full lesson object + `reviewStatus`, `reviewer`, `date` |
-| `materials.json` | The checkbox list of common classroom and lab materials, BM and English | `id`, `nameBm`, `nameEn` |
-| `config.json` | Active curriculum edition per form; input limits | `activeEdition: { "1": "KSSM", "2": "KSSM", "3": "KSSM" }`; `durationMinutes: { min, max, default: 60 }`; `materialsMaxChars`; `requestMaxBytes`; `maxRetries: 2`; `maxOutputTokens` |
+| `config.json` | Active curriculum edition per form; input limits | `activeEdition: { "1": "KSSM", "2": "KSSM", "3": "KSSM" }`; `durationMinutes: { min, max, default: 60 }`; `requestMaxBytes`; `maxRetries: 2`; `maxOutputTokens` |
 
 Rules: only `validated` records appear in production; `sample` records show a visible SAMPLE label (*SAMPEL: bukan DSKP rasmi*) and are blocked from production builds. Editions sit side by side, so KP2027 Form 1 becomes a data change, not a code change. The 2027 pilot uses validated KSSM records for Forms 2–3 (SPEC.md 15).
 
@@ -155,9 +154,9 @@ AI proposes, code checks, human decides.
 
 1. **Browser** sends the form. Hints only; nothing here is trusted.
 2. **Vercel firewall: rate limit.** Over the per-IP limit → 429 before our code runs.
-3. **Server: validate input** with the Zod schema: body size; IDs exist and are allowed in this build; values within config limits; teacher text is short and treated as data.
+3. **Server: validate input** with the Zod schema: body size; IDs exist and are allowed in this build; values within config limits. The form has no free text.
 4. **Server: retrieve.** Load the selected DSKP records, the relevant ESD and SDG extracts, and one matching exemplar. Record their IDs as `sources`.
-5. **Server: build the prompt** from fixed rules, those records and the teacher's choices. Teacher text goes in a clearly marked data field, never as instructions.
+5. **Server: build the prompt** from fixed rules, those records and the teacher's choices. The prompt asks for the materials to prepare for the topic (low-cost, with alternatives). Any teacher text (the regenerate instruction, T10) goes in a clearly marked data field, never as instructions.
 6. **AI provider** returns structured JSON, within the token cap and timeout.
 7. **Server: check.** Schema; all 14 parts present; five 5E stages in order; stage minutes add up to the chosen duration; worksheet contains no answers; 2–3 valid ESD competencies, each pointing to an existing activity; the three ESD elements present (trade-off task, systems or future question, action or reflection step); output is in the right language where practical. If invalid, retry at most twice, then return 502.
 8. **Server: attach canonical DSKP** codes and text from the data files, and `sources`, overwriting anything the AI wrote there.
@@ -242,6 +241,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 0.6 | 4 Dec 2026 | No materials input (owner decision): 7-field form, `materials.json` removed, prompt asks for materials to prepare. Aligned with BRIEF 1.4, SPEC 1.7, TICKETS 2.1 |
 | 0.5 | 3 Dec 2026 | MVP cut: pages table marks the Generating screen's progress steps, cancel and "Built from" panel, the three conflict choices and the teacher checklist as after MVP; a plain conflict warning stays. Ticket references remapped to TICKETS 2.0 (T01–T11, D1, P1). Aligned with BRIEF 1.3, SPEC 1.6, TICKETS 2.0 |
 | 0.4 | 3 Dec 2026 | Round 1 mockups adopted: pages table now maps each page to its mockup, adds the Generating state and Review-and-teach panel, four Results tabs and the three-step header. `sources` returned by the server for the "Built from" panel; regenerate returns conflicts. `materials.json` added. Honest-progress rule. Public repo `greenstem-mv` and Vercel project `greenstem-mvp` named; public-repo cautions added. Component list expanded. Aligned with BRIEF 1.2, SPEC 1.5, TICKETS 1.2 |
 | 0.3 | 3 Dec 2026 | Rate limiting moved to a Vercel WAF rule plus the OpenAI hard limit and per-request caps; rate-limit store removed. Curriculum GET edge-cached. 413 on both POST routes. Input limits in `config.json`; `config.ts` and `ai/mock.ts` added. Per-environment keys created by the owner. Item 9.2 closed. Owner approved the T00 decisions the same day |

@@ -1,6 +1,6 @@
 # BRIEF: GreenSTEM Lesson Builder (one page, no more)
 
-Version 1.3, 3 December 2026. This file wins on scope. Detail lives in SPEC.md (v1.6), the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original long brief of 30 November is archived in `docs/` and superseded.
+Version 1.4, 4 December 2026. This file wins on scope. Detail lives in SPEC.md (v1.7), the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original long brief of 30 November is archived in `docs/` and superseded.
 
 ## Purpose
 For: a lower-secondary Science teacher (Forms 1–3) in a Malaysian national school who must cover the DSKP, record classroom assessment (PBD) evidence, and is now expected to bring sustainability into lessons, with no extra preparation time. *(Replace with a real pilot teacher after the first conversations.)*
@@ -10,7 +10,8 @@ Principle: **ESD through Science.** Each lesson teaches its DSKP Science concept
 
 ## Scope
 In (version 1):
-- An 8-field form: form, topic, DSKP learning standard, duration, theme, proficiency, materials, language
+- A 7-field form: form, topic, DSKP learning standard, duration, theme, proficiency, language
+- Materials are an output, not an input: each lesson lists what the teacher must prepare for the topic, favouring safe, low-cost items with alternatives (owner decision, 4 Dec 2026)
 - AI generation of a 14-part lesson, grounded in validated DSKP data, naming 2–3 UNESCO ESD competencies and the activities that build them
 - Edit any part; regenerate one section without losing edits
 - Print, Save as PDF and copy: one-page summary, student worksheet (no answers), rubric, answer guide
@@ -30,7 +31,8 @@ Out (not in version 1), with the reason:
 
 ## Functionality (user stories)
 - As a teacher, I can pick form, topic and learning standard from official lists, so my lesson is curriculum-aligned.
-- As a teacher, I can set duration, theme, proficiency, materials and language, so the lesson fits my class and my lab.
+- As a teacher, I can set duration, theme, proficiency and language, so the lesson fits my class.
+- As a teacher, I see exactly which materials to prepare for the topic, so I can get ready without guessing.
 - As a teacher, I can generate a complete 5E lesson with a sustainability decision task, so I don't start from a blank page.
 - As a teacher, I can edit any part and regenerate one section without losing my edits, so the lesson stays mine.
 - As a teacher, I can print a summary, a worksheet without answers, a rubric and an answer guide, so I can teach and assess tomorrow.

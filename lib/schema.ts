@@ -11,27 +11,23 @@
  * lib/checks.ts (T09).
  */
 import { z } from "zod";
-import materialsJson from "../data/materials.json";
 import { CONFIG } from "./curriculum";
 import {
   competencyIdSchema,
   editionSchema,
   formSchema,
   languageSchema,
-  materialsFileSchema,
   proficiencySchema,
   themeSchema,
   validationStatusSchema,
   type AppConfig,
 } from "./data-schema";
 
-export const MATERIALS = materialsFileSchema.parse(materialsJson);
-const MATERIAL_IDS = new Set(MATERIALS.map((m) => m.id));
-
 const text = (max: number) => z.string().trim().min(1).max(max);
 
 // ---------------------------------------------------------------------------
-// Teacher input: the eight fields of the Create form (SPEC 4)
+// Teacher input: the seven fields of the Create form (SPEC 4).
+// No free text: materials are an output of the lesson, not an input (owner, 4 Dec 2026).
 // ---------------------------------------------------------------------------
 
 export function makeInputSchema(config: AppConfig = CONFIG) {
@@ -44,17 +40,6 @@ export function makeInputSchema(config: AppConfig = CONFIG) {
       durationMinutes: z.number().int().min(d.min).max(d.max),
       theme: themeSchema,
       proficiency: proficiencySchema,
-      materials: z
-        .object({
-          selected: z
-            .array(z.string())
-            .max(config.maxSelectedMaterials)
-            .refine((ids) => ids.every((id) => MATERIAL_IDS.has(id)), "unknown material")
-            .refine((ids) => new Set(ids).size === ids.length, "duplicate material"),
-          // Teacher-entered text: treated as data only, never as instructions, never logged.
-          other: z.string().trim().max(config.materialsMaxChars),
-        })
-        .strict(),
       language: languageSchema,
     })
     .strict();
@@ -157,7 +142,7 @@ export const lessonSchema = z
       stage("elaborate"),
       stage("evaluate"),
     ]),
-    // 5. Materials, preparation and safety
+    // 5. Materials the teacher must prepare for this topic, preparation and safety
     materialsPreparation: z
       .object({
         materials: z.array(text(200)).min(1).max(20),

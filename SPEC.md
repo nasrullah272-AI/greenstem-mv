@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 1.6, 3 December 2026. Supersedes v1.5 and earlier. The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 1.7, 4 December 2026. Supersedes v1.6 and earlier. The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Confirmed MVP requirements; stack decisions made (T00); Round 1 screen mockups exist in `mockups/`. No application code has been built, tested or piloted yet.
 
 ---
@@ -89,14 +89,13 @@ Approach: **hybrid, grounded generation.** Validated curriculum and framework da
 | Lesson duration | Minutes. Proposed default: 60. Range set in `config.json` |
 | Sustainability theme | Water, waste, energy, biodiversity |
 | Student proficiency | Level, or mixed ability |
-| Available classroom materials | Simple selections (checkboxes, as in the mockup) plus optional free text. Maximum length set in `config.json` |
 | Language | Bahasa Melayu or English (DLP) |
 
 - Validate every input on the server.
 - Do not request student names, school identifiers or any other personal data.
-- Treat free text (materials) as data only; it must never be able to override system rules.
+- **[Decided — owner, 4 Dec 2026]** No materials input. Materials are an **output**: the lesson lists what the teacher must prepare for the topic (component 5). The form therefore has no free-text field. Any teacher-entered text elsewhere (the optional regenerate instruction in T10) is data only and must never be able to override system rules.
 - **[v1.1 — proposed]** Curriculum edition is selected automatically from the dataset (see section 8.2), not by the teacher.
-- **[Mockup R1 — pending]** Optional ninth field, *Konteks tempatan* (local context): a short description of a real local issue (max 200 characters, no student names) that becomes the starting point of the decision task. This is a **scope change**: not built until the owner approves it (section 16, item 13), and even if approved it is **[After MVP]**. If approved, it is treated exactly like the materials text: data only, length-limited, never logged.
+- **[Mockup R1 — pending]** Optional extra field, *Konteks tempatan* (local context): a short description of a real local issue (max 200 characters, no student names) that becomes the starting point of the decision task. This is a **scope change**: not built until the owner approves it (section 16, item 13), and even if approved it is **[After MVP]**. If approved, it would be the form's only free text: data only, length-limited, never logged.
 
 ---
 
@@ -108,7 +107,7 @@ Every complete lesson must include **all 14 components**:
 2. Learning objectives and measurable success criteria.
 3. ESD and SDG alignment, with a substantive explanation of relevance (made concrete in 5.1).
 4. Timed 5E inquiry sequence: Engage, Explore, Explain, Elaborate, Evaluate.
-5. Materials and preparation guide, including safety precautions.
+5. Materials and preparation guide: the materials the teacher must prepare for this topic, with quantities and a low-cost alternative where practical, plus preparation steps and safety precautions.
 6. Real-world decision-making activity: compare alternatives and justify a choice using scientific evidence and sustainability trade-offs.
 7. Formative assessment tied to the objectives.
 8. Differentiated activities matched to proficiency.
@@ -164,7 +163,7 @@ Expert rubric dimension 3, "Meaningful ESD integration", is scored against these
 Short purpose statement and a prominent **Create a Lesson** button. Communicate DSKP alignment, time-saving intent and real-world learning **without claiming unmeasured outcomes**.
 
 ### Create (`mockups/create.html`, `mockups/create-mobile.html`)
-The eight inputs as a guided form in three groups (A Kurikulum, B Kelas anda, C Bahasa pelajaran); dynamic curriculum dropdowns; inline validation; a short "you will receive" list; a privacy note; Generate button. Protection against duplicate submissions.
+The seven inputs as a guided form in three groups (A Kurikulum, B Kelas anda, C Bahasa pelajaran); dynamic curriculum dropdowns; inline validation; a short "you will receive" list; a privacy note; Generate button. Protection against duplicate submissions.
 
 ### Generating (`mockups/generating.html`)
 **MVP:** a simple waiting state showing the teacher's choices, with duplicate submissions blocked. **[After MVP]:** the mockup's cancel button, step-by-step progress and "Built from" (*Dibina daripada*) panel. When built, progress steps must be honest: never tick a check that has not yet run.
@@ -263,7 +262,8 @@ Grounded generation: inject the relevant local JSON records into each request. N
 
 **Prompt rules.** The model:
 - acts as an assistant to a Malaysian lower-secondary Science teacher;
-- follows the selected duration, proficiency, materials and language;
+- follows the selected duration, proficiency and language;
+- lists the materials the teacher must prepare, preferring safe, low-cost items commonly found in Malaysian schools, with quantities and alternatives;
 - uses only the supplied official curriculum;
 - teaches the Science concept first and connects sustainability through it (5.1);
 - designs safe, affordable, age-appropriate inquiry tasks;
@@ -280,7 +280,7 @@ Full status codes are in ARCHITECTURE section 4.
 Returns validated topics and learning standards for the active edition. Read-only, no AI call, edge-cached.
 
 `POST /api/generate`
-Input: form, topic ID, learning standard ID, duration (minutes), theme, proficiency, materials, language.
+Input: form, topic ID, learning standard ID, duration (minutes), theme, proficiency, language.
 Validates body size and IDs against the canonical dataset. Returns a structured lesson (including `sources`, for the "Built from" panel) or a sanitised error.
 
 `POST /api/regenerate`
@@ -323,7 +323,7 @@ Returns only the replacement section. Re-checks dependencies and timings and ret
 
 | ID | Test and pass condition |
 |---|---|
-| F01 | All eight input fields work; invalid or missing values are handled |
+| F01 | All seven input fields work; invalid or missing values are handled |
 | F02 | Form/topic changes correctly filter official DSKP standards and reset incompatible selections |
 | F03 | Generation includes all 14 required outputs and passes schema validation |
 | F04 | One-page summary fits one printable A4 page without clipping or missing essentials |
@@ -492,6 +492,7 @@ Commands: `npm ci`, `npm run dev`, `npm run build`, `npm run lint`, `npm run typ
 
 | Version | Date | Change |
 |---|---|---|
+| 1.7 | 4 Dec 2026 | Owner decision: no materials input. The form has seven fields; materials become an output (component 5: what to prepare for the topic, with quantities and low-cost alternatives; prompt rule added in 9). The form has no free-text field. Aligned with BRIEF 1.4, ARCHITECTURE 0.6, TICKETS 2.1 |
 | 1.6 | 3 Dec 2026 | MVP cut. Tickets reduced to T00 + 11 (TICKETS.md 2.0), with larger tickets built in small commits (14.1). [After MVP] marker added: the Generating screen's cancel, progress steps and "Built from" panel; the three conflict choices (a plain warning stays); the teacher checklist; *Konteks tempatan* (6, 4). Milestones remapped (14). Official data load becomes data task D1; account move becomes pilot preparation P1. No requirement in BRIEF or tests F01–F12 removed. Aligned with BRIEF 1.3, ARCHITECTURE 0.5, TICKETS 2.0 |
 | 1.5 | 3 Dec 2026 | Repository and mockup alignment. Repo `greenstem-mv` (public, owner decision) is now the master copy; public-repo cautions added (7, 7.2, 8.1). Round 1 mockups adopted as the design reference (0, 6), including the three-step flow, Generating screen with "Built from" panel, four Results tabs, and Review-and-teach step with conflict choices and teacher checklist. `sources` field added to the lesson object (9.2). Round 1 assumptions recorded as pending (4, 5, 6, 16 item 13), including the *Konteks tempatan* scope change. Archive path is `docs/`. Aligned with BRIEF 1.2, ARCHITECTURE 0.4, TICKETS 1.2 (at the time) |
 | 1.4 | 3 Dec 2026 | Alignment edition. T00 decisions recorded (7.1): TypeScript + Zod (changes v1.0 "JavaScript"), Vercel WAF + OpenAI hard limit for rate and cost control, sin1, Hobby for prototype, Claude Code / Codex. Document hierarchy (0). Section 7 file layout replaced by a pointer to ARCHITECTURE 7. `GET /api/curriculum` added (9.1). `esdCompetencies` and `scienceBridge` merged into 9.2. Retries fixed at 2 (9.3). Pilot covers Forms 2–3 on KSSM (15). Milestones mapped to tickets (14). Blockers updated (16). Original 30 Nov brief archived |

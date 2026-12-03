@@ -109,8 +109,6 @@ export const configSchema = z
       })
       .strict()
       .refine((d) => d.min <= d.default && d.default <= d.max, "default must sit between min and max"),
-    materialsMaxChars: z.number().int().positive().max(1000),
-    maxSelectedMaterials: z.number().int().positive().max(50),
     requestMaxBytes: z.number().int().positive(),
     maxRetries: z.number().int().min(0).max(3),
     maxOutputTokens: z.number().int().positive(),
@@ -118,11 +116,6 @@ export const configSchema = z
   .strict();
 
 export type AppConfig = z.infer<typeof configSchema>;
-
-/** data/materials.json: the checkbox list on the Create form. */
-export const materialSchema = z.object({ id: idSchema, name: bilingualTextSchema }).strict();
-export const materialsFileSchema = z.array(materialSchema).min(1);
-export type Material = z.infer<typeof materialSchema>;
 
 /** The eight cross-cutting ESD competencies (UNESCO 2017), SPEC 5.1. */
 export const COMPETENCY_IDS = [

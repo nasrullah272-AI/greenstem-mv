@@ -34,7 +34,6 @@ type Load = "idle" | "loading" | "error";
 type Props = {
   lang: Lang;
   limits: FormLimits;
-  materials: { id: string; name: string }[];
   curriculumAvailable: boolean;
 };
 
@@ -45,14 +44,13 @@ const FIELD_ID: Record<FieldKey, string> = {
   duration: "field-duration",
   proficiency: "field-proficiency",
   theme: "field-theme",
-  materialsOther: "field-materials-other",
   language: "field-language",
 };
 
 const inputClass =
   "w-full rounded-lg border border-line bg-white px-3 py-2 text-ink aria-[invalid=true]:border-red-600 disabled:bg-paper disabled:text-muted";
 
-export default function LessonForm({ lang, limits, materials, curriculumAvailable }: Props) {
+export default function LessonForm({ lang, limits, curriculumAvailable }: Props) {
   const t = dictionary(lang).create;
   const [values, setValues] = useState<FormValues>(() => initialValues(lang, limits));
   const [topics, setTopics] = useState<Topic[]>([]);
@@ -161,9 +159,7 @@ export default function LessonForm({ lang, limits, materials, curriculumAvailabl
   const errorText = (k: FieldKey) =>
     k === "duration"
       ? format(t.errors.duration, { min: limits.min, max: limits.max })
-      : k === "materialsOther"
-        ? format(t.errors.materialsOther, { max: limits.materialsMaxChars })
-        : t.errors[k];
+      : t.errors[k];
   const errorFor = (k: FieldKey) =>
     has(k) ? (
       <p id={`${FIELD_ID[k]}-error`} className="mt-1 text-sm font-medium text-red-700">
@@ -375,52 +371,6 @@ export default function LessonForm({ lang, limits, materials, curriculumAvailabl
           </div>
           {errorFor("theme")}
         </fieldset>
-
-        <fieldset>
-          <legend className="mb-2 font-medium">{t.materials}</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {materials.map((m) => (
-              <label key={m.id} className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={values.materialsSelected.includes(m.id)}
-                  onChange={(e) =>
-                    update({
-                      ...values,
-                      materialsSelected: e.target.checked
-                        ? [...values.materialsSelected, m.id]
-                        : values.materialsSelected.filter((x) => x !== m.id),
-                    })
-                  }
-                  className="h-4 w-4 accent-brand"
-                />
-                {m.name}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <div>
-          <label htmlFor={FIELD_ID.materialsOther} className="mb-1 block font-medium">
-            {t.materialsOther}
-          </label>
-          <p id={`${FIELD_ID.materialsOther}-hint`} className="mb-2 text-sm text-muted">
-            {t.materialsOtherHint}
-          </p>
-          <textarea
-            id={FIELD_ID.materialsOther}
-            rows={2}
-            value={values.materialsOther}
-            onChange={(e) => update({ ...values, materialsOther: e.target.value })}
-            className={inputClass}
-            aria-invalid={has("materialsOther") || undefined}
-            aria-describedby={`${FIELD_ID.materialsOther}-hint${has("materialsOther") ? ` ${FIELD_ID.materialsOther}-error` : ""}`}
-          />
-          <p className="mt-1 text-right text-xs text-muted" aria-live="polite">
-            {values.materialsOther.length}/{limits.materialsMaxChars} {t.characters}
-          </p>
-          {errorFor("materialsOther")}
-        </div>
       </section>
 
       {/* C · Bahasa pelajaran */}

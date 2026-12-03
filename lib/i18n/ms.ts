@@ -38,7 +38,7 @@ const ms = {
     steps: [
       {
         label: "1 · Anda pilih",
-        title: "Tingkatan, topik DSKP, masa, bahan, tahap murid",
+        title: "Tingkatan, topik DSKP, masa, tema, tahap murid",
         note: "Senarai topik dan standard pembelajaran diambil daripada rekod DSKP yang disahkan.",
       },
       {
@@ -84,10 +84,6 @@ const ms = {
     proficiencyOptions: { low: "Rendah", medium: "Sederhana", high: "Tinggi", mixed: "Bercampur" },
     theme: "Tema kelestarian",
     themeOptions: { water: "Air", waste: "Sisa", energy: "Tenaga", biodiversity: "Biodiversiti" },
-    materials: "Bahan yang ada di kelas atau makmal",
-    materialsOther: "Bahan lain (pilihan)",
-    materialsOtherHint: "Senaraikan bahan sahaja. Jangan masukkan nama murid.",
-    characters: "aksara",
     language: "Bahasa pelajaran",
     languageOptions: { ms: "Bahasa Melayu", en: "English (DLP)" },
     submit: "Jana Rancangan Pengajaran",
@@ -96,6 +92,7 @@ const ms = {
     receive: [
       "Ringkasan satu muka surat",
       "Urutan 5E bermasa",
+      "Senarai bahan yang perlu disediakan untuk topik ini",
       "Aktiviti membuat keputusan sebenar",
       "Lembaran kerja murid (tanpa jawapan)",
       "Rubrik untuk bukti PBD",
@@ -111,7 +108,6 @@ const ms = {
       duration: "Masukkan tempoh antara {min} dan {max} minit.",
       proficiency: "Pilih tahap kebolehan murid.",
       theme: "Pilih tema kelestarian.",
-      materialsOther: "Bahan lain tidak boleh melebihi {max} aksara.",
       language: "Pilih bahasa pelajaran.",
     },
     generatingTitle: "Sedang membina rancangan pengajaran anda",
@@ -148,7 +144,7 @@ const ms = {
     builtIn: "dibina dalam",
     sdgs: "SDG yang ditangani",
     scienceBridge: "Jambatan sains",
-    materials: "Bahan & keselamatan",
+    materials: "Bahan yang perlu disediakan",
     preparation: "Persediaan",
     safety: "Keselamatan",
     assessmentOverview: "Gambaran pentaksiran",
