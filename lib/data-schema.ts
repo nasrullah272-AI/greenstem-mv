@@ -111,7 +111,12 @@ export const configSchema = z
       .refine((d) => d.min <= d.default && d.default <= d.max, "default must sit between min and max"),
     requestMaxBytes: z.number().int().positive(),
     maxRetries: z.number().int().min(0).max(3),
+    // Includes the model's thinking tokens, which are billed as output.
     maxOutputTokens: z.number().int().positive(),
+    // Default model; the AI_MODEL environment variable overrides it (SPEC 10).
+    aiModel: z.string().regex(/^[a-z0-9][a-z0-9.-]{1,63}$/),
+    // How long the server waits for the AI before giving up (504). Below the route's maxDuration.
+    aiTimeoutSeconds: z.number().int().min(10).max(250),
   })
   .strict();
 

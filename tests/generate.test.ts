@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "../app/api/generate/route";
 import { fitMinutes, mockProvider } from "../lib/ai/mock";
-import type { LessonProvider } from "../lib/ai/provider";
+import { ProviderError, type LessonProvider } from "../lib/ai/provider";
 import { CONFIG, resolveStandard } from "../lib/curriculum";
 import { REFERENCE_CODE_PATTERN } from "../lib/errors";
 import { handleGenerate } from "../lib/generate";
@@ -134,6 +134,17 @@ describe("POST /api/generate: refused requests (failure paths)", () => {
     };
     const req = new Request("https://example.test", { method: "POST", body: JSON.stringify(input) });
     await expectError(await handleGenerate(req, broken), 502, "provider_failed");
+  });
+
+  it("504 when the AI takes too long", async () => {
+    const slow: LessonProvider = {
+      name: "slow",
+      async generateLesson() {
+        throw new ProviderError("provider_timeout", "timeout");
+      },
+    };
+    const req = new Request("https://example.test", { method: "POST", body: JSON.stringify(input) });
+    await expectError(await handleGenerate(req, slow), 504, "provider_timeout");
   });
 
   it("502 when the provider returns an incomplete lesson", async () => {

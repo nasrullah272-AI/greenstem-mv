@@ -22,6 +22,20 @@ Hosting: Vercel project `greenstem-mvp`, functions pinned to Singapore (`sin1`).
 
 **This repository is public.** Never commit API keys, `.env` files, personal data, unpublished KPM documents, or DSKP text before reproduction permission is confirmed.
 
+## AI provider (T08)
+
+GreenSTEM uses the **Google Gemini API, paid tier only** (owner decision, 4 Dec 2026). The free tier may use prompts to improve Google's products, so it is never used, even for testing.
+
+| Setting | Where | Notes |
+|---|---|---|
+| `GEMINI_API_KEY` | Vercel → Settings → Environment Variables, **server-only** | Separate keys for Development, Preview and Production. Never in the repo, a `NEXT_PUBLIC_` variable, a log or a chat |
+| `AI_MODEL` | Same place, optional | Overrides `aiModel` in `data/config.json` (default `gemini-3.5-flash`). Lower-case letters, digits, dots and hyphens only |
+| `aiTimeoutSeconds`, `maxOutputTokens` | `data/config.json` | 100 s and 16,000 tokens (thinking tokens count as output). The route may run 120 s |
+
+Without a key, previews and local runs use the free **mock** lesson; production shows a clear error instead of a mock lesson. Logs record the provider and model, the token count and a short failure code (for example `http_429`, `finish_max_tokens`, `timeout`), never prompts, lessons or keys.
+
+The code lives in `lib/ai/gemini.ts` (the only file that talks to Google, using `fetch`, no SDK) and `lib/prompts.ts` (our fixed rules plus one JSON data block; anything a teacher types stays inside the data).
+
 ## Spending and abuse limits (T07)
 
 Three layers protect the AI bill (ARCHITECTURE 5.2):
