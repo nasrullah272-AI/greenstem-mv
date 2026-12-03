@@ -21,3 +21,13 @@ Change flows downward: BRIEF → SPEC → ARCHITECTURE → TICKETS. This reposit
 Hosting: Vercel project `greenstem-mvp`, functions pinned to Singapore (`sin1`). Merging to `main` deploys production, so every merge is a deliberate act by the owner.
 
 **This repository is public.** Never commit API keys, `.env` files, personal data, unpublished KPM documents, or DSKP text before reproduction permission is confirmed.
+
+## Spending and abuse limits (T07)
+
+Three layers protect the AI bill (ARCHITECTURE 5.2):
+
+1. **Vercel firewall rate limit** (project `greenstem-mvp` → Firewall): one rule, *GreenSTEM lesson requests per IP*. `POST` to `/api/generate` and `/api/regenerate`, **40 requests per IP per 10 minutes** (fixed window), answered with **429**. Sized for about ten teachers sharing one school internet connection; tune it after user testing.
+2. **OpenAI project hard spending limit**, set by the owner in the OpenAI dashboard **before any real AI call** (T08), with email alerts.
+3. **Per request, in code:** a maximum output-token cap and at most 2 retries (`data/config.json`).
+
+When the firewall answers 429, the form shows "Terlalu banyak permintaan. Sila cuba lagi dalam beberapa minit." / "Too many requests. Please try again in a few minutes."
