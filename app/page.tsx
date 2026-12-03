@@ -1,6 +1,8 @@
 import Link from "next/link";
 
-// Wording from mockups/home.html (Round 1). BM only for now; the BM | EN switch arrives in T03.
+// Wording from mockups/home.html (Round 1), with the owner's revisions of 3 Dec 2026:
+// heading reworded positively; button reads "Cipta Rancangan Pengajaran".
+// BM only for now; the BM | EN switch arrives in T03.
 // Rule: no unmeasured claims. Time saving is described as being tested, not proven.
 
 const studentChain = [
@@ -45,7 +47,7 @@ export default function Home() {
           <div className="flex flex-col gap-5">
             <p className="text-sm font-medium text-brand">Sains Tingkatan 1–3 · Selari dengan DSKP</p>
             <h1 className="text-3xl font-semibold leading-tight md:text-4xl">
-              Bawa kelestarian ke dalam pelajaran Sains anda, tanpa menambah beban.
+              Perkaya pengajaran Sains anda dengan elemen kelestarian.
             </h1>
             <p className="text-muted">
               Pilih topik DSKP yang sedia ada. GreenSTEM mendraf pelajaran 5E lengkap dengan aktiviti
@@ -56,7 +58,7 @@ export default function Home() {
                 href="/create"
                 className="w-fit rounded-lg bg-brand px-5 py-3 font-semibold text-white hover:opacity-90"
               >
-                Bina Pelajaran
+                Cipta Rancangan Pengajaran
               </Link>
               <p className="text-sm text-muted">
                 Tiada log masuk · Tiada data peribadi · Pelajaran tidak disimpan
