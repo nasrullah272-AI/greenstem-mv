@@ -16,7 +16,7 @@ export default async function Home({ searchParams }: Props) {
     <div className="flex min-h-screen flex-col" lang={lang}>
       <SiteHeader lang={lang} path="/" t={t.common} />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
         <section className="grid gap-8 md:grid-cols-2 md:items-center">
           <div className="flex flex-col gap-5">
             <p className="text-sm font-medium text-brand">{h.eyebrow}</p>

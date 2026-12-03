@@ -4,7 +4,7 @@ import type { Dictionary } from "@/lib/i18n";
 export default function StepHeader({ current, t }: { current: 1 | 2 | 3; t: Dictionary["steps"] }) {
   const steps = [t.choose, t.draft, t.review];
   return (
-    <ol className="flex flex-wrap items-center gap-2 text-sm" aria-label={`${t.label} ${current} ${t.of} 3`}>
+    <ol className="flex flex-wrap items-center gap-2 text-sm print:hidden" aria-label={`${t.label} ${current} ${t.of} 3`}>
       {steps.map((name, i) => {
         const n = i + 1;
         const state = n < current ? "done" : n === current ? "current" : "todo";

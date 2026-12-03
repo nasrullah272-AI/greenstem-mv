@@ -14,7 +14,7 @@ export default async function ResultsPage({ searchParams }: Props) {
   return (
     <div className="flex min-h-screen flex-col" lang={lang}>
       <SiteHeader lang={lang} path="/results" t={t.common} />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
         <StepHeader current={3} t={t.steps} />
         <ResultsView lang={lang} />
       </main>
