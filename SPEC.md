@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 1.7, 4 December 2026. Supersedes v1.6 and earlier. The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 1.8, 4 December 2026. Supersedes v1.7 and earlier. The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Confirmed MVP requirements; stack decisions made (T00); Round 1 screen mockups exist in `mockups/`. No application code has been built, tested or piloted yet.
 
 ---
@@ -145,6 +145,17 @@ The lesson object fields are listed in 9.2. `esd-framework.json` holds the eight
 
 Expert rubric dimension 3, "Meaningful ESD integration", is scored against these rules.
 
+### 5.2 Teaching slides and related videos **[Decided — owner, 4 Dec 2026]**
+
+Two extra outputs, both **derived from the lesson** so they add no new content for the teacher to check:
+
+| Output | Rule |
+|---|---|
+| Teaching slides | Built from the lesson object, with no extra AI call: title; objectives and success criteria; one slide per 5E stage (student actions on the slide, teacher actions as speaker notes); the decision task and its three dimensions; the systems/future question and the action/reflection step; worksheet prompts; homework. **Never includes teacher answers.** Two ways to use them: a full-screen slide mode in the browser (also printable as a landscape PDF), and a downloadable PowerPoint (.pptx) the teacher can edit |
+| Related videos | The lesson carries 0–3 short **search terms** (`videoSearchTerms`). The app turns each into a YouTube search link. The AI **never writes a video URL**, because invented or broken links and unvetted videos are a real risk. The screen tells the teacher to preview any video and prefer trusted channels |
+
+Before the pilot, consider an expert-reviewed list of approved videos per DSKP topic, ideally from KPM-endorsed sources. That is a separate decision: it edges towards the "resource library" listed as Out in BRIEF.
+
 ---
 
 ## 6. UX and visual design
@@ -208,7 +219,7 @@ Four tabs: **Ringkasan** (summary) · **Panduan Mengajar** (5E teaching guide) �
 | Repository | Private GitHub repository | **`greenstem-mv`, public** (owner decision). Revisit before the pilot together with the account move (P1) |
 | Hosting plan and account | Vercel, account unspecified | Owner's **Vercel Hobby** account (project `greenstem-mvp`) for the capstone prototype. Move to a **KPM- or PPSTEM-owned** account before any real teacher uses it (pilot preparation P1 in TICKETS.md) |
 | Build and review agents | Not set | **Claude Code builds; ChatGPT Codex reviews** tickets and diffs |
-| Libraries | Not set | next, react, react-dom, tailwindcss, zod, openai, vitest, @testing-library/react. Anything else needs owner approval |
+| Libraries | Not set | next, react, react-dom, tailwindcss, zod, openai, vitest, @testing-library/react; **pptxgenjs** for the PowerPoint download (approved 4 Dec 2026). Anything else needs owner approval |
 
 Conditions attached to these decisions:
 - Confirm in T01 that a Hobby WAF rule can return 429 without a Pro upgrade. If not, choose between the Pro plan and a managed Redis counter (with a scope note) before T07.
@@ -289,7 +300,7 @@ Returns only the replacement section. Re-checks dependencies and timings and ret
 
 ### 9.2 Lesson object
 
-`title`, `curriculum` (server-owned), `objectives`, `successCriteria`, `esdSdgAlignment`, `esdCompetencies`, `scienceBridge`, `teachingSequence`, `materialsPreparation`, `decisionMaking`, `formativeAssessment`, `differentiation`, `worksheet`, `rubric`, `teacherAnswers`, `estimatedPreparationMinutes`, `crossCurricularStem`, `homeworkExtension`, `sources` (server-owned), `warnings`.
+`title`, `curriculum` (server-owned), `objectives`, `successCriteria`, `esdSdgAlignment`, `esdCompetencies`, `scienceBridge`, `teachingSequence`, `materialsPreparation`, `decisionMaking`, `formativeAssessment`, `differentiation`, `worksheet`, `rubric`, `teacherAnswers`, `estimatedPreparationMinutes`, `crossCurricularStem`, `homeworkExtension`, `videoSearchTerms` (0–3 search terms, never URLs; 5.2), `sources` (server-owned), `warnings`.
 
 - `teachingSequence` holds exactly five ordered 5E stages, each with an ID, duration, teacher actions and student actions.
 - `esdCompetencies` holds 2–3 items `{ id, stageId, evidence }`; each `id` is one of the eight in `esd-framework.json`, each `stageId` an existing stage. **[v1.3 — proposed]**
@@ -492,6 +503,7 @@ Commands: `npm ci`, `npm run dev`, `npm run build`, `npm run lint`, `npm run typ
 
 | Version | Date | Change |
 |---|---|---|
+| 1.8 | 4 Dec 2026 | Owner decision: teaching slides (slide mode and PowerPoint download, derived from the lesson, no answers) and related videos as YouTube search links from suggested terms; the AI never writes video URLs (5.2). `videoSearchTerms` added to the lesson. pptxgenjs approved. Aligned with BRIEF 1.5, ARCHITECTURE 0.7, TICKETS 2.2 |
 | 1.7 | 4 Dec 2026 | Owner decision: no materials input. The form has seven fields; materials become an output (component 5: what to prepare for the topic, with quantities and low-cost alternatives; prompt rule added in 9). The form has no free-text field. Aligned with BRIEF 1.4, ARCHITECTURE 0.6, TICKETS 2.1 |
 | 1.6 | 3 Dec 2026 | MVP cut. Tickets reduced to T00 + 11 (TICKETS.md 2.0), with larger tickets built in small commits (14.1). [After MVP] marker added: the Generating screen's cancel, progress steps and "Built from" panel; the three conflict choices (a plain warning stays); the teacher checklist; *Konteks tempatan* (6, 4). Milestones remapped (14). Official data load becomes data task D1; account move becomes pilot preparation P1. No requirement in BRIEF or tests F01–F12 removed. Aligned with BRIEF 1.3, ARCHITECTURE 0.5, TICKETS 2.0 |
 | 1.5 | 3 Dec 2026 | Repository and mockup alignment. Repo `greenstem-mv` (public, owner decision) is now the master copy; public-repo cautions added (7, 7.2, 8.1). Round 1 mockups adopted as the design reference (0, 6), including the three-step flow, Generating screen with "Built from" panel, four Results tabs, and Review-and-teach step with conflict choices and teacher checklist. `sources` field added to the lesson object (9.2). Round 1 assumptions recorded as pending (4, 5, 6, 16 item 13), including the *Konteks tempatan* scope change. Archive path is `docs/`. Aligned with BRIEF 1.2, ARCHITECTURE 0.4, TICKETS 1.2 (at the time) |

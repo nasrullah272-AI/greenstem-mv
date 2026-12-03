@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM Lesson Builder
 
-Version 0.6 (approved for build), 4 December 2026. Reads with BRIEF.md v1.4 (what and why), SPEC.md v1.7 (full detail), TICKETS.md v2.1 (build order), AGENTS.md (house rules) and the Round 1 mockups in `mockups/` (how the screens look).
+Version 0.7 (approved for build), 4 December 2026. Reads with BRIEF.md v1.5 (what and why), SPEC.md v1.8 (full detail), TICKETS.md v2.2 (build order), AGENTS.md (house rules) and the Round 1 mockups in `mockups/` (how the screens look).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -241,6 +241,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 0.7 | 4 Dec 2026 | Teaching slides (`lib/slides.ts` builds them from the lesson; slide mode on /results; PowerPoint made in the browser with pptxgenjs, loaded only when asked for) and YouTube search links from `videoSearchTerms` (SPEC 5.2). No new server route. Aligned with BRIEF 1.5, SPEC 1.8, TICKETS 2.2 |
 | 0.6 | 4 Dec 2026 | No materials input (owner decision): 7-field form, `materials.json` removed, prompt asks for materials to prepare. Aligned with BRIEF 1.4, SPEC 1.7, TICKETS 2.1 |
 | 0.5 | 3 Dec 2026 | MVP cut: pages table marks the Generating screen's progress steps, cancel and "Built from" panel, the three conflict choices and the teacher checklist as after MVP; a plain conflict warning stays. Ticket references remapped to TICKETS 2.0 (T01–T11, D1, P1). Aligned with BRIEF 1.3, SPEC 1.6, TICKETS 2.0 |
 | 0.4 | 3 Dec 2026 | Round 1 mockups adopted: pages table now maps each page to its mockup, adds the Generating state and Review-and-teach panel, four Results tabs and the three-step header. `sources` returned by the server for the "Built from" panel; regenerate returns conflicts. `materials.json` added. Honest-progress rule. Public repo `greenstem-mv` and Vercel project `greenstem-mvp` named; public-repo cautions added. Component list expanded. Aligned with BRIEF 1.2, SPEC 1.5, TICKETS 1.2 |
