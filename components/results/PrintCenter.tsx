@@ -29,12 +29,8 @@ export function PrintPanel({ lesson, lang, t, onPrint }: Props & { onPrint: (par
   const [status, setStatus] = useState<string | null>(null);
 
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(partText(lesson, part, r, lang));
-      setStatus(r.copied);
-    } catch {
-      setStatus(r.copyFailed);
-    }
+    const text = partText(lesson, part, r, lang);
+    setStatus((await copyText(text)) ? r.copied : r.copyFailed);
   }
 
   return (
@@ -96,6 +92,37 @@ export function PrintPanel({ lesson, lang, t, onPrint }: Props & { onPrint: (par
       <p className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{r.notSaved}</p>
     </section>
   );
+}
+
+/**
+ * Copies text, using the clipboard API where the browser allows it, and the
+ * older selection-based method where it does not (some embedded browsers and
+ * managed school machines block the clipboard API).
+ */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fall through to the older method
+  }
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  }
+  area.remove();
+  return ok;
 }
 
 /** Print-only copies of each part. Hidden on screen; only the chosen part prints. */
