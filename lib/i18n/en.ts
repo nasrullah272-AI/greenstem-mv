@@ -115,8 +115,21 @@ const en: Dictionary = {
       materialsOther: "Other materials cannot be longer than {max} characters.",
       language: "Choose the lesson language.",
     },
-    readyTitle: "The form is complete.",
-    readyText: "Lesson plan generation is being built and will be connected in the next step.",
+    generatingTitle: "Building your lesson plan",
+    generatingHint: "Keep this page open. Target: within 60 seconds.",
+    networkError: "Could not reach the server. Check your internet connection and try again.",
+    referenceLabel: "Reference code",
+    retry: "Try again",
+  },
+  results: {
+    title: "Your lesson plan",
+    aiDraft: "AI-generated draft. Check scientific accuracy, safety and curriculum fit before use. You make the final decision.",
+    curriculumNote: "Attached by the system from validated records. The AI does not write this part.",
+    minutes: "minutes",
+    emptyTitle: "No lesson plan is open.",
+    emptyText: "Lesson plans are kept only while the page is open. Please create a new one.",
+    buildingNote: "The full view (Summary, Teaching Guide, Decision Activity & Worksheet, Assessment) is being built.",
+    newLesson: "Create a new lesson plan",
   },
 };
 
