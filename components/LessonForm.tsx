@@ -1,9 +1,12 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
+import { useLessonState } from "@/components/LessonState";
 import { PROFICIENCIES, THEMES } from "@/lib/data-schema";
 import {
   initialValues,
+  toLessonInput,
   validateForm,
   withForm,
   withTopic,
@@ -11,7 +14,9 @@ import {
   type FormLimits,
   type FormValues,
 } from "@/lib/form";
+import type { Bilingual } from "@/lib/errors";
 import { dictionary, format, type Lang } from "@/lib/i18n";
+import type { Lesson } from "@/lib/schema";
 
 type Topic = { topicId: string; title: string; edition: string; isSample: boolean };
 type Standard = {
@@ -56,13 +61,16 @@ export default function LessonForm({ lang, limits, materials, curriculumAvailabl
   const [standardLoad, setStandardLoad] = useState<Load>("idle");
   const [errors, setErrors] = useState<FieldKey[]>([]);
   const [submitted, setSubmitted] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [requestError, setRequestError] = useState<{ message: string; reference: string | null } | null>(null);
+  const router = useRouter();
+  const { setCurrent } = useLessonState();
   const latest = useRef(0); // ignores slow answers to an earlier choice
   const summaryRef = useRef<HTMLDivElement>(null);
 
   const update = (next: FormValues) => {
     setValues(next);
-    setReady(false);
+    setRequestError(null);
     if (submitted) setErrors(validateForm(next, limits));
   };
 
@@ -109,17 +117,44 @@ export default function LessonForm({ lang, limits, materials, curriculumAvailabl
     }
   }
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (sending) return; // one request at a time: no duplicate lessons
     const found = validateForm(values, limits);
     setSubmitted(true);
     setErrors(found);
+    setRequestError(null);
     if (found.length > 0) {
       requestAnimationFrame(() => summaryRef.current?.focus());
       return;
     }
-    // T04 sends toLessonInput(values) to POST /api/generate. Until then, confirm the form is complete.
-    setReady(true);
+
+    const input = toLessonInput(values);
+    setSending(true);
+    try {
+      const res = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(input),
+      });
+      const body = (await res.json().catch(() => null)) as
+        | { lesson: Lesson; reference: string }
+        | { error: { message: Bilingual; reference: string } }
+        | null;
+      if (res.ok && body && "lesson" in body) {
+        setCurrent({ lesson: body.lesson, input, reference: body.reference });
+        router.push(lang === "en" ? "/results?lang=en" : "/results");
+        return; // stay in the waiting state while the next page opens
+      }
+      setRequestError(
+        body && "error" in body
+          ? { message: body.error.message[lang], reference: body.error.reference }
+          : { message: dictionary(lang).create.networkError, reference: null },
+      );
+    } catch {
+      setRequestError({ message: t.networkError, reference: null });
+    }
+    setSending(false);
   }
 
   const has = (k: FieldKey) => errors.includes(k);
@@ -141,6 +176,7 @@ export default function LessonForm({ lang, limits, materials, curriculumAvailabl
   });
 
   const selectedStandard = standards.find((s) => s.id === values.learningStandardId);
+  const selectedTopic = topics.find((x) => x.topicId === values.topicId);
   const anySample = topics.some((x) => x.isSample) || standards.some((x) => x.isSample);
 
   return (
@@ -173,6 +209,7 @@ export default function LessonForm({ lang, limits, materials, curriculumAvailabl
         <p className="rounded-xl border border-line bg-paper p-4 text-sm">{t.noCurriculum}</p>
       )}
 
+      <fieldset disabled={sending} className="contents">
       {/* A · Kurikulum */}
       <section className="flex flex-col gap-5 rounded-2xl border border-line p-5">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-brand">{t.sectionCurriculum}</h2>
@@ -411,20 +448,44 @@ export default function LessonForm({ lang, limits, materials, curriculumAvailabl
           {errorFor("language")}
         </fieldset>
       </section>
+      </fieldset>
 
       <div className="flex flex-col gap-2">
         <button
           type="submit"
-          disabled={!curriculumAvailable}
+          disabled={!curriculumAvailable || sending}
+          aria-busy={sending || undefined}
           className="w-full rounded-lg bg-brand px-5 py-3 font-semibold text-white hover:opacity-90 disabled:opacity-50 sm:w-fit"
         >
           {t.submit}
         </button>
         <p className="text-sm text-muted">{t.target}</p>
-        {ready && (
-          <p role="status" className="rounded-xl border border-line bg-brand-soft p-4 text-sm">
-            <strong>{t.readyTitle}</strong> {t.readyText}
-          </p>
+        {sending && (
+          <div role="status" className="rounded-xl border border-line bg-brand-soft p-4 text-sm">
+            <p className="flex items-center gap-2 font-semibold">
+              <span
+                aria-hidden="true"
+                className="h-4 w-4 animate-spin rounded-full border-2 border-brand border-t-transparent"
+              />
+              {t.generatingTitle}
+            </p>
+            <p className="mt-1">
+              {t.form} {values.form} · {selectedTopic?.title} · {values.durationMinutes} {t.minutes} ·{" "}
+              {values.theme && t.themeOptions[values.theme]} · {t.languageOptions[values.language]}
+            </p>
+            <p className="mt-1 text-muted">{t.generatingHint}</p>
+          </div>
+        )}
+        {requestError && (
+          <div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+            <p className="font-semibold">{requestError.message}</p>
+            {requestError.reference && (
+              <p className="mt-1 font-mono">
+                {t.referenceLabel}: {requestError.reference}
+              </p>
+            )}
+            <p className="mt-1">{t.retry}: {t.submit}.</p>
+          </div>
         )}
       </div>
     </form>

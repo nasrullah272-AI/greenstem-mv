@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "../app/api/curriculum/route";
 import { REFERENCE_CODE_PATTERN } from "../lib/errors";
 
@@ -10,6 +10,9 @@ afterEach(() => {
 });
 
 describe("GET /api/curriculum (preview: sample data allowed)", () => {
+  // Vercel runs these tests during production builds too, so set the deployment explicitly.
+  beforeEach(() => vi.stubEnv("VERCEL_ENV", "preview"));
+
   it("lists the topics for a form", async () => {
     const res = await call("form=2&lang=ms");
     expect(res.status).toBe(200);

@@ -24,10 +24,10 @@ describe("reference codes", () => {
 describe("messages", () => {
   it("exist in BM and English for every kind, with no technical detail", () => {
     for (const kind of ERROR_KINDS) {
-      const { bm, en } = messageFor(kind);
-      expect(bm.length).toBeGreaterThan(10);
+      const { ms, en } = messageFor(kind);
+      expect(ms.length).toBeGreaterThan(10);
       expect(en.length).toBeGreaterThan(10);
-      for (const text of [bm, en]) {
+      for (const text of [ms, en]) {
         expect(text).not.toMatch(/stack|exception|undefined|null|openai|api key|\bat\s+\w+\s*\(/i);
       }
     }
@@ -82,7 +82,7 @@ describe("errorResponse", () => {
     const body = await res.json();
     expect(Object.keys(body.error).sort()).toEqual(["kind", "message", "reference"]);
     expect(body.error.reference).toMatch(REFERENCE_CODE_PATTERN);
-    expect(body.error.message.bm).toBeTruthy();
+    expect(body.error.message.ms).toBeTruthy();
     expect(body.error.message.en).toBeTruthy();
   });
 

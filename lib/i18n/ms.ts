@@ -114,8 +114,21 @@ const ms = {
       materialsOther: "Bahan lain tidak boleh melebihi {max} aksara.",
       language: "Pilih bahasa pelajaran.",
     },
-    readyTitle: "Borang lengkap.",
-    readyText: "Penjanaan rancangan pengajaran sedang dibina dan akan disambungkan dalam langkah seterusnya.",
+    generatingTitle: "Sedang membina rancangan pengajaran anda",
+    generatingHint: "Biarkan halaman ini terbuka. Sasaran: dalam 60 saat.",
+    networkError: "Tiada sambungan ke pelayan. Semak internet anda dan cuba lagi.",
+    referenceLabel: "Kod rujukan",
+    retry: "Cuba lagi",
+  },
+  results: {
+    title: "Rancangan pengajaran anda",
+    aiDraft: "Draf AI. Semak ketepatan sains, keselamatan dan kesesuaian kurikulum sebelum digunakan. Anda membuat keputusan akhir.",
+    curriculumNote: "Dilampirkan oleh sistem daripada rekod yang disahkan. AI tidak menulis bahagian ini.",
+    minutes: "minit",
+    emptyTitle: "Tiada rancangan pengajaran dibuka.",
+    emptyText: "Rancangan pengajaran hanya disimpan semasa halaman dibuka. Sila cipta yang baharu.",
+    buildingNote: "Paparan penuh (Ringkasan, Panduan Mengajar, Aktiviti Keputusan & Lembaran Kerja, Pentaksiran) sedang dibina.",
+    newLesson: "Cipta rancangan baharu",
   },
 };
 
