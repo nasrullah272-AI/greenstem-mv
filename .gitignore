@@ -10,3 +10,8 @@ out/
 .vercel/
 .DS_Store
 *.log
+
+# Next.js and tooling
+next-env.d.ts
+*.tsbuildinfo
+coverage/

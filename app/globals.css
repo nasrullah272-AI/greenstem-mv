@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* Colours taken from the Round 1 mockups (mockups/home.html). */
+@theme {
+  --color-brand: #17693f;
+  --color-brand-soft: #eaf5ee;
+  --color-ink: #10231a;
+  --color-muted: #4a5d52;
+  --color-line: #d7e6dc;
+  --color-paper: #f4f9f5;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  color: var(--color-ink);
+  background: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
