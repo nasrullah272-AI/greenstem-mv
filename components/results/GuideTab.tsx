@@ -1,0 +1,78 @@
+import type { Dictionary } from "@/lib/i18n";
+import { totalMinutes } from "@/lib/results";
+import type { Lesson } from "@/lib/schema";
+import { Card, List } from "./ui";
+
+// Follows mockups/guide.html (editing and regenerating arrive in T10).
+export default function GuideTab({ lesson, t }: { lesson: Lesson; t: Dictionary["results"] }) {
+  const mins = lesson.teachingSequence.map((s) => s.minutes);
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-sm text-muted">
+        {t.total}: {mins.join(" + ")} = <strong className="text-ink">{totalMinutes(lesson)} {t.minutes}</strong>
+      </p>
+
+      <ol className="flex flex-col gap-3">
+        {lesson.teachingSequence.map((s) => (
+          <li key={s.id} className="rounded-2xl border border-line p-5">
+            <p className="flex items-baseline gap-3">
+              <span className="rounded-full bg-brand px-3 py-0.5 text-sm font-semibold text-white">
+                {s.minutes} {t.minutes}
+              </span>
+              <span className="text-lg font-semibold">{s.name}</span>
+            </p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <div>
+                <p className="text-xs font-semibold uppercase text-muted">{t.teacher}</p>
+                <List items={s.teacherActions} className="text-sm" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase text-muted">{t.students}</p>
+                <List items={s.studentActions} className="text-sm" />
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card title={t.materials}>
+          <List items={lesson.materialsPreparation.materials} className="text-sm" />
+          <p className="mt-3 text-xs font-semibold text-muted">{t.preparation}</p>
+          <List items={lesson.materialsPreparation.preparation} className="text-sm" />
+          <p className="mt-3 text-xs font-semibold text-muted">{t.safety}</p>
+          <List items={lesson.materialsPreparation.safety} className="text-sm" />
+        </Card>
+
+        <Card title={t.differentiation}>
+          <p className="text-xs font-semibold text-muted">{t.support}</p>
+          <List items={lesson.differentiation.support} className="text-sm" />
+          <p className="mt-3 text-xs font-semibold text-muted">{t.extension}</p>
+          <List items={lesson.differentiation.extension} className="text-sm" />
+        </Card>
+
+        {lesson.crossCurricularStem.length > 0 && (
+          <Card title={t.stem}>
+            <ul className="flex flex-col gap-1 text-sm">
+              {lesson.crossCurricularStem.map((s) => (
+                <li key={s.subject + s.link}>
+                  <strong>{s.subject}</strong> · {s.link}
+                </li>
+              ))}
+            </ul>
+          </Card>
+        )}
+
+        <Card title={t.homework}>
+          <List items={lesson.homeworkExtension.homework} className="text-sm" />
+          {lesson.homeworkExtension.extension.length > 0 && (
+            <>
+              <p className="mt-3 text-xs font-semibold text-muted">{t.extensionActivities}</p>
+              <List items={lesson.homeworkExtension.extension} className="text-sm" />
+            </>
+          )}
+        </Card>
+      </div>
+    </div>
+  );
+}
