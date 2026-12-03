@@ -200,6 +200,11 @@ const ms = {
     copyFailed: "Tidak dapat menyalin. Sila pilih dan salin teks secara manual.",
     notSaved: "Pelajaran tidak disimpan. Simpan sebagai PDF sebelum menutup halaman ini.",
     aiDraftShort: "Draf AI: semak sebelum digunakan",
+    videos: {
+      title: "Video berkaitan (carian YouTube)",
+      note: "Pautan ini membuka carian YouTube, bukan video tertentu. Tonton dahulu sebelum ditayangkan dan pilih saluran yang dipercayai.",
+      search: "Cari di YouTube",
+    },
     slides: {
       open: "Paparan slaid",
       objectives: "Objektif pembelajaran",

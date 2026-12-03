@@ -1,6 +1,7 @@
 import type { Dictionary } from "@/lib/i18n";
 import { totalMinutes } from "@/lib/results";
 import type { Lesson } from "@/lib/schema";
+import { youtubeSearchUrl } from "@/lib/video";
 import { Card, List } from "./ui";
 
 // Follows mockups/guide.html (editing and regenerating arrive in T10).
@@ -60,6 +61,26 @@ export default function GuideTab({ lesson, t }: { lesson: Lesson; t: Dictionary[
                 </li>
               ))}
             </ul>
+          </Card>
+        )}
+
+        {lesson.videoSearchTerms.length > 0 && (
+          <Card title={t.videos.title}>
+            <ul className="flex flex-col gap-2 text-sm">
+              {lesson.videoSearchTerms.map((term) => (
+                <li key={term}>
+                  <a
+                    href={youtubeSearchUrl(term)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-brand underline"
+                  >
+                    {t.videos.search}: “{term}” ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-muted">{t.videos.note}</p>
           </Card>
         )}
 

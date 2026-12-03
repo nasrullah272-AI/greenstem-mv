@@ -204,6 +204,18 @@ export const lessonSchema = z
     homeworkExtension: z
       .object({ homework: z.array(text(300)).min(1).max(4), extension: z.array(text(300)).max(4) })
       .strict(),
+    // Related videos (SPEC 5.2): short YouTube SEARCH terms only. Never a URL: an AI-written link may
+    // be invented, broken or unvetted, so anything that looks like a web address is refused.
+    videoSearchTerms: z
+      .array(
+        z
+          .string()
+          .trim()
+          .min(2)
+          .max(80)
+          .refine((s) => !/https?:|www\.|\.(com|my|org|net|be)\b|\//i.test(s), "search terms only, never a link"),
+      )
+      .max(3),
     // Server-owned: what grounded the lesson (for the "Built from" panel, after MVP)
     sources: z
       .object({

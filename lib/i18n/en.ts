@@ -201,6 +201,11 @@ const en: Dictionary = {
     copyFailed: "Could not copy. Please select and copy the text by hand.",
     notSaved: "This lesson is not saved. Save it as a PDF before closing this page.",
     aiDraftShort: "AI draft: check before use",
+    videos: {
+      title: "Related videos (YouTube search)",
+      note: "These links open a YouTube search, not a specific video. Watch first before showing it, and choose trusted channels.",
+      search: "Search on YouTube",
+    },
     slides: {
       open: "Slide mode",
       objectives: "Learning objectives",
