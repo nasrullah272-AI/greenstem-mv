@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>GreenSTEM: Semak dan Ajar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7FAF8}
+a{color:#17693F}a:hover{color:#0F4A2C}
+h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:15px;letter-spacing:.04em;color:#17693F}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #10231A; background: #F7FAF8">
+  <header style="border-bottom: 1px solid #D7E6DC; background: #FFFFFF">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#17693F"></rect><path d="M11 24c0-8 6-13 15-13-1 9-6 15-14 15" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path><path d="M12 25l7-7" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path></svg>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">GreenSTEM</span>
+      </div>
+      <ol aria-label="Langkah" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; font-size: 14px">
+        <li style="padding: 6px 12px; border-radius: 999px; background: #EAF5EE; color: #0F4A2C; font-weight: 600">✓ Pilih</li>
+        <li style="padding: 6px 12px; border-radius: 999px; background: #EAF5EE; color: #0F4A2C; font-weight: 600">✓ AI mendraf</li>
+        <li style="padding: 6px 12px; border-radius: 999px; background: #17693F; color: #FFFFFF; font-weight: 600">3 Semak &amp; ajar</li>
+      </ol>
+    </div>
+  </header>
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+    <section role="dialog" aria-labelledby="rg" style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #C3D6CA; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start">
+        <div>
+          <h1 id="rg" style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Jana semula satu bahagian</h1>
+          <div style="font-size: 14px; color: #4A5D52">Bahagian: <strong>Kembang (Elaborate) · aktiviti keputusan</strong></div>
+        </div>
+        <button aria-label="Tutup" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #D7E6DC; background: #FFFFFF; font: 600 18px Inter, sans-serif; color: #10231A">×</button>
+      </div>
+      <label for="ins" style="font-weight: 600; font-size: 15px">Apa yang perlu diubah? <span style="font-weight: 400; color: #4A5D52">(pilihan)</span></label>
+      <textarea id="ins" rows="2" style="border-radius: 10px; border: 1px solid #C3D6CA; padding: 10px 12px; font: 15px/1.5 Inter, sans-serif; color: #10231A">Tambah pilihan keempat: tukar jadual supaya kelas ini guna makmal pada waktu tengah hari.</textarea>
+      <div style="font-size: 14px; color: #0F4A2C; background: #EAF5EE; padding: 10px 12px; border-radius: 10px">✓ Suntingan anda pada bahagian Teroka dan bahagian lain dikekalkan.</div>
+
+      <div role="alert" style="border: 2px solid #C77A12; background: #FFF6E8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-weight: 700; color: #5C3405; font-size: 15px">Bahagian baharu tidak sepadan dengan masa pelajaran</div>
+        <div style="font-size: 14px; line-height: 1.55; color: #3F2A0C">Bahagian baharu mengambil <strong>20 minit</strong> (sebelum ini 15). Jumlah pelajaran menjadi <strong>65 minit</strong>, melebihi 60 minit yang dipilih. Lembaran kerja juga perlu baris keempat.</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 0; background: #17693F; font: 600 14px Inter, sans-serif; color: #FFFFFF">Pendekkan Nilai kepada 5 minit</button>
+          <button style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #C3D6CA; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #10231A">Terima dan sunting sendiri</button>
+          <button style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #C3D6CA; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #10231A">Kekalkan versi lama</button>
+        </div>
+      </div>
+      <div style="font-size: 13px; color: #4A5D52">Hanya bahagian ini dijana semula. Kod DSKP dilampirkan semula oleh sistem.</div>
+    </section>
+
+    <aside style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <section style="background: #FFFFFF; border: 2px solid #17693F; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Semakan guru sebelum mengajar</h2>
+        <div style="font-size: 14px; color: #4A5D52">Peringatan sahaja, bukan sekatan. Anda bertanggungjawab ke atas pelajaran ini.</div>
+        <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45"><input type="checkbox" checked="" style="width: 20px; height: 20px; margin-top: 1px; accent-color: #17693F">Fakta sains tepat untuk Tingkatan 2</label>
+        <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45"><input type="checkbox" checked="" style="width: 20px; height: 20px; margin-top: 1px; accent-color: #17693F">Aktiviti selamat untuk kelas saya</label>
+        <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45"><input type="checkbox" style="width: 20px; height: 20px; margin-top: 1px; accent-color: #17693F">Sesuai dengan standard pembelajaran DSKP</label>
+        <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45"><input type="checkbox" style="width: 20px; height: 20px; margin-top: 1px; accent-color: #17693F">Bahan tersedia dan masa realistik</label>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #D7E6DC; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+        <h3>CETAK ATAU SIMPAN</h3>
+        <label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" checked="" style="width: 20px; height: 20px; accent-color: #17693F">Ringkasan (1 muka surat A4)</label>
+        <label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" checked="" style="width: 20px; height: 20px; accent-color: #17693F">Panduan mengajar 5E</label>
+        <label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" checked="" style="width: 20px; height: 20px; accent-color: #17693F">Lembaran kerja murid <span style="color: #4A5D52">(tanpa jawapan)</span></label>
+        <label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" checked="" style="width: 20px; height: 20px; accent-color: #17693F">Rubrik PBD</label>
+        <label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #17693F">Panduan jawapan <span style="color: #4A5D52">(guru sahaja, dicetak berasingan)</span></label>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+          <button style="min-height: 48px; padding: 0 20px; border-radius: 10px; border: 0; background: #17693F; font: 600 15px Inter, sans-serif; color: #FFFFFF">Cetak</button>
+          <button style="min-height: 48px; padding: 0 20px; border-radius: 10px; border: 1px solid #C3D6CA; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #10231A">Simpan PDF</button>
+          <button style="min-height: 48px; padding: 0 20px; border-radius: 10px; border: 1px solid #C3D6CA; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #10231A">Salin teks</button>
+        </div>
+        <div style="font-size: 13px; color: #7A4306; background: #FFF6E8; padding: 10px 12px; border-radius: 10px">Pelajaran tidak disimpan. Simpan sebagai PDF sebelum menutup halaman ini.</div>
+      </section>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

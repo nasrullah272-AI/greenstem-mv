@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>GreenSTEM: Sedang menjana</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7FAF8}
+a{color:#17693F}a:hover{color:#0F4A2C}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #10231A; background: #F7FAF8">
+  <header style="border-bottom: 1px solid #D7E6DC; background: #FFFFFF">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#17693F"></rect><path d="M11 24c0-8 6-13 15-13-1 9-6 15-14 15" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path><path d="M12 25l7-7" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path></svg>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">GreenSTEM</span>
+      </div>
+      <ol aria-label="Langkah" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; font-size: 14px">
+        <li style="padding: 6px 12px; border-radius: 999px; background: #EAF5EE; color: #0F4A2C; font-weight: 600">✓ Pilih</li>
+        <li style="padding: 6px 12px; border-radius: 999px; background: #17693F; color: #FFFFFF; font-weight: 600">2 AI mendraf</li>
+        <li style="padding: 6px 12px; border-radius: 999px; background: #EAF0EC; color: #34473C">3 Semak &amp; ajar</li>
+      </ol>
+    </div>
+  </header>
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+    <section aria-live="polite" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #D7E6DC; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Sedang membina pelajaran anda</h1>
+        <p style="margin: 0; color: #4A5D52; font-size: 15px">Tingkatan 2 · [SAMPEL] Haba dan suhu · 60 minit · Tenaga · Bahasa Melayu</p>
+      </div>
+      <div role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Kemajuan" style="height: 10px; border-radius: 999px; background: #E3ECE6; overflow: hidden"><div style="width: 60%; height: 100%; background: #17693F; border-radius: 999px"></div></div>
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: 16px">
+        <li style="display: flex; gap: 12px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 999px; background: #17693F; color: #FFFFFF; display: grid; place-items: center; font-size: 14px; font-weight: 700">✓</span>Pilihan anda disemak</li>
+        <li style="display: flex; gap: 12px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 999px; background: #17693F; color: #FFFFFF; display: grid; place-items: center; font-size: 14px; font-weight: 700">✓</span>Rekod DSKP yang disahkan dan rujukan kelestarian diambil</li>
+        <li style="display: flex; gap: 12px; align-items: center; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 999px; border: 3px solid #17693F; border-right-color: #D7E6DC; box-sizing: border-box"></span>AI sedang mendraf rancangan 5E dan aktiviti keputusan</li>
+        <li style="display: flex; gap: 12px; align-items: center; color: #4A5D52"><span style="width: 26px; height: 26px; border-radius: 999px; border: 2px solid #C3D6CA; box-sizing: border-box"></span>Struktur, masa dan bahasa diperiksa</li>
+        <li style="display: flex; gap: 12px; align-items: center; color: #4A5D52"><span style="width: 26px; height: 26px; border-radius: 999px; border: 2px solid #C3D6CA; box-sizing: border-box"></span>Kod DSKP rasmi dilampirkan</li>
+      </ol>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 8px; border-top: 1px solid #E3ECE6">
+        <button style="min-height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid #C3D6CA; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #10231A">Batal</button>
+        <span style="font-size: 14px; color: #4A5D52">Biarkan halaman ini terbuka. Sasaran: dalam 60 saat.</span>
+        <a href="ResultsSummary.dc.html" style="margin-left: auto; font-size: 14px; font-weight: 600">Prototaip: lihat hasil →</a>
+      </div>
+    </section>
+
+    <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #FFFFFF; border: 1px solid #D7E6DC; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">Dibina daripada</div>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5">
+          <li><strong>Rekod DSKP</strong><br><span style="color: #4A5D52">[KOD SAMPEL 0.0.0], edisi KSSM</span></li>
+          <li><strong>Rangka ESD</strong><br><span style="color: #4A5D52">Petikan UNESCO <em>ESD for 2030</em></span></li>
+          <li><strong>SDG</strong><br><span style="color: #4A5D52">4.7 · 7 Tenaga mampu milik dan bersih · 13 Tindakan iklim</span></li>
+          <li><strong>Contoh pelajaran disemak</strong><br><span style="color: #4A5D52">Exemplar GreenSTEM E-03 (SAMPEL)</span></li>
+        </ul>
+      </div>
+      <div style="background: #EAF5EE; border-radius: 16px; padding: 20px; font-size: 14px; line-height: 1.6; color: #1E3A2A">
+        <strong>Konteks anda</strong> akan menjadi titik mula aktiviti keputusan: “Kelas 2 Bestari sangat panas selepas pukul 12 tengah hari.”
+      </div>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

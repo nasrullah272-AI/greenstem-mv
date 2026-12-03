@@ -1,0 +1,135 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Assessment.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "is_interactive": true,
+      "title": "8 · Pentaksiran: Rubrik PBD & Jawapan",
+      "w": 1280,
+      "x": 4080,
+      "y": 1820
+    },
+    "Create.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "is_interactive": true,
+      "title": "2 · Bina: borang (Create, desktop)",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "CreateMobile.dc.html": {
+      "h": 844,
+      "title": "3 · Bina: telefon, ralat pengesahan",
+      "w": 390,
+      "x": 2720,
+      "y": 0
+    },
+    "DecisionWorksheet.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "title": "7 · Aktiviti Keputusan & Lembaran Kerja",
+      "w": 1280,
+      "x": 2720,
+      "y": 1820
+    },
+    "Generating.dc.html": {
+      "expand": "fill",
+      "h": 760,
+      "is_interactive": true,
+      "title": "4 · Sedang menjana",
+      "w": 1280,
+      "x": 3190,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 1040,
+      "is_interactive": true,
+      "title": "1 · Laman Utama (Home)",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "ResultsGuide.dc.html": {
+      "expand": "fill",
+      "h": 1520,
+      "is_interactive": true,
+      "title": "6 · Hasil: Panduan Mengajar (5E)",
+      "w": 1280,
+      "x": 1360,
+      "y": 1820
+    },
+    "ResultsSummary.dc.html": {
+      "expand": "fill",
+      "h": 1380,
+      "is_interactive": true,
+      "title": "5 · Hasil: Ringkasan",
+      "w": 1280,
+      "x": 0,
+      "y": 1820
+    },
+    "ReviewTeach.dc.html": {
+      "h": 1000,
+      "title": "9 · Semak & Ajar: jana semula, semakan guru",
+      "w": 1280,
+      "x": 5440,
+      "y": 1820
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-03T05:44:21Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t1",
+    "t2",
+    "a1"
+  ],
+  "notes": {
+    "a1": {
+      "fill": "orange",
+      "size": 24,
+      "text": "ROUND 1 ASSUMPTIONS (owner to confirm)\n\n1. Bahasa Melayu first; English via the BM | EN switch.\n2. Optional 'Konteks tempatan' (local context) field added to the 8 confirmed inputs: needs owner approval (scope change).\n3. Rubric labelled as PBD evidence on Tahap Penguasaan (TP) levels. Descriptors shown are SAMPLE, not official: confirm format with BPK.\n4. All curriculum codes and topic text are SAMPLE placeholders. No real DSKP content is invented.\n5. Three ESD dimensions (environmental, social, economic). The NZ 'cultural' dimension is still an open decision (gap B2).\n\n6. ESD through Science (3 Dec): every lesson targets 2–3 named UNESCO ESD competencies, delivered through the Science concept, not as an add-on.\n\nClick through: Home button → Create → Generate → results tabs.",
+      "w": 480,
+      "x": -560,
+      "y": 0
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 4470,
+      "text": "1  Teacher selects: Home → Create → Generating",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 6720,
+      "text": "2  AI drafts → 3  Teacher reviews & teaches",
+      "w": 240,
+      "x": 0,
+      "y": 1520
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Create.dc.html",
+    "CreateMobile.dc.html",
+    "Generating.dc.html",
+    "ResultsSummary.dc.html",
+    "ResultsGuide.dc.html",
+    "DecisionWorksheet.dc.html",
+    "Assessment.dc.html",
+    "ReviewTeach.dc.html"
+  ],
+  "pages": [],
+  "title": "GreenSTEM Lesson Builder: Mockups Round 1"
+}

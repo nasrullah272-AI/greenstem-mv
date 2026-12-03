@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>GreenSTEM: Bina di telefon, ralat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#17693F}a:hover{color:#0F4A2C}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #10231A; background: #F7FAF8">
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: #FFFFFF; border-bottom: 1px solid #D7E6DC">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#17693F"></rect><path d="M11 24c0-8 6-13 15-13-1 9-6 15-14 15" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path><path d="M12 25l7-7" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">GreenSTEM</span>
+    </div>
+    <button style="min-height: 44px; min-width: 44px; padding: 0 12px; border: 1px solid #D7E6DC; border-radius: 999px; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #10231A">BM · EN</button>
+  </header>
+  <div style="padding: 8px 16px 0; font-size: 13px; color: #4A5D52">Langkah 1 daripada 3 · Pilih</div>
+
+  <div style="flex: 1; overflow: hidden; padding: 12px 16px; display: flex; flex-direction: column; gap: 16px">
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Bina pelajaran</h1>
+
+    <div role="alert" style="border: 2px solid #B42318; background: #FEF3F2; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+      <div style="font-weight: 700; color: #912018; font-size: 15px">2 perkara perlu dibetulkan</div>
+      <a href="#topik" style="color: #912018; font-size: 14px">Pilih topik Sains</a>
+      <a href="#sp" style="color: #912018; font-size: 14px">Pilih standard pembelajaran DSKP</a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-weight: 600; font-size: 15px">Tingkatan</span>
+      <div style="display: flex; gap: 8px">
+        <button style="flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid #C3D6CA; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #10231A">1</button>
+        <button aria-pressed="true" style="flex: 1; min-height: 44px; border-radius: 10px; border: 2px solid #17693F; background: #EAF5EE; font: 700 15px Inter, sans-serif; color: #0F4A2C">2</button>
+        <button style="flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid #C3D6CA; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #10231A">3</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="topik" style="font-weight: 600; font-size: 15px">Topik Sains</label>
+      <select id="topik" aria-invalid="true" aria-describedby="e1" style="min-height: 46px; border-radius: 10px; border: 2px solid #B42318; padding: 0 12px; font: 15px Inter, sans-serif; color: #4A5D52; background: #FFFFFF"><option>Pilih topik</option></select>
+      <span id="e1" style="display: flex; gap: 6px; align-items: center; font-size: 14px; color: #912018; font-weight: 600"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#B42318" stroke-width="1.6"></circle><path d="M8 4.5v4.2M8 11v.4" stroke="#B42318" stroke-width="1.8" stroke-linecap="round"></path></svg>Pilih topik untuk Tingkatan 2</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="sp" style="font-weight: 600; font-size: 15px">Standard Pembelajaran DSKP</label>
+      <select id="sp" aria-invalid="true" disabled="" style="min-height: 46px; border-radius: 10px; border: 2px solid #B42318; padding: 0 12px; font: 15px Inter, sans-serif; color: #4A5D52; background: #F1F4F2"><option>Pilih topik dahulu</option></select>
+      <span style="font-size: 14px; color: #912018; font-weight: 600">Senarai muncul selepas topik dipilih</span>
+    </div>
+
+    <div style="display: flex; gap: 10px">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+        <label for="masa" style="font-weight: 600; font-size: 15px">Tempoh</label>
+        <select id="masa" style="min-height: 46px; border-radius: 10px; border: 1px solid #C3D6CA; padding: 0 10px; font: 15px Inter, sans-serif; color: #10231A; background: #FFFFFF"><option>60 minit</option></select>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+        <label for="tahap" style="font-weight: 600; font-size: 15px">Tahap murid</label>
+        <select id="tahap" style="min-height: 46px; border-radius: 10px; border: 1px solid #C3D6CA; padding: 0 10px; font: 15px Inter, sans-serif; color: #10231A; background: #FFFFFF"><option>Bercampur</option></select>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-weight: 600; font-size: 15px">Tema kelestarian</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #C3D6CA; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #10231A">Air</button>
+        <button style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #C3D6CA; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #10231A">Sisa</button>
+        <button aria-pressed="true" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid #17693F; background: #EAF5EE; font: 700 14px Inter, sans-serif; color: #0F4A2C">Tenaga</button>
+        <button style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #C3D6CA; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #10231A">Biodiversiti</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 12px 16px 20px; background: #FFFFFF; border-top: 1px solid #D7E6DC; display: flex; flex-direction: column; gap: 6px">
+    <button style="min-height: 52px; border: 0; border-radius: 12px; background: #17693F; color: #FFFFFF; font: 600 17px Inter, sans-serif">Jana pelajaran</button>
+    <span style="text-align: center; font-size: 13px; color: #4A5D52">Bahan, konteks tempatan dan bahasa di bawah ↓</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
