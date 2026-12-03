@@ -17,7 +17,7 @@ export type ErrorKind =
   | "not_found"
   | "internal";
 
-export type Bilingual = { bm: string; en: string };
+export type Bilingual = { ms: string; en: string };
 
 const STATUS: Record<ErrorKind, number> = {
   bad_input: 400,
@@ -31,31 +31,31 @@ const STATUS: Record<ErrorKind, number> = {
 
 const MESSAGES: Record<ErrorKind, Bilingual> = {
   bad_input: {
-    bm: "Sebahagian pilihan tidak sah. Sila semak borang dan cuba lagi.",
+    ms: "Sebahagian pilihan tidak sah. Sila semak borang dan cuba lagi.",
     en: "Some of your choices are not valid. Please check the form and try again.",
   },
   too_large: {
-    bm: "Permintaan terlalu panjang. Sila pendekkan teks dan cuba lagi.",
+    ms: "Permintaan terlalu panjang. Sila pendekkan teks dan cuba lagi.",
     en: "The request is too long. Please shorten the text and try again.",
   },
   rate_limited: {
-    bm: "Terlalu banyak permintaan. Sila cuba lagi dalam beberapa minit.",
+    ms: "Terlalu banyak permintaan. Sila cuba lagi dalam beberapa minit.",
     en: "Too many requests. Please try again in a few minutes.",
   },
   provider_failed: {
-    bm: "Perkhidmatan pelajaran sedang sibuk. Sila cuba lagi.",
+    ms: "Perkhidmatan pelajaran sedang sibuk. Sila cuba lagi.",
     en: "The lesson service is busy. Please try again.",
   },
   provider_timeout: {
-    bm: "Perkhidmatan pelajaran mengambil masa terlalu lama. Sila cuba lagi.",
+    ms: "Perkhidmatan pelajaran mengambil masa terlalu lama. Sila cuba lagi.",
     en: "The lesson service took too long. Please try again.",
   },
   not_found: {
-    bm: "Halaman ini tidak wujud.",
+    ms: "Halaman ini tidak wujud.",
     en: "This page does not exist.",
   },
   internal: {
-    bm: "Maaf, berlaku ralat. Sila cuba lagi. Jika masalah berterusan, kongsi kod rujukan ini.",
+    ms: "Maaf, berlaku ralat. Sila cuba lagi. Jika masalah berterusan, kongsi kod rujukan ini.",
     en: "Sorry, something went wrong. Please try again. If it keeps happening, share this reference code.",
   },
 };

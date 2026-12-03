@@ -28,6 +28,8 @@ const post = (body: unknown, raw?: string) =>
   );
 
 beforeEach(() => {
+  // Vercel runs these tests during production builds too; the main path uses sample data, so act as a preview.
+  vi.stubEnv("VERCEL_ENV", "preview");
   vi.spyOn(console, "info").mockImplementation(() => {});
   vi.spyOn(console, "error").mockImplementation(() => {});
 });

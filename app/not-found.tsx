@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-4 p-6">
       <p className="text-sm font-semibold uppercase tracking-wide text-brand">GreenSTEM</p>
-      <h1 className="text-2xl font-semibold">{msg.bm}</h1>
+      <h1 className="text-2xl font-semibold">{msg.ms}</h1>
       <p className="text-muted" lang="en">{msg.en}</p>
       <Link
         href="/"
