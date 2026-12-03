@@ -11,7 +11,7 @@ PRESTIJ CPS-SC capstone · Pusat Pendidikan STEM (PPSTEM), KPM.
 | `BRIEF.md` | One-page brief: purpose, scope, user stories, rules that never break. **Wins on scope** |
 | `SPEC.md` | Full specification, decisions, tests, targets, build method |
 | `ARCHITECTURE.md` | What runs where: pages (mapped to mockups), routes, data, failure points |
-| `TICKETS.md` | Build order: T00 decisions + 38 tickets; January line is T00–T20 |
+| `TICKETS.md` | Build order: T00 decisions + 11 MVP tickets; January line is T00–T06 |
 | `AGENTS.md` / `CLAUDE.md` | House rules for the AI coding agent |
 | `mockups/` | Round 1 screen mockups as plain web pages (open `mockups/index.html`); `mockups/canvas-source/` holds the design-canvas originals. The design reference for every screen ticket |
 | `docs/` | Archived original MVP brief (v1.0, 30 Nov 2026, superseded) and the master-context summary |

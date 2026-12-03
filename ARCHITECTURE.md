@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM Lesson Builder
 
-Version 0.4 (approved for build), 3 December 2026. Reads with BRIEF.md v1.2 (what and why), SPEC.md v1.5 (full detail), TICKETS.md v1.2 (build order), AGENTS.md (house rules) and the Round 1 mockups in `mockups/` (how the screens look).
+Version 0.5 (approved for build), 3 December 2026. Reads with BRIEF.md v1.3 (what and why), SPEC.md v1.6 (full detail), TICKETS.md v2.0 (build order), AGENTS.md (house rules) and the Round 1 mockups in `mockups/` (how the screens look).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -64,22 +64,22 @@ The rule from *Build With Me* 2.2: **nothing in the browser is a security contro
 
 ## 3. Pages (web front end)
 
-Each page follows its Round 1 mockup. Every page after Home shows the three-step header *1 Pilih → 2 AI mendraf → 3 Semak & ajar*, and the BM | EN switch.
+Each page follows its Round 1 mockup, building only the MVP parts; items marked *after MVP* are designed but not built yet (SPEC [After MVP]). Every page after Home shows the three-step header *1 Pilih → 2 AI mendraf → 3 Semak & ajar*, and the BM | EN switch.
 
 | Page / state | Path | Mockup | What it does |
 |---|---|---|---|
 | Home | `/` | `home.html` | Purpose statement; **Create a Lesson** button. No unmeasured claims |
-| Create | `/create` | `create.html`, `create-mobile.html` | The 8-field form in three groups (A Kurikulum, B Kelas anda, C Bahasa); dynamic dropdowns showing code, text and edition; materials as checkboxes plus optional text; inline validation; SAMPLE labels; "you will receive" list; privacy note; duplicate-submit protection. *Konteks tempatan* only if approved (SPEC 4) |
-| Generating | state of `/create` | `generating.html` | Teacher's choices, honest progress, cancel button, and the "Built from" panel once `sources` is known |
+| Create | `/create` | `create.html`, `create-mobile.html` | The 8-field form in three groups (A Kurikulum, B Kelas anda, C Bahasa); dynamic dropdowns showing code, text and edition; materials as checkboxes plus optional text; inline validation; SAMPLE labels; "you will receive" list; privacy note; duplicate-submit protection. *Konteks tempatan* after MVP, and only if approved (SPEC 4) |
+| Generating | state of `/create` | `generating.html` | MVP: waiting state with the teacher's choices; no duplicate submits. *After MVP:* progress steps, cancel button, "Built from" panel |
 | Results | `/results` | `summary.html`, `guide.html`, `decision-worksheet.html`, `assessment.html` | Tabs: **Ringkasan · Panduan Mengajar · Aktiviti Keputusan & Lembaran Kerja · Pentaksiran**. Edit in place; copy. Persistent "AI draft: check before use" notice |
-| Review and teach | `/results` (review panel) | `review-teach.html` | Regenerate one section with an optional instruction; conflict choices; teacher checklist (reminder only, not stored); print/save options for each part; "lesson is not saved" warning |
+| Review and teach | `/results` (review panel) | `review-teach.html` | Regenerate one section with an optional instruction, and a plain warning if it clashes; print/save/copy for each part; "lesson is not saved" warning. *After MVP:* the three conflict choices and the teacher checklist |
 | Not found / error | (framework pages) | — | Friendly message in BM/English, with a reference code for errors |
 
 The current lesson lives in a shared client state provider across Create and Results, held in memory only. A refresh loses it, so the page warns first. This is a deliberate choice: no lesson outlives the session.
 
-**Honest progress.** The Generating mockup shows five ticked steps. Until the server reports real progress (for example by streaming), the screen shows the steps as a sequence in progress and never ticks a check that has not run. The "Built from" panel is filled from the `sources` field the server returns.
+**Honest progress (after MVP).** The Generating mockup shows five ticked steps. Until the server reports real progress (for example by streaming), the screen shows the steps as a sequence in progress and never ticks a check that has not run. The "Built from" panel is filled from the `sources` field the server returns.
 
-**Static mockups in the repo.** The `mockups/` folder stays in the repo as the design reference. Once the Next.js app lands (T02), the production URL serves the app instead of the static mockups. The mockups remain viewable from the repo, and can be published separately if needed for the capstone.
+**Static mockups in the repo.** The `mockups/` folder stays in the repo as the design reference. Once the Next.js app lands (T01), the production URL serves the app instead of the static mockups. The mockups remain viewable from the repo, and can be published separately if needed for the capstone.
 
 ---
 
@@ -138,14 +138,14 @@ The book's rule: count in a shared store, never in server memory, because Vercel
 
 Three layers:
 1. **Per IP address:** one Vercel WAF rate-limit rule (fixed window) on `POST /api/generate` and `POST /api/regenerate`, returning 429. Hobby allows one such rule.
-2. **Global ceiling:** the OpenAI project's hard spending limit, with alerts. It must be confirmed to block calls, not only alert (T21).
+2. **Global ceiling:** the OpenAI project's hard spending limit, with alerts. It must be confirmed to block calls, not only alert (T07).
 3. **Per request, in code:** a maximum output-token cap and at most 2 retries, so one request cannot become many.
 
 **What this gives up:** v0.2 had an app-level global daily counter that would stop a runaway loop before the provider cap. Layer 3 bounds the cost of each request, and layer 2 bounds the total. If the owner later wants a lower daily ceiling than the provider's limit, the fallback is a managed Redis counter, with a scope note.
 
 **Watch items:**
 - A whole school often reaches the internet through one IP address. Size the per-IP limit for a room of about ten teachers, and tune it during user testing.
-- One community report (October 2026) says the Hobby dashboard asks for a Pro upgrade when a rule is set to return 429. Check this in T03. If it is true, choose between Pro and the Redis fallback before T21.
+- One community report (October 2026) says the Hobby dashboard asks for a Pro upgrade when a rule is set to return 429. Check this in T01. If it is true, choose between Pro and the Redis fallback before T07.
 
 ---
 
@@ -179,9 +179,10 @@ app/
   api/curriculum/route.ts   GET lists (edge-cached)
   api/generate/route.ts     POST lesson
   api/regenerate/route.ts   POST one section
-components/                 StepHeader, LanguageSwitch, LessonForm, GeneratingState, BuiltFromPanel,
+components/                 StepHeader, LanguageSwitch, LessonForm, GeneratingState,
                             LessonSummary, TeachingGuide, DecisionWorksheet, Assessment,
-                            ReviewTeach, RegenerateDialog, TeacherChecklist, AiDraftNotice, SampleLabel
+                            ReviewTeach, RegenerateDialog, AiDraftNotice, SampleLabel
+                            (after MVP: BuiltFromPanel, TeacherChecklist)
 lib/
   curriculum.ts             load + filter validated records; active edition
   schema.ts                 input schema and lesson schema (single source of truth)
@@ -211,7 +212,7 @@ There is no `ratelimit.ts`: rate limiting is configured in the Vercel firewall a
 | Preview | Vercel URL per branch | Separate preview key, low limit | Sample + validated | Automatic on push |
 | Production | Vercel project `greenstem-mvp`, `main` branch | Production key, hard limit; **never** given to the coding agent | Validated only | Owner, by merging to `main` |
 
-The owner creates every key and enters it in Vercel (T23). Server-only environment variables: `OPENAI_API_KEY`, `AI_MODEL`, limit settings. Nothing secret uses the `NEXT_PUBLIC_` prefix. Server functions are pinned to `sin1` (Singapore). The capstone prototype runs on the owner's Vercel Hobby account; before any real teacher uses it, it moves to a KPM- or PPSTEM-owned account (T38).
+The owner creates every key and enters it in Vercel (T08). Server-only environment variables: `OPENAI_API_KEY`, `AI_MODEL`, limit settings. Nothing secret uses the `NEXT_PUBLIC_` prefix. Server functions are pinned to `sin1` (Singapore). The capstone prototype runs on the owner's Vercel Hobby account; before any real teacher uses it, it moves to a KPM- or PPSTEM-owned account (pilot preparation P1).
 
 | If this fails | The teacher sees | We see |
 |---|---|---|
@@ -228,11 +229,11 @@ The owner creates every key and enters it in Vercel (T23). Server-only environme
 ## 9. What I could not place, and decisions needed
 
 1. ~~Language and rate limiting.~~ **Decided** (SPEC.md 7.1, T00): TypeScript + Zod; Vercel WAF + OpenAI hard limit + per-request caps.
-2. ~~Generation time against the hosting plan's function time limit.~~ **Closed.** Vercel Hobby functions run for up to 300 seconds with Fluid compute, five times the 60-second target. The remaining risk is teacher waiting time, measured in T23 and T28.
+2. ~~Generation time against the hosting plan's function time limit.~~ **Closed.** Vercel Hobby functions run for up to 300 seconds with Fluid compute, five times the 60-second target. The remaining risk is teacher waiting time, measured in T08 and T11.
 3. **Where language quality is checked.** Code can confirm the output is mostly BM or mostly English, but not that it is good BM. That stays with human reviewers (test F08).
 4. **Expert review of AI output** happens outside the app (BRIEF user story 7). No reviewer screen is planned; confirm that is intended.
-5. **Hobby WAF 429 action:** confirm in T03 that it is available without upgrading (section 5.2).
-6. **Hosting account and repository visibility** for the pilot: a KPM- or PPSTEM-owned account, and whether the repo stays public (T38).
+5. **Hobby WAF 429 action:** confirm in T01 that it is available without upgrading (section 5.2).
+6. **Hosting account and repository visibility** for the pilot: a KPM- or PPSTEM-owned account, and whether the repo stays public (pilot preparation P1).
 7. **Round 1 mockup assumptions** (SPEC 16, item 13): BM default, *Konteks tempatan*, TP rubric levels, ESD dimensions. Owner to confirm in T00.
 
 ---
@@ -241,6 +242,7 @@ The owner creates every key and enters it in Vercel (T23). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 0.5 | 3 Dec 2026 | MVP cut: pages table marks the Generating screen's progress steps, cancel and "Built from" panel, the three conflict choices and the teacher checklist as after MVP; a plain conflict warning stays. Ticket references remapped to TICKETS 2.0 (T01–T11, D1, P1). Aligned with BRIEF 1.3, SPEC 1.6, TICKETS 2.0 |
 | 0.4 | 3 Dec 2026 | Round 1 mockups adopted: pages table now maps each page to its mockup, adds the Generating state and Review-and-teach panel, four Results tabs and the three-step header. `sources` returned by the server for the "Built from" panel; regenerate returns conflicts. `materials.json` added. Honest-progress rule. Public repo `greenstem-mv` and Vercel project `greenstem-mvp` named; public-repo cautions added. Component list expanded. Aligned with BRIEF 1.2, SPEC 1.5, TICKETS 1.2 |
 | 0.3 | 3 Dec 2026 | Rate limiting moved to a Vercel WAF rule plus the OpenAI hard limit and per-request caps; rate-limit store removed. Curriculum GET edge-cached. 413 on both POST routes. Input limits in `config.json`; `config.ts` and `ai/mock.ts` added. Per-environment keys created by the owner. Item 9.2 closed. Owner approved the T00 decisions the same day |
 | 0.2 | 3 Dec 2026 | ESD competency checks added to the generation flow (step 7) and data files (5.1), per SPEC.md 5.1 |

@@ -1,6 +1,6 @@
 # BRIEF: GreenSTEM Lesson Builder (one page, no more)
 
-Version 1.2, 3 December 2026. This file wins on scope. Detail lives in SPEC.md (v1.5), the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original long brief of 30 November is archived in `docs/` and superseded.
+Version 1.3, 3 December 2026. This file wins on scope. Detail lives in SPEC.md (v1.6), the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original long brief of 30 November is archived in `docs/` and superseded.
 
 ## Purpose
 For: a lower-secondary Science teacher (Forms 1–3) in a Malaysian national school who must cover the DSKP, record classroom assessment (PBD) evidence, and is now expected to bring sustainability into lessons, with no extra preparation time. *(Replace with a real pilot teacher after the first conversations.)*
@@ -16,7 +16,8 @@ In (version 1):
 - Print, Save as PDF and copy: one-page summary, student worksheet (no answers), rubric, answer guide
 - Bahasa Melayu and English
 
-Pending owner approval: an optional ninth field, *Konteks tempatan* (local context), shown in the Round 1 mockups. Not built until approved.
+Pending owner approval: an optional ninth field, *Konteks tempatan* (local context), shown in the Round 1 mockups. Not in the MVP; built later only if approved.
+The MVP is exactly what "Done means" below describes, built in 11 tickets (TICKETS.md). Extras shown in the mockups (progress steps, "Built from" panel, conflict choices, teacher checklist) come after the MVP.
 
 Out (not in version 1), with the reason:
 - Logins and accounts, because no personal data is needed to test the idea; revisit if pilot teachers ask to save lessons
