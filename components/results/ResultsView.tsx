@@ -7,6 +7,7 @@ import { dictionary, type Lang } from "@/lib/i18n";
 import AssessmentTab from "./AssessmentTab";
 import DecisionWorksheetTab from "./DecisionWorksheetTab";
 import GuideTab from "./GuideTab";
+import { PrintArea, PrintPanel, usePrint } from "./PrintCenter";
 import SummaryTab from "./SummaryTab";
 import { Badge } from "./ui";
 
@@ -18,6 +19,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
   const { current } = useLessonState();
   const [tab, setTab] = useState<Tab>("summary");
   const tabRefs = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({});
+  const { part: printPart, print } = usePrint();
   const t = dictionary(lang);
   const r = t.results;
   const createHref = lang === "en" ? "/create?lang=en" : "/create";
@@ -55,7 +57,8 @@ export default function ResultsView({ lang }: { lang: Lang }) {
   };
 
   return (
-    <div className="mt-6 flex flex-col gap-5">
+    <>
+    <div className="mt-6 flex flex-col gap-5 print:hidden">
       <p role="note" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
         {r.aiDraft}
       </p>
@@ -93,7 +96,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
         role="tablist"
         aria-label={r.tabsLabel}
         onKeyDown={onKeyDown}
-        className="flex gap-1 overflow-x-auto border-b border-line"
+        className="flex gap-1 overflow-x-auto border-b border-line [scrollbar-width:none]"
       >
         {TABS.map((id) => (
           <button
@@ -134,9 +137,13 @@ export default function ResultsView({ lang }: { lang: Lang }) {
         {tab === "assessment" && <AssessmentTab lesson={lesson} t={r} />}
       </div>
 
+      <PrintPanel lesson={lesson} input={input} lang={lang} t={t} onPrint={print} />
+
       <Link href={createHref} className="w-fit text-sm font-semibold text-brand underline">
         {r.newLesson}
       </Link>
     </div>
+    <PrintArea lesson={lesson} input={input} lang={lang} t={t} part={printPart} />
+    </>
   );
 }
