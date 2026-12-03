@@ -1,0 +1,102 @@
+[
+  {
+    "id": "f2-haba-suhu-1",
+    "form": 2,
+    "topicId": "f2-haba-suhu",
+    "topicTitle": {
+      "ms": "[SAMPEL] Haba dan suhu",
+      "en": "[SAMPEL] Heat and temperature"
+    },
+    "contentStandardCode": "[KOD SAMPEL 1.1]",
+    "contentStandardText": {
+      "ms": "Contoh standard kandungan sahaja: haba dan suhu.",
+      "en": "Example content standard only: heat and temperature."
+    },
+    "learningStandardCode": "[KOD SAMPEL 1.1.1]",
+    "learningStandardText": {
+      "ms": "Contoh sahaja. Menerangkan pemindahan haba secara konduksi, perolakan dan sinaran.",
+      "en": "Example only. Explain heat transfer by conduction, convection and radiation."
+    },
+    "source": "SAMPLE: invented for development. Not from any DSKP document.",
+    "edition": "KSSM",
+    "page": null,
+    "language": "ms",
+    "translationStatus": "unofficial",
+    "validationStatus": "sample"
+  },
+  {
+    "id": "f2-haba-suhu-2",
+    "form": 2,
+    "topicId": "f2-haba-suhu",
+    "topicTitle": {
+      "ms": "[SAMPEL] Haba dan suhu",
+      "en": "[SAMPEL] Heat and temperature"
+    },
+    "contentStandardCode": "[KOD SAMPEL 1.2]",
+    "contentStandardText": {
+      "ms": "Contoh standard kandungan sahaja: haba dan suhu.",
+      "en": "Example content standard only: heat and temperature."
+    },
+    "learningStandardCode": "[KOD SAMPEL 1.2.1]",
+    "learningStandardText": {
+      "ms": "Contoh sahaja. Menyiasat perbezaan suhu antara dua tempat.",
+      "en": "Example only. Investigate temperature differences between two places."
+    },
+    "source": "SAMPLE: invented for development. Not from any DSKP document.",
+    "edition": "KSSM",
+    "page": null,
+    "language": "ms",
+    "translationStatus": "unofficial",
+    "validationStatus": "sample"
+  },
+  {
+    "id": "f2-ekosistem-1",
+    "form": 2,
+    "topicId": "f2-ekosistem",
+    "topicTitle": {
+      "ms": "[SAMPEL] Ekosistem dan biodiversiti",
+      "en": "[SAMPEL] Ecosystems and biodiversity"
+    },
+    "contentStandardCode": "[KOD SAMPEL 2.1]",
+    "contentStandardText": {
+      "ms": "Contoh standard kandungan sahaja: ekosistem dan biodiversiti.",
+      "en": "Example content standard only: ecosystems and biodiversity."
+    },
+    "learningStandardCode": "[KOD SAMPEL 2.1.1]",
+    "learningStandardText": {
+      "ms": "Contoh sahaja. Menerangkan saling bersandaran dalam ekosistem.",
+      "en": "Example only. Explain interdependence in an ecosystem."
+    },
+    "source": "SAMPLE: invented for development. Not from any DSKP document.",
+    "edition": "KSSM",
+    "page": null,
+    "language": "ms",
+    "translationStatus": "unofficial",
+    "validationStatus": "sample"
+  },
+  {
+    "id": "f2-ekosistem-2",
+    "form": 2,
+    "topicId": "f2-ekosistem",
+    "topicTitle": {
+      "ms": "[SAMPEL] Ekosistem dan biodiversiti",
+      "en": "[SAMPEL] Ecosystems and biodiversity"
+    },
+    "contentStandardCode": "[KOD SAMPEL 2.2]",
+    "contentStandardText": {
+      "ms": "Contoh standard kandungan sahaja: ekosistem dan biodiversiti.",
+      "en": "Example content standard only: ecosystems and biodiversity."
+    },
+    "learningStandardCode": "[KOD SAMPEL 2.2.1]",
+    "learningStandardText": {
+      "ms": "Contoh sahaja. Mewajarkan kepentingan biodiversiti.",
+      "en": "Example only. Justify the importance of biodiversity."
+    },
+    "source": "SAMPLE: invented for development. Not from any DSKP document.",
+    "edition": "KSSM",
+    "page": null,
+    "language": "ms",
+    "translationStatus": "unofficial",
+    "validationStatus": "sample"
+  }
+]

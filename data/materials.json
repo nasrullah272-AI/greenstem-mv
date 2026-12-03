@@ -1,0 +1,86 @@
+[
+  {
+    "id": "thermometer",
+    "name": {
+      "ms": "Termometer",
+      "en": "Thermometer"
+    }
+  },
+  {
+    "id": "stopwatch",
+    "name": {
+      "ms": "Jam randik",
+      "en": "Stopwatch"
+    }
+  },
+  {
+    "id": "data-logger",
+    "name": {
+      "ms": "Sensor pengelog data",
+      "en": "Data logger sensor"
+    }
+  },
+  {
+    "id": "student-smartphone",
+    "name": {
+      "ms": "Telefon pintar murid",
+      "en": "Student smartphones"
+    }
+  },
+  {
+    "id": "measuring-cylinder",
+    "name": {
+      "ms": "Silinder penyukat",
+      "en": "Measuring cylinder"
+    }
+  },
+  {
+    "id": "beaker",
+    "name": {
+      "ms": "Bikar",
+      "en": "Beaker"
+    }
+  },
+  {
+    "id": "weighing-scale",
+    "name": {
+      "ms": "Penimbang",
+      "en": "Weighing scale"
+    }
+  },
+  {
+    "id": "ruler",
+    "name": {
+      "ms": "Pembaris",
+      "en": "Ruler"
+    }
+  },
+  {
+    "id": "magnifying-glass",
+    "name": {
+      "ms": "Kanta pembesar",
+      "en": "Magnifying glass"
+    }
+  },
+  {
+    "id": "graph-paper",
+    "name": {
+      "ms": "Kertas graf",
+      "en": "Graph paper"
+    }
+  },
+  {
+    "id": "recycled-materials",
+    "name": {
+      "ms": "Bahan terpakai",
+      "en": "Used or recycled materials"
+    }
+  },
+  {
+    "id": "multimeter",
+    "name": {
+      "ms": "Multimeter",
+      "en": "Multimeter"
+    }
+  }
+]

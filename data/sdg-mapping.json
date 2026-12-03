@@ -1,0 +1,70 @@
+{
+  "validationStatus": "sample",
+  "targets": [
+    {
+      "target": "4.7",
+      "name": {
+        "ms": "Pendidikan untuk pembangunan lestari",
+        "en": "Education for sustainable development"
+      },
+      "always": true,
+      "themes": []
+    },
+    {
+      "target": "6.4",
+      "name": {
+        "ms": "Kecekapan penggunaan air",
+        "en": "Water-use efficiency"
+      },
+      "always": false,
+      "themes": [
+        "water"
+      ]
+    },
+    {
+      "target": "7.3",
+      "name": {
+        "ms": "Kecekapan tenaga",
+        "en": "Energy efficiency"
+      },
+      "always": false,
+      "themes": [
+        "energy"
+      ]
+    },
+    {
+      "target": "12.5",
+      "name": {
+        "ms": "Mengurangkan penjanaan sisa",
+        "en": "Reduce waste generation"
+      },
+      "always": false,
+      "themes": [
+        "waste"
+      ]
+    },
+    {
+      "target": "13.3",
+      "name": {
+        "ms": "Pendidikan perubahan iklim",
+        "en": "Climate change education"
+      },
+      "always": false,
+      "themes": [
+        "energy",
+        "waste"
+      ]
+    },
+    {
+      "target": "15.5",
+      "name": {
+        "ms": "Melindungi biodiversiti",
+        "en": "Protect biodiversity"
+      },
+      "always": false,
+      "themes": [
+        "biodiversity"
+      ]
+    }
+  ]
+}

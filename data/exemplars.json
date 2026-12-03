@@ -1,0 +1,282 @@
+[
+  {
+    "id": "E-03",
+    "reviewStatus": "sample",
+    "reviewer": null,
+    "date": null,
+    "theme": "energy",
+    "lesson": {
+      "language": "ms",
+      "title": "Kenapa Kelas 2 Bestari lebih panas?",
+      "curriculum": {
+        "recordId": "f2-haba-suhu-2",
+        "form": 2,
+        "edition": "KSSM",
+        "topicTitle": "[SAMPEL] Haba dan suhu",
+        "contentStandardCode": "[KOD SAMPEL 1.2]",
+        "contentStandardText": "Contoh standard kandungan sahaja: haba dan suhu.",
+        "learningStandardCode": "[KOD SAMPEL 1.2.1]",
+        "learningStandardText": "Contoh sahaja. Menyiasat perbezaan suhu antara dua tempat.",
+        "validationStatus": "sample"
+      },
+      "objectives": [
+        "Mengukur dan membandingkan suhu di dua lokasi dalam kelas menggunakan termometer.",
+        "Menerangkan bagaimana pemindahan haba menyebabkan perbezaan suhu itu.",
+        "Membandingkan tiga pilihan penyejukan dan mewajarkan satu cadangan dengan bukti."
+      ],
+      "successCriteria": [
+        "Saya boleh merekod suhu di dua lokasi dengan tepat.",
+        "Saya boleh menyokong cadangan saya dengan sekurang-kurangnya dua bacaan suhu dan satu kesan bagi setiap dimensi."
+      ],
+      "esdSdgAlignment": {
+        "explanation": "Murid menggunakan konsep pemindahan haba untuk menilai cara menyejukkan kelas yang menimbang kesan alam sekitar, keselesaan semua murid dan kos kepada sekolah.",
+        "sdgs": [
+          {
+            "target": "4.7",
+            "activity": "Aktiviti keputusan: murid menimbang dan mempertahankan pilihan lestari."
+          },
+          {
+            "target": "7.3",
+            "activity": "Murid membandingkan penggunaan tenaga kipas, langsir dan penghawa dingin."
+          },
+          {
+            "target": "13.3",
+            "activity": "Perbincangan Nilai: kesan pilihan penyejukan terhadap pelepasan karbon."
+          }
+        ]
+      },
+      "esdCompetencies": [
+        {
+          "id": "systems-thinking",
+          "stageId": "explain",
+          "evidence": "Murid menghubungkan sinaran matahari, bahan dinding dan aliran udara dengan suhu kelas."
+        },
+        {
+          "id": "critical-thinking",
+          "stageId": "elaborate",
+          "evidence": "Murid menimbang bukti untuk tiga pilihan penyejukan dan mempersoalkan andaian kos."
+        }
+      ],
+      "scienceBridge": "Pilihan penyejukan dinilai berdasarkan cara setiap pilihan mengurangkan pemindahan haba ke dalam kelas.",
+      "teachingSequence": [
+        {
+          "id": "engage",
+          "name": "Libat",
+          "minutes": 5,
+          "teacherActions": [
+            "Tanya: Kenapa kelas ini terasa lebih panas selepas pukul 12?"
+          ],
+          "studentActions": [
+            "Berkongsi pengalaman dan meramal sebabnya."
+          ]
+        },
+        {
+          "id": "explore",
+          "name": "Teroka",
+          "minutes": 20,
+          "teacherActions": [
+            "Bahagikan murid kepada kumpulan dan agihkan termometer."
+          ],
+          "studentActions": [
+            "Mengukur suhu berhampiran tingkap dan di tengah kelas setiap 5 minit.",
+            "Merekod bacaan dalam jadual."
+          ]
+        },
+        {
+          "id": "explain",
+          "name": "Terang",
+          "minutes": 10,
+          "teacherActions": [
+            "Terangkan konduksi, perolakan dan sinaran menggunakan data murid."
+          ],
+          "studentActions": [
+            "Mengaitkan perbezaan suhu dengan cara haba dipindahkan."
+          ]
+        },
+        {
+          "id": "elaborate",
+          "name": "Kembang",
+          "minutes": 15,
+          "teacherActions": [
+            "Perkenalkan tiga pilihan penyejukan dan bajet sekolah yang terhad."
+          ],
+          "studentActions": [
+            "Menimbang setiap pilihan dari segi alam sekitar, sosial dan ekonomi.",
+            "Memilih dan mewajarkan satu cadangan."
+          ]
+        },
+        {
+          "id": "evaluate",
+          "name": "Nilai",
+          "minutes": 10,
+          "teacherActions": [
+            "Minta beberapa kumpulan membentangkan cadangan."
+          ],
+          "studentActions": [
+            "Mempertahankan cadangan dengan bukti dan menjawab soalan rakan."
+          ]
+        }
+      ],
+      "materialsPreparation": {
+        "materials": [
+          "2 termometer bagi setiap kumpulan",
+          "Jam randik",
+          "Kertas graf"
+        ],
+        "preparation": [
+          "Kenal pasti dua lokasi pengukuran yang selamat dalam kelas.",
+          "Cetak lembaran kerja murid."
+        ],
+        "safety": [
+          "Jangan sentuh suis atau pendawaian kipas.",
+          "Kendalikan termometer kaca dengan berhati-hati."
+        ]
+      },
+      "decisionMaking": {
+        "context": "Kelas 2 Bestari sangat panas selepas pukul 12 tengah hari. Sekolah mempunyai bajet terhad.",
+        "question": "Pilihan manakah paling sesuai untuk Kelas 2 Bestari?",
+        "options": [
+          {
+            "name": "Kipas tambahan",
+            "environmental": "Menggunakan sedikit tenaga elektrik.",
+            "social": "Menyejukkan murid berhampiran kipas sahaja.",
+            "economic": "Kos pasang rendah, kos operasi sederhana."
+          },
+          {
+            "name": "Langsir dan pokok teduhan",
+            "environmental": "Mengurangkan sinaran tanpa tenaga elektrik.",
+            "social": "Memberi manfaat kepada seluruh kelas.",
+            "economic": "Kos rendah tetapi pokok mengambil masa untuk membesar."
+          },
+          {
+            "name": "Penghawa dingin",
+            "environmental": "Penggunaan tenaga tinggi dan pelepasan karbon lebih banyak.",
+            "social": "Paling sejuk untuk semua murid.",
+            "economic": "Kos pasang dan operasi tinggi."
+          }
+        ],
+        "evidenceRequired": [
+          "Sekurang-kurangnya dua bacaan suhu daripada siasatan.",
+          "Satu kesan bagi setiap dimensi: alam sekitar, sosial, ekonomi."
+        ],
+        "systemsOrFutureQuestion": "Jika semua kelas memasang penghawa dingin, apakah kesannya kepada bil elektrik dan pelepasan karbon sekolah dalam 10 tahun?",
+        "actionOrReflection": "Tulis satu tindakan kecil yang boleh kelas anda lakukan minggu ini untuk mengurangkan haba."
+      },
+      "formativeAssessment": [
+        {
+          "stageId": "explore",
+          "method": "Pemerhatian semasa siasatan",
+          "lookFor": "Bacaan direkod dengan betul dan pada masa yang sama."
+        },
+        {
+          "stageId": "evaluate",
+          "method": "Pembentangan cadangan",
+          "lookFor": "Cadangan disokong oleh data suhu dan tiga dimensi."
+        }
+      ],
+      "differentiation": {
+        "support": [
+          "Sediakan jadual rekod yang telah dilabel.",
+          "Berikan permulaan ayat untuk mewajarkan cadangan."
+        ],
+        "extension": [
+          "Anggarkan kos tenaga setahun bagi setiap pilihan."
+        ]
+      },
+      "worksheet": {
+        "title": "Kenapa Kelas 2 Bestari lebih panas?",
+        "instructions": [
+          "Bekerja dalam kumpulan.",
+          "Rekod semua bacaan suhu dengan unit yang betul."
+        ],
+        "sections": [
+          {
+            "heading": "A. Siasatan",
+            "prompts": [
+              "Rekod suhu di lokasi A dan B setiap 5 minit."
+            ],
+            "responseLines": 6
+          },
+          {
+            "heading": "B. Penerangan",
+            "prompts": [
+              "Terangkan kenapa suhu di lokasi A dan B berbeza."
+            ],
+            "responseLines": 4
+          },
+          {
+            "heading": "C. Keputusan",
+            "prompts": [
+              "Pilihan manakah yang anda cadangkan? Berikan dua bukti.",
+              "Apakah satu tindakan yang boleh kelas anda lakukan minggu ini?"
+            ],
+            "responseLines": 6
+          }
+        ]
+      },
+      "rubric": {
+        "criteria": [
+          {
+            "criterion": "Menggunakan bukti untuk mewajarkan keputusan",
+            "levels": [
+              {
+                "level": 1,
+                "descriptor": "Membuat pilihan tanpa bukti."
+              },
+              {
+                "level": 2,
+                "descriptor": "Menyatakan satu bukti yang kurang berkaitan."
+              },
+              {
+                "level": 3,
+                "descriptor": "Menyokong pilihan dengan dua bacaan suhu dan menyebut satu dimensi."
+              },
+              {
+                "level": 4,
+                "descriptor": "Menyokong pilihan dengan data dan menimbang ketiga-tiga dimensi."
+              }
+            ]
+          }
+        ]
+      },
+      "teacherAnswers": [
+        {
+          "prompt": "Terangkan kenapa suhu di lokasi A dan B berbeza.",
+          "answer": "Lokasi berhampiran tingkap menerima lebih banyak sinaran matahari.",
+          "reasoning": "Sinaran memindahkan haba tanpa medium; kawasan teduh menerima kurang sinaran."
+        }
+      ],
+      "estimatedPreparationMinutes": 15,
+      "crossCurricularStem": [
+        {
+          "subject": "Matematik",
+          "link": "Murid melukis graf garis suhu melawan masa."
+        }
+      ],
+      "homeworkExtension": {
+        "homework": [
+          "Ukur suhu dua bilik di rumah dan bandingkan."
+        ],
+        "extension": [
+          "Reka bentuk teduhan murah untuk tingkap kelas."
+        ]
+      },
+      "sources": {
+        "curriculumRecordId": "f2-haba-suhu-2",
+        "esdCompetencyIds": [
+          "systems-thinking",
+          "critical-thinking"
+        ],
+        "sdgTargets": [
+          "4.7",
+          "7.3",
+          "13.3"
+        ],
+        "exemplarId": "E-03"
+      },
+      "warnings": [
+        "SAMPEL: rancangan contoh untuk pembangunan, bukan pelajaran yang disemak."
+      ]
+    }
+  }
+]

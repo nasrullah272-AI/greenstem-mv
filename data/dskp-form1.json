@@ -1,0 +1,102 @@
+[
+  {
+    "id": "f1-air-larutan-1",
+    "form": 1,
+    "topicId": "f1-air-larutan",
+    "topicTitle": {
+      "ms": "[SAMPEL] Air dan larutan",
+      "en": "[SAMPEL] Water and solutions"
+    },
+    "contentStandardCode": "[KOD SAMPEL 1.1]",
+    "contentStandardText": {
+      "ms": "Contoh standard kandungan sahaja: air dan larutan.",
+      "en": "Example content standard only: water and solutions."
+    },
+    "learningStandardCode": "[KOD SAMPEL 1.1.1]",
+    "learningStandardText": {
+      "ms": "Contoh sahaja. Mengenal pasti faktor yang mempengaruhi kadar keterlarutan.",
+      "en": "Example only. Identify factors that affect the rate of dissolving."
+    },
+    "source": "SAMPLE: invented for development. Not from any DSKP document.",
+    "edition": "KSSM",
+    "page": null,
+    "language": "ms",
+    "translationStatus": "unofficial",
+    "validationStatus": "sample"
+  },
+  {
+    "id": "f1-air-larutan-2",
+    "form": 1,
+    "topicId": "f1-air-larutan",
+    "topicTitle": {
+      "ms": "[SAMPEL] Air dan larutan",
+      "en": "[SAMPEL] Water and solutions"
+    },
+    "contentStandardCode": "[KOD SAMPEL 1.2]",
+    "contentStandardText": {
+      "ms": "Contoh standard kandungan sahaja: air dan larutan.",
+      "en": "Example content standard only: water and solutions."
+    },
+    "learningStandardCode": "[KOD SAMPEL 1.2.1]",
+    "learningStandardText": {
+      "ms": "Contoh sahaja. Menerangkan kaedah penulenan air.",
+      "en": "Example only. Explain methods of water purification."
+    },
+    "source": "SAMPLE: invented for development. Not from any DSKP document.",
+    "edition": "KSSM",
+    "page": null,
+    "language": "ms",
+    "translationStatus": "unofficial",
+    "validationStatus": "sample"
+  },
+  {
+    "id": "f1-sel-organisma-1",
+    "form": 1,
+    "topicId": "f1-sel-organisma",
+    "topicTitle": {
+      "ms": "[SAMPEL] Sel dan organisma",
+      "en": "[SAMPEL] Cells and organisms"
+    },
+    "contentStandardCode": "[KOD SAMPEL 2.1]",
+    "contentStandardText": {
+      "ms": "Contoh standard kandungan sahaja: sel dan organisma.",
+      "en": "Example content standard only: cells and organisms."
+    },
+    "learningStandardCode": "[KOD SAMPEL 2.1.1]",
+    "learningStandardText": {
+      "ms": "Contoh sahaja. Membanding beza sel haiwan dan sel tumbuhan.",
+      "en": "Example only. Compare animal and plant cells."
+    },
+    "source": "SAMPLE: invented for development. Not from any DSKP document.",
+    "edition": "KSSM",
+    "page": null,
+    "language": "ms",
+    "translationStatus": "unofficial",
+    "validationStatus": "sample"
+  },
+  {
+    "id": "f1-sel-organisma-2",
+    "form": 1,
+    "topicId": "f1-sel-organisma",
+    "topicTitle": {
+      "ms": "[SAMPEL] Sel dan organisma",
+      "en": "[SAMPEL] Cells and organisms"
+    },
+    "contentStandardCode": "[KOD SAMPEL 2.2]",
+    "contentStandardText": {
+      "ms": "Contoh standard kandungan sahaja: sel dan organisma.",
+      "en": "Example content standard only: cells and organisms."
+    },
+    "learningStandardCode": "[KOD SAMPEL 2.2.1]",
+    "learningStandardText": {
+      "ms": "Contoh sahaja. Mengelaskan organisma mengikut ciri.",
+      "en": "Example only. Classify organisms by their features."
+    },
+    "source": "SAMPLE: invented for development. Not from any DSKP document.",
+    "edition": "KSSM",
+    "page": null,
+    "language": "ms",
+    "translationStatus": "unofficial",
+    "validationStatus": "sample"
+  }
+]
