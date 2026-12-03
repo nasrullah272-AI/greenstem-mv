@@ -47,7 +47,7 @@ export default function Home() {
           <div className="flex flex-col gap-5">
             <p className="text-sm font-medium text-brand">Sains Tingkatan 1–3 · Selari dengan DSKP</p>
             <h1 className="text-3xl font-semibold leading-tight md:text-4xl">
-              Perkaya pengajaran Sains anda dengan elemen kelestarian.
+              Integrasikan kelestarian dalam pengajaran Sains anda.
             </h1>
             <p className="text-muted">
               Pilih topik DSKP yang sedia ada. GreenSTEM mendraf pelajaran 5E lengkap dengan aktiviti
