@@ -14,6 +14,7 @@ import {
   type FormLimits,
   type FormValues,
 } from "@/lib/form";
+import { friendlyError } from "@/lib/client-errors";
 import type { Bilingual } from "@/lib/errors";
 import { dictionary, format, type Lang } from "@/lib/i18n";
 import type { Lesson } from "@/lib/schema";
@@ -144,11 +145,7 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
         router.push(lang === "en" ? "/results?lang=en" : "/results");
         return; // stay in the waiting state while the next page opens
       }
-      setRequestError(
-        body && "error" in body
-          ? { message: body.error.message[lang], reference: body.error.reference }
-          : { message: dictionary(lang).create.networkError, reference: null },
-      );
+      setRequestError(friendlyError(res.status, body, lang));
     } catch {
       setRequestError({ message: t.networkError, reference: null });
     }
