@@ -4,7 +4,7 @@ Bilingual (BM/English), AI-assisted lesson planner that helps Malaysian Form 1�
 
 PRESTIJ CPS-SC capstone · Pusat Pendidikan STEM (PPSTEM), KPM.
 
-**Status:** planning. No application code yet.
+**Status:** planning and mockups. No application code yet. All curriculum content in the mockups is SAMPLE, not official DSKP.
 
 | File | What it is |
 |---|---|
@@ -12,5 +12,7 @@ PRESTIJ CPS-SC capstone · Pusat Pendidikan STEM (PPSTEM), KPM.
 | `SPEC.md` | Full specification, tests, targets, build method |
 | `ARCHITECTURE.md` | What runs where: pages, routes, data, failure points |
 | `AGENTS.md` / `CLAUDE.md` | House rules for the AI coding agent |
+| `docs/` | Original MVP brief (v1.0, 30 Nov 2026) and the master-context summary |
+| `mockups/` | Round 1 screen mockups as plain web pages (open `mockups/index.html`); `mockups/canvas-source/` holds the design-canvas originals |
 
 Hosting: Vercel project `greenstem-mvp`, functions pinned to Singapore (`sin1`). Merging to `main` deploys production.
