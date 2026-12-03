@@ -5,14 +5,12 @@ import form2 from "../data/dskp-form2.json";
 import form3 from "../data/dskp-form3.json";
 import esdJson from "../data/esd-framework.json";
 import exemplarsJson from "../data/exemplars.json";
-import materialsJson from "../data/materials.json";
 import sdgJson from "../data/sdg-mapping.json";
 import {
   configSchema,
   curriculumFileSchema,
   curriculumRecordSchema,
   esdFrameworkSchema,
-  materialsFileSchema,
   sdgMappingSchema,
 } from "../lib/data-schema";
 import { exemplarsFileSchema } from "../lib/schema";
@@ -33,7 +31,6 @@ describe("every data file follows its rules", () => {
   });
 
   it("config.json", () => expect(() => configSchema.parse(configJson)).not.toThrow());
-  it("materials.json", () => expect(() => materialsFileSchema.parse(materialsJson)).not.toThrow());
   it("esd-framework.json has the eight UNESCO competencies, once each", () => {
     const f = esdFrameworkSchema.parse(esdJson);
     expect(f.competencies).toHaveLength(8);
@@ -45,11 +42,6 @@ describe("every data file follows its rules", () => {
 describe("no duplicate IDs", () => {
   it("across all three forms", () => {
     const ids = [form1, form2, form3].flatMap((f) => curriculumFileSchema.parse(f)).map((r) => r.id);
-    expect(new Set(ids).size).toBe(ids.length);
-  });
-
-  it("in the materials list", () => {
-    const ids = materialsFileSchema.parse(materialsJson).map((m) => m.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 });

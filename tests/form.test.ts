@@ -10,7 +10,7 @@ import {
 } from "../lib/form";
 import { lessonInputSchema } from "../lib/schema";
 
-const limits: FormLimits = { min: 30, max: 120, defaultMinutes: 60, materialsMaxChars: 200 };
+const limits: FormLimits = { min: 30, max: 120, defaultMinutes: 60 };
 
 const complete: FormValues = {
   ...initialValues("ms", limits),
@@ -18,8 +18,6 @@ const complete: FormValues = {
   topicId: "f2-haba-suhu",
   learningStandardId: "f2-haba-suhu-2",
   theme: "energy",
-  materialsSelected: ["thermometer"],
-  materialsOther: "Kipas meja",
 };
 
 describe("starting values", () => {
@@ -65,9 +63,6 @@ describe("checks while filling in the form (F01)", () => {
     expect(validateForm({ ...complete, durationMinutes: d }, limits)).toEqual(["duration"]);
   });
 
-  it("rejects other-materials text over the limit", () => {
-    expect(validateForm({ ...complete, materialsOther: "x".repeat(201) }, limits)).toEqual(["materialsOther"]);
-  });
 });
 
 describe("a complete form becomes a valid request for the server", () => {

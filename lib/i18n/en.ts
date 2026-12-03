@@ -39,7 +39,7 @@ const en: Dictionary = {
     steps: [
       {
         label: "1 · You choose",
-        title: "Form, DSKP topic, time, materials, student level",
+        title: "Form, DSKP topic, time, theme, student level",
         note: "Topics and learning standards come from validated DSKP records.",
       },
       {
@@ -85,10 +85,6 @@ const en: Dictionary = {
     proficiencyOptions: { low: "Low", medium: "Medium", high: "High", mixed: "Mixed" },
     theme: "Sustainability theme",
     themeOptions: { water: "Water", waste: "Waste", energy: "Energy", biodiversity: "Biodiversity" },
-    materials: "Materials available in your class or lab",
-    materialsOther: "Other materials (optional)",
-    materialsOtherHint: "List materials only. Do not enter student names.",
-    characters: "characters",
     language: "Lesson language",
     languageOptions: { ms: "Bahasa Melayu", en: "English (DLP)" },
     submit: "Generate Lesson Plan",
@@ -97,6 +93,7 @@ const en: Dictionary = {
     receive: [
       "One-page summary",
       "Timed 5E sequence",
+      "List of materials to prepare for this topic",
       "Real decision-making activity",
       "Student worksheet (no answers)",
       "Rubric for PBD evidence",
@@ -112,7 +109,6 @@ const en: Dictionary = {
       duration: "Enter a length between {min} and {max} minutes.",
       proficiency: "Choose the student ability level.",
       theme: "Choose a sustainability theme.",
-      materialsOther: "Other materials cannot be longer than {max} characters.",
       language: "Choose the lesson language.",
     },
     generatingTitle: "Building your lesson plan",
@@ -149,7 +145,7 @@ const en: Dictionary = {
     builtIn: "built in",
     sdgs: "SDGs addressed",
     scienceBridge: "Science bridge",
-    materials: "Materials & safety",
+    materials: "Materials to prepare",
     preparation: "Preparation",
     safety: "Safety",
     assessmentOverview: "Assessment overview",
