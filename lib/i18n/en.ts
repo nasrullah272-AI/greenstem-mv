@@ -201,6 +201,23 @@ const en: Dictionary = {
     copyFailed: "Could not copy. Please select and copy the text by hand.",
     notSaved: "This lesson is not saved. Save it as a PDF before closing this page.",
     aiDraftShort: "AI draft: check before use",
+    slides: {
+      open: "Slide mode",
+      objectives: "Learning objectives",
+      success: "Success criteria",
+      decide: "Weigh and defend",
+      dimensionsLead: "Weigh each option for its",
+      evidence: "Use evidence",
+      thinkFurther: "Think further",
+      homework: "Homework and extension",
+      close: "Close",
+      previous: "Previous",
+      next: "Next",
+      notes: "Teacher notes (not shown to students)",
+      counter: "Slide",
+      printPdf: "Save as PDF (landscape)",
+      help: "Use the arrow keys to move and Esc to leave.",
+    },
   },
 };
 
