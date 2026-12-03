@@ -1,3 +1,8 @@
+> **ARCHIVED — SUPERSEDED. Do not build from this file.**
+> Archived 3 December 2026. Replaced by `BRIEF.md` (scope, one page) and `SPEC.md` (full requirements). Notable differences: the build now uses TypeScript, not JavaScript; the file layout is in `ARCHITECTURE.md` section 7; rate limiting uses a Vercel WAF rule. Kept for the audit trail only.
+
+---
+
 # GreenSTEM MVP — Product and Development Brief
 
 **Capstone:** From Policy to Practice: ESD through STEM in Malaysian Schools  
