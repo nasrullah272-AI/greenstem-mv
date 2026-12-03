@@ -39,7 +39,8 @@ describe("teacher input (the eight fields)", () => {
   });
 
   it("rejects a missing field", () => {
-    const { theme: _omit, ...missing } = validInput;
+    const missing: Partial<LessonInput> = { ...validInput };
+    delete missing.theme;
     expect(lessonInputSchema.safeParse(missing).success).toBe(false);
   });
 });
@@ -66,8 +67,11 @@ describe("a complete lesson", () => {
 });
 
 describe("broken lessons are rejected (failure path)", () => {
-  const broken = (mutate: (l: Record<string, any>) => void) => {
-    const l = clone(mockLesson) as Record<string, any>;
+  // These tests deliberately corrupt an untyped copy of the lesson, so a loose type is the point here.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  type Loose = Record<string, any>;
+  const broken = (mutate: (l: Loose) => void) => {
+    const l = clone(mockLesson) as Loose;
     mutate(l);
     return lessonSchema.safeParse(l).success;
   };

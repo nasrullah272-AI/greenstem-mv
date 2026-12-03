@@ -75,7 +75,8 @@ describe("the rules catch bad records (failure path)", () => {
   const good = curriculumFileSchema.parse(form2)[0]!;
 
   it("rejects a record with a missing field", () => {
-    const { source: _omit, ...missing } = good;
+    const missing: Partial<typeof good> = { ...good };
+    delete missing.source;
     expect(curriculumRecordSchema.safeParse(missing).success).toBe(false);
   });
 
