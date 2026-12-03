@@ -1,0 +1,121 @@
+{
+  "source": "UNESCO (2017). Education for Sustainable Development Goals: Learning Objectives. Paris: UNESCO. Cross-cutting key competencies.",
+  "validationStatus": "sample",
+  "translationNote": {
+    "ms": "Terjemahan tidak rasmi. Nama dan ringkasan BM perlu disemak oleh penyemak pakar.",
+    "en": "Unofficial translation. BM names and summaries need checking by expert reviewers."
+  },
+  "dimensions": [
+    {
+      "id": "environmental",
+      "name": {
+        "ms": "Alam sekitar",
+        "en": "Environmental"
+      }
+    },
+    {
+      "id": "social",
+      "name": {
+        "ms": "Sosial",
+        "en": "Social"
+      }
+    },
+    {
+      "id": "economic",
+      "name": {
+        "ms": "Ekonomi",
+        "en": "Economic"
+      }
+    }
+  ],
+  "competencies": [
+    {
+      "id": "systems-thinking",
+      "name": {
+        "ms": "Pemikiran sistem",
+        "en": "Systems thinking"
+      },
+      "summary": {
+        "ms": "Melihat bagaimana bahagian sesuatu sistem saling berkait.",
+        "en": "Seeing how the parts of a system connect and affect each other."
+      }
+    },
+    {
+      "id": "anticipatory",
+      "name": {
+        "ms": "Menjangka masa depan",
+        "en": "Anticipatory"
+      },
+      "summary": {
+        "ms": "Membayangkan dan menilai kemungkinan masa depan.",
+        "en": "Imagining and weighing possible futures."
+      }
+    },
+    {
+      "id": "normative",
+      "name": {
+        "ms": "Normatif (nilai dan norma)",
+        "en": "Normative"
+      },
+      "summary": {
+        "ms": "Memahami dan menimbang nilai di sebalik sesuatu tindakan.",
+        "en": "Understanding and weighing the values behind actions."
+      }
+    },
+    {
+      "id": "strategic",
+      "name": {
+        "ms": "Strategik",
+        "en": "Strategic"
+      },
+      "summary": {
+        "ms": "Merancang tindakan bersama untuk kelestarian.",
+        "en": "Planning actions together for sustainability."
+      }
+    },
+    {
+      "id": "collaboration",
+      "name": {
+        "ms": "Kolaborasi",
+        "en": "Collaboration"
+      },
+      "summary": {
+        "ms": "Belajar daripada orang lain dan bekerjasama.",
+        "en": "Learning from others and working together."
+      }
+    },
+    {
+      "id": "critical-thinking",
+      "name": {
+        "ms": "Pemikiran kritis",
+        "en": "Critical thinking"
+      },
+      "summary": {
+        "ms": "Mempersoalkan norma, amalan dan pendapat.",
+        "en": "Questioning norms, practices and opinions."
+      }
+    },
+    {
+      "id": "self-awareness",
+      "name": {
+        "ms": "Kesedaran kendiri",
+        "en": "Self-awareness"
+      },
+      "summary": {
+        "ms": "Merenung peranan dan tindakan diri sendiri.",
+        "en": "Reflecting on one's own role and actions."
+      }
+    },
+    {
+      "id": "integrated-problem-solving",
+      "name": {
+        "ms": "Penyelesaian masalah bersepadu",
+        "en": "Integrated problem-solving"
+      },
+      "summary": {
+        "ms": "Menggabungkan kecekapan lain untuk menyelesaikan masalah lestari.",
+        "en": "Combining the other competencies to solve sustainability problems."
+      }
+    }
+  ]
+}

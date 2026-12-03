@@ -1,0 +1,102 @@
+[
+  {
+    "id": "f3-elektrik-tenaga-1",
+    "form": 3,
+    "topicId": "f3-elektrik-tenaga",
+    "topicTitle": {
+      "ms": "[SAMPEL] Elektrik dan tenaga",
+      "en": "[SAMPEL] Electricity and energy"
+    },
+    "contentStandardCode": "[KOD SAMPEL 1.1]",
+    "contentStandardText": {
+      "ms": "Contoh standard kandungan sahaja: elektrik dan tenaga.",
+      "en": "Example content standard only: electricity and energy."
+    },
+    "learningStandardCode": "[KOD SAMPEL 1.1.1]",
+    "learningStandardText": {
+      "ms": "Contoh sahaja. Menghitung penggunaan tenaga elektrik di rumah.",
+      "en": "Example only. Calculate household electrical energy use."
+    },
+    "source": "SAMPLE: invented for development. Not from any DSKP document.",
+    "edition": "KSSM",
+    "page": null,
+    "language": "ms",
+    "translationStatus": "unofficial",
+    "validationStatus": "sample"
+  },
+  {
+    "id": "f3-elektrik-tenaga-2",
+    "form": 3,
+    "topicId": "f3-elektrik-tenaga",
+    "topicTitle": {
+      "ms": "[SAMPEL] Elektrik dan tenaga",
+      "en": "[SAMPEL] Electricity and energy"
+    },
+    "contentStandardCode": "[KOD SAMPEL 1.2]",
+    "contentStandardText": {
+      "ms": "Contoh standard kandungan sahaja: elektrik dan tenaga.",
+      "en": "Example content standard only: electricity and energy."
+    },
+    "learningStandardCode": "[KOD SAMPEL 1.2.1]",
+    "learningStandardText": {
+      "ms": "Contoh sahaja. Mencadangkan cara menjimatkan tenaga elektrik.",
+      "en": "Example only. Suggest ways to save electrical energy."
+    },
+    "source": "SAMPLE: invented for development. Not from any DSKP document.",
+    "edition": "KSSM",
+    "page": null,
+    "language": "ms",
+    "translationStatus": "unofficial",
+    "validationStatus": "sample"
+  },
+  {
+    "id": "f3-bahan-kitar-semula-1",
+    "form": 3,
+    "topicId": "f3-bahan-kitar-semula",
+    "topicTitle": {
+      "ms": "[SAMPEL] Bahan dan kitar semula",
+      "en": "[SAMPEL] Materials and recycling"
+    },
+    "contentStandardCode": "[KOD SAMPEL 2.1]",
+    "contentStandardText": {
+      "ms": "Contoh standard kandungan sahaja: bahan dan kitar semula.",
+      "en": "Example content standard only: materials and recycling."
+    },
+    "learningStandardCode": "[KOD SAMPEL 2.1.1]",
+    "learningStandardText": {
+      "ms": "Contoh sahaja. Mengelaskan bahan mengikut kebolehan dikitar semula.",
+      "en": "Example only. Classify materials by how recyclable they are."
+    },
+    "source": "SAMPLE: invented for development. Not from any DSKP document.",
+    "edition": "KSSM",
+    "page": null,
+    "language": "ms",
+    "translationStatus": "unofficial",
+    "validationStatus": "sample"
+  },
+  {
+    "id": "f3-bahan-kitar-semula-2",
+    "form": 3,
+    "topicId": "f3-bahan-kitar-semula",
+    "topicTitle": {
+      "ms": "[SAMPEL] Bahan dan kitar semula",
+      "en": "[SAMPEL] Materials and recycling"
+    },
+    "contentStandardCode": "[KOD SAMPEL 2.2]",
+    "contentStandardText": {
+      "ms": "Contoh standard kandungan sahaja: bahan dan kitar semula.",
+      "en": "Example content standard only: materials and recycling."
+    },
+    "learningStandardCode": "[KOD SAMPEL 2.2.1]",
+    "learningStandardText": {
+      "ms": "Contoh sahaja. Menilai kaedah pengurusan sisa pepejal.",
+      "en": "Example only. Evaluate methods of managing solid waste."
+    },
+    "source": "SAMPLE: invented for development. Not from any DSKP document.",
+    "edition": "KSSM",
+    "page": null,
+    "language": "ms",
+    "translationStatus": "unofficial",
+    "validationStatus": "sample"
+  }
+]

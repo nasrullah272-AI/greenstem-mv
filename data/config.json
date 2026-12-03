@@ -1,0 +1,18 @@
+{
+  "activeEdition": {
+    "1": "KSSM",
+    "2": "KSSM",
+    "3": "KSSM"
+  },
+  "durationMinutes": {
+    "min": 30,
+    "max": 120,
+    "default": 60,
+    "step": 5
+  },
+  "materialsMaxChars": 200,
+  "maxSelectedMaterials": 20,
+  "requestMaxBytes": 65536,
+  "maxRetries": 2,
+  "maxOutputTokens": 12000
+}
