@@ -1,0 +1,194 @@
+# TICKETS: GreenSTEM Lesson Builder — MVP
+
+Version 2.0, 3 December 2026. Aligned with BRIEF.md v1.3, SPEC.md v1.6, ARCHITECTURE.md v0.5, AGENTS.md and the Round 1 mockups in `mockups/`.
+
+**The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
+
+**Count:** T00 (owner decisions) + **11 build tickets**. Outside the build: one data task (D1) and one pilot-preparation task (P1).
+**January capstone guaranteed line:** T00–T06 (working screens on a mock lesson). **Stretch:** T07–T10 (real AI, editing and regeneration). **Before any teacher uses it:** T11, D1, P1.
+
+**How tickets are built.** These are larger than *Build With Me*'s one-hour tickets (owner decision, 3 Dec 2026). To keep review useful, each ticket lists its **commits in order**. Build and commit them one at a time; Codex reviews the ticket commit by commit. Every ticket follows the loop and definition of done in SPEC 14.1 (main-path and failure-path tests, server-side validation, safe errors with reference code, no secrets, plain-English commit messages with a "why").
+
+**Using the mockups.** Screen tickets name their mockup. Match its layout, wording (BM and English) and flow, but build only the MVP parts; extras are listed under each ticket's **Out**.
+
+Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy or production).
+
+---
+
+## Decisions (approved by the owner, 3 Dec 2026; recorded in SPEC 7.1 and 15)
+
+| # | Decision | Decided |
+|---|---|---|
+| 1 | Language | **TypeScript + Zod**. One Zod schema checks teacher input, AI output and the lesson the screens render |
+| 2 | Rate limiting | **Vercel WAF rate-limit rule** on the two POST routes, per IP. No database. Global ceiling: **OpenAI project hard spending limit**, plus code caps (max tokens per call, at most 2 retries). `GET /api/curriculum` edge-cached |
+| 3 | Builder / reviewer | Claude Code builds; ChatGPT Codex reviews tickets and diffs |
+| 4 | Hosting | Owner's Vercel Hobby account, project `greenstem-mvp`, region `sin1`. KPM/PPSTEM account before any real teacher uses it (P1) |
+| 5 | Libraries | next, react, react-dom, tailwindcss, zod, openai, vitest, @testing-library/react. Anything else needs owner approval |
+| 6 | Pilot forms | 2027 pilot covers **Forms 2–3 on KSSM** |
+| 7 | Repository | **`greenstem-mv`, public**, master copy of all documents. No secrets, personal data, unpublished KPM material or unlicensed DSKP text |
+| 8 | MVP size | **T00 + 11 tickets**, built in small commits. Extras deferred (see After the MVP) |
+
+---
+
+## T00 · Owner decisions (no code)
+**Outcome:** Nothing in the build stalls waiting for a decision.
+**Acceptance:**
+- ✅ Decisions 1–8 approved and recorded (3 Dec 2026). ✅ Documents aligned and in the repo.
+- ☐ Round 1 mockup assumptions (SPEC 16 item 13): BM as default; rubric on TP levels; three ESD dimensions or four. (*Konteks tempatan* is deferred either way.)
+- ☐ Sceptical review of BRIEF.md by a different model; findings answered.
+- ☐ Capstone date known; milestone dates set in SPEC 14.
+- ☐ Expert reviewers being recruited for the 3 January lessons (energy, water, waste).
+- ☐ Developer named.
+**Risk:** M. **Needs:** —
+
+---
+
+## M1–M3: January guaranteed line
+
+### T01 · Scaffold: an app that builds, previews and fails politely
+**Outcome:** The owner can open every change on a phone and a laptop, and any error shows a plain message with a reference code.
+**Mockup:** `home.html`.
+**Commits:**
+1. `main` protected (changes only by owner-merged PR); GitHub secret scanning and push protection on; `.env.example` with placeholder names only.
+2. Next.js (App Router) + TypeScript strict + Tailwind; approved libraries; lockfile; `dev`, `build`, `lint`, `typecheck`, `test` scripts; `build` fails on a type error.
+3. Vercel project `greenstem-mvp` set to Next.js, functions in `sin1`, Fluid compute on; preview URL per branch.
+4. `lib/errors.ts`: reference codes, safe BM/English messages, logs with code/route/status/timing only (test proves no content is logged); friendly not-found and error pages.
+5. Home page: purpose statement, **Create a Lesson** button, no unmeasured claims.
+**Also:** owner checks in the Hobby dashboard that a WAF rule can return 429 without upgrading; result recorded.
+**Out:** Data, forms. **Risk:** M — after merge the live URL shows the app, not the static mockups (tell the owner before merging). **Needs:** T00
+
+### T02 · Data and lesson schema
+**Outcome:** The curriculum the teacher sees can never be sample data in production, and every part of the app agrees on what a complete lesson is.
+**Commits:**
+1. Zod schema for DSKP records (all SPEC 8.2 fields); data test that fails the build on a bad record or duplicate ID.
+2. Sample data, clearly labelled: `dskp-form1/2/3.json` (`validationStatus: "sample"`, `[KOD SAMPEL 0.0.0]` style), `materials.json` (the mockup's checkbox list), `esd-framework.json` (eight UNESCO competencies, BM/English), minimal `sdg-mapping.json`, one sample exemplar; `config.json` (active edition per form, input limits, max retries 2, max tokens).
+3. `lib/curriculum.ts`: topics by form, standards by topic, lookup by ID, active edition only; production loads `validated` only (test proves sample excluded); a fake KP2027 record proves editions are data-only.
+4. `lib/schema.ts`: input schema (8 fields) and lesson schema (SPEC 9.2: 14 parts, five 5E stages, 2–3 ESD competencies, Science bridge, `sources`, separate `teacherAnswers`); mock lesson built from the mockups' sample ("Kenapa Kelas 2 Bestari lebih panas?") passes; a broken one fails.
+**Out:** Official DSKP text (D1). **Risk:** H — curriculum accuracy. **Needs:** T01
+
+### T03 · Create form
+**Outcome:** A teacher picks form, topic and standard from official lists and sets the rest in under a minute, in BM or English.
+**Mockups:** `create.html`, `create-mobile.html`.
+**Commits:**
+1. `lib/i18n/` with BM and English text from the mockups; BM | EN switch; default as confirmed in T00; three-step header (*Pilih → AI mendraf → Semak & ajar*).
+2. `GET /api/curriculum`: validated lists with edition; 400 on unknown values; edge-cached.
+3. The 8 fields in three groups; topic filters by form, standard by topic (code, text, edition shown); incompatible choices reset (F01, F02); materials as checkboxes plus short optional text.
+4. Inline validation (mobile error state as in the mockup), SAMPLE labels, "you will receive" list, privacy note.
+**Out:** *Konteks tempatan*. **Risk:** M. **Needs:** T02
+
+### T04 · Generate a lesson (mock AI)
+**Outcome:** Pressing Generate runs the real server checks and shows a lesson, with no AI cost yet.
+**Commits:**
+1. `lib/ai/provider.ts` interface and `lib/ai/mock.ts` returning the mock lesson.
+2. `POST /api/generate`: input schema; IDs must exist and be allowed in this build; 400 and **413** with reference codes; curriculum and `sources` attached by the server from data files.
+3. Shared in-memory lesson state; simple waiting state with the teacher's choices; Generate disabled while waiting (no duplicates); errors with reference code and retry; lands on /results.
+**Out:** Progress steps, cancel button, "Built from" panel (after MVP). **Risk:** M. **Needs:** T03
+
+### T05 · Results
+**Outcome:** A teacher sees the whole lesson, clearly marked as an AI draft, with answers kept away from the student worksheet.
+**Mockups:** `summary.html`, `guide.html`, `decision-worksheet.html`, `assessment.html`.
+**Commits:**
+1. Results shell with the four tabs and the persistent "AI draft: check before use" notice; SAMPLE label when data is sample.
+2. **Ringkasan:** one-page summary built from the lesson object (curriculum "attached by the system", objectives, ESD competencies with their stage, SDGs, Science bridge, 5E timing bar, materials and safety, decision task, assessment, prep-time estimate).
+3. **Panduan Mengajar:** timed 5E stages with teacher and student actions, differentiation, STEM links, homework.
+4. **Aktiviti Keputusan & Lembaran Kerja** (decision task and worksheet only) and **Pentaksiran** (rubric, formative assessment, teacher answers); test proves no answer content on the worksheet.
+**Out:** Editing (T10). **Risk:** M — answers leaking to students. **Needs:** T04
+
+### T06 · Print, Save as PDF and copy, on any device
+**Outcome:** A teacher prints or saves tomorrow's materials from a phone or a laptop, and the worksheet never shows answers.
+**Mockup:** `review-teach.html` (print panel only).
+**Commits:**
+1. Print panel: summary, 5E guide, worksheet, rubric, answer guide, each printable separately; Print, Save as PDF, Copy text; "lesson is not saved" warning.
+2. Print styles: summary fits one A4 page (F04); printed worksheet has no answers (F09); works in Chrome and Edge.
+3. Responsive and keyboard pass on Home, Create and Results: mobile, tablet, desktop; visible focus; labelled inputs; contrast (F10).
+**Out:** Teacher checklist (after MVP). **Risk:** M. **Needs:** T05
+
+**--- January capstone guaranteed line (T00–T06) ---**
+
+---
+
+## M4–M5: Stretch
+
+### T07 · Spending and abuse limits (before any AI call)
+**Outcome:** A bug or a stranger cannot run up the AI bill, and a room of ten teachers can still work.
+**Commits / owner steps:**
+1. Owner sets the OpenAI project hard spending limit and alerts, and confirms the limit blocks calls. Result recorded.
+2. Owner adds one Vercel WAF rule: per IP, fixed window, on both POST routes, returning 429, sized for ~10 teachers behind one school IP. Documented in README.
+3. Friendly BM/English "Too many requests" message for 429.
+**Out:** Any database or Redis counter. **Risk:** H — money. **Needs:** T04
+
+### T08 · Real AI, grounded in the curriculum
+**Outcome:** The server asks OpenAI for a lesson built from the selected curriculum and the teacher's choices, and we know how long a teacher waits.
+**Commits:**
+1. `lib/ai/openai.ts`, the only file that knows OpenAI; key and model from server-only variables; timeout and token cap. Owner creates separate dev, preview and production keys; the agent never sees production; nothing touches the public repo.
+2. `lib/prompts.ts`: fixed rules (Science first), selected DSKP records, ESD and SDG extracts, one exemplar; BM and English; teacher text in a marked data field (injection test proves it stays data); structured output against the lesson schema.
+3. One timed real call recorded (seconds, tokens). If well over 60 s, stop and decide on streaming or a two-step design.
+**Risk:** H — secrets and money. **Needs:** T07
+
+### T09 · Lesson checks and clear failures
+**Outcome:** A broken lesson never reaches a teacher, and DSKP codes are always the official ones.
+**Commits:**
+1. `lib/checks.ts` structure: all 14 parts; five 5E stages in order; minutes add up; no answers on the worksheet.
+2. ESD and language: 2–3 valid competencies each pointing to a real stage; trade-off task, systems/future question, action/reflection step; output in the chosen language.
+3. At most 2 retries, then **502**; timeout **504**; server overwrites curriculum fields; token count in logs (F11).
+**Out:** Judging quality (expert reviewers). **Risk:** H. **Needs:** T08
+
+### T10 · Edit and regenerate without losing work
+**Outcome:** A teacher edits any part, redoes one section without losing their edits, and is warned before losing the lesson.
+**Mockup:** `review-teach.html` (regenerate panel).
+**Commits:**
+1. Inline editing on all four tabs; edits in browser memory; summary, print and copy show edits (F06).
+2. `POST /api/regenerate`: allowed section IDs; 400/413; curriculum rebuilt from IDs, never from browser text; returns one section plus any conflicts; same checks as T09.
+3. Regenerate button per section with an optional instruction; other sections and edits preserved (F07); **plain warning** if the new section clashes (e.g. lesson now 65 of 60 minutes).
+4. Warning before leaving or refreshing; clear BM/English state for every error (400, 413, 429, 502, 504, 500, offline).
+**Out:** The three conflict choices (after MVP). **Risk:** M. **Needs:** T09
+
+---
+
+## M6: Before any teacher uses it
+
+### T11 · Release check
+**Outcome:** We can show, with evidence, that the MVP works and is safe to put in front of teachers.
+**Commits / steps:**
+1. Security pass: build output and repo history scanned for keys; no unsafe HTML; security headers; limits re-tested; no lesson storage (F12).
+2. Real-AI smoke test on a controlled budget: BM and English, each theme; 14 parts; correct codes; median, range and failures against 60 s.
+3. F01–F12 run and recorded with date, tester, result, evidence; failures fixed or ticketed.
+4. README: setup, deployment, tests, curriculum coverage, model, costs, privacy and provider retention, printing, WAF rule, known limitations.
+**Risk:** M. **Needs:** T10
+
+---
+
+## Outside the build
+
+| ID | Task | When |
+|---|---|---|
+| **D1** | Load official KSSM DSKP records, Forms 2–3 first, **after reproduction permission** (the repo is public); state coverage in UI and README; check every code against source | When BPK files and permission arrive (SPEC blockers #1, #3) |
+| **P1** | Move Vercel project, keys and WAF rule to a KPM/PPSTEM-owned account; decide whether the repo stays public. Plan first: what moves, what could break, how to undo | Before any real teacher uses the app (SPEC blocker #7) |
+| — | Fixes from expert review: one ticket per blocking finding | After expert review |
+
+**January also depends on (not tickets):** three expert-reviewed lessons (energy, water, waste), the pilot evaluation design, and the Round 1 mockups as a fallback demonstration.
+
+---
+
+## After the MVP (designed, deliberately not built yet)
+
+| # | Item | Source | Why it can wait |
+|---|---|---|---|
+| A1 | *Konteks tempatan* (local context) field | `create.html` | A scope change still pending approval; the decision task works without it |
+| A2 | Generating screen: progress steps, cancel button, "Built from" panel | `generating.html` | A simple waiting state proves the flow; the panel needs no new server work (`sources` already returned) |
+| A3 | Three choices when a regenerated section clashes | `review-teach.html` | A plain warning plus editing covers F07 |
+| A4 | Teacher checklist before teaching | `review-teach.html` | A reminder only; the AI-draft notice carries the same message |
+| A5 | Rubric descriptors on official TP levels | `assessment.html` | Needs BPK confirmation of the format |
+
+Revisit after the first user test with a real teacher: build only the items teachers actually miss.
+
+---
+
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 2.0 | 3 Dec 2026 | **MVP cut.** 38 tickets reduced to 11, each with ordered commits for review. Mapping from v1.2: T01 ← T01–T04, T12; T02 ← T05–T07, T09, T10; T03 ← T08, T11, T13; T04 ← T14, T15, T22; T05 ← T16–T18; T06 ← T19, T20, T32; T07 ← T21; T08 ← T23, T24; T09 ← T25–T27; T10 ← T29–T31, T33; T11 ← T28, T34, T36, T37. T35 → data task D1; T38 → pilot preparation P1; T13a and mockup extras → After the MVP (A1–A5). Decision 8 added. Nothing required by BRIEF or tests F01–F12 removed |
+| 1.2 | 3 Dec 2026 | Built on the repo's mockups: each screen ticket named its mockup; T13a conditional; public-repo safeguards |
+| 1.1 | 3 Dec 2026 | Owner approved decisions 1–5; pilot Forms 2–3 added |
+| 1.0 | 3 Dec 2026 | First full list (T00 + 38) |

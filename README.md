@@ -4,15 +4,20 @@ Bilingual (BM/English), AI-assisted lesson planner that helps Malaysian Form 1�
 
 PRESTIJ CPS-SC capstone · Pusat Pendidikan STEM (PPSTEM), KPM.
 
-**Status:** planning and mockups. No application code yet. All curriculum content in the mockups is SAMPLE, not official DSKP.
+**Status:** planning documents aligned and Round 1 mockups done. No application code yet; the build starts at ticket T01. All curriculum content in the mockups is SAMPLE, not official DSKP.
 
 | File | What it is |
 |---|---|
-| `BRIEF.md` | One-page brief: purpose, scope, user stories, rules that never break |
-| `SPEC.md` | Full specification, tests, targets, build method |
-| `ARCHITECTURE.md` | What runs where: pages, routes, data, failure points |
+| `BRIEF.md` | One-page brief: purpose, scope, user stories, rules that never break. **Wins on scope** |
+| `SPEC.md` | Full specification, decisions, tests, targets, build method |
+| `ARCHITECTURE.md` | What runs where: pages (mapped to mockups), routes, data, failure points |
+| `TICKETS.md` | Build order: T00 decisions + 11 MVP tickets; January line is T00–T06 |
 | `AGENTS.md` / `CLAUDE.md` | House rules for the AI coding agent |
-| `docs/` | Original MVP brief (v1.0, 30 Nov 2026) and the master-context summary |
-| `mockups/` | Round 1 screen mockups as plain web pages (open `mockups/index.html`); `mockups/canvas-source/` holds the design-canvas originals |
+| `mockups/` | Round 1 screen mockups as plain web pages (open `mockups/index.html`); `mockups/canvas-source/` holds the design-canvas originals. The design reference for every screen ticket |
+| `docs/` | Archived original MVP brief (v1.0, 30 Nov 2026, superseded) and the master-context summary |
 
-Hosting: Vercel project `greenstem-mvp`, functions pinned to Singapore (`sin1`). Merging to `main` deploys production.
+Change flows downward: BRIEF → SPEC → ARCHITECTURE → TICKETS. This repository is the master copy of these documents.
+
+Hosting: Vercel project `greenstem-mvp`, functions pinned to Singapore (`sin1`). Merging to `main` deploys production, so every merge is a deliberate act by the owner.
+
+**This repository is public.** Never commit API keys, `.env` files, personal data, unpublished KPM documents, or DSKP text before reproduction permission is confirmed.
