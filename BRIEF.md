@@ -1,6 +1,6 @@
 # BRIEF: GreenSTEM Lesson Builder (one page, no more)
 
-Version 1.5, 4 December 2026. This file wins on scope. Detail lives in SPEC.md (v1.8), the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original long brief of 30 November is archived in `docs/` and superseded.
+Version 1.6, 4 December 2026. This file wins on scope. Detail lives in SPEC.md (v1.9), the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original long brief of 30 November is archived in `docs/` and superseded.
 
 ## Purpose
 For: a lower-secondary Science teacher (Forms 1–3) in a Malaysian national school who must cover the DSKP, record classroom assessment (PBD) evidence, and is now expected to bring sustainability into lessons, with no extra preparation time. *(Replace with a real pilot teacher after the first conversations.)*
@@ -44,7 +44,7 @@ Out (not in version 1), with the reason:
 
 ## Data, money and people
 We store: nothing permanently. Curriculum and reference data are read-only files in the repo; the current lesson lives only in the teacher's browser session.
-Money: no payments. Costs are AI calls (OpenAI) and hosting. A hard spending limit is set before the first call.
+Money: no payments. Costs are AI calls (Google Gemini API, paid tier; owner decision 4 Dec 2026) and hosting. A hard spending cap is set before the first call.
 Personal data: none requested (no names, no school identifiers). Lesson inputs go to the AI provider, whose retention is documented. Pilot evaluation data is collected outside the app, with consent (PDPA 2010).
 The code repository is public: no secrets, personal data or unpublished KPM material are ever committed.
 
@@ -58,6 +58,7 @@ AI proposes, code checks, human decides: the AI drafts the lesson → code check
 - The AI key and every AI call stay on the server. Text a teacher types is data, never instructions.
 - No personal data is collected, and no lesson outlives the session.
 - AI spending is capped at the provider, and requests are rate-limited by the platform (Vercel firewall), never in server memory.
+- Teachers only. Students never use the app (the AI provider's terms bar apps aimed at, or likely used by, under-18s); they receive printed worksheets.
 
 ## Done means
 - On a phone and a laptop, in under five minutes: choose Form 2, a validated topic and standard, 60 minutes, water, mixed ability, Bahasa Melayu. Generate. See all 14 parts with the correct DSKP code and 2–3 named ESD competencies. Edit one line. Regenerate the decision task and see the edit is still there. Print the worksheet and confirm no answers appear.

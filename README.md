@@ -27,7 +27,7 @@ Hosting: Vercel project `greenstem-mvp`, functions pinned to Singapore (`sin1`).
 Three layers protect the AI bill (ARCHITECTURE 5.2):
 
 1. **Vercel firewall rate limit** (project `greenstem-mvp` → Firewall): one rule, *GreenSTEM lesson requests per IP*. `POST` to `/api/generate` and `/api/regenerate`, **40 requests per IP per 10 minutes** (fixed window), answered with **429**. Sized for about ten teachers sharing one school internet connection; tune it after user testing.
-2. **OpenAI project hard spending limit**, set by the owner in the OpenAI dashboard **before any real AI call** (T08), with email alerts.
+2. **Gemini project spend cap and prepaid credit**, set by the owner in Google AI Studio **before any real AI call** (T08), with email alerts. Paid tier only: the free tier may be used to train Google's models.
 3. **Per request, in code:** a maximum output-token cap and at most 2 retries (`data/config.json`).
 
 When the firewall answers 429, the form shows "Terlalu banyak permintaan. Sila cuba lagi dalam beberapa minit." / "Too many requests. Please try again in a few minutes."

@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM Lesson Builder
 
-Version 0.7 (approved for build), 4 December 2026. Reads with BRIEF.md v1.5 (what and why), SPEC.md v1.8 (full detail), TICKETS.md v2.2 (build order), AGENTS.md (house rules) and the Round 1 mockups in `mockups/` (how the screens look).
+Version 0.8 (approved for build), 4 December 2026. Reads with BRIEF.md v1.6 (what and why), SPEC.md v1.9 (full detail), TICKETS.md v2.3 (build order), AGENTS.md (house rules) and the Round 1 mockups in `mockups/` (how the screens look).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -13,9 +13,9 @@ Version 0.7 (approved for build), 4 December 2026. Reads with BRIEF.md v1.5 (wha
    theirs             :              ours (server side)
                       :
  +-----------------+  :  +------------------+   +---------------------------------+      +----------------------+
- | Teacher browser |--:->| Vercel firewall  |-->| Vercel server functions         |----->| AI provider (OpenAI) |
+ | Teacher browser |--:->| Vercel firewall  |-->| Vercel server functions         |----->| AI provider (Gemini) |
  | (phone/laptop)  |<-:--| WAF rate limit   |<--| Next.js, region sin1, Singapore |<-----| another company;     |
- |                 |  :  | (POST routes)    |   | Vercel project greenstem-mvp    |      | hard spending limit  |
+ |                 |  :  | (POST routes)    |   | Vercel project greenstem-mvp    |      | monthly spend cap    |
  | form, lesson in |  :  | + edge cache     |   |  reads: curriculum JSON files   |      +----------------------+
  | memory, print   |  :  | (curriculum GET) |   |         (inside the deployed    |
  +-----------------+  :  +------------------+   |          code, read-only)       |
@@ -56,7 +56,7 @@ The rule from *Build With Me* 2.2: **nothing in the browser is a security contro
 | Attach official DSKP codes and text, and `sources`, to the lesson | Never | **Always**, overwriting anything the AI wrote |
 | Keep the worksheet free of answers | Renders the separate parts | Returns answers in a separate field from the worksheet |
 | Detect conflicts after regenerating a section (e.g. over time) | Shows the choices | **Always** computes the conflict |
-| Limit requests and spending | Never | **Always**: Vercel WAF per IP; OpenAI hard limit; max tokens and at most 2 retries per request in code |
+| Limit requests and spending | Never | **Always**: Vercel WAF per IP; Gemini spend cap; max tokens and at most 2 retries per request in code |
 | Hold the current lesson, the teacher's edits and the review checklist ticks | **Yes**, in memory for the session only | Never stores them |
 | Print and Save as PDF | Yes, browser print dialog with print styles | Not involved |
 
@@ -137,7 +137,7 @@ The book's rule: count in a shared store, never in server memory, because Vercel
 
 Three layers:
 1. **Per IP address:** one Vercel WAF rate-limit rule (fixed window) on `POST /api/generate` and `POST /api/regenerate`, returning 429. Hobby allows one such rule.
-2. **Global ceiling:** the OpenAI project's hard spending limit, with alerts. It must be confirmed to block calls, not only alert (T07).
+2. **Global ceiling:** the Gemini project's monthly spend cap and prepaid credit, with alerts. It must be confirmed to pause calls, not only alert, before T08's first real call.
 3. **Per request, in code:** a maximum output-token cap and at most 2 retries, so one request cannot become many.
 
 **What this gives up:** v0.2 had an app-level global daily counter that would stop a runaway loop before the provider cap. Layer 3 bounds the cost of each request, and layer 2 bounds the total. If the owner later wants a lower daily ceiling than the provider's limit, the fallback is a managed Redis counter, with a scope note.
@@ -190,7 +190,7 @@ lib/
   checks.ts                 5E, timing, no-answers, ESD, language, dependency and conflict checks
   ai/provider.ts            the interface: generateLesson(), regenerateSection()
   ai/mock.ts                mock provider for tests and keyless development
-  ai/openai.ts              the only file that knows about OpenAI
+  ai/gemini.ts              the only file that knows about Gemini
   errors.ts                 reference codes, safe messages, logging without content
   i18n/                     BM and English interface text (wording taken from the mockups)
 data/                       JSON files from section 5.1
@@ -199,7 +199,7 @@ docs/                       archived 30 Nov brief; master-context summary
 tests/                      unit, mocked-provider, API contract, data validation
 ```
 
-There is no `ratelimit.ts`: rate limiting is configured in the Vercel firewall and documented in the README. Swapping AI providers means writing one new file next to `ai/openai.ts`. Nothing else changes.
+There is no `ratelimit.ts`: rate limiting is configured in the Vercel firewall and documented in the README. Swapping AI providers means writing one new file next to `ai/gemini.ts`. Nothing else changes.
 
 ---
 
@@ -211,7 +211,7 @@ There is no `ratelimit.ts`: rate limiting is configured in the Vercel firewall a
 | Preview | Vercel URL per branch | Separate preview key, low limit | Sample + validated | Automatic on push |
 | Production | Vercel project `greenstem-mvp`, `main` branch | Production key, hard limit; **never** given to the coding agent | Validated only | Owner, by merging to `main` |
 
-The owner creates every key and enters it in Vercel (T08). Server-only environment variables: `OPENAI_API_KEY`, `AI_MODEL`, limit settings. Nothing secret uses the `NEXT_PUBLIC_` prefix. Server functions are pinned to `sin1` (Singapore). The capstone prototype runs on the owner's Vercel Hobby account; before any real teacher uses it, it moves to a KPM- or PPSTEM-owned account (pilot preparation P1).
+The owner creates every key and enters it in Vercel (T08). Server-only environment variables: `GEMINI_API_KEY`, `AI_MODEL`, limit settings. Gemini is called with `fetch` over its REST API (no SDK), paid tier only. Nothing secret uses the `NEXT_PUBLIC_` prefix. Server functions are pinned to `sin1` (Singapore). The capstone prototype runs on the owner's Vercel Hobby account; before any real teacher uses it, it moves to a KPM- or PPSTEM-owned account (pilot preparation P1).
 
 | If this fails | The teacher sees | We see |
 |---|---|---|
@@ -227,7 +227,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 ## 9. What I could not place, and decisions needed
 
-1. ~~Language and rate limiting.~~ **Decided** (SPEC.md 7.1, T00): TypeScript + Zod; Vercel WAF + OpenAI hard limit + per-request caps.
+1. ~~Language and rate limiting.~~ **Decided** (SPEC.md 7.1, T00): TypeScript + Zod; Vercel WAF + provider spend cap + per-request caps. Provider: Google Gemini (owner, 4 Dec 2026).
 2. ~~Generation time against the hosting plan's function time limit.~~ **Closed.** Vercel Hobby functions run for up to 300 seconds with Fluid compute, five times the 60-second target. The remaining risk is teacher waiting time, measured in T08 and T11.
 3. **Where language quality is checked.** Code can confirm the output is mostly BM or mostly English, but not that it is good BM. That stays with human reviewers (test F08).
 4. **Expert review of AI output** happens outside the app (BRIEF user story 7). No reviewer screen is planned; confirm that is intended.
@@ -241,6 +241,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 0.8 | 4 Dec 2026 | Owner decision: Google Gemini API (paid tier) replaces OpenAI. `ai/gemini.ts` replaces `ai/openai.ts`; `GEMINI_API_KEY`; spend cap plus prepaid credit as the global ceiling; no AI SDK. Aligned with BRIEF 1.6, SPEC 1.9, TICKETS 2.3 |
 | 0.7 | 4 Dec 2026 | Teaching slides (`lib/slides.ts` builds them from the lesson; slide mode on /results; PowerPoint made in the browser with pptxgenjs, loaded only when asked for) and YouTube search links from `videoSearchTerms` (SPEC 5.2). No new server route. Aligned with BRIEF 1.5, SPEC 1.8, TICKETS 2.2 |
 | 0.6 | 4 Dec 2026 | No materials input (owner decision): 7-field form, `materials.json` removed, prompt asks for materials to prepare. Aligned with BRIEF 1.4, SPEC 1.7, TICKETS 2.1 |
 | 0.5 | 3 Dec 2026 | MVP cut: pages table marks the Generating screen's progress steps, cancel and "Built from" panel, the three conflict choices and the teacher checklist as after MVP; a plain conflict warning stays. Ticket references remapped to TICKETS 2.0 (T01–T11, D1, P1). Aligned with BRIEF 1.3, SPEC 1.6, TICKETS 2.0 |
