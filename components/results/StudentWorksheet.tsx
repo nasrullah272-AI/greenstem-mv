@@ -1,0 +1,53 @@
+import type { Dictionary } from "@/lib/i18n";
+import type { StudentWorksheet as Sheet } from "@/lib/results";
+
+/**
+ * The student worksheet. It receives only studentWorksheet(lesson), which is
+ * built from the worksheet field alone, so answers cannot appear here (SPEC 5).
+ */
+export default function StudentWorksheet({
+  sheet,
+  t,
+  formLabel,
+}: {
+  sheet: Sheet;
+  t: Dictionary["results"];
+  formLabel: string;
+}) {
+  return (
+    <article className="rounded-2xl border-2 border-dashed border-line bg-white p-6">
+      <h3 className="text-xl font-semibold">{sheet.title}</h3>
+      <p className="text-sm text-muted">
+        {formLabel} {sheet.subtitle.form} · {sheet.subtitle.topic}
+      </p>
+      <p className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+        <span>
+          {t.name}: <span className="inline-block w-48 border-b border-ink" />
+        </span>
+        <span>
+          {t.className}: <span className="inline-block w-32 border-b border-ink" />
+        </span>
+      </p>
+      <ul className="mt-4 list-disc pl-5 text-sm">
+        {sheet.instructions.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
+      {sheet.sections.map((s) => (
+        <section key={s.heading} className="mt-5">
+          <h4 className="font-semibold">{s.heading}</h4>
+          {s.prompts.map((p) => (
+            <div key={p} className="mt-2">
+              <p className="text-sm">{p}</p>
+              <div aria-hidden="true" className="mt-1 flex flex-col">
+                {Array.from({ length: Math.min(s.responseLines, 8) }, (_, i) => (
+                  <span key={i} className="h-7 border-b border-line" />
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      ))}
+    </article>
+  );
+}

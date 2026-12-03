@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ResultsPreview from "@/components/ResultsPreview";
+import ResultsView from "@/components/results/ResultsView";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
 import StepHeader from "@/components/StepHeader";
 import { dictionary, parseLang } from "@/lib/i18n";
@@ -16,7 +16,7 @@ export default async function ResultsPage({ searchParams }: Props) {
       <SiteHeader lang={lang} path="/results" t={t.common} />
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
         <StepHeader current={3} t={t.steps} />
-        <ResultsPreview lang={lang} />
+        <ResultsView lang={lang} />
       </main>
       <SiteFooter t={t.common} />
     </div>
