@@ -4,44 +4,107 @@ Bilingual (BM/English), AI-assisted lesson planner that helps Malaysian Form 1�
 
 PRESTIJ CPS-SC capstone · Pusat Pendidikan STEM (PPSTEM), KPM.
 
-**Status:** planning documents aligned and Round 1 mockups done. No application code yet; the build starts at ticket T01. All curriculum content in the mockups is SAMPLE, not official DSKP.
+**Status (4 Dec 2026):** MVP tickets T01–T10 built; T11 release check in progress (see [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)). Runs end to end with a free **mock** AI. The real AI (Google Gemini) is wired in but has not yet been called. **All curriculum content is SAMPLE, not official DSKP.** Not yet for use by teachers.
+
+**This repository is public.** Never commit API keys, `.env` files, personal data, unpublished KPM documents, or DSKP text before reproduction permission is confirmed.
+
+## Documents
 
 | File | What it is |
 |---|---|
 | `BRIEF.md` | One-page brief: purpose, scope, user stories, rules that never break. **Wins on scope** |
 | `SPEC.md` | Full specification, decisions, tests, targets, build method |
 | `ARCHITECTURE.md` | What runs where: pages (mapped to mockups), routes, data, failure points |
-| `TICKETS.md` | Build order: T00 decisions + 11 MVP tickets; January line is T00–T06 |
+| `TICKETS.md` | Build order: T00 decisions + 11 MVP tickets |
 | `AGENTS.md` / `CLAUDE.md` | House rules for the AI coding agent |
-| `mockups/` | Round 1 screen mockups as plain web pages (open `mockups/index.html`); `mockups/canvas-source/` holds the design-canvas originals. The design reference for every screen ticket |
-| `docs/` | Archived original MVP brief (v1.0, 30 Nov 2026, superseded) and the master-context summary |
+| `docs/ACCEPTANCE.md` | F01–F12 acceptance record and the real-AI smoke test |
+| `mockups/` | Round 1 screen mockups (open `mockups/index.html`); the design reference for every screen |
+| `docs/` | Also the archived original brief (v1.0) and the master-context summary |
 
-Change flows downward: BRIEF → SPEC → ARCHITECTURE → TICKETS. This repository is the master copy of these documents.
+Change flows downward: BRIEF → SPEC → ARCHITECTURE → TICKETS. This repository is the master copy.
 
-Hosting: Vercel project `greenstem-mvp`, functions pinned to Singapore (`sin1`). Merging to `main` deploys production, so every merge is a deliberate act by the owner.
+## What it does
 
-**This repository is public.** Never commit API keys, `.env` files, personal data, unpublished KPM documents, or DSKP text before reproduction permission is confirmed.
+1. **Pilih:** the teacher chooses Form, DSKP topic and learning standard, duration, sustainability theme (water, waste, energy, biodiversity), class ability and lesson language. Seven fields, no free text, no login.
+2. **AI mendraf:** the server builds a grounded prompt from validated records, asks the AI for a structured lesson, attaches the official DSKP codes itself, and checks the result. A broken lesson is never shown.
+3. **Semak & ajar:** four tabs (summary, 5E teaching guide, decision task and worksheet, assessment). Edit any section, or regenerate one section with an optional instruction, without losing other edits. Print, save as PDF, copy, slide mode and PowerPoint download. YouTube *search* links only, never AI-written URLs.
 
-## AI provider (T08)
+## Run it locally
 
-GreenSTEM uses the **Google Gemini API, paid tier only** (owner decision, 4 Dec 2026). The free tier may use prompts to improve Google's products, so it is never used, even for testing.
+Needs Node 22.
+
+```bash
+npm ci            # or npm install, until a lockfile is committed
+npm run dev       # http://localhost:3000, uses the mock AI (no key needed)
+npm run ci        # lint, tests, production build: what Vercel runs
+npm run typecheck
+```
+
+To try the real AI locally, put `GEMINI_API_KEY=` (a development key) in `.env.local`. That file is ignored by git. Never commit it.
+
+## Tests
+
+`npm test` runs Vitest: 206 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
+
+`scripts/smoke.mjs` is the **real-AI smoke test**: 8 lessons (BM and English × 4 themes), reporting median and range of seconds against the 60-second target, failures, and whether each lesson has all 14 parts, the official code and correct minutes. Usage is in the file and in `docs/ACCEPTANCE.md`.
+
+## Deployment
+
+- Vercel project `greenstem-mvp`, Hobby plan, functions in Singapore (`sin1`), build command `npm run ci`.
+- Every push to a branch gets a **preview** (sample data and the mock AI allowed). **Merging to `main` deploys production**, so every merge is a deliberate act by the owner. `main` is protected: changes go through pull requests.
+- Production never shows sample curriculum or a mock lesson. Without official data, Create says the official topics are not loaded yet.
+- Previews are behind Vercel Authentication. Before teacher testing, decide how testers reach a preview.
+- **Before any teacher uses it (P1):** move the project, keys and billing to a KPM-owned account.
+
+## Curriculum coverage
+
+| Form | Status |
+|---|---|
+| 1–3 | 6 **sample** topics, 12 sample learning standards, labelled "SAMPEL" everywhere. Used on previews only |
+| 2–3 (pilot) | Official KSSM records to be added once reproduction permission is confirmed (ticket D1) |
+
+Curriculum lives in `data/dskp-form*.json`, checked by `lib/data-schema.ts`. The server attaches codes and text from these files; the AI never writes them.
+
+## AI provider, model and cost
+
+**Google Gemini API, paid tier only** (owner decision, 4 Dec 2026). Called with `fetch` from the server (`lib/ai/gemini.ts`, the only file that talks to Google). No AI SDK.
 
 | Setting | Where | Notes |
 |---|---|---|
 | `GEMINI_API_KEY` | Vercel → Settings → Environment Variables, **server-only** | Separate keys for Development, Preview and Production. Never in the repo, a `NEXT_PUBLIC_` variable, a log or a chat |
-| `AI_MODEL` | Same place, optional | Overrides `aiModel` in `data/config.json` (default `gemini-3.5-flash`). Lower-case letters, digits, dots and hyphens only |
-| `aiTimeoutSeconds`, `maxOutputTokens` | `data/config.json` | 100 s and 16,000 tokens (thinking tokens count as output). The route may run 120 s |
+| `AI_MODEL` | Same place, optional | Overrides `aiModel` in `data/config.json` (default `gemini-3.5-flash`; `gemini-2.5-flash` to be compared) |
+| `aiTimeoutSeconds`, `aiTotalSeconds`, `maxOutputTokens`, `maxRetries` | `data/config.json` | 100 s per attempt, 110 s for all attempts (route limit 120 s), 16,000 output tokens (thinking included), at most 2 retries |
 
-Without a key, previews and local runs use the free **mock** lesson; production shows a clear error instead of a mock lesson. Logs record the provider and model, the token count and a short failure code (for example `http_429`, `finish_max_tokens`, `timeout`), never prompts, lessons or keys.
+Without a key, previews and local runs use the free **mock** lesson; production shows a clear error instead.
 
-The code lives in `lib/ai/gemini.ts` (the only file that talks to Google, using `fetch`, no SDK) and `lib/prompts.ts` (our fixed rules plus one JSON data block; anything a teacher types stays inside the data).
+**Estimated** cost (not yet measured): about USD 0.10 a lesson with `gemini-3.5-flash`, about USD 0.03 with `gemini-2.5-flash`; regenerating one section costs less. Budget: USD 25 a month during the build and capstone, USD 50 in the pilot month. The owner's Google AI Pro monthly Cloud credits are applied first. The smoke test will replace these estimates with measurements.
 
-## Spending and abuse limits (T07)
+## Spending and abuse limits
 
-Three layers protect the AI bill (ARCHITECTURE 5.2):
+1. **Vercel firewall rate limit** (Firewall → *Rate limit POST to /api/generate and /api/regenerate*): **40 requests per IP per 10 minutes**, fixed window, answered with **429**. Sized for about ten teachers sharing one school connection. Confirmed live on 4 Dec 2026.
+2. **Gemini project spend cap and prepaid credit**, set by the owner in Google AI Studio before any real AI call, with email alerts. Must be confirmed to pause calls, not only alert.
+3. **Per request, in code:** output-token cap, at most 2 retries, a 110-second budget, 64 KB request limit (413).
 
-1. **Vercel firewall rate limit** (project `greenstem-mvp` → Firewall): one rule, *GreenSTEM lesson requests per IP*. `POST` to `/api/generate` and `/api/regenerate`, **40 requests per IP per 10 minutes** (fixed window), answered with **429**. Sized for about ten teachers sharing one school internet connection; tune it after user testing.
-2. **Gemini project spend cap and prepaid credit**, set by the owner in Google AI Studio **before any real AI call** (T08), with email alerts. Paid tier only: the free tier may be used to train Google's models.
-3. **Per request, in code:** a maximum output-token cap and at most 2 retries (`data/config.json`).
+The teacher sees "Terlalu banyak permintaan. Sila cuba lagi dalam beberapa minit." / "Too many requests. Please try again in a few minutes."
 
-When the firewall answers 429, the form shows "Terlalu banyak permintaan. Sila cuba lagi dalam beberapa minit." / "Too many requests. Please try again in a few minutes."
+## Privacy and data
+
+- **No login, no personal data, no lesson storage.** The lesson lives only in the open browser tab and is lost on refresh; the page warns first. Nothing is written to cookies, local storage or a database.
+- **Logs** keep only a reference code, route, status, timing, token count, model and a short failure code. Never prompts, lessons, teacher instructions or keys.
+- **Teachers only.** Gemini's terms require users to be 18 or older and bar apps likely used by under-18s. Students receive printed or projected material only.
+- **Provider retention.** On Gemini's paid tier, Google states it does not use prompts or responses to improve its products, and logs them for a limited time for abuse detection and legal requirements; data may be processed in any country where Google has facilities. The app's "no storage" does not mean zero provider retention. Re-check these terms at P1. The free tier is never used.
+- **Security headers** on every page: Content-Security-Policy, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, HSTS (`next.config.ts`). The two POST routes send `Cache-Control: no-store`.
+
+## Printing
+
+Print or **Save as PDF** from the browser's print window (choose "Save as PDF" as the destination). Parts print separately: one-page summary (A4, 12 mm margins), 5E guide, student worksheet (**no answers**), PBD rubric, and teacher answers (always separate). Slide mode prints as a landscape PDF; **Muat turun PowerPoint** downloads an editable `.pptx` with teacher notes and no answers.
+
+## Known limitations
+
+- **Real AI not yet run**: generation time, cost and language quality are unmeasured (see `docs/ACCEPTANCE.md`).
+- Sample curriculum only, until D1.
+- No lockfile yet: package installs were blocked in the build environment. Add `package-lock.json` when installs are allowed.
+- Editing changes existing items only; adding or deleting list items, and the three conflict choices from the mockup, are after the MVP.
+- The rate limit counts per IP, so a school sharing one address shares 40 requests per 10 minutes.
+- Hosted on a personal Vercel Hobby account until P1.
+- Rubric levels use a sample format until the TP format is confirmed with BPK.
