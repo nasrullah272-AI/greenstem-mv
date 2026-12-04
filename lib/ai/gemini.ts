@@ -47,7 +47,8 @@ export function buildGeminiRequest(
         contents: [{ role: "user", parts: [{ text: prompt.user }] }],
         generationConfig: {
           maxOutputTokens: opts.maxOutputTokens,
-          responseFormat: { text: { mimeType: "application/json", schema: opts.schema } },
+          // generateContent takes the enum APPLICATION_JSON here (not "application/json", as the newer Interactions API does).
+          responseFormat: { text: { mimeType: "APPLICATION_JSON", schema: opts.schema } },
         },
       }),
     },
@@ -67,7 +68,7 @@ export function errorDetail(body: unknown): string {
     s
       .toLowerCase()
       .replace(/[^a-z0-9_.]/g, "")
-      .slice(0, 40);
+      .slice(0, 45);
   const details = Array.isArray(error.details) ? error.details : [];
   const reason = details.map((d) => (d as { reason?: unknown })?.reason).find((r) => typeof r === "string");
   if (typeof reason === "string" && /^[A-Z0-9_]{2,60}$/.test(reason)) return clean(reason);

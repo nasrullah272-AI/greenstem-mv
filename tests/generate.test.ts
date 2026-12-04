@@ -246,6 +246,12 @@ describe("POST /api/generate: checks and retries (T09)", () => {
     expect(calls).toHaveLength(2);
   });
 
+  it("a refused request with a detail code (http_400_...) is not retried either", async () => {
+    const { provider, calls } = scripted([new ProviderError("provider_failed", "http_400_api_key_invalid")]);
+    expect((await send(provider)).status).toBe(502);
+    expect(calls).toHaveLength(1);
+  });
+
   it("a wrong key (HTTP 400/403) is not retried: the same every time", async () => {
     const { provider, calls } = scripted([new ProviderError("provider_failed", "http_403")]);
     expect((await send(provider)).status).toBe(502);

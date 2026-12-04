@@ -140,7 +140,7 @@ describe("the Gemini request", () => {
   it("asks for JSON in the lesson shape, within the token cap", () => {
     expect(body.generationConfig.maxOutputTokens).toBe(16000);
     expect(body.generationConfig.responseFormat.text).toEqual({
-      mimeType: "application/json",
+      mimeType: "APPLICATION_JSON",
       schema: { type: "object" },
     });
   });

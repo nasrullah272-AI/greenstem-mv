@@ -21,7 +21,8 @@ export const MIN_RETRY_MS = 20_000;
 export function isRetryable(err: ProviderError): boolean {
   if (err.kind === "provider_timeout") return false;
   if (err.code === "not_configured") return false;
-  const http = /^http_(\d{3})$/.exec(err.code);
+  // The code may carry a safe detail after the status, e.g. "http_400_api_key_invalid".
+  const http = /^http_(\d{3})(?:_|$)/.exec(err.code);
   if (http) {
     const status = Number(http[1]);
     return status === 429 || status >= 500;
