@@ -33,8 +33,8 @@ export default function DecisionWorksheetTab({
               </tr>
             </thead>
             <tbody>
-              {d.options.map((o) => (
-                <tr key={o.name} className="align-top">
+              {d.options.map((o, oIndex) => (
+                <tr key={oIndex} className="align-top">
                   <th scope="row" className="border-b border-line p-2 text-left font-semibold">{o.name}</th>
                   <td className="border-b border-line p-2">{o.environmental}</td>
                   <td className="border-b border-line p-2">{o.social}</td>
