@@ -295,3 +295,10 @@ describe("regenerating one section with Gemini (T10, network stubbed)", () => {
     expect(Object.keys(schema.properties).sort()).toEqual(["objectives", "successCriteria"]);
   });
 });
+
+describe("tests never reach a real AI", () => {
+  it("the test setup removes any AI key the build machine has", () => {
+    expect(process.env.GEMINI_API_KEY).toBeUndefined();
+    expect(getProvider().name).toBe("mock");
+  });
+});

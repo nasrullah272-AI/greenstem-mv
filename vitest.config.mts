@@ -9,5 +9,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["tests/**/*.test.ts"],
+    // Removes AI keys so no test can reach a real provider (tests/setup.ts).
+    setupFiles: ["tests/setup.ts"],
   },
 });
