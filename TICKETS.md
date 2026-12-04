@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM Lesson Builder — MVP
 
-Version 2.3, 4 December 2026. Aligned with BRIEF.md v1.6, SPEC.md v1.9, ARCHITECTURE.md v0.8, AGENTS.md and the Round 1 mockups in `mockups/`.
+Version 2.3, 4 December 2026. Aligned with BRIEF.md v1.6, SPEC.md v1.10, ARCHITECTURE.md v0.8, AGENTS.md and the Round 1 mockups in `mockups/`.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 

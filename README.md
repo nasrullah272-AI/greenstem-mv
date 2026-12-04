@@ -67,7 +67,7 @@ Curriculum lives in `data/dskp-form*.json`, checked by `lib/data-schema.ts`. The
 
 ## AI provider, model and cost
 
-**Google Gemini API, paid tier only** (owner decision, 4 Dec 2026). Called with `fetch` from the server (`lib/ai/gemini.ts`, the only file that talks to Google). No AI SDK.
+**Google Gemini API, paid tier** (owner decision, 4 Dec 2026). **One exception:** the pre-release smoke test may use a free-tier key on the Preview environment with sample data only, no teachers. Switch to the paid tier before official DSKP data or any teacher use (SPEC 10). Called with `fetch` from the server (`lib/ai/gemini.ts`, the only file that talks to Google). No AI SDK.
 
 | Setting | Where | Notes |
 |---|---|---|
@@ -92,7 +92,7 @@ The teacher sees "Terlalu banyak permintaan. Sila cuba lagi dalam beberapa minit
 - **No login, no personal data, no lesson storage.** The lesson lives only in the open browser tab and is lost on refresh; the page warns first. Nothing is written to cookies, local storage or a database.
 - **Logs** keep only a reference code, route, status, timing, token count, model and a short failure code. Never prompts, lessons, teacher instructions or keys.
 - **Teachers only.** Gemini's terms require users to be 18 or older and bar apps likely used by under-18s. Students receive printed or projected material only.
-- **Provider retention.** On Gemini's paid tier, Google states it does not use prompts or responses to improve its products, and logs them for a limited time for abuse detection and legal requirements; data may be processed in any country where Google has facilities. The app's "no storage" does not mean zero provider retention. Re-check these terms at P1. The free tier is never used.
+- **Provider retention.** On Gemini's paid tier, Google states it does not use prompts or responses to improve its products, and logs them for a limited time for abuse detection and legal requirements; data may be processed in any country where Google has facilities. The app's "no storage" does not mean zero provider retention. Re-check these terms at P1. The free tier is used only for the pre-release smoke test on sample data, never with official data or teachers.
 - **Security headers** on every page: Content-Security-Policy, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, HSTS (`next.config.ts`). The two POST routes send `Cache-Control: no-store`.
 
 ## Printing

@@ -37,7 +37,7 @@ SPEC 11: *"Record results. Do not claim a pass before the test has run."*
 
 ## Real-AI smoke test (TICKETS T11 step 2)
 
-**Not run.** Needs Gemini billing, a spend cap and a Preview-only `GEMINI_API_KEY`.
+**Not run.** Needs a Preview-only `GEMINI_API_KEY`. Owner decision (4 Dec 2026): a **free-tier** key may be used for this test, sample data only. Free-tier limits may make timings unrepresentative, so the timing part is repeated on the paid tier before the pilot.
 
 When ready: open any page of the preview, paste `runSmoke` from `scripts/smoke.mjs` into the browser console and run `await runSmoke(location.origin)`. Record here: date, model, median and range of seconds, share within 60 s, failures with reference codes, and the token count from the logs. Repeat with `AI_MODEL=gemini-2.5-flash` for the model comparison (SPEC 10).
 
