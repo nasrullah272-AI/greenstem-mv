@@ -233,7 +233,8 @@ describe("POST /api/generate: checks and retries (T09)", () => {
     const res = await send(provider);
     expect(res.status).toBe(502);
     const body = await res.json();
-    expect(body.reference).toMatch(REFERENCE_CODE_PATTERN);
+    expect(body.error.kind).toBe("provider_failed");
+    expect(body.error.reference).toMatch(REFERENCE_CODE_PATTERN);
     expect(body.lesson).toBeUndefined();
     expect(calls).toHaveLength(CONFIG.maxRetries + 1);
     expect(lastLog()).toMatchObject({ status: 502, cause: "check_minutes", attempts: 3 });
