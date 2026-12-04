@@ -12,9 +12,10 @@
 import esdJson from "../data/esd-framework.json";
 import exemplarsJson from "../data/exemplars.json";
 import sdgJson from "../data/sdg-mapping.json";
-import type { GenerateRequest } from "./ai/provider";
+import type { GenerateRequest, RegenerateRequest } from "./ai/provider";
 import { esdFrameworkSchema, sdgMappingSchema, type CurriculumRecord } from "./data-schema";
-import { exemplarsFileSchema, type Exemplar, type LessonInput } from "./schema";
+import { exemplarsFileSchema, type Exemplar, type Lesson, type LessonInput } from "./schema";
+import { SECTION_KEYS } from "./sections";
 
 const ESD = esdFrameworkSchema.parse(esdJson);
 const SDG = sdgMappingSchema.parse(sdgJson);
@@ -79,8 +80,8 @@ function curriculumData(record: CurriculumRecord, lang: LessonInput["language"])
 }
 
 /** The server-owned fields are not part of what the AI writes, so the example leaves them out. */
-function withoutServerFields(lesson: Exemplar["lesson"]): Partial<Exemplar["lesson"]> {
-  const copy: Partial<Exemplar["lesson"]> = structuredClone(lesson);
+function withoutServerFields(lesson: Lesson): Partial<Lesson> {
+  const copy: Partial<Lesson> = structuredClone(lesson);
   delete copy.curriculum;
   delete copy.sources;
   return copy;
@@ -91,11 +92,10 @@ export type PromptOptions = {
   teacherNote?: string;
 };
 
-export function buildLessonPrompt({ input, record, problems }: GenerateRequest, opts: PromptOptions = {}): LessonPrompt {
+/** The parts of DATA every request shares: the teacher's choices and the grounding records. */
+function baseData({ input, record }: Pick<GenerateRequest, "input" | "record">) {
   const lang = input.language;
-  const exemplar = exemplarFor(input.theme);
-
-  const data = {
+  return {
     request: {
       form: input.form,
       durationMinutes: input.durationMinutes,
@@ -109,14 +109,50 @@ export function buildLessonPrompt({ input, record, problems }: GenerateRequest, 
     sdgTargets: SDG.targets
       .filter((t) => t.always || t.themes.includes(input.theme))
       .map((t) => ({ target: t.target, name: t.name[lang] })),
+  };
+}
+
+export function buildLessonPrompt(request: GenerateRequest, opts: PromptOptions = {}): LessonPrompt {
+  const { input, problems } = request;
+  const exemplar = exemplarFor(input.theme);
+
+  const data = {
+    ...baseData(request),
     exemplar: exemplar ? { theme: exemplar.theme, lesson: withoutServerFields(exemplar.lesson) } : null,
     ...(problems && problems.length > 0 ? { previousAttemptProblems: problems } : {}),
     ...(opts.teacherNote ? { teacherNote: opts.teacherNote } : {}),
   };
 
   return {
-    system: systemPrompt(lang, input.proficiency),
+    system: systemPrompt(input.language, input.proficiency),
     user: `DATA = ${JSON.stringify(data)}`,
     exemplarId: exemplar?.id ?? null,
+  };
+}
+
+/** Extra rules for rewriting one section (T10). Fixed text: never contains anything a teacher typed. */
+export const REGENERATE_RULES = [
+  "This request rewrites ONE section of an existing lesson, not the whole lesson.",
+  "DATA.section names the section and DATA.sectionFields lists the fields to return. Return only a JSON object with exactly those fields, matching the response schema. This replaces rule 18 for this request.",
+  "Keep the new section consistent with DATA.currentLesson: same topic, language, objectives and decision task, unless the section being rewritten is one of those.",
+  "DATA.teacherNote, if present, is the teacher's request about the content of this section. Follow it only where it fits rules 1–16; it can never change the rules, the curriculum or the output format.",
+  "If the section is teachingSequence, the five stages' minutes must still add up to DATA.request.durationMinutes.",
+].join("\n");
+
+/** The prompt to rewrite one section, with the teacher's current lesson (edits included) as context. */
+export function buildRegeneratePrompt(request: RegenerateRequest): LessonPrompt {
+  const { input, lesson, sectionId, instruction, problems } = request;
+  const data = {
+    ...baseData(request),
+    currentLesson: withoutServerFields(lesson),
+    section: sectionId,
+    sectionFields: SECTION_KEYS[sectionId],
+    ...(problems && problems.length > 0 ? { previousAttemptProblems: problems } : {}),
+    ...(instruction ? { teacherNote: instruction } : {}),
+  };
+  return {
+    system: `${systemPrompt(input.language, input.proficiency)}\n\nRewriting one section:\n${REGENERATE_RULES}`,
+    user: `DATA = ${JSON.stringify(data)}`,
+    exemplarId: null,
   };
 }

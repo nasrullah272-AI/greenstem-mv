@@ -8,9 +8,9 @@
  * What comes back is untrusted: this file only turns it into a draft object.
  * The server then attaches the official curriculum and checks the whole lesson.
  */
-import { buildLessonPrompt, type LessonPrompt } from "../prompts";
-import { lessonDraftJsonSchema } from "./lesson-json-schema";
-import type { GenerateRequest, LessonProvider, ProviderResult } from "./provider";
+import { buildLessonPrompt, buildRegeneratePrompt, type LessonPrompt } from "../prompts";
+import { lessonDraftJsonSchema, sectionJsonSchema } from "./lesson-json-schema";
+import type { GenerateRequest, LessonProvider, ProviderResult, RegenerateRequest, SectionResult } from "./provider";
 import { ProviderError } from "./provider-error";
 
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
@@ -79,31 +79,40 @@ export function readGeminiReply(reply: GeminiReply): { draft: unknown; tokens: n
 
 export function makeGeminiProvider(opts: GeminiOptions): LessonProvider {
   const doFetch = opts.fetchImpl ?? fetch;
-  const schema = opts.schema ?? lessonDraftJsonSchema;
+
+  /** One call to Gemini: the prompt, the response shape and this attempt's time limit. */
+  async function call(prompt: LessonPrompt, schema: unknown, requestTimeoutMs?: number) {
+    const { url, init } = buildGeminiRequest(prompt, { ...opts, schema });
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), Math.min(opts.timeoutMs, requestTimeoutMs ?? Infinity));
+    try {
+      const res = await doFetch(url, { ...init, signal: controller.signal });
+      if (!res.ok) {
+        // Status only: Google's error body can echo parts of the request.
+        throw new ProviderError("provider_failed", `http_${res.status}`);
+      }
+      return readGeminiReply((await res.json()) as GeminiReply);
+    } catch (err) {
+      if (err instanceof ProviderError) throw err;
+      if (controller.signal.aborted) throw new ProviderError("provider_timeout", "timeout");
+      throw new ProviderError("provider_failed", "network");
+    } finally {
+      clearTimeout(timer);
+    }
+  }
 
   return {
     name: `gemini:${opts.model}`,
     async generateLesson(request: GenerateRequest): Promise<ProviderResult> {
       const prompt = buildLessonPrompt(request);
-      const { url, init } = buildGeminiRequest(prompt, { ...opts, schema: schema() });
-
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), Math.min(opts.timeoutMs, request.timeoutMs ?? Infinity));
-      try {
-        const res = await doFetch(url, { ...init, signal: controller.signal });
-        if (!res.ok) {
-          // Status only: Google's error body can echo parts of the request.
-          throw new ProviderError("provider_failed", `http_${res.status}`);
-        }
-        const { draft, tokens } = readGeminiReply((await res.json()) as GeminiReply);
-        return { draft, exemplarId: prompt.exemplarId, tokens };
-      } catch (err) {
-        if (err instanceof ProviderError) throw err;
-        if (controller.signal.aborted) throw new ProviderError("provider_timeout", "timeout");
-        throw new ProviderError("provider_failed", "network");
-      } finally {
-        clearTimeout(timer);
-      }
+      const schema = opts.schema ? opts.schema() : lessonDraftJsonSchema();
+      const { draft, tokens } = await call(prompt, schema, request.timeoutMs);
+      return { draft, exemplarId: prompt.exemplarId, tokens };
+    },
+    async regenerateSection(request: RegenerateRequest): Promise<SectionResult> {
+      const prompt = buildRegeneratePrompt(request);
+      const schema = opts.schema ? opts.schema() : sectionJsonSchema(request.sectionId);
+      return call(prompt, schema, request.timeoutMs);
     },
   };
 }

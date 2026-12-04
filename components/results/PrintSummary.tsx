@@ -50,12 +50,12 @@ export default function PrintSummary({
         <section>
           <h2 className={h}>{t.objectives}</h2>
           <ul className="list-disc pl-4">
-            {lesson.objectives.map((o) => (
-              <li key={o}>{o}</li>
+            {lesson.objectives.map((o, oIndex) => (
+              <li key={oIndex}>{o}</li>
             ))}
           </ul>
-          {lesson.successCriteria.map((s) => (
-            <p key={s} className="mt-0.5 italic">
+          {lesson.successCriteria.map((s, sIndex) => (
+            <p key={sIndex} className="mt-0.5 italic">
               {s}
             </p>
           ))}
@@ -108,8 +108,8 @@ export default function PrintSummary({
         <section>
           <h2 className={h}>{t.materials}</h2>
           <ul className="list-disc pl-4">
-            {lesson.materialsPreparation.materials.map((m) => (
-              <li key={m}>{m}</li>
+            {lesson.materialsPreparation.materials.map((m, mIndex) => (
+              <li key={mIndex}>{m}</li>
             ))}
           </ul>
           <p className="mt-0.5">
@@ -120,13 +120,13 @@ export default function PrintSummary({
         <section>
           <h2 className={h}>{t.assessmentOverview}</h2>
           <ul className="list-disc pl-4">
-            {lesson.formativeAssessment.map((f) => (
-              <li key={f.stageId + f.method}>
+            {lesson.formativeAssessment.map((f, fIndex) => (
+              <li key={fIndex}>
                 {stageName(lesson, f.stageId)}: {f.method}
               </li>
             ))}
-            {lesson.rubric.criteria.map((cr) => (
-              <li key={cr.criterion}>
+            {lesson.rubric.criteria.map((cr, crIndex) => (
+              <li key={crIndex}>
                 {t.rubric}: {cr.criterion}
               </li>
             ))}

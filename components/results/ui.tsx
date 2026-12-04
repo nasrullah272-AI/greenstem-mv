@@ -13,8 +13,9 @@ export function Card({ title, children, className = "" }: { title?: ReactNode; c
 export function List({ items, className = "" }: { items: string[]; className?: string }) {
   return (
     <ul className={`flex list-disc flex-col gap-1 pl-5 ${className}`}>
-      {items.map((x) => (
-        <li key={x}>{x}</li>
+      {items.map((x, i) => (
+        // Index keys: a teacher's edits can make two items read the same.
+        <li key={i}>{x}</li>
       ))}
     </ul>
   );

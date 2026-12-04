@@ -29,15 +29,15 @@ export default function StudentWorksheet({
         </span>
       </p>
       <ul className="mt-4 list-disc pl-5 text-sm">
-        {sheet.instructions.map((x) => (
-          <li key={x}>{x}</li>
+        {sheet.instructions.map((x, xIndex) => (
+          <li key={xIndex}>{x}</li>
         ))}
       </ul>
-      {sheet.sections.map((s) => (
-        <section key={s.heading} className="mt-5">
+      {sheet.sections.map((s, sIndex) => (
+        <section key={sIndex} className="mt-5">
           <h4 className="font-semibold">{s.heading}</h4>
-          {s.prompts.map((p) => (
-            <div key={p} className="mt-2">
+          {s.prompts.map((p, pIndex) => (
+            <div key={pIndex} className="mt-2">
               <p className="text-sm">{p}</p>
               <div aria-hidden="true" className="mt-1 flex flex-col">
                 {Array.from({ length: Math.min(s.responseLines, 8) }, (_, i) => (

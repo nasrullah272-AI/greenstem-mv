@@ -14,8 +14,8 @@ export function RubricCard({ lesson, t }: { lesson: Lesson; t: Dictionary["resul
           <Badge tone="sample">{t.sampleDescriptors}</Badge>
         </p>
       )}
-      {lesson.rubric.criteria.map((c) => (
-        <div key={c.criterion} className="mt-4 overflow-x-auto print:overflow-visible">
+      {lesson.rubric.criteria.map((c, cIndex) => (
+        <div key={cIndex} className="mt-4 overflow-x-auto print:overflow-visible">
           <table className="w-full border-collapse text-sm">
             <caption className="mb-2 text-left font-semibold">{c.criterion}</caption>
             <thead>
@@ -25,8 +25,8 @@ export function RubricCard({ lesson, t }: { lesson: Lesson; t: Dictionary["resul
               </tr>
             </thead>
             <tbody>
-              {c.levels.map((l) => (
-                <tr key={l.level} className="align-top">
+              {c.levels.map((l, lIndex) => (
+                <tr key={lIndex} className="align-top">
                   <th scope="row" className="border-b border-line p-2 text-left">{l.level}</th>
                   <td className="border-b border-line p-2">{l.descriptor}</td>
                 </tr>
@@ -43,8 +43,8 @@ export function FormativeCard({ lesson, t }: { lesson: Lesson; t: Dictionary["re
   return (
     <Card title={t.formative}>
       <ul className="flex flex-col gap-2 text-sm">
-        {lesson.formativeAssessment.map((f) => (
-          <li key={f.stageId + f.method}>
+        {lesson.formativeAssessment.map((f, fIndex) => (
+          <li key={fIndex}>
             <strong>{stageName(lesson, f.stageId)}</strong> · {f.method}. {t.lookFor}: {f.lookFor}
           </li>
         ))}
