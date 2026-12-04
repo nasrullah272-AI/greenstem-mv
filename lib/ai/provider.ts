@@ -19,6 +19,10 @@ export type GenerateRequest = {
   input: LessonInput;
   /** The validated curriculum record the server resolved from the teacher's IDs. */
   record: CurriculumRecord;
+  /** On a retry: what was wrong with the last draft, in our own words (lib/checks.ts). Never teacher text. */
+  problems?: string[];
+  /** Time left for this attempt, so retries stay within the route's time limit. */
+  timeoutMs?: number;
 };
 
 export type ProviderResult = {
@@ -28,6 +32,8 @@ export type ProviderResult = {
   exemplarId: string | null;
   /** Tokens used, for logs and cost tracking (0 for the mock). */
   tokens: number;
+  /** True for the mock, whose text is always Bahasa Melayu: its language is not checked. */
+  mock?: boolean;
 };
 
 export interface LessonProvider {

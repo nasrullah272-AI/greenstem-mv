@@ -4,13 +4,18 @@
  * It returns the sample exemplar lesson ("Kenapa Kelas 2 Bestari lebih panas?"),
  * fitted to the teacher's chosen length, so every screen can be built and tested
  * end to end before any real AI call is made. It is labelled as a mock in the
- * lesson's warnings, and its text is in Bahasa Melayu whichever language is chosen.
+ * lesson's warnings, and its text is in Bahasa Melayu whichever language is chosen
+ * (so lib/checks.ts skips its language check). It keeps only the SDG targets
+ * that fit the chosen theme.
  */
 import exemplarsJson from "../../data/exemplars.json";
+import sdgJson from "../../data/sdg-mapping.json";
+import { sdgMappingSchema } from "../data-schema";
 import { exemplarsFileSchema } from "../schema";
 import type { GenerateRequest, LessonProvider, ProviderResult } from "./provider";
 
 const EXEMPLAR = exemplarsFileSchema.parse(exemplarsJson)[0]!;
+const SDG = sdgMappingSchema.parse(sdgJson);
 
 /**
  * Shares `total` minutes across the stages in proportion to `base`, as whole
@@ -42,10 +47,13 @@ export const mockProvider: LessonProvider = {
       input.durationMinutes,
     );
     lesson.teachingSequence.forEach((s, i) => (s.minutes = minutes[i]!));
+    // The sample is an energy lesson: keep only the SDG targets that fit the chosen theme (4.7 always does).
+    const allowed = new Set(SDG.targets.filter((t) => t.always || t.themes.includes(input.theme)).map((t) => t.target));
+    lesson.esdSdgAlignment.sdgs = lesson.esdSdgAlignment.sdgs.filter((s) => allowed.has(s.target));
     lesson.language = input.language;
     lesson.warnings = [
       "MOCK: rancangan contoh tetap untuk pembangunan, bukan dijana oleh AI. / Fixed development sample, not AI-generated.",
     ];
-    return { draft: lesson, exemplarId: EXEMPLAR.id, tokens: 0 };
+    return { draft: lesson, exemplarId: EXEMPLAR.id, tokens: 0, mock: true };
   },
 };

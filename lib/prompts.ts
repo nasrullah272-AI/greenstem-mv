@@ -58,7 +58,8 @@ export function systemPrompt(language: LessonInput["language"], proficiency: Les
     "14. formativeAssessment and the rubric must check the objectives and success criteria. Rubric descriptors describe what can be observed.",
     "15. If you are unsure of a fact, say so in warnings rather than inventing it. Do not cite statistics, studies or local data you cannot be sure of.",
     "16. DATA.exemplar shows the expected quality and format only. It may be on a different topic or theme. Do not copy its content.",
-    "17. Return only the JSON lesson object that matches the response schema. No other text.",
+    "17. If DATA.previousAttemptProblems is present, an earlier draft failed those checks (written by the server). Fix every one.",
+    "18. Return only the JSON lesson object that matches the response schema. No other text.",
   ].join("\n");
 }
 
@@ -90,7 +91,7 @@ export type PromptOptions = {
   teacherNote?: string;
 };
 
-export function buildLessonPrompt({ input, record }: GenerateRequest, opts: PromptOptions = {}): LessonPrompt {
+export function buildLessonPrompt({ input, record, problems }: GenerateRequest, opts: PromptOptions = {}): LessonPrompt {
   const lang = input.language;
   const exemplar = exemplarFor(input.theme);
 
@@ -109,6 +110,7 @@ export function buildLessonPrompt({ input, record }: GenerateRequest, opts: Prom
       .filter((t) => t.always || t.themes.includes(input.theme))
       .map((t) => ({ target: t.target, name: t.name[lang] })),
     exemplar: exemplar ? { theme: exemplar.theme, lesson: withoutServerFields(exemplar.lesson) } : null,
+    ...(problems && problems.length > 0 ? { previousAttemptProblems: problems } : {}),
     ...(opts.teacherNote ? { teacherNote: opts.teacherNote } : {}),
   };
 

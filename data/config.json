@@ -14,5 +14,6 @@
   "maxRetries": 2,
   "maxOutputTokens": 16000,
   "aiModel": "gemini-3.5-flash",
-  "aiTimeoutSeconds": 100
+  "aiTimeoutSeconds": 100,
+  "aiTotalSeconds": 110
 }
