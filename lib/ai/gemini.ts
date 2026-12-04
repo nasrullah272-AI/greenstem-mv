@@ -54,6 +54,31 @@ export function buildGeminiRequest(
   };
 }
 
+/**
+ * A short, safe code for why Google refused a request, for the logs. Only fixed
+ * vocabulary is kept: Google's reason code (e.g. API_KEY_INVALID), a field name
+ * it did not recognise, or its status (e.g. INVALID_ARGUMENT). The free-text
+ * message is never kept: it can echo parts of the request.
+ */
+export function errorDetail(body: unknown): string {
+  const error = (body as { error?: { status?: unknown; message?: unknown; details?: unknown } } | null)?.error;
+  if (!error) return "";
+  const clean = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/[^a-z0-9_.]/g, "")
+      .slice(0, 40);
+  const details = Array.isArray(error.details) ? error.details : [];
+  const reason = details.map((d) => (d as { reason?: unknown })?.reason).find((r) => typeof r === "string");
+  if (typeof reason === "string" && /^[A-Z0-9_]{2,60}$/.test(reason)) return clean(reason);
+  const message = typeof error.message === "string" ? error.message : "";
+  const unknownField = /Unknown name "([A-Za-z0-9_.]{1,60})"/.exec(message)?.[1];
+  if (unknownField) return `unknown_${clean(unknownField)}`;
+  const badField = /at '([A-Za-z0-9_.]{1,60})'/.exec(message)?.[1];
+  if (badField) return `field_${clean(badField)}`;
+  return typeof error.status === "string" && /^[A-Z_]{2,40}$/.test(error.status) ? clean(error.status) : "";
+}
+
 /** Pulls the lesson JSON out of Gemini's reply, or says plainly why it cannot. */
 export function readGeminiReply(reply: GeminiReply): { draft: unknown; tokens: number } {
   const candidate = reply.candidates?.[0];
@@ -88,8 +113,9 @@ export function makeGeminiProvider(opts: GeminiOptions): LessonProvider {
     try {
       const res = await doFetch(url, { ...init, signal: controller.signal });
       if (!res.ok) {
-        // Status only: Google's error body can echo parts of the request.
-        throw new ProviderError("provider_failed", `http_${res.status}`);
+        // Status plus a safe code only (errorDetail): Google's message can echo parts of the request.
+        const detail = errorDetail(await res.json().catch(() => null));
+        throw new ProviderError("provider_failed", `http_${res.status}${detail ? `_${detail}` : ""}`);
       }
       return readGeminiReply((await res.json()) as GeminiReply);
     } catch (err) {

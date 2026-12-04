@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { buildGeminiRequest, makeGeminiProvider, readGeminiReply } from "../lib/ai/gemini";
+import { buildGeminiRequest, errorDetail, makeGeminiProvider, readGeminiReply } from "../lib/ai/gemini";
 import { lessonDraftJsonSchema, lessonDraftSchema, sectionJsonSchema, toGeminiSchema } from "../lib/ai/lesson-json-schema";
 import { getProvider, ProviderError, type GenerateRequest } from "../lib/ai/provider";
 import { CONFIG, resolveStandard } from "../lib/curriculum";
@@ -300,5 +300,34 @@ describe("tests never reach a real AI", () => {
   it("the test setup removes any AI key the build machine has", () => {
     expect(process.env.GEMINI_API_KEY).toBeUndefined();
     expect(getProvider().name).toBe("mock");
+  });
+});
+
+describe("why Google refused a request: safe codes only", () => {
+  it("keeps Google's reason code, an unknown field name or the status, never the message", () => {
+    expect(
+      errorDetail({
+        error: {
+          status: "INVALID_ARGUMENT",
+          message: `API key not valid ${FAKE_KEY}`,
+          details: [{ reason: "API_KEY_INVALID" }],
+        },
+      }),
+    ).toBe("api_key_invalid");
+    expect(
+      errorDetail({
+        error: { status: "INVALID_ARGUMENT", message: 'Invalid JSON payload. Unknown name "responseFormat" at \'generation_config\'' },
+      }),
+    ).toBe("unknown_responseformat");
+    expect(errorDetail({ error: { status: "INVALID_ARGUMENT", message: "Murid Kelas 2 Bestari: kenapa panas?" } })).toBe(
+      "invalid_argument",
+    );
+    expect(errorDetail(null)).toBe("");
+  });
+
+  it("puts the safe detail into the failure code", async () => {
+    const fetchImpl = async () => jsonResponse({ error: { status: "NOT_FOUND", message: "models/x is not found" } }, 404);
+    const err = await failure(provider(fetchImpl as typeof fetch).generateLesson(request()));
+    expect(err.code).toBe("http_404_not_found");
   });
 });
