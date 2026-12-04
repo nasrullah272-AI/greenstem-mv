@@ -3,7 +3,7 @@
 SPEC 11: *"Record results. Do not claim a pass before the test has run."*
 
 - **Build tested:** branch `t11-release-check` (T08–T11 stacked), preview `greenstem-pxx63ewjx-nasrullah272-ai.vercel.app`, 4 Dec 2026.
-- **AI used:** the **mock** provider, which returns a fixed sample lesson. No real-AI lesson has been generated yet: the Gemini key is not set. Anything that depends on real AI output is marked **Not run**.
+- **AI used:** the **mock** provider for most checks; **real Gemini** (`gemini-3.5-flash`, free-tier key, Preview only, sample data) for the smoke test and F03 on 4 Dec 2026 (preview `greenstem-gywqc24lq-nasrullah272-ai.vercel.app`).
 - **Curriculum:** SAMPLE records only (official DSKP data awaits reproduction permission, ticket D1).
 - **Testers:** *Claude* = automated tests on every Vercel build plus browser checks on the preview; *Owner* = Muhammad Nasrul bin Abu Bakar.
 - **Automated suite:** 206 tests in 19 files pass on the T10 preview build (lint, Vitest, type check, production build).
@@ -12,11 +12,11 @@ SPEC 11: *"Record results. Do not claim a pass before the test has run."*
 
 | | Count |
 |---|---|
-| Pass | 9 (F01, F02, F04, F05, F06, F07, F10, F11, F12) |
-| Partial: passes with the mock, real-AI part not run | 2 (F03, F09) |
+| Pass | 10 (F01, F02, F03, F04, F05, F06, F07, F10, F11, F12) |
+| Partial: owner's print/PPTX checks not run | 1 (F09) |
 | Not run: needs real AI and a human language reviewer | 1 (F08) |
 
-**Release decision: not yet.** Before any teacher uses the app: run the real-AI smoke test, complete F03, F08 and F09, and move hosting to a KPM account (P1).
+**Release decision: not yet.** Before any teacher uses the app: complete F08 (human language review of real lessons) and F09 (owner print/PPTX), switch to the paid Gemini tier and repeat the timing test, load official DSKP data (D1), and move hosting to a KPM account (P1).
 
 ## Results
 
@@ -24,7 +24,7 @@ SPEC 11: *"Record results. Do not claim a pass before the test has run."*
 |---|---|---|---|---|---|
 | F01 | All seven input fields work; invalid or missing values are handled | 4 Dec 2026 | Claude | **Pass** | `tests/form.test.ts` (14), `tests/generate.test.ts` refused-request tests (400 for non-JSON, extra field, wrong topic; 413 for oversize). Browser: all seven fields filled and submitted with the keyboard only at 375 px; `POST /api/generate {"form":9}` → 400 with BM message and reference `GS-RXG5TYHV` |
 | F02 | Form/topic changes filter DSKP standards and reset incompatible selections | 4 Dec 2026 | Claude | **Pass** (sample data) | `tests/form.test.ts` (withForm/withTopic resets), `tests/curriculum.test.ts` (11), `tests/api-curriculum.test.ts` (9). Browser: topic and standard lists stay disabled until a form is chosen, then list that form's topics only. Re-check with official data (D1) |
-| F03 | Generation includes all 14 outputs and passes schema validation | 4 Dec 2026 | Claude | **Partial** | Mock: smoke test 8/8 succeeded, all 14 parts present, official code matches the chosen standard, minutes add up (BM and English × 4 themes). Every lesson passes `lessonSchema` and `lib/checks.ts` on the server before it is shown (`tests/schema.test.ts`, `tests/checks.test.ts`). **Real AI: Not run** (needs `GEMINI_API_KEY`) |
+| F03 | Generation includes all 14 outputs and passes schema validation | 4 Dec 2026 | Claude | **Pass** (real AI, sample data) | Real Gemini smoke test: 8/8 lessons returned, each with all 14 parts, the official code of the chosen standard and minutes adding up; every lesson passed `lessonSchema` and `lib/checks.ts` on the server before it was returned. See the smoke test below |
 | F04 | One-page summary fits one printable A4 page | T06 build | Claude | **Pass** (measured) | Print summary measured at 159 mm against 273 mm of printable A4 height (12 mm margins). Owner's print in Chrome/Edge is recorded under F09 |
 | F05 | Materials, worksheet, rubric and answers complete and separately usable | 4 Dec 2026 | Claude | **Pass** | Separate print parts (summary, guide, worksheet, rubric, answers): `tests/export.test.ts`, `tests/results.test.ts`. The worksheet schema has no answer field, and `lib/checks.ts` refuses a lesson that copies an answer onto it (`tests/checks.test.ts`) |
 | F06 | Teachers can edit, and exports reflect the edits | 4 Dec 2026 | Claude | **Pass** | `tests/edit.test.ts` (10). Browser: edited a 5E teacher action and the Libat minutes; the guide, summary total (65 min) and clash warning updated at once. Print, PDF, copy, slides and PPTX all read the same in-memory lesson |
@@ -37,7 +37,27 @@ SPEC 11: *"Record results. Do not claim a pass before the test has run."*
 
 ## Real-AI smoke test (TICKETS T11 step 2)
 
-**Not run.** Needs a Preview-only `GEMINI_API_KEY`. Owner decision (4 Dec 2026): a **free-tier** key may be used for this test, sample data only. Free-tier limits may make timings unrepresentative, so the timing part is repeated on the paid tier before the pilot.
+**Run 4 Dec 2026, 16:42–16:47 (Sydney), by Claude**, on preview `greenstem-gywqc24lq-nasrullah272-ai.vercel.app` with `gemini-3.5-flash`, thinking level LOW, a **free-tier** key (owner decision; sample data only, Preview only). Lessons sent one after another from the browser; durations measured in the browser (submit to reply); tokens and attempts from the server logs.
+
+| Language / theme | Form, standard | Seconds | Tokens | Attempts | Reference |
+|---|---|---|---|---|---|
+| BM / water | F1, [KOD SAMPEL 1.1.1] | 71.2 | 11,695 | 2 (retry: `check_malay_spelling`) | GS-KRBTHQUV |
+| BM / waste | F1, [KOD SAMPEL 1.2.1] | 31.4 | 6,062 | 1 | GS-CMR4RTMP |
+| BM / energy | F1, [KOD SAMPEL 2.1.1] | 28.5 | 5,678 | 1 | GS-5DX4MS5Z |
+| BM / biodiversity | F1, [KOD SAMPEL 2.2.1] | 36.4 | 5,658 | 1 | GS-45MTSQ8J |
+| EN / water | F2, [KOD SAMPEL 1.1.1] | 34.8 | 5,399 | 1 | GS-VZR5KND3 |
+| EN / waste | F2, [KOD SAMPEL 1.2.1] | 43.5 | 5,505 | 1 | GS-AJ6KR7SP |
+| EN / energy | F2, [KOD SAMPEL 2.1.1] | 29.8 | 5,513 | 1 | GS-HUXJND3A |
+| EN / biodiversity | F2, [KOD SAMPEL 2.2.1] | 22.4 | 5,363 | 1 | GS-V54S2Z4X |
+
+- **Succeeded:** 8/8. **Failures:** none.
+- **Seconds:** median **33.1**, range **22.4–71.2**; **7/8 within 60 s** (SPEC 12 target ≤ 60 s). The one over 60 s was a retry after the Malay spelling check refused the first draft.
+- **All checks:** 14 parts, official code, minutes: **pass** for all 8.
+- **Tokens:** 5,363–6,248 for a single attempt (9 single-attempt lessons including the first test run GS-MRNSD4W7: 36.3 s, 6,248 tokens).
+- **Cost:** USD 0 (free tier). On the paid tier, the input/output split is not logged; at gemini-3.5-flash prices (USD 1.50 in / 9 out per million) a 5,600-token lesson costs between about USD 0.01 (all input) and USD 0.05 (all output). The paid-tier repeat should log the split.
+- **Caveats:** free tier, sample curriculum, Forms 1–2 only, one tester location. Repeat on the paid tier (and with `gemini-2.5-flash` for the model comparison) before the pilot. Lesson quality is **not** judged here: that is F08.
+
+**Fixes found by the first real calls (same day, before the run above):** the JSON output field needs the enum `APPLICATION_JSON`; the full schema was too complex for Gemini's structured output, so a simpler shape is sent and all rules stay on the server; thinking level LOW; tests can no longer reach a real AI; a refused request (4xx) is not retried.
 
 When ready: open any page of the preview, paste `runSmoke` from `scripts/smoke.mjs` into the browser console and run `await runSmoke(location.origin)`. Record here: date, model, median and range of seconds, share within 60 s, failures with reference codes, and the token count from the logs. Repeat with `AI_MODEL=gemini-2.5-flash` for the model comparison (SPEC 10).
 

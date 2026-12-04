@@ -4,7 +4,7 @@ Bilingual (BM/English), AI-assisted lesson planner that helps Malaysian Form 1�
 
 PRESTIJ CPS-SC capstone · Pusat Pendidikan STEM (PPSTEM), KPM.
 
-**Status (4 Dec 2026):** MVP tickets T01–T10 built; T11 release check in progress (see [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)). Runs end to end with a free **mock** AI. The real AI (Google Gemini) is wired in but has not yet been called. **All curriculum content is SAMPLE, not official DSKP.** Not yet for use by teachers.
+**Status (4 Dec 2026):** MVP tickets T01–T10 built; T11 release check in progress (see [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)). Real Gemini lessons work on the Preview (8/8 in the smoke test, median 33 s); without a key, the free **mock** AI is used. **All curriculum content is SAMPLE, not official DSKP.** Not yet for use by teachers.
 
 **This repository is public.** Never commit API keys, `.env` files, personal data, unpublished KPM documents, or DSKP text before reproduction permission is confirmed.
 
@@ -73,11 +73,11 @@ Curriculum lives in `data/dskp-form*.json`, checked by `lib/data-schema.ts`. The
 |---|---|---|
 | `GEMINI_API_KEY` | Vercel → Settings → Environment Variables, **server-only** | Separate keys for Development, Preview and Production. Never in the repo, a `NEXT_PUBLIC_` variable, a log or a chat |
 | `AI_MODEL` | Same place, optional | Overrides `aiModel` in `data/config.json` (default `gemini-3.5-flash`; `gemini-2.5-flash` to be compared) |
-| `aiTimeoutSeconds`, `aiTotalSeconds`, `maxOutputTokens`, `maxRetries` | `data/config.json` | 100 s per attempt, 110 s for all attempts (route limit 120 s), 16,000 output tokens (thinking included), at most 2 retries |
+| `aiTimeoutSeconds`, `aiTotalSeconds`, `maxOutputTokens`, `maxRetries`, `aiThinkingLevel` | `data/config.json` | 100 s per attempt, 110 s for all attempts (route limit 120 s), 16,000 output tokens (thinking included), at most 2 retries, thinking level LOW (Gemini 3 and later) |
 
 Without a key, previews and local runs use the free **mock** lesson; production shows a clear error instead.
 
-**Estimated** cost (not yet measured): about USD 0.10 a lesson with `gemini-3.5-flash`, about USD 0.03 with `gemini-2.5-flash`; regenerating one section costs less. Budget: USD 25 a month during the build and capstone, USD 50 in the pilot month. The owner's Google AI Pro monthly Cloud credits are applied first. The smoke test will replace these estimates with measurements.
+**Measured** (smoke test, 4 Dec 2026, free tier): about 5,400–6,200 tokens and a median of 33 s per lesson with `gemini-3.5-flash`. At paid-tier prices that is roughly USD 0.01–0.05 a lesson; regenerating one section costs less. Repeat on the paid tier before the pilot. Budget: USD 25 a month during the build and capstone, USD 50 in the pilot month. The owner's Google AI Pro monthly Cloud credits are applied first. The smoke test will replace these estimates with measurements.
 
 ## Spending and abuse limits
 
@@ -101,7 +101,7 @@ Print or **Save as PDF** from the browser's print window (choose "Save as PDF" a
 
 ## Known limitations
 
-- **Real AI not yet run**: generation time, cost and language quality are unmeasured (see `docs/ACCEPTANCE.md`).
+- **Real AI measured on the free tier only** (8 lessons, sample data). Language and teaching quality of real lessons not yet reviewed by a human (F08).
 - Sample curriculum only, until D1.
 - No lockfile yet: package installs were blocked in the build environment. Add `package-lock.json` when installs are allowed.
 - Editing changes existing items only; adding or deleting list items, and the three conflict choices from the mockup, are after the MVP.
