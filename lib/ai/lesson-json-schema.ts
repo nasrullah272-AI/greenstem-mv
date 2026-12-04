@@ -8,6 +8,7 @@
  */
 import { z } from "zod";
 import { lessonSchema } from "../schema";
+import { sectionSchema, type SectionId } from "../sections";
 
 /** What the AI writes: the lesson minus the fields the server attaches. */
 export const lessonDraftSchema = lessonSchema.omit({ curriculum: true, sources: true });
@@ -66,4 +67,16 @@ let cached: unknown;
 export function lessonDraftJsonSchema(): unknown {
   cached ??= toGeminiSchema(z.toJSONSchema(lessonDraftSchema, { unrepresentable: "any" }));
   return cached;
+}
+
+const sectionCache = new Map<SectionId, unknown>();
+
+/** The schema for rewriting one section (T10): only that section's fields. */
+export function sectionJsonSchema(id: SectionId): unknown {
+  let schema = sectionCache.get(id);
+  if (!schema) {
+    schema = toGeminiSchema(z.toJSONSchema(sectionSchema(id), { unrepresentable: "any" }));
+    sectionCache.set(id, schema);
+  }
+  return schema;
 }

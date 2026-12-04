@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildGeminiRequest, makeGeminiProvider, readGeminiReply } from "../lib/ai/gemini";
-import { lessonDraftJsonSchema, lessonDraftSchema, toGeminiSchema } from "../lib/ai/lesson-json-schema";
+import { lessonDraftJsonSchema, lessonDraftSchema, sectionJsonSchema, toGeminiSchema } from "../lib/ai/lesson-json-schema";
 import { getProvider, ProviderError, type GenerateRequest } from "../lib/ai/provider";
 import { CONFIG, resolveStandard } from "../lib/curriculum";
 import { handleGenerate } from "../lib/generate";
@@ -265,5 +265,33 @@ describe("the lesson shape sent to Gemini", () => {
     expect(schema.properties.teachingSequence!.prefixItems).toHaveLength(5);
     const text = JSON.stringify(schema);
     expect(text).not.toMatch(/"(pattern|minLength|maxLength|\$schema|const)"/);
+  });
+});
+
+describe("regenerating one section with Gemini (T10, network stubbed)", () => {
+  it("sends the section's rules and data, and returns the section draft", async () => {
+    let sent: { systemInstruction: { parts: { text: string }[] }; contents: { parts: { text: string }[] }[] } | null =
+      null;
+    const fetchImpl = async (_url: unknown, init?: RequestInit) => {
+      sent = JSON.parse(String(init?.body));
+      return jsonResponse(geminiReply(JSON.stringify({ rubric: exampleDraft().rubric })));
+    };
+    const lesson = exemplarsFileSchema.parse(exemplarsJson)[0]!.lesson;
+    const out = await provider(fetchImpl as typeof fetch).regenerateSection({
+      ...request(),
+      lesson,
+      sectionId: "rubric",
+      instruction: "Tambah kriteria kerja berkumpulan.",
+    });
+    expect(out.draft).toEqual({ rubric: exampleDraft().rubric });
+    expect(out.tokens).toBe(4321);
+    expect(sent!.systemInstruction.parts[0]!.text).toContain("rewrites ONE section");
+    expect(sent!.contents[0]!.parts[0]!.text).toContain('"section":"rubric"');
+    expect(sent!.contents[0]!.parts[0]!.text).toContain("Tambah kriteria kerja berkumpulan.");
+  });
+
+  it("the response shape for a section holds only that section's fields", () => {
+    const schema = sectionJsonSchema("objectives") as { properties: Record<string, unknown> };
+    expect(Object.keys(schema.properties).sort()).toEqual(["objectives", "successCriteria"]);
   });
 });

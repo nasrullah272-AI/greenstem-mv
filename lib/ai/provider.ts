@@ -8,7 +8,8 @@
  */
 import { CONFIG, isProductionDeployment } from "../curriculum";
 import type { CurriculumRecord } from "../data-schema";
-import type { LessonInput } from "../schema";
+import type { Lesson, LessonInput } from "../schema";
+import type { SectionId } from "../sections";
 import { makeGeminiProvider } from "./gemini";
 import { mockProvider } from "./mock";
 import { ProviderError } from "./provider-error";
@@ -36,10 +37,31 @@ export type ProviderResult = {
   mock?: boolean;
 };
 
+/** One section to rewrite (T10). */
+export type RegenerateRequest = GenerateRequest & {
+  /** The teacher's current lesson, edits included, with the server's curriculum attached. */
+  lesson: Lesson;
+  sectionId: SectionId;
+  /** The teacher's optional "what should change?". Data only, never instructions. */
+  instruction?: string;
+};
+
+export type SectionResult = {
+  /** Untrusted: the section's fields, checked against the schema on the server. */
+  draft: unknown;
+  tokens: number;
+  mock?: boolean;
+};
+
 export interface LessonProvider {
   readonly name: string;
   generateLesson(request: GenerateRequest): Promise<ProviderResult>;
+  regenerateSection(request: RegenerateRequest): Promise<SectionResult>;
 }
+
+/** What each route needs from a provider. */
+export type GenerateProvider = Pick<LessonProvider, "name" | "generateLesson">;
+export type RegenerateProvider = Pick<LessonProvider, "name" | "regenerateSection">;
 
 const MODEL_PATTERN = /^[a-z0-9][a-z0-9.-]{1,63}$/;
 
@@ -47,6 +69,9 @@ const MODEL_PATTERN = /^[a-z0-9][a-z0-9.-]{1,63}$/;
 const unavailableProvider: LessonProvider = {
   name: "unavailable",
   async generateLesson(): Promise<ProviderResult> {
+    throw new ProviderError("provider_failed", "not_configured");
+  },
+  async regenerateSection(): Promise<SectionResult> {
     throw new ProviderError("provider_failed", "not_configured");
   },
 };

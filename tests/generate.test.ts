@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "../app/api/generate/route";
 import { fitMinutes, mockProvider } from "../lib/ai/mock";
-import { ProviderError, type LessonProvider } from "../lib/ai/provider";
+import { ProviderError, type GenerateProvider } from "../lib/ai/provider";
 import { CONFIG, resolveStandard } from "../lib/curriculum";
 import { REFERENCE_CODE_PATTERN } from "../lib/errors";
 import { handleGenerate } from "../lib/generate";
@@ -76,7 +76,7 @@ describe("POST /api/generate: main path", () => {
   });
 
   it("overwrites any curriculum the provider wrote", async () => {
-    const liar: LessonProvider = {
+    const liar: GenerateProvider = {
       name: "liar",
       async generateLesson(req) {
         const r = await mockProvider.generateLesson(req);
@@ -126,7 +126,7 @@ describe("POST /api/generate: refused requests (failure paths)", () => {
   });
 
   it("502 when the provider fails, never a broken lesson", async () => {
-    const broken: LessonProvider = {
+    const broken: GenerateProvider = {
       name: "broken",
       async generateLesson() {
         throw new Error("provider down");
@@ -137,7 +137,7 @@ describe("POST /api/generate: refused requests (failure paths)", () => {
   });
 
   it("504 when the AI takes too long", async () => {
-    const slow: LessonProvider = {
+    const slow: GenerateProvider = {
       name: "slow",
       async generateLesson() {
         throw new ProviderError("provider_timeout", "timeout");
@@ -148,7 +148,7 @@ describe("POST /api/generate: refused requests (failure paths)", () => {
   });
 
   it("502 when the provider returns an incomplete lesson", async () => {
-    const partial: LessonProvider = {
+    const partial: GenerateProvider = {
       name: "partial",
       async generateLesson() {
         return { draft: { title: "Half a lesson" }, exemplarId: null, tokens: 10 };
@@ -161,7 +161,7 @@ describe("POST /api/generate: refused requests (failure paths)", () => {
 
 describe("POST /api/generate: checks and retries (T09)", () => {
   const msInput = { ...input, language: "ms", durationMinutes: 45 };
-  const send = (provider: LessonProvider) =>
+  const send = (provider: GenerateProvider) =>
     handleGenerate(
       new Request("https://example.test/api/generate", { method: "POST", body: JSON.stringify(msInput) }),
       provider,
@@ -170,7 +170,7 @@ describe("POST /api/generate: checks and retries (T09)", () => {
   /** A provider that plays back a script of drafts or errors, recording what it was asked. */
   function scripted(steps: (((draft: Record<string, unknown>) => void) | ProviderError)[]) {
     const calls: { problems: string[] | undefined; timeoutMs: number | undefined }[] = [];
-    const provider: LessonProvider = {
+    const provider: GenerateProvider = {
       name: "scripted",
       async generateLesson(req) {
         calls.push({ problems: req.problems, timeoutMs: req.timeoutMs });
@@ -262,7 +262,7 @@ describe("POST /api/generate: checks and retries (T09)", () => {
     let now = 1_000_000;
     vi.spyOn(Date, "now").mockImplementation(() => now);
     const { provider, calls } = scripted([wrongMinutes]);
-    const slow: LessonProvider = {
+    const slow: GenerateProvider = {
       name: "slow",
       async generateLesson(req) {
         const out = await provider.generateLesson(req);
