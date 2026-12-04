@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM Lesson Builder — MVP
 
-Version 2.2, 4 December 2026. Aligned with BRIEF.md v1.5, SPEC.md v1.8, ARCHITECTURE.md v0.7, AGENTS.md and the Round 1 mockups in `mockups/`.
+Version 2.3, 4 December 2026. Aligned with BRIEF.md v1.6, SPEC.md v1.9, ARCHITECTURE.md v0.8, AGENTS.md and the Round 1 mockups in `mockups/`.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -20,10 +20,10 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 | # | Decision | Decided |
 |---|---|---|
 | 1 | Language | **TypeScript + Zod**. One Zod schema checks teacher input, AI output and the lesson the screens render |
-| 2 | Rate limiting | **Vercel WAF rate-limit rule** on the two POST routes, per IP. No database. Global ceiling: **OpenAI project hard spending limit**, plus code caps (max tokens per call, at most 2 retries). `GET /api/curriculum` edge-cached |
+| 2 | Rate limiting | **Vercel WAF rate-limit rule** on the two POST routes, per IP. No database. Global ceiling: **Gemini project spend cap plus prepaid credit**, plus code caps (max tokens per call, at most 2 retries). `GET /api/curriculum` edge-cached |
 | 3 | Builder / reviewer | Claude Code builds; ChatGPT Codex reviews tickets and diffs |
 | 4 | Hosting | Owner's Vercel Hobby account, project `greenstem-mvp`, region `sin1`. KPM/PPSTEM account before any real teacher uses it (P1) |
-| 5 | Libraries | next, react, react-dom, tailwindcss, zod, openai, vitest, @testing-library/react. Anything else needs owner approval |
+| 5 | Libraries | next, react, react-dom, tailwindcss, zod, vitest, @testing-library/react (no AI SDK; Gemini via `fetch`). Anything else needs owner approval |
 | 6 | Pilot forms | 2027 pilot covers **Forms 2–3 on KSSM** |
 | 7 | Repository | **`greenstem-mv`, public**, master copy of all documents. No secrets, personal data, unpublished KPM material or unlicensed DSKP text |
 | 8 | MVP size | **T00 + 11 tickets**, built in small commits. Extras deferred (see After the MVP) |
@@ -139,15 +139,15 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 ### T07 · Spending and abuse limits (before any AI call)
 **Outcome:** A bug or a stranger cannot run up the AI bill, and a room of ten teachers can still work.
 **Commits / owner steps:**
-1. Owner sets the OpenAI project hard spending limit and alerts, and confirms the limit blocks calls. Result recorded.
+1. Owner sets the Gemini project spend cap, prepaid credit and alerts (paid tier), and confirms the cap pauses calls. Result recorded.
 2. Owner adds one Vercel WAF rule: per IP, fixed window, on both POST routes, returning 429, sized for ~10 teachers behind one school IP. Documented in README.
 3. Friendly BM/English "Too many requests" message for 429.
 **Out:** Any database or Redis counter. **Risk:** H — money. **Needs:** T04
 
 ### T08 · Real AI, grounded in the curriculum
-**Outcome:** The server asks OpenAI for a lesson built from the selected curriculum and the teacher's choices, and we know how long a teacher waits.
+**Outcome:** The server asks Gemini for a lesson built from the selected curriculum and the teacher's choices, and we know how long a teacher waits.
 **Commits:**
-1. `lib/ai/openai.ts`, the only file that knows OpenAI; key and model from server-only variables; timeout and token cap. Owner creates separate dev, preview and production keys; the agent never sees production; nothing touches the public repo.
+1. `lib/ai/gemini.ts`, the only file that knows Gemini (REST via `fetch`, no SDK); `GEMINI_API_KEY` and `AI_MODEL` from server-only variables; timeout and token cap. Owner creates separate dev, preview and production keys; the agent never sees production; nothing touches the public repo.
 2. `lib/prompts.ts`: fixed rules (Science first), selected DSKP records, ESD and SDG extracts, one exemplar; BM and English; asks for the materials to prepare for the topic (low-cost, with quantities and alternatives); the T10 regenerate instruction goes in a marked data field (injection test proves it stays data); structured output against the lesson schema; 0–3 YouTube search terms, never URLs (SPEC 5.2).
 3. One timed real call recorded (seconds, tokens). If well over 60 s, stop and decide on streaming or a two-step design.
 **Risk:** H — secrets and money. **Needs:** T07
@@ -215,6 +215,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 2.3 | 4 Dec 2026 | Owner decision: Google Gemini API replaces OpenAI (T07 step 1, T08 commit 1, decisions 2 and 5) |
 | 2.2 | 4 Dec 2026 | Owner decision: T06a slide mode, T06b PowerPoint download, T06c YouTube search links added after the January line (SPEC 5.2) |
 | 2.1 | 4 Dec 2026 | Owner decision: no materials input. T02, T03 and T08 updated; the form has seven fields and the lesson lists the materials to prepare |
 | 2.0 | 3 Dec 2026 | **MVP cut.** 38 tickets reduced to 11, each with ordered commits for review. Mapping from v1.2: T01 ← T01–T04, T12; T02 ← T05–T07, T09, T10; T03 ← T08, T11, T13; T04 ← T14, T15, T22; T05 ← T16–T18; T06 ← T19, T20, T32; T07 ← T21; T08 ← T23, T24; T09 ← T25–T27; T10 ← T29–T31, T33; T11 ← T28, T34, T36, T37. T35 → data task D1; T38 → pilot preparation P1; T13a and mockup extras → After the MVP (A1–A5). Decision 8 added. Nothing required by BRIEF or tests F01–F12 removed |

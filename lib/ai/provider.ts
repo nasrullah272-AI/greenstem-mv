@@ -4,11 +4,16 @@
  * The server asks a provider for a lesson draft and treats whatever comes back
  * as untrusted: it is checked against the lesson schema, and the curriculum is
  * always replaced with the canonical record. Swapping providers means adding
- * one file next to mock.ts (openai.ts arrives in T08). Nothing else changes.
+ * one file next to gemini.ts. Nothing else changes.
  */
+import { CONFIG, isProductionDeployment } from "../curriculum";
 import type { CurriculumRecord } from "../data-schema";
 import type { LessonInput } from "../schema";
+import { makeGeminiProvider } from "./gemini";
 import { mockProvider } from "./mock";
+import { ProviderError } from "./provider-error";
+
+export { ProviderError };
 
 export type GenerateRequest = {
   input: LessonInput;
@@ -30,7 +35,33 @@ export interface LessonProvider {
   generateLesson(request: GenerateRequest): Promise<ProviderResult>;
 }
 
-/** The provider for this deployment. Until T08 there is only the mock: no key, no cost. */
-export function getProvider(): LessonProvider {
-  return mockProvider;
+const MODEL_PATTERN = /^[a-z0-9][a-z0-9.-]{1,63}$/;
+
+/** Stands in on production when the AI is not configured: never a mock lesson there. */
+const unavailableProvider: LessonProvider = {
+  name: "unavailable",
+  async generateLesson(): Promise<ProviderResult> {
+    throw new ProviderError("provider_failed", "not_configured");
+  },
+};
+
+/**
+ * The provider for this deployment.
+ * - GEMINI_API_KEY set: Gemini, with AI_MODEL or the configured default model.
+ * - No key on a preview or locally: the free mock, so screens still work.
+ * - No key on production, or a malformed AI_MODEL: an error, never a mock lesson.
+ */
+export function getProvider(env: Record<string, string | undefined> = process.env): LessonProvider {
+  const apiKey = env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return isProductionDeployment(env) ? unavailableProvider : mockProvider;
+
+  const model = env.AI_MODEL?.trim() || CONFIG.aiModel;
+  if (!MODEL_PATTERN.test(model)) return unavailableProvider;
+
+  return makeGeminiProvider({
+    apiKey,
+    model,
+    timeoutMs: CONFIG.aiTimeoutSeconds * 1000,
+    maxOutputTokens: CONFIG.maxOutputTokens,
+  });
 }

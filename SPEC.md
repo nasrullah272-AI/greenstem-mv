@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 1.8, 4 December 2026. Supersedes v1.7 and earlier. The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 1.9, 4 December 2026. Supersedes v1.8 and earlier. The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Confirmed MVP requirements; stack decisions made (T00); Round 1 screen mockups exist in `mockups/`. No application code has been built, tested or piloted yet.
 
 ---
@@ -198,7 +198,7 @@ Four tabs: **Ringkasan** (summary) · **Panduan Mengajar** (5E teaching guide) �
 - **TypeScript** (strict), Next.js (App Router), Tailwind CSS, **Zod** for input and lesson-schema validation. **[Decided — T00; changes the v1.0 "JavaScript" item]**
 - GitHub repository **`greenstem-mv` (public; owner decision 3 Dec 2026)**. Because it is public: never commit secrets, personal data, unpublished KPM documents or DSKP text without reproduction permission. Vercel project **`greenstem-mvp`**, functions pinned to Singapore (`sin1`). Merging to `main` deploys production.
 - Local JSON curriculum and reference data, including `config.json` for the active edition and input limits. No external database, no authentication.
-- OpenAI initially, called **only** from server-side API routes, behind a replaceable provider interface. Model set by configuration, not hard-coded.
+- **Google Gemini API, paid tier only [Decided — owner, 4 Dec 2026; replaces "OpenAI initially"]**, called **only** from server-side API routes, behind a replaceable provider interface. Model set by configuration (`AI_MODEL`), not hard-coded. Called with `fetch` over Gemini's REST API, so no AI SDK is added.
 - Structured JSON output; schema and curriculum validation; section regeneration.
 - Print styles and PDF via the browser print dialog.
 - Secure environment variables; rate limiting and cost controls as in section 10.
@@ -214,22 +214,22 @@ Four tabs: **Ringkasan** (summary) · **Panduan Mengajar** (5E teaching guide) �
 |---|---|---|
 | Language | JavaScript | **TypeScript + Zod.** Types catch a class of AI mistakes before they run; one Zod schema checks teacher input, AI output and the rendered lesson |
 | Framework | Next.js | **Next.js** (App Router) |
-| Rate limiting | "Reliable platform-level mechanism" | **Vercel WAF rate-limit rule** per IP on the two POST routes; **OpenAI project hard spending limit** as the global ceiling; per-request caps in code (max output tokens, at most 2 retries). No database. Curriculum lists are edge-cached instead of rate-limited. See ARCHITECTURE 5.2 |
+| Rate limiting | "Reliable platform-level mechanism" | **Vercel WAF rate-limit rule** per IP on the two POST routes; **Gemini project spend cap plus prepaid credit** as the global ceiling; per-request caps in code (max output tokens, at most 2 retries). No database. Curriculum lists are edge-cached instead of rate-limited. See ARCHITECTURE 5.2 |
 | Region | Not set | **Singapore (`sin1`)** |
 | Repository | Private GitHub repository | **`greenstem-mv`, public** (owner decision). Revisit before the pilot together with the account move (P1) |
 | Hosting plan and account | Vercel, account unspecified | Owner's **Vercel Hobby** account (project `greenstem-mvp`) for the capstone prototype. Move to a **KPM- or PPSTEM-owned** account before any real teacher uses it (pilot preparation P1 in TICKETS.md) |
 | Build and review agents | Not set | **Claude Code builds; ChatGPT Codex reviews** tickets and diffs |
-| Libraries | Not set | next, react, react-dom, tailwindcss, zod, openai, vitest, @testing-library/react; **pptxgenjs** for the PowerPoint download (approved 4 Dec 2026). Anything else needs owner approval |
+| Libraries | Not set | next, react, react-dom, tailwindcss, zod, vitest, @testing-library/react (no AI SDK: Gemini is called with `fetch`); **pptxgenjs** for the PowerPoint download (approved 4 Dec 2026). Anything else needs owner approval |
 
 Conditions attached to these decisions:
 - Confirm in T01 that a Hobby WAF rule can return 429 without a Pro upgrade. If not, choose between the Pro plan and a managed Redis counter (with a scope note) before T07.
-- Confirm in T07 that the OpenAI project limit blocks calls, not only alerts.
+- Confirm before T08's first real call that the Gemini spend cap pauses calls, not only alerts.
 
 ### 7.2 The five gates (never skipped)
 
 | Gate | What it means for GreenSTEM |
 |---|---|
-| Money | The OpenAI key has a hard spending limit and alerts set **before** the first call. Use a separate development key |
+| Money | The Gemini project has a monthly spend cap, prepaid credit and alerts set **before** the first call. Use a separate development key |
 | Secrets | Keys live only in server-side environment variables and the password manager. Never in a chat, the repo, a `NEXT_PUBLIC_` variable or a screenshot. A pushed or pasted key is revoked the same day. The repo is public, so a pushed key is exposed immediately |
 | Production | The coding agent holds development keys only. Merging to `main` deploys production, so every merge is a deliberate act by the owner |
 | Deletes | Anything that deletes, overwrites, resets or deploys starts with "Let's discuss approach." The agent states what changes, what could be lost, how to undo it and how to try it on a copy |
@@ -320,13 +320,15 @@ Returns only the replacement section. Re-checks dependencies and timings and ret
 
 ## 10. Security, privacy and cost
 
-- `OPENAI_API_KEY` and model configuration live in server-only Vercel environment variables. Never in client bundles, source control or logs. `.env.example` holds placeholders only. Development, preview and production use separate keys; the owner creates them, and the coding agent never holds the production key.
+- `GEMINI_API_KEY` and model configuration live in server-only Vercel environment variables. Never in client bundles, source control or logs. `.env.example` holds placeholders only. Development, preview and production use separate keys; the owner creates them, and the coding agent never holds the production key.
 - Validate request size, allowed values and section IDs. Escape generated content; no unsafe HTML rendering.
-- **Rate and cost limits [Decided — T00]:** a Vercel WAF rule limits requests per IP on the two POST routes (a reliable platform-level limiter, not an in-memory counter), sized for about ten teachers sharing one school IP; the OpenAI project hard spending limit caps total cost; code caps output tokens and retries per request. Friendly BM/English rate-limit messages. If the WAF rule is not available, **do not expose the app publicly** until an alternative is in place.
+- **Rate and cost limits [Decided — T00]:** a Vercel WAF rule limits requests per IP on the two POST routes (a reliable platform-level limiter, not an in-memory counter), sized for about ten teachers sharing one school IP; the Gemini project spend cap (with prepaid credit) caps total cost; code caps output tokens and retries per request. Friendly BM/English rate-limit messages. If the WAF rule is not available, **do not expose the app publicly** until an alternative is in place.
 - No student accounts, no personal student data, no lesson database, no analytics containing lesson content. Minimal logging (reference code, route, status, timing, token count); never log prompts, responses or teacher-entered text.
 - Document the provider's data handling and retention. App-level "no storage" does not guarantee zero provider retention.
+- **Gemini paid tier only [Decided — 4 Dec 2026].** The free tier and free AI Studio use may be used to improve Google's products and read by human reviewers, so GreenSTEM never uses them, even for testing. On the paid tier Google states it does not use prompts or responses to improve its products and logs them for a limited time for abuse detection and legal requirements; data may be processed in any country where Google has facilities. Re-check these terms at P1.
+- **Teachers only [Decided — 4 Dec 2026].** Gemini's terms require users to be 18 or older and bar apps aimed at, or likely used by, under-18s. GreenSTEM is never opened to students; they receive printed or projected material only.
 - Evaluation data is collected **outside the app**, de-identified and consented, through approved processes.
-- **[OPEN]** Exact API budget amount and OpenAI model.
+- **[Decided — 4 Dec 2026]** Model: `gemini-3.5-flash` first; `gemini-2.5-flash` tested alongside and adopted if expert reviewers rate it equal. No preview models. Budget: monthly spend cap USD 25 during build and capstone, USD 50 in the pilot month; prepaid credit; alerts. The owner's Google AI Pro monthly Cloud credits are applied first.
 
 ---
 
@@ -480,7 +482,7 @@ This small pilot shows feasibility and gives preliminary evidence. It does **not
 | 6 | Developer | M1 | [OPEN] |
 | 7 | KPM/PPSTEM hosting and billing account, and KPM data-governance sign-off | Before any teacher use (P1) | [OPEN]. Prototype on owner's Hobby account meanwhile (7.1) |
 | 8 | Rate-limit mechanism and Vercel plan | M4 | **Decided — T00** (7.1). Conditions: T01 and T07 checks |
-| 8a | OpenAI model and API budget amount | M4 (T07, T08) | [OPEN] |
+| 8a | AI model and API budget amount | M4 (T07, T08) | **Decided 4 Dec 2026:** Gemini, see 10 |
 | 9 | KPM guidance on generative AI use by teachers | Pilot | [OPEN] |
 | 10 | School/PPD approvals, schedule, consent and evaluation instruments | M7 | [OPEN] |
 | 11 | Approval of all **[v1.1 — proposed]** and **[v1.3 — proposed]** items | Pilot | Product owner |
@@ -503,6 +505,7 @@ Commands: `npm ci`, `npm run dev`, `npm run build`, `npm run lint`, `npm run typ
 
 | Version | Date | Change |
 |---|---|---|
+| 1.9 | 4 Dec 2026 | Owner decision: Google Gemini API (paid tier) replaces OpenAI (7, 7.1, 7.2, 10). Model `gemini-3.5-flash`, `gemini-2.5-flash` tested alongside; spend cap USD 25/month, USD 50 in the pilot month. No AI SDK; `GEMINI_API_KEY`. Teachers-only rule added. Item 8a closed. Aligned with BRIEF 1.6, ARCHITECTURE 0.8, TICKETS 2.3 |
 | 1.8 | 4 Dec 2026 | Owner decision: teaching slides (slide mode and PowerPoint download, derived from the lesson, no answers) and related videos as YouTube search links from suggested terms; the AI never writes video URLs (5.2). `videoSearchTerms` added to the lesson. pptxgenjs approved. Aligned with BRIEF 1.5, ARCHITECTURE 0.7, TICKETS 2.2 |
 | 1.7 | 4 Dec 2026 | Owner decision: no materials input. The form has seven fields; materials become an output (component 5: what to prepare for the topic, with quantities and low-cost alternatives; prompt rule added in 9). The form has no free-text field. Aligned with BRIEF 1.4, ARCHITECTURE 0.6, TICKETS 2.1 |
 | 1.6 | 3 Dec 2026 | MVP cut. Tickets reduced to T00 + 11 (TICKETS.md 2.0), with larger tickets built in small commits (14.1). [After MVP] marker added: the Generating screen's cancel, progress steps and "Built from" panel; the three conflict choices (a plain warning stays); the teacher checklist; *Konteks tempatan* (6, 4). Milestones remapped (14). Official data load becomes data task D1; account move becomes pilot preparation P1. No requirement in BRIEF or tests F01–F12 removed. Aligned with BRIEF 1.3, ARCHITECTURE 0.5, TICKETS 2.0 |

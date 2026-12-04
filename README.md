@@ -22,12 +22,26 @@ Hosting: Vercel project `greenstem-mvp`, functions pinned to Singapore (`sin1`).
 
 **This repository is public.** Never commit API keys, `.env` files, personal data, unpublished KPM documents, or DSKP text before reproduction permission is confirmed.
 
+## AI provider (T08)
+
+GreenSTEM uses the **Google Gemini API, paid tier only** (owner decision, 4 Dec 2026). The free tier may use prompts to improve Google's products, so it is never used, even for testing.
+
+| Setting | Where | Notes |
+|---|---|---|
+| `GEMINI_API_KEY` | Vercel → Settings → Environment Variables, **server-only** | Separate keys for Development, Preview and Production. Never in the repo, a `NEXT_PUBLIC_` variable, a log or a chat |
+| `AI_MODEL` | Same place, optional | Overrides `aiModel` in `data/config.json` (default `gemini-3.5-flash`). Lower-case letters, digits, dots and hyphens only |
+| `aiTimeoutSeconds`, `maxOutputTokens` | `data/config.json` | 100 s and 16,000 tokens (thinking tokens count as output). The route may run 120 s |
+
+Without a key, previews and local runs use the free **mock** lesson; production shows a clear error instead of a mock lesson. Logs record the provider and model, the token count and a short failure code (for example `http_429`, `finish_max_tokens`, `timeout`), never prompts, lessons or keys.
+
+The code lives in `lib/ai/gemini.ts` (the only file that talks to Google, using `fetch`, no SDK) and `lib/prompts.ts` (our fixed rules plus one JSON data block; anything a teacher types stays inside the data).
+
 ## Spending and abuse limits (T07)
 
 Three layers protect the AI bill (ARCHITECTURE 5.2):
 
 1. **Vercel firewall rate limit** (project `greenstem-mvp` → Firewall): one rule, *GreenSTEM lesson requests per IP*. `POST` to `/api/generate` and `/api/regenerate`, **40 requests per IP per 10 minutes** (fixed window), answered with **429**. Sized for about ten teachers sharing one school internet connection; tune it after user testing.
-2. **OpenAI project hard spending limit**, set by the owner in the OpenAI dashboard **before any real AI call** (T08), with email alerts.
+2. **Gemini project spend cap and prepaid credit**, set by the owner in Google AI Studio **before any real AI call** (T08), with email alerts. Paid tier only: the free tier may be used to train Google's models.
 3. **Per request, in code:** a maximum output-token cap and at most 2 retries (`data/config.json`).
 
 When the firewall answers 429, the form shows "Terlalu banyak permintaan. Sila cuba lagi dalam beberapa minit." / "Too many requests. Please try again in a few minutes."

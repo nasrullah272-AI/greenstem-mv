@@ -4,7 +4,9 @@
  * Rules (SPEC 9.3, 10; AGENTS.md):
  * - Every error the teacher sees has a plain BM/English message and a reference code.
  * - Technical detail goes to the logs, never to the browser.
- * - Logs hold only: reference code, route, status, timing and token count.
+ * - Logs hold only: reference code, route, status, timing, token count, and short
+ *   fixed codes naming the provider and why it failed (e.g. "gemini:gemini-3.5-flash",
+ *   "http_429"). Codes must match LOG_CODE_PATTERN or they are dropped.
  *   Never prompts, lesson content, teacher-entered text or personal data.
  */
 
@@ -89,9 +91,17 @@ export type LogEvent = {
   durationMs: number;
   tokens?: number;
   kind?: ErrorKind;
+  /** Which provider and model answered, e.g. "gemini:gemini-3.5-flash". */
+  provider?: string;
+  /** Why the provider failed, as a fixed code from lib/ai, e.g. "finish_max_tokens". */
+  cause?: string;
 };
 
-const ALLOWED_LOG_FIELDS = ["reference", "route", "status", "durationMs", "tokens", "kind"] as const;
+const ALLOWED_LOG_FIELDS = ["reference", "route", "status", "durationMs", "tokens", "kind", "provider", "cause"] as const;
+
+/** Short codes only: anything longer or with other characters could be content, so it is dropped. */
+export const LOG_CODE_PATTERN = /^[a-z0-9_.:-]{1,60}$/;
+const CODE_FIELDS = new Set<string>(["provider", "cause"]);
 
 /** Builds the log line from allowed fields only, so content can never slip in, even by mistake. */
 export function toLogLine(event: LogEvent): string {
@@ -99,6 +109,7 @@ export function toLogLine(event: LogEvent): string {
   const safe: Record<string, unknown> = {};
   for (const key of ALLOWED_LOG_FIELDS) {
     const value = source[key];
+    if (CODE_FIELDS.has(key) && !(typeof value === "string" && LOG_CODE_PATTERN.test(value))) continue;
     if (typeof value === "string" || typeof value === "number") safe[key] = value;
   }
   return JSON.stringify({ app: "greenstem", ...safe });
@@ -120,9 +131,14 @@ export function errorBody(kind: ErrorKind, reference: string): ErrorBody {
 }
 
 /** For API routes: logs the event and returns a safe JSON error response. */
-export function errorResponse(kind: ErrorKind, route: string, startedAt: number): Response {
+export function errorResponse(
+  kind: ErrorKind,
+  route: string,
+  startedAt: number,
+  codes: { provider?: string; cause?: string } = {},
+): Response {
   const reference = newReferenceCode();
   const status = statusFor(kind);
-  logEvent({ reference, route, status, kind, durationMs: Math.round(Date.now() - startedAt) });
+  logEvent({ reference, route, status, kind, durationMs: Math.round(Date.now() - startedAt), ...codes });
   return Response.json(errorBody(kind, reference), { status });
 }

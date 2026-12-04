@@ -6,12 +6,14 @@
  * 2. Input: JSON, then the 8-field schema (400).
  * 3. Curriculum: the chosen standard must exist here and belong to the chosen
  *    form and topic (400). Sample data never resolves on production.
- * 4. Provider: ask for a draft; treat it as untrusted.
+ * 4. Provider: ask for a draft; treat it as untrusted. A timeout is 504; any
+ *    other provider failure is 502.
  * 5. Server attaches the canonical curriculum and sources, overwriting anything
  *    the provider wrote; the result must pass the lesson schema or it is never
  *    shown (502). Retries and deeper checks arrive in T09.
  */
 import type { LessonProvider } from "./ai/provider";
+import { ProviderError } from "./ai/provider-error";
 import { CONFIG, resolveStandard } from "./curriculum";
 import type { CurriculumRecord } from "./data-schema";
 import { errorResponse, logEvent, newReferenceCode } from "./errors";
@@ -65,8 +67,10 @@ export async function handleGenerate(request: Request, provider: LessonProvider)
   let result;
   try {
     result = await provider.generateLesson({ input, record });
-  } catch {
-    return errorResponse("provider_failed", ROUTE, startedAt);
+  } catch (err) {
+    const kind = err instanceof ProviderError ? err.kind : "provider_failed";
+    const cause = err instanceof ProviderError ? err.code : "unexpected";
+    return errorResponse(kind, ROUTE, startedAt, { provider: provider.name, cause });
   }
 
   // 5. Server-owned fields overwrite the draft; then the whole lesson must pass.
@@ -82,10 +86,19 @@ export async function handleGenerate(request: Request, provider: LessonProvider)
     },
   };
   const lesson = lessonSchema.safeParse(candidate);
-  if (!lesson.success) return errorResponse("provider_failed", ROUTE, startedAt);
+  if (!lesson.success) {
+    return errorResponse("provider_failed", ROUTE, startedAt, { provider: provider.name, cause: "schema" });
+  }
 
   const reference = newReferenceCode();
-  logEvent({ reference, route: ROUTE, status: 200, durationMs: Date.now() - startedAt, tokens: result.tokens });
+  logEvent({
+    reference,
+    route: ROUTE,
+    status: 200,
+    durationMs: Date.now() - startedAt,
+    tokens: result.tokens,
+    provider: provider.name,
+  });
   const payload: GenerateSuccess = { lesson: lesson.data, reference };
   return Response.json(payload);
 }
