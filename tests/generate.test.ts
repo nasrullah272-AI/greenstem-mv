@@ -158,3 +158,121 @@ describe("POST /api/generate: refused requests (failure paths)", () => {
     await expectError(await handleGenerate(req, partial), 502, "provider_failed");
   });
 });
+
+describe("POST /api/generate: checks and retries (T09)", () => {
+  const msInput = { ...input, language: "ms", durationMinutes: 45 };
+  const send = (provider: LessonProvider) =>
+    handleGenerate(
+      new Request("https://example.test/api/generate", { method: "POST", body: JSON.stringify(msInput) }),
+      provider,
+    );
+
+  /** A provider that plays back a script of drafts or errors, recording what it was asked. */
+  function scripted(steps: (((draft: Record<string, unknown>) => void) | ProviderError)[]) {
+    const calls: { problems: string[] | undefined; timeoutMs: number | undefined }[] = [];
+    const provider: LessonProvider = {
+      name: "scripted",
+      async generateLesson(req) {
+        calls.push({ problems: req.problems, timeoutMs: req.timeoutMs });
+        const step = steps[Math.min(calls.length - 1, steps.length - 1)]!;
+        if (step instanceof ProviderError) throw step;
+        const good = await mockProvider.generateLesson(req);
+        const draft = structuredClone(good.draft) as Record<string, unknown>;
+        step(draft);
+        // Not the mock: its language is checked like a real AI's.
+        return { draft, exemplarId: good.exemplarId, tokens: 1000 };
+      },
+    };
+    return { provider, calls };
+  }
+
+  const fine = () => {};
+  const wrongMinutes = (d: Record<string, unknown>) => {
+    (d.teachingSequence as { minutes: number }[])[0]!.minutes += 10;
+  };
+  const indonesian = (d: Record<string, unknown>) => {
+    (d.objectives as string[])[0] = "Murid menerangkan kualitas penebat dan energi haba.";
+  };
+
+  function lastLog(): Record<string, unknown> {
+    const lines = [...vi.mocked(console.info).mock.calls, ...vi.mocked(console.error).mock.calls].flat();
+    return JSON.parse(String(lines.at(-1)));
+  }
+
+  it("a good first draft: no retry, attempts and tokens logged", async () => {
+    const { provider, calls } = scripted([fine]);
+    expect((await send(provider)).status).toBe(200);
+    expect(calls).toHaveLength(1);
+    expect(lastLog()).toMatchObject({ status: 200, attempts: 1, tokens: 1000 });
+  });
+
+  it("minutes that do not add up: retried with the fix named, then succeeds", async () => {
+    const { provider, calls } = scripted([wrongMinutes, fine]);
+    const res = await send(provider);
+    expect(res.status).toBe(200);
+    expect(calls).toHaveLength(2);
+    expect(calls[0]!.problems).toEqual([]);
+    expect(calls[1]!.problems!.join(" ")).toMatch(/exactly 45/);
+    expect(lastLog()).toMatchObject({ attempts: 2, tokens: 2000 });
+  });
+
+  it("Indonesian spelling in a Bahasa Melayu lesson: retried with the standard forms named", async () => {
+    const { provider, calls } = scripted([indonesian, fine]);
+    expect((await send(provider)).status).toBe(200);
+    expect(calls[1]!.problems!.join(" ")).toMatch(/kualitas → kualiti/);
+  });
+
+  it("an incomplete draft: retried with the broken fields named", async () => {
+    const { provider, calls } = scripted([(d) => delete d.rubric, fine]);
+    expect((await send(provider)).status).toBe(200);
+    expect(calls[1]!.problems!.join(" ")).toMatch(/rubric/);
+  });
+
+  it("still broken after 2 retries: 502 with a reference code, never a broken lesson", async () => {
+    const { provider, calls } = scripted([wrongMinutes]);
+    const res = await send(provider);
+    expect(res.status).toBe(502);
+    const body = await res.json();
+    expect(body.error.kind).toBe("provider_failed");
+    expect(body.error.reference).toMatch(REFERENCE_CODE_PATTERN);
+    expect(body.lesson).toBeUndefined();
+    expect(calls).toHaveLength(CONFIG.maxRetries + 1);
+    expect(lastLog()).toMatchObject({ status: 502, cause: "check_minutes", attempts: 3 });
+  });
+
+  it("a busy provider (429) or server error is retried", async () => {
+    const { provider, calls } = scripted([new ProviderError("provider_failed", "http_429"), fine]);
+    expect((await send(provider)).status).toBe(200);
+    expect(calls).toHaveLength(2);
+  });
+
+  it("a wrong key (HTTP 400/403) is not retried: the same every time", async () => {
+    const { provider, calls } = scripted([new ProviderError("provider_failed", "http_403")]);
+    expect((await send(provider)).status).toBe(502);
+    expect(calls).toHaveLength(1);
+  });
+
+  it("a timeout is 504 and not retried", async () => {
+    const { provider, calls } = scripted([new ProviderError("provider_timeout", "timeout")]);
+    expect((await send(provider)).status).toBe(504);
+    expect(calls).toHaveLength(1);
+  });
+
+  it("no retry once too little time is left, and each attempt gets only the time remaining", async () => {
+    let now = 1_000_000;
+    vi.spyOn(Date, "now").mockImplementation(() => now);
+    const { provider, calls } = scripted([wrongMinutes]);
+    const slow: LessonProvider = {
+      name: "slow",
+      async generateLesson(req) {
+        const out = await provider.generateLesson(req);
+        now += 95_000; // the first attempt uses 95 of the 110 seconds
+        return out;
+      },
+    };
+    const res = await send(slow);
+    expect(res.status).toBe(502);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.timeoutMs).toBe(CONFIG.aiTotalSeconds * 1000);
+  });
+});

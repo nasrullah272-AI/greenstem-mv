@@ -88,7 +88,7 @@ export function makeGeminiProvider(opts: GeminiOptions): LessonProvider {
       const { url, init } = buildGeminiRequest(prompt, { ...opts, schema: schema() });
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), opts.timeoutMs);
+      const timer = setTimeout(() => controller.abort(), Math.min(opts.timeoutMs, request.timeoutMs ?? Infinity));
       try {
         const res = await doFetch(url, { ...init, signal: controller.signal });
         if (!res.ok) {

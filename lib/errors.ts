@@ -93,11 +93,23 @@ export type LogEvent = {
   kind?: ErrorKind;
   /** Which provider and model answered, e.g. "gemini:gemini-3.5-flash". */
   provider?: string;
-  /** Why the provider failed, as a fixed code from lib/ai, e.g. "finish_max_tokens". */
+  /** Why the provider failed, as a fixed code from lib/ai or lib/checks, e.g. "finish_max_tokens", "check_minutes". */
   cause?: string;
+  /** How many times the AI was asked (1 = no retry). */
+  attempts?: number;
 };
 
-const ALLOWED_LOG_FIELDS = ["reference", "route", "status", "durationMs", "tokens", "kind", "provider", "cause"] as const;
+const ALLOWED_LOG_FIELDS = [
+  "reference",
+  "route",
+  "status",
+  "durationMs",
+  "tokens",
+  "kind",
+  "provider",
+  "cause",
+  "attempts",
+] as const;
 
 /** Short codes only: anything longer or with other characters could be content, so it is dropped. */
 export const LOG_CODE_PATTERN = /^[a-z0-9_.:-]{1,60}$/;
@@ -135,7 +147,7 @@ export function errorResponse(
   kind: ErrorKind,
   route: string,
   startedAt: number,
-  codes: { provider?: string; cause?: string } = {},
+  codes: { provider?: string; cause?: string; attempts?: number; tokens?: number } = {},
 ): Response {
   const reference = newReferenceCode();
   const status = statusFor(kind);

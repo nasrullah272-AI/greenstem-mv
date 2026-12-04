@@ -117,6 +117,8 @@ export const configSchema = z
     aiModel: z.string().regex(/^[a-z0-9][a-z0-9.-]{1,63}$/),
     // How long the server waits for the AI before giving up (504). Below the route's maxDuration.
     aiTimeoutSeconds: z.number().int().min(10).max(250),
+    // All attempts together (first try plus retries) finish within this, below the route's maxDuration.
+    aiTotalSeconds: z.number().int().min(10).max(250),
   })
   .strict();
 
