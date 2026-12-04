@@ -20,6 +20,8 @@ export type GeminiOptions = {
   model: string;
   timeoutMs: number;
   maxOutputTokens: number;
+  /** Gemini 3 and later: MINIMAL, LOW, MEDIUM or HIGH. Ignored for earlier models, which reject it. */
+  thinkingLevel?: "MINIMAL" | "LOW" | "MEDIUM" | "HIGH";
   /** For tests: a stand-in for the network. */
   fetchImpl?: typeof fetch;
   /** For tests: the response schema to send. */
@@ -32,10 +34,16 @@ type GeminiReply = {
   usageMetadata?: { totalTokenCount?: number };
 };
 
+/** thinkingLevel is for Gemini 3 and later; earlier models return an error if it is sent. */
+export function supportsThinkingLevel(model: string): boolean {
+  const major = /^gemini-(\d+)/.exec(model)?.[1];
+  return major !== undefined && Number(major) >= 3;
+}
+
 /** The HTTP request for one lesson. The key travels only in a header. */
 export function buildGeminiRequest(
   prompt: LessonPrompt,
-  opts: Pick<GeminiOptions, "apiKey" | "model" | "maxOutputTokens"> & { schema: unknown },
+  opts: Pick<GeminiOptions, "apiKey" | "model" | "maxOutputTokens" | "thinkingLevel"> & { schema: unknown },
 ): { url: string; init: RequestInit } {
   return {
     url: `${ENDPOINT}/${encodeURIComponent(opts.model)}:generateContent`,
@@ -47,11 +55,44 @@ export function buildGeminiRequest(
         contents: [{ role: "user", parts: [{ text: prompt.user }] }],
         generationConfig: {
           maxOutputTokens: opts.maxOutputTokens,
-          responseFormat: { text: { mimeType: "application/json", schema: opts.schema } },
+          ...(opts.thinkingLevel && supportsThinkingLevel(opts.model)
+            ? { thinkingConfig: { thinkingLevel: opts.thinkingLevel } }
+            : {}),
+          // generateContent takes the enum APPLICATION_JSON here (not "application/json", as the newer Interactions API does).
+          responseFormat: { text: { mimeType: "APPLICATION_JSON", schema: opts.schema } },
         },
       }),
     },
   };
+}
+
+/**
+ * A short, safe code for why Google refused a request, for the logs. Only fixed
+ * vocabulary is kept: Google's reason code (e.g. API_KEY_INVALID), a field name
+ * it did not recognise, or its status (e.g. INVALID_ARGUMENT). The free-text
+ * message is never kept: it can echo parts of the request.
+ */
+export function errorDetail(body: unknown): string {
+  const error = (body as { error?: { status?: unknown; message?: unknown; details?: unknown } } | null)?.error;
+  if (!error) return "";
+  const clean = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/[^a-z0-9_.]/g, "")
+      .slice(0, 45);
+  const details = Array.isArray(error.details) ? error.details : [];
+  const reason = details.map((d) => (d as { reason?: unknown })?.reason).find((r) => typeof r === "string");
+  if (typeof reason === "string" && /^[A-Z0-9_]{2,60}$/.test(reason)) return clean(reason);
+  const message = typeof error.message === "string" ? error.message : "";
+  const unknownField = /Unknown name "([A-Za-z0-9_.]{1,60})"/.exec(message)?.[1];
+  if (unknownField) return `unknown_${clean(unknownField)}`;
+  const badField = /at '([A-Za-z0-9_.]{1,60})'/.exec(message)?.[1];
+  if (badField) return `field_${clean(badField)}`;
+  // Known schema limits, matched by fixed phrases only.
+  if (/too many states/i.test(message)) return "schema_too_many_states";
+  if (/nesting depth|too deep/i.test(message)) return "schema_too_deep";
+  if (/schema/i.test(message)) return "schema_rejected";
+  return typeof error.status === "string" && /^[A-Z_]{2,40}$/.test(error.status) ? clean(error.status) : "";
 }
 
 /** Pulls the lesson JSON out of Gemini's reply, or says plainly why it cannot. */
@@ -88,8 +129,9 @@ export function makeGeminiProvider(opts: GeminiOptions): LessonProvider {
     try {
       const res = await doFetch(url, { ...init, signal: controller.signal });
       if (!res.ok) {
-        // Status only: Google's error body can echo parts of the request.
-        throw new ProviderError("provider_failed", `http_${res.status}`);
+        // Status plus a safe code only (errorDetail): Google's message can echo parts of the request.
+        const detail = errorDetail(await res.json().catch(() => null));
+        throw new ProviderError("provider_failed", `http_${res.status}${detail ? `_${detail}` : ""}`);
       }
       return readGeminiReply((await res.json()) as GeminiReply);
     } catch (err) {

@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM Lesson Builder
 
-Version 0.8 (approved for build), 4 December 2026. Reads with BRIEF.md v1.6 (what and why), SPEC.md v1.9 (full detail), TICKETS.md v2.3 (build order), AGENTS.md (house rules) and the Round 1 mockups in `mockups/` (how the screens look).
+Version 0.8 (approved for build), 4 December 2026. Reads with BRIEF.md v1.6 (what and why), SPEC.md v1.10 (full detail), TICKETS.md v2.3 (build order), AGENTS.md (house rules) and the Round 1 mockups in `mockups/` (how the screens look).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 

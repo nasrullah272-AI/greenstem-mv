@@ -1,6 +1,6 @@
 # BRIEF: GreenSTEM Lesson Builder (one page, no more)
 
-Version 1.6, 4 December 2026. This file wins on scope. Detail lives in SPEC.md (v1.9), the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original long brief of 30 November is archived in `docs/` and superseded.
+Version 1.6, 4 December 2026. This file wins on scope. Detail lives in SPEC.md (v1.10), the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original long brief of 30 November is archived in `docs/` and superseded.
 
 ## Purpose
 For: a lower-secondary Science teacher (Forms 1–3) in a Malaysian national school who must cover the DSKP, record classroom assessment (PBD) evidence, and is now expected to bring sustainability into lessons, with no extra preparation time. *(Replace with a real pilot teacher after the first conversations.)*

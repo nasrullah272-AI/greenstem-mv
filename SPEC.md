@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 1.9, 4 December 2026. Supersedes v1.8 and earlier. The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 1.10, 4 December 2026. Supersedes v1.9 and earlier. The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Confirmed MVP requirements; stack decisions made (T00); Round 1 screen mockups exist in `mockups/`. No application code has been built, tested or piloted yet.
 
 ---
@@ -325,7 +325,8 @@ Returns only the replacement section. Re-checks dependencies and timings and ret
 - **Rate and cost limits [Decided — T00]:** a Vercel WAF rule limits requests per IP on the two POST routes (a reliable platform-level limiter, not an in-memory counter), sized for about ten teachers sharing one school IP; the Gemini project spend cap (with prepaid credit) caps total cost; code caps output tokens and retries per request. Friendly BM/English rate-limit messages. If the WAF rule is not available, **do not expose the app publicly** until an alternative is in place.
 - No student accounts, no personal student data, no lesson database, no analytics containing lesson content. Minimal logging (reference code, route, status, timing, token count); never log prompts, responses or teacher-entered text.
 - Document the provider's data handling and retention. App-level "no storage" does not guarantee zero provider retention.
-- **Gemini paid tier only [Decided — 4 Dec 2026].** The free tier and free AI Studio use may be used to improve Google's products and read by human reviewers, so GreenSTEM never uses them, even for testing. On the paid tier Google states it does not use prompts or responses to improve its products and logs them for a limited time for abuse detection and legal requirements; data may be processed in any country where Google has facilities. Re-check these terms at P1.
+- **Gemini paid tier only [Decided — 4 Dec 2026].** The free tier and free AI Studio use may be used to improve Google's products and read by human reviewers, so GreenSTEM never uses them for teachers or official data. On the paid tier Google states it does not use prompts or responses to improve its products and logs them for a limited time for abuse detection and legal requirements; data may be processed in any country where Google has facilities. Re-check these terms at P1.
+- **Exception: free tier for the pre-release smoke test [Decided — owner, 4 Dec 2026].** The T11 real-AI smoke test may use a free-tier key, on these conditions: Preview environment only, never Production; SAMPLE curriculum only (no official DSKP text, no KPM documents, no personal data); no teacher uses it. Before official DSKP text is loaded (D1) or any teacher uses the app, switch to the paid tier and repeat the timing test, because free-tier limits may make timings unrepresentative.
 - **Teachers only [Decided — 4 Dec 2026].** Gemini's terms require users to be 18 or older and bar apps aimed at, or likely used by, under-18s. GreenSTEM is never opened to students; they receive printed or projected material only.
 - Evaluation data is collected **outside the app**, de-identified and consented, through approved processes.
 - **[Decided — 4 Dec 2026]** Model: `gemini-3.5-flash` first; `gemini-2.5-flash` tested alongside and adopted if expert reviewers rate it equal. No preview models. Budget: monthly spend cap USD 25 during build and capstone, USD 50 in the pilot month; prepaid credit; alerts. The owner's Google AI Pro monthly Cloud credits are applied first.
@@ -505,6 +506,7 @@ Commands: `npm ci`, `npm run dev`, `npm run build`, `npm run lint`, `npm run typ
 
 | Version | Date | Change |
 |---|---|---|
+| 1.10 | 4 Dec 2026 | Owner decision: free-tier Gemini key allowed for the T11 smoke test only (Preview, sample data, no teachers); paid tier before D1 or any teacher use (10) |
 | 1.9 | 4 Dec 2026 | Owner decision: Google Gemini API (paid tier) replaces OpenAI (7, 7.1, 7.2, 10). Model `gemini-3.5-flash`, `gemini-2.5-flash` tested alongside; spend cap USD 25/month, USD 50 in the pilot month. No AI SDK; `GEMINI_API_KEY`. Teachers-only rule added. Item 8a closed. Aligned with BRIEF 1.6, ARCHITECTURE 0.8, TICKETS 2.3 |
 | 1.8 | 4 Dec 2026 | Owner decision: teaching slides (slide mode and PowerPoint download, derived from the lesson, no answers) and related videos as YouTube search links from suggested terms; the AI never writes video URLs (5.2). `videoSearchTerms` added to the lesson. pptxgenjs approved. Aligned with BRIEF 1.5, ARCHITECTURE 0.7, TICKETS 2.2 |
 | 1.7 | 4 Dec 2026 | Owner decision: no materials input. The form has seven fields; materials become an output (component 5: what to prepare for the topic, with quantities and low-cost alternatives; prompt rule added in 9). The form has no free-text field. Aligned with BRIEF 1.4, ARCHITECTURE 0.6, TICKETS 2.1 |

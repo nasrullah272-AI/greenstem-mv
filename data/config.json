@@ -15,5 +15,6 @@
   "maxOutputTokens": 16000,
   "aiModel": "gemini-3.5-flash",
   "aiTimeoutSeconds": 100,
-  "aiTotalSeconds": 110
+  "aiTotalSeconds": 110,
+  "aiThinkingLevel": "LOW"
 }
