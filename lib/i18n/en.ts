@@ -62,7 +62,7 @@ const en: Dictionary = {
   },
   create: {
     title: "Create a Lesson Plan",
-    requiredNote: "All fields are required unless marked optional.",
+    requiredNote: "All fields are required.",
     sectionCurriculum: "A · Curriculum",
     sectionClass: "B · Your class",
     sectionLanguage: "C · Lesson language",
