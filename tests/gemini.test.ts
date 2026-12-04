@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { buildGeminiRequest, errorDetail, makeGeminiProvider, readGeminiReply } from "../lib/ai/gemini";
+import { buildGeminiRequest, errorDetail, makeGeminiProvider, readGeminiReply, supportsThinkingLevel } from "../lib/ai/gemini";
 import { lessonDraftJsonSchema, lessonDraftSchema, sectionJsonSchema, toGeminiSchema } from "../lib/ai/lesson-json-schema";
 import { getProvider, ProviderError, type GenerateRequest } from "../lib/ai/provider";
 import { CONFIG, resolveStandard } from "../lib/curriculum";
@@ -330,5 +330,26 @@ describe("why Google refused a request: safe codes only", () => {
     const fetchImpl = async () => jsonResponse({ error: { status: "NOT_FOUND", message: "models/x is not found" } }, 404);
     const err = await failure(provider(fetchImpl as typeof fetch).generateLesson(request()));
     expect(err.code).toBe("http_404_not_found");
+  });
+});
+
+describe("thinking level (speed)", () => {
+  const prompt = buildLessonPrompt(request());
+  const config = (model: string) =>
+    JSON.parse(
+      String(
+        buildGeminiRequest(prompt, { apiKey: FAKE_KEY, model, maxOutputTokens: 16000, thinkingLevel: "LOW", schema: {} })
+          .init.body,
+      ),
+    ).generationConfig;
+
+  it("is sent to Gemini 3 and later", () => {
+    expect(config("gemini-3.5-flash").thinkingConfig).toEqual({ thinkingLevel: "LOW" });
+    expect(supportsThinkingLevel("gemini-4-hydrogen")).toBe(true);
+  });
+
+  it("is never sent to earlier models, which reject it", () => {
+    expect(config("gemini-2.5-flash").thinkingConfig).toBeUndefined();
+    expect(supportsThinkingLevel("other-model")).toBe(false);
   });
 });

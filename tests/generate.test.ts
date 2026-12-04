@@ -213,7 +213,7 @@ describe("POST /api/generate: checks and retries (T09)", () => {
     expect(calls).toHaveLength(2);
     expect(calls[0]!.problems).toEqual([]);
     expect(calls[1]!.problems!.join(" ")).toMatch(/exactly 45/);
-    expect(lastLog()).toMatchObject({ attempts: 2, tokens: 2000 });
+    expect(lastLog()).toMatchObject({ attempts: 2, tokens: 2000, cause: "check_minutes" });
   });
 
   it("Indonesian spelling in a Bahasa Melayu lesson: retried with the standard forms named", async () => {
@@ -237,7 +237,7 @@ describe("POST /api/generate: checks and retries (T09)", () => {
     expect(body.error.reference).toMatch(REFERENCE_CODE_PATTERN);
     expect(body.lesson).toBeUndefined();
     expect(calls).toHaveLength(CONFIG.maxRetries + 1);
-    expect(lastLog()).toMatchObject({ status: 502, cause: "check_minutes", attempts: 3 });
+    expect(lastLog()).toMatchObject({ status: 502, cause: "check_minutes-check_minutes-check_minutes", attempts: 3 });
   });
 
   it("a busy provider (429) or server error is retried", async () => {

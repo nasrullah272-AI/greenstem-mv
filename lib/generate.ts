@@ -132,6 +132,8 @@ export async function handleGenerate(request: Request, provider: GenerateProvide
     tokens: result.tokens,
     provider: provider.name,
     attempts: result.attempts,
+    // Why earlier attempts were retried, if any (e.g. "check_minutes").
+    ...(result.trail ? { cause: result.trail } : {}),
   });
   const payload: GenerateSuccess = { lesson: result.value, reference };
   return Response.json(payload);

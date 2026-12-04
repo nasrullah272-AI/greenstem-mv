@@ -119,6 +119,8 @@ export const configSchema = z
     aiTimeoutSeconds: z.number().int().min(10).max(250),
     // All attempts together (first try plus retries) finish within this, below the route's maxDuration.
     aiTotalSeconds: z.number().int().min(10).max(250),
+    // How much the model thinks before answering (Gemini 3 and later only). Lower is faster.
+    aiThinkingLevel: z.enum(["MINIMAL", "LOW", "MEDIUM", "HIGH"]),
   })
   .strict();
 

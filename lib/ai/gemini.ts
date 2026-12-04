@@ -20,6 +20,8 @@ export type GeminiOptions = {
   model: string;
   timeoutMs: number;
   maxOutputTokens: number;
+  /** Gemini 3 and later: MINIMAL, LOW, MEDIUM or HIGH. Ignored for earlier models, which reject it. */
+  thinkingLevel?: "MINIMAL" | "LOW" | "MEDIUM" | "HIGH";
   /** For tests: a stand-in for the network. */
   fetchImpl?: typeof fetch;
   /** For tests: the response schema to send. */
@@ -32,10 +34,16 @@ type GeminiReply = {
   usageMetadata?: { totalTokenCount?: number };
 };
 
+/** thinkingLevel is for Gemini 3 and later; earlier models return an error if it is sent. */
+export function supportsThinkingLevel(model: string): boolean {
+  const major = /^gemini-(\d+)/.exec(model)?.[1];
+  return major !== undefined && Number(major) >= 3;
+}
+
 /** The HTTP request for one lesson. The key travels only in a header. */
 export function buildGeminiRequest(
   prompt: LessonPrompt,
-  opts: Pick<GeminiOptions, "apiKey" | "model" | "maxOutputTokens"> & { schema: unknown },
+  opts: Pick<GeminiOptions, "apiKey" | "model" | "maxOutputTokens" | "thinkingLevel"> & { schema: unknown },
 ): { url: string; init: RequestInit } {
   return {
     url: `${ENDPOINT}/${encodeURIComponent(opts.model)}:generateContent`,
@@ -47,6 +55,9 @@ export function buildGeminiRequest(
         contents: [{ role: "user", parts: [{ text: prompt.user }] }],
         generationConfig: {
           maxOutputTokens: opts.maxOutputTokens,
+          ...(opts.thinkingLevel && supportsThinkingLevel(opts.model)
+            ? { thinkingConfig: { thinkingLevel: opts.thinkingLevel } }
+            : {}),
           // generateContent takes the enum APPLICATION_JSON here (not "application/json", as the newer Interactions API does).
           responseFormat: { text: { mimeType: "APPLICATION_JSON", schema: opts.schema } },
         },

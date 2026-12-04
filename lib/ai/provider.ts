@@ -94,5 +94,6 @@ export function getProvider(env: Record<string, string | undefined> = process.en
     model,
     timeoutMs: CONFIG.aiTimeoutSeconds * 1000,
     maxOutputTokens: CONFIG.maxOutputTokens,
+    thinkingLevel: CONFIG.aiThinkingLevel,
   });
 }

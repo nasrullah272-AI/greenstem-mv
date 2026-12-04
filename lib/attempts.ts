@@ -36,8 +36,15 @@ export type AttemptOutcome<T> =
   | { ok: false; cause: string; problems: string[]; tokens: number };
 
 export type AttemptsResult<T> =
-  | { ok: true; value: T; tokens: number; attempts: number }
+  | { ok: true; value: T; tokens: number; attempts: number; trail: string }
   | { ok: false; kind: ProviderErrorKind; cause: string; tokens: number; attempts: number };
+
+/** Every attempt's failure cause, oldest first, e.g. "check_minutes-timeout", short enough for a log code. */
+function joinTrail(causes: string[]): string {
+  let out = causes.join("-");
+  while (out.length > 60 && causes.length > 1) out = (causes = causes.slice(1)).join("-");
+  return out.slice(0, 60);
+}
 
 export async function runAttempts<T>(
   startedAt: number,
@@ -48,6 +55,7 @@ export async function runAttempts<T>(
   let last: { kind: ProviderErrorKind; cause: string } = { kind: "provider_failed", cause: "unexpected" };
   let tokens = 0;
   let attempts = 0;
+  const causes: string[] = [];
 
   while (attempts <= CONFIG.maxRetries) {
     const remaining = deadline - Date.now();
@@ -58,20 +66,25 @@ export async function runAttempts<T>(
     try {
       outcome = await attempt(problems, remaining);
     } catch (err) {
-      if (!(err instanceof ProviderError)) break;
+      if (!(err instanceof ProviderError)) {
+        causes.push("unexpected");
+        break;
+      }
       last = { kind: err.kind, cause: err.code };
+      causes.push(err.code);
       if (!isRetryable(err)) break;
       problems = [];
       continue;
     }
 
     tokens += outcome.tokens;
-    if (outcome.ok) return { ok: true, value: outcome.value, tokens, attempts };
+    if (outcome.ok) return { ok: true, value: outcome.value, tokens, attempts, trail: joinTrail(causes) };
     last = { kind: "provider_failed", cause: outcome.cause };
+    causes.push(outcome.cause);
     problems = outcome.problems;
   }
 
-  return { ok: false, ...last, tokens, attempts };
+  return { ok: false, kind: last.kind, cause: joinTrail(causes) || last.cause, tokens, attempts };
 }
 
 /** Where a draft broke a schema, as paths and Zod's own messages (no lesson text). */

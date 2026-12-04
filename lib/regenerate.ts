@@ -148,6 +148,8 @@ export async function handleRegenerate(request: Request, provider: RegeneratePro
     tokens: result.tokens,
     provider: provider.name,
     attempts: result.attempts,
+    // Why earlier attempts were retried, if any (e.g. "check_minutes").
+    ...(result.trail ? { cause: result.trail } : {}),
   });
   const payload: RegenerateSuccess = { sectionId, ...result.value, reference };
   return Response.json(payload);
