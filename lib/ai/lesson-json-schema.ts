@@ -13,26 +13,13 @@ import { sectionSchema, type SectionId } from "../sections";
 /** What the AI writes: the lesson minus the fields the server attaches. */
 export const lessonDraftSchema = lessonSchema.omit({ curriculum: true, sources: true });
 
-// JSON Schema keywords Gemini's structured output documents as supported. Anything
-// else (string lengths, regex patterns) is dropped from what we send: the full rules
-// are enforced by Zod on the server, not trusted to the model.
-const KEEP = new Set([
-  "type",
-  "title",
-  "description",
-  "properties",
-  "required",
-  "additionalProperties",
-  "enum",
-  "format",
-  "minimum",
-  "maximum",
-  "items",
-  "prefixItems",
-  "minItems",
-  "maxItems",
-  "anyOf",
-]);
+// The shape sent to Gemini is deliberately simpler than the Zod schema: fields,
+// types, required fields, enums and the five fixed 5E stages. Length, pattern,
+// range and item-count rules are left out, because each one multiplies the
+// combinations Gemini must support and a full lesson exceeded its limit (HTTP 400,
+// first real call, 4 Dec 2026). Every rule is still enforced by Zod and
+// lib/checks.ts on the server; nothing is trusted to the model.
+const KEEP = new Set(["type", "properties", "required", "enum", "items", "prefixItems", "anyOf"]);
 
 /** Reduces a JSON Schema to the keywords Gemini supports. Pure, so it is easy to test. */
 export function toGeminiSchema(node: unknown): unknown {
@@ -54,9 +41,10 @@ export function toGeminiSchema(node: unknown): unknown {
       out[key] = typeof value === "object" ? toGeminiSchema(value) : value;
     }
   }
+  // A fixed tuple (the five 5E stages) keeps its exact length.
   if (Array.isArray(out.prefixItems)) {
-    out.minItems ??= out.prefixItems.length;
-    out.maxItems ??= out.prefixItems.length;
+    out.minItems = out.prefixItems.length;
+    out.maxItems = out.prefixItems.length;
   }
   return out;
 }

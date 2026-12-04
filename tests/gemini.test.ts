@@ -230,7 +230,7 @@ describe("the lesson shape sent to Gemini", () => {
     expect(lessonDraftSchema.safeParse(exampleDraft()).success).toBe(true);
   });
 
-  it("keeps only keywords Gemini supports, and turns const into enum", () => {
+  it("sends a simpler shape: fields, types, enums and the fixed 5E tuple only", () => {
     const out = toGeminiSchema({
       $schema: "https://json-schema.org/draft/2020-12/schema",
       type: "object",
@@ -250,7 +250,6 @@ describe("the lesson shape sent to Gemini", () => {
         stages: { type: "array", prefixItems: [{ type: "string" }, { type: "string" }], minItems: 2, maxItems: 2 },
       },
       required: ["id"],
-      additionalProperties: false,
     });
   });
 
@@ -264,7 +263,9 @@ describe("the lesson shape sent to Gemini", () => {
     expect(schema.required).toContain("teachingSequence");
     expect(schema.properties.teachingSequence!.prefixItems).toHaveLength(5);
     const text = JSON.stringify(schema);
-    expect(text).not.toMatch(/"(pattern|minLength|maxLength|\$schema|const)"/);
+    expect(text).not.toMatch(/"(pattern|minLength|maxLength|minimum|maximum|additionalProperties|\$schema|const)"/);
+    // Item counts only on the fixed 5E tuple.
+    expect(text.match(/"minItems"/g)).toHaveLength(1);
   });
 });
 

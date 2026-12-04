@@ -77,6 +77,10 @@ export function errorDetail(body: unknown): string {
   if (unknownField) return `unknown_${clean(unknownField)}`;
   const badField = /at '([A-Za-z0-9_.]{1,60})'/.exec(message)?.[1];
   if (badField) return `field_${clean(badField)}`;
+  // Known schema limits, matched by fixed phrases only.
+  if (/too many states/i.test(message)) return "schema_too_many_states";
+  if (/nesting depth|too deep/i.test(message)) return "schema_too_deep";
+  if (/schema/i.test(message)) return "schema_rejected";
   return typeof error.status === "string" && /^[A-Z_]{2,40}$/.test(error.status) ? clean(error.status) : "";
 }
 
