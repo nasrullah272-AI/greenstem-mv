@@ -108,7 +108,7 @@ describe("the regenerate prompt (T10)", () => {
   it("names the section and its fields, and sends the teacher's lesson without server-owned fields", () => {
     const { input, record } = request({ language: "ms" });
     const prompt = buildRegeneratePrompt({ input, record, lesson: lesson(), sectionId: "objectives" });
-    const data = dataOf(prompt.user) as Record<string, unknown> & { currentLesson: Record<string, unknown> };
+    const data = dataOf(prompt.user) as unknown as Record<string, unknown> & { currentLesson: Record<string, unknown> };
     expect(data.section).toBe("objectives");
     expect(data.sectionFields).toEqual(["objectives", "successCriteria"]);
     expect(data.currentLesson).toHaveProperty("teachingSequence");

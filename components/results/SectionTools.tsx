@@ -3,7 +3,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { useLessonState } from "@/components/LessonState";
 import { friendlyError, type FriendlyError } from "@/lib/client-errors";
-import { editableFields, pathKey, setAt, validateSection } from "@/lib/edit";
+import { editableFields, setAt, validateSection } from "@/lib/edit";
 import { format, type Dictionary, type Lang } from "@/lib/i18n";
 import type { Lesson } from "@/lib/schema";
 import { INSTRUCTION_MAX, pickSection, type SectionId, type SectionValue } from "@/lib/sections";
