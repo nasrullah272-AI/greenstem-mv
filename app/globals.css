@@ -93,6 +93,12 @@ h3 {
     padding: 0 !important;
     max-width: none !important;
   }
+  /* SPEC 6: printouts stay plain. Headings print in ink, never on a coloured band. */
+  h1,
+  h2,
+  h3 {
+    color: #000000;
+  }
 }
 
 /* Slides print one per page on landscape A4 (T06a). */
