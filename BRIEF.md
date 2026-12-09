@@ -1,6 +1,6 @@
 # BRIEF: GreenSTEM Lesson Builder (one page, no more)
 
-Version 1.5, 4 December 2026. This file wins on scope. Detail lives in SPEC.md (v1.8), the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original long brief of 30 November is archived in `docs/` and superseded.
+Version 1.6, 10 December 2026. This file wins on scope. Detail lives in SPEC.md (v1.9), the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original long brief of 30 November is archived in `docs/` and superseded.
 
 ## Purpose
 For: a lower-secondary Science teacher (Forms 1–3) in a Malaysian national school who must cover the DSKP, record classroom assessment (PBD) evidence, and is now expected to bring sustainability into lessons, with no extra preparation time. *(Replace with a real pilot teacher after the first conversations.)*
@@ -20,6 +20,7 @@ In (version 1):
 - Related videos as YouTube **search** links built from suggested search terms; the AI never writes video links, and the teacher previews every video (owner decision, 4 Dec 2026)
 
 Pending owner approval: an optional ninth field, *Konteks tempatan* (local context), shown in the Round 1 mockups. Not in the MVP; built later only if approved.
+Proposed 10 Dec 2026, not in the MVP: UNESCO ESD lesson plans adapted as exemplars (licence check first), and equipment kit loans from the secretariat, handled outside the app so it still collects no personal data (SPEC 16, items 14–15).
 The MVP is exactly what "Done means" below describes, built in 11 tickets (TICKETS.md). Extras shown in the mockups (progress steps, "Built from" panel, conflict choices, teacher checklist) come after the MVP.
 
 Out (not in version 1), with the reason:
