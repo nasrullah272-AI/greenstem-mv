@@ -15,8 +15,8 @@ export default function LanguageSwitch({ lang, path, label }: { lang: Lang; path
         aria-current={active ? "true" : undefined}
         className={
           active
-            ? "rounded-md bg-brand px-2.5 py-1 text-sm font-semibold text-white"
-            : "rounded-md px-2.5 py-1 text-sm font-medium text-muted hover:text-ink"
+            ? "flex min-h-9 items-center rounded-full bg-brand px-3.5 text-sm font-semibold text-white"
+            : "flex min-h-9 items-center rounded-full px-3.5 text-sm font-semibold text-ink hover:bg-brand-soft"
         }
       >
         {text}
@@ -24,7 +24,7 @@ export default function LanguageSwitch({ lang, path, label }: { lang: Lang; path
     );
   };
   return (
-    <nav aria-label={label} className="flex items-center gap-1 rounded-lg border border-line p-0.5">
+    <nav aria-label={label} className="flex items-center gap-1 rounded-full border border-line bg-white p-1">
       {option("ms", "BM")}
       {option("en", "EN")}
     </nav>

@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 /** Small shared building blocks for the results tabs. */
 export function Card({ title, children, className = "" }: { title?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-2xl border border-line p-5 ${className}`}>
-      {title && <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-brand">{title}</h2>}
+    <section className={`rounded-lg border border-line bg-white p-6 ${className}`}>
+      {title && <h2 className="mb-3 font-sans text-sm font-bold uppercase tracking-wide text-leaf">{title}</h2>}
       {children}
     </section>
   );
@@ -20,11 +20,18 @@ export function List({ items, className = "" }: { items: string[]; className?: s
   );
 }
 
-export function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "sample" | "brand" }) {
+export function Badge({
+  children,
+  tone = "neutral",
+}: {
+  children: ReactNode;
+  tone?: "neutral" | "sample" | "brand" | "onDark";
+}) {
   const styles = {
-    neutral: "bg-white text-ink ring-1 ring-line",
-    sample: "bg-amber-100 font-semibold text-amber-900",
-    brand: "bg-brand-soft font-semibold text-brand",
+    neutral: "rounded bg-white px-2 py-0.5 text-ink ring-1 ring-line",
+    sample: "rounded bg-sun-soft px-2 py-0.5 font-bold text-[#7a4b00]",
+    brand: "rounded bg-brand-soft px-2 py-0.5 font-semibold text-brand",
+    onDark: "rounded-full bg-white/15 px-3 py-1 font-semibold text-white",
   };
-  return <span className={`inline-block rounded px-2 py-0.5 text-xs ${styles[tone]}`}>{children}</span>;
+  return <span className={`inline-block text-xs ${styles[tone]}`}>{children}</span>;
 }

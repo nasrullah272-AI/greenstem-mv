@@ -49,7 +49,29 @@ const FIELD_ID: Record<FieldKey, string> = {
 };
 
 const inputClass =
-  "w-full rounded-lg border border-line bg-white px-3 py-2 text-ink aria-[invalid=true]:border-red-600 disabled:bg-paper disabled:text-muted";
+  "min-h-12 w-full rounded-lg border-[1.5px] border-[#b9d3bd] bg-white px-4 py-3 text-base text-ink aria-[invalid=true]:border-red-600 disabled:bg-paper disabled:text-muted";
+
+// Round 2: options are real radio buttons, drawn as large buttons. Keyboard: arrows move, Space selects.
+const chipClass =
+  "flex min-h-12 items-center justify-center rounded-lg border-[1.5px] border-[#b9d3bd] bg-white px-4 py-2.5 font-semibold text-ink peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf peer-disabled:opacity-50";
+const sectionClass = "flex flex-col gap-6 rounded-lg border border-line bg-white p-6";
+const sectionTitle = "flex items-center gap-3 font-display text-lg font-bold text-ink";
+
+// Theme icons (decorative): drop, bin, bolt, leaf.
+const THEME_ICON: Record<string, { path: string; tint: string; ink: string }> = {
+  water: { path: "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z", tint: "#ddeef8", ink: "#1c5f8a" },
+  waste: { path: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13", tint: "#efe7dc", ink: "#6b4a1f" },
+  energy: { path: "M13 2L4 14h7l-1 8 9-12h-7z", tint: "#fdf0d2", ink: "#7a4b00" },
+  biodiversity: { path: "M5 19c0-9 6-14 15-14 0 9-6 14-15 14zM5 19l7-7", tint: "#e4f0e5", ink: "#0f4d2e" },
+};
+
+function SectionLetter({ children }: { children: string }) {
+  return (
+    <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-md bg-brand text-sm text-sun">
+      {children}
+    </span>
+  );
+}
 
 export default function LessonForm({ lang, limits, curriculumAvailable }: Props) {
   const t = dictionary(lang).create;
@@ -204,12 +226,15 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
 
       <fieldset disabled={sending} className="contents">
       {/* A · Kurikulum */}
-      <section className="flex flex-col gap-5 rounded-2xl border border-line p-5">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-brand">{t.sectionCurriculum}</h2>
+      <section className={sectionClass}>
+        <h2 className={sectionTitle}>
+          <SectionLetter>A</SectionLetter>
+          {t.sectionCurriculum}
+        </h2>
 
         <fieldset id={FIELD_ID.form} {...invalid("form")}>
-          <legend className="mb-2 font-medium">{t.form}</legend>
-          <div className="flex gap-2">
+          <legend className="mb-3 font-semibold">{t.form}</legend>
+          <div className="grid grid-cols-3 gap-2.5">
             {([1, 2, 3] as const).map((f) => (
               <label key={f} className="cursor-pointer">
                 <input
@@ -221,7 +246,8 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
                   disabled={!curriculumAvailable}
                   className="peer sr-only"
                 />
-                <span className="flex h-11 w-14 items-center justify-center rounded-lg border border-line font-semibold peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-brand">
+                <span className={chipClass}>
+                  <span className="hidden sm:inline">{t.form}&nbsp;</span>
                   {f}
                 </span>
               </label>
@@ -231,7 +257,7 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
         </fieldset>
 
         <div>
-          <label htmlFor={FIELD_ID.topic} className="mb-2 block font-medium">
+          <label htmlFor={FIELD_ID.topic} className="mb-2 block font-semibold">
             {t.topic}
           </label>
           <select
@@ -254,7 +280,7 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
         </div>
 
         <div>
-          <label htmlFor={FIELD_ID.standard} className="mb-2 block font-medium">
+          <label htmlFor={FIELD_ID.standard} className="mb-2 block font-semibold">
             {t.standard}
           </label>
           <select
@@ -277,22 +303,24 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
           {errorFor("standard")}
 
           {selectedStandard && (
-            <div className="mt-3 rounded-lg border border-line bg-paper p-3 text-sm">
-              <p className="font-mono font-semibold">{selectedStandard.learningStandardCode}</p>
-              <p className="mt-1">{selectedStandard.learningStandardText}</p>
+            <div className="mt-3 flex items-start gap-3 rounded-lg border-[1.5px] border-leaf bg-[#f7fbf6] p-4">
+              <span className="shrink-0 rounded-md bg-brand px-2 py-1 font-mono text-sm font-bold text-white">
+                {selectedStandard.learningStandardCode}
+              </span>
+              <div className="min-w-0">
+              <p>{selectedStandard.learningStandardText}</p>
               <p className="mt-2 flex flex-wrap gap-2 text-xs">
-                <span className="rounded bg-white px-2 py-0.5 ring-1 ring-line">
+                <span className="rounded bg-brand-soft px-2 py-0.5 font-semibold text-brand">
                   {t.edition}: {selectedStandard.edition}
                 </span>
                 {selectedStandard.isSample && (
-                  <span className="rounded bg-amber-100 px-2 py-0.5 font-semibold text-amber-900">
-                    {t.sampleLabel}
-                  </span>
+                  <span className="rounded bg-sun-soft px-2 py-0.5 font-bold text-[#7a4b00]">{t.sampleLabel}</span>
                 )}
                 {selectedStandard.isUnofficialTranslation && (
                   <span className="rounded bg-white px-2 py-0.5 ring-1 ring-line">{t.unofficialTranslation}</span>
                 )}
               </p>
+              </div>
             </div>
           )}
           {anySample && <p className="mt-2 text-xs text-muted">{t.validatedOnly}</p>}
@@ -300,12 +328,15 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
       </section>
 
       {/* B · Kelas anda */}
-      <section className="flex flex-col gap-5 rounded-2xl border border-line p-5">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-brand">{t.sectionClass}</h2>
+      <section className={sectionClass}>
+        <h2 className={sectionTitle}>
+          <SectionLetter>B</SectionLetter>
+          {t.sectionClass}
+        </h2>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor={FIELD_ID.duration} className="mb-2 block font-medium">
+            <label htmlFor={FIELD_ID.duration} className="mb-2 block font-semibold">
               {t.duration}
             </label>
             <div className="flex items-center gap-2">
@@ -326,30 +357,30 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
             {errorFor("duration")}
           </div>
 
-          <div>
-            <label htmlFor={FIELD_ID.proficiency} className="mb-2 block font-medium">
-              {t.proficiency}
-            </label>
-            <select
-              id={FIELD_ID.proficiency}
-              value={values.proficiency}
-              onChange={(e) => update({ ...values, proficiency: e.target.value as FormValues["proficiency"] })}
-              className={inputClass}
-              {...invalid("proficiency")}
-            >
+          <fieldset id={FIELD_ID.proficiency} {...invalid("proficiency")}>
+            <legend className="mb-2 font-semibold">{t.proficiency}</legend>
+            <div className="grid grid-cols-2 gap-2">
               {PROFICIENCIES.map((p) => (
-                <option key={p} value={p}>
-                  {t.proficiencyOptions[p]}
-                </option>
+                <label key={p} className="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="proficiency"
+                    value={p}
+                    checked={values.proficiency === p}
+                    onChange={() => update({ ...values, proficiency: p })}
+                    className="peer sr-only"
+                  />
+                  <span className={chipClass}>{t.proficiencyOptions[p]}</span>
+                </label>
               ))}
-            </select>
+            </div>
             {errorFor("proficiency")}
-          </div>
+          </fieldset>
         </div>
 
         <fieldset id={FIELD_ID.theme} {...invalid("theme")}>
-          <legend className="mb-2 font-medium">{t.theme}</legend>
-          <div className="flex flex-wrap gap-2">
+          <legend className="mb-3 font-semibold">{t.theme}</legend>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {THEMES.map((th) => (
               <label key={th} className="cursor-pointer">
                 <input
@@ -360,7 +391,16 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
                   onChange={() => update({ ...values, theme: th })}
                   className="peer sr-only"
                 />
-                <span className="block rounded-full border border-line px-4 py-2 peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:font-semibold peer-checked:text-brand peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-brand">
+                <span className="flex flex-col items-start gap-3 rounded-lg border-[1.5px] border-line bg-white p-4 font-semibold peer-checked:border-leaf peer-checked:bg-[#f7fbf6] peer-checked:ring-4 peer-checked:ring-[#dceedc] peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-10 w-10 items-center justify-center rounded-md"
+                    style={{ background: THEME_ICON[th]?.tint }}
+                  >
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={THEME_ICON[th]?.ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d={THEME_ICON[th]?.path} />
+                    </svg>
+                  </span>
                   {t.themeOptions[th]}
                 </span>
               </label>
@@ -371,11 +411,14 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
       </section>
 
       {/* C · Bahasa pelajaran */}
-      <section className="flex flex-col gap-4 rounded-2xl border border-line p-5">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-brand">{t.sectionLanguage}</h2>
+      <section className={sectionClass}>
+        <h2 className={sectionTitle}>
+          <SectionLetter>C</SectionLetter>
+          {t.sectionLanguage}
+        </h2>
         <fieldset id={FIELD_ID.language} {...invalid("language")}>
           <legend className="sr-only">{t.language}</legend>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-2 gap-2.5">
             {(["ms", "en"] as const).map((l) => (
               <label key={l} className="cursor-pointer">
                 <input
@@ -386,9 +429,7 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
                   onChange={() => update({ ...values, language: l })}
                   className="peer sr-only"
                 />
-                <span className="block rounded-full border border-line px-4 py-2 peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:font-semibold peer-checked:text-brand peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-brand">
-                  {t.languageOptions[l]}
-                </span>
+                <span className={chipClass}>{t.languageOptions[l]}</span>
               </label>
             ))}
           </div>
@@ -402,25 +443,57 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
           type="submit"
           disabled={!curriculumAvailable || sending}
           aria-busy={sending || undefined}
-          className="w-full rounded-lg bg-brand px-5 py-3 font-semibold text-white hover:opacity-90 disabled:opacity-50 sm:w-fit"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 text-base font-bold text-white hover:bg-[#0b3a22] disabled:opacity-50 sm:w-fit"
         >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5b83d" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z" />
+          </svg>
           {t.submit}
         </button>
         <p className="text-sm text-muted">{t.target}</p>
         {sending && (
-          <div role="status" className="rounded-xl border border-line bg-brand-soft p-4 text-sm">
-            <p className="flex items-center gap-2 font-semibold">
-              <span
-                aria-hidden="true"
-                className="h-4 w-4 animate-spin rounded-full border-2 border-brand border-t-transparent"
-              />
-              {t.generatingTitle}
-            </p>
-            <p className="mt-1">
-              {t.form} {values.form} · {selectedTopic?.title} · {values.durationMinutes} {t.minutes} ·{" "}
-              {values.theme && t.themeOptions[values.theme]} · {t.languageOptions[values.language]}
-            </p>
-            <p className="mt-1 text-muted">{t.generatingHint}</p>
+          // Round 2 waiting state: covers the screen so the teacher sees one calm message.
+          // Honest by design: no progress ticks for checks that have not run (SPEC 6).
+          <div role="status" className="on-dark fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-brand p-6 text-white">
+            <div className="flex w-full max-w-2xl flex-col items-center gap-7 text-center">
+              <div aria-hidden="true" className="relative h-36 w-36">
+                <div className="anim-breathe absolute inset-0 rounded-full bg-leaf" />
+                <div className="anim-spin absolute inset-3 rounded-full border-[3px] border-dashed border-sun" />
+                <div className="absolute inset-9 flex items-center justify-center rounded-full bg-sun">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0f4d2e" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 19c0-9 6-14 15-14 0 9-6 14-15 14zM5 19l7-7" />
+                  </svg>
+                </div>
+              </div>
+              <div className="flex flex-col gap-2">
+                <p className="font-display text-3xl font-bold leading-tight">{t.generatingTitle}</p>
+                <p className="text-[#cfe6d4]">{t.generatingHint}</p>
+              </div>
+              <dl className="grid w-full gap-x-6 gap-y-4 rounded-lg border border-white/15 bg-white/5 p-6 text-left sm:grid-cols-3">
+                <div>
+                  <dt className="text-sm text-[#a9cdb3]">{t.form}</dt>
+                  <dd className="mt-1 font-semibold">{values.form}</dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-sm text-[#a9cdb3]">{t.topic}</dt>
+                  <dd className="mt-1 font-semibold">{selectedTopic?.title}</dd>
+                </div>
+                <div>
+                  <dt className="text-sm text-[#a9cdb3]">{t.duration}</dt>
+                  <dd className="mt-1 font-semibold">
+                    {values.durationMinutes} {t.minutes}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm text-[#a9cdb3]">{t.theme}</dt>
+                  <dd className="mt-1 font-semibold">{values.theme && t.themeOptions[values.theme]}</dd>
+                </div>
+                <div>
+                  <dt className="text-sm text-[#a9cdb3]">{t.language}</dt>
+                  <dd className="mt-1 font-semibold">{t.languageOptions[values.language]}</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         )}
         {requestError && (
