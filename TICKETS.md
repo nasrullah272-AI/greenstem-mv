@@ -220,7 +220,7 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 | A1 | *Konteks tempatan* (local context) field | `create.html` | A scope change still pending approval; the decision task works without it |
 | A2 | Generating screen: progress steps, cancel button, "Built from" panel | `generating.html` | A simple waiting state proves the flow; the panel needs no new server work (`sources` already returned) |
 | A3 | Three choices when a regenerated section clashes | `review-teach.html` | A plain warning plus editing covers F07 |
-| A4 | Teacher checklist before teaching | `review-teach.html` | A reminder only; the AI-draft notice carries the same message |
+| A4 | Teacher checklist before teaching, including the *Semak ESD* card (owner, 10 Dec 2026: six system ticks from T09, five teacher-judgement tick boxes; SPEC 6) | `review-teach.html`; Round 2 design, Results › Ringkasan | A reminder only; the AI-draft notice carries the same message. Criteria need BPK/IPG review first. Small build once T09 exists: no new data, nothing stored |
 | A5 | Rubric descriptors on official TP levels | `assessment.html` | Needs BPK confirmation of the format |
 | T12 | Kit loan requests in the app (owner decision, 10 Dec 2026): kit badge on the materials list, request form (name, school code, official email, week, number of classes, consent), confirmation with reference number | Round 2 design, `KitRequest` screen; SPEC 16 item 15 | Builds only after data-governance sign-off, a decided request store, and the secretariat's loan rules. The first feature that keeps personal data, so it is planned separately |
 
