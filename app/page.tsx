@@ -9,7 +9,8 @@ import { dictionary, parseLang } from "@/lib/i18n";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-const PHOTOS = ["/images/murid-ukur-suhu.jpg", "/images/perbincangan-kumpulan.jpg", "/images/kit-urusetia.jpg"];
+// One file per caption in dictionary().home.photos, in the same order (both lists have three items).
+const PHOTOS = ["/images/murid-ukur-suhu.jpg", "/images/perbincangan-kumpulan.jpg", "/images/kit-urusetia.jpg"] as const;
 
 function Check() {
   return (
@@ -119,7 +120,7 @@ export default async function Home({ searchParams }: Props) {
                 {h.photos.map((p, i) => (
                   <figure key={p.caption} className="group relative m-0 aspect-[4/3] overflow-hidden rounded-lg bg-brand-soft">
                     <Image
-                      src={PHOTOS[i]}
+                      src={PHOTOS[i] ?? PHOTOS[0]}
                       alt={p.alt}
                       fill
                       sizes="(min-width: 768px) 33vw, 100vw"
