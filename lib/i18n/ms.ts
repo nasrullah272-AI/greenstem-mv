@@ -21,12 +21,23 @@ const ms = {
   },
   home: {
     eyebrow: "Sains Tingkatan 1–3 · Selari dengan DSKP",
-    heading: "Integrasikan kelestarian dalam pengajaran Sains anda.",
+    heading: "Terokai Sains, Mencetus Pemikir Lestari",
     intro:
       "Pilih topik DSKP yang sedia ada. GreenSTEM mendraf pelajaran 5E lengkap dengan aktiviti membuat keputusan berdasarkan isu sebenar. Anda menyemak, mengubah dan mencetaknya.",
     cta: "Cipta Rancangan Pengajaran",
     privacy: "Tiada log masuk · Tiada data peribadi · Pelajaran tidak disimpan",
+    secondaryCta: "Lihat cara ia berfungsi",
+    heroAlt: "Murid sekolah menengah menjalankan aktiviti sains berkumpulan di halaman sekolah bersama guru (ilustrasi janaan AI)",
     chainHeading: "Apa yang murid lakukan",
+    chainIntro: "Konsep sains diajar dahulu. Kelestarian masuk melalui cara murid menggunakan konsep itu.",
+    photosHeading: "Di bilik darjah",
+    photosIntro: "Sains yang murid lihat, sentuh dan ukur sendiri.",
+    photosNote: "Gambar ilustrasi janaan AI",
+    photos: [
+      { caption: "Murid mengukur suhu kelas", alt: "Tangan murid memegang termometer di tepi tingkap kelas sambil merekod bacaan suhu (ilustrasi janaan AI)" },
+      { caption: "Perbincangan kumpulan: pilihan penyejukan", alt: "Sekumpulan murid membincangkan carta perbandingan kipas, langsir dan pokok, serta penghawa dingin (ilustrasi janaan AI)" },
+      { caption: "Kit alatan urusetia", alt: "Kit alatan sains hijau berisi termometer, jam randik, kertas graf dan kad keselamatan (ilustrasi janaan AI)" },
+    ],
     chain: [
       "Topik DSKP",
       "Isu tempatan",

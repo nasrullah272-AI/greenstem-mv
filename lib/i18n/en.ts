@@ -22,12 +22,23 @@ const en: Dictionary = {
   },
   home: {
     eyebrow: "Science Forms 1–3 · Aligned with the DSKP",
-    heading: "Integrate sustainability into your Science teaching.",
+    heading: "Explore Science, Inspire Sustainable Thinkers",
     intro:
       "Choose an existing DSKP topic. GreenSTEM drafts a complete 5E lesson with a decision-making activity based on a real issue. You review, edit and print it.",
     cta: "Create a Lesson Plan",
     privacy: "No login · No personal data · Lessons are not stored",
+    secondaryCta: "See how it works",
+    heroAlt: "Secondary school students doing a group science activity in the school courtyard with their teacher (AI-generated illustration)",
     chainHeading: "What students do",
+    chainIntro: "The Science concept comes first. Sustainability comes in through how students use that concept.",
+    photosHeading: "In the classroom",
+    photosIntro: "Science that students see, handle and measure for themselves.",
+    photosNote: "AI-generated illustrations",
+    photos: [
+      { caption: "Students measuring classroom temperature", alt: "Students' hands holding a thermometer by a classroom window while recording temperature readings (AI-generated illustration)" },
+      { caption: "Group discussion: cooling options", alt: "A group of students discussing a chart comparing a fan, curtains and trees, and an air conditioner (AI-generated illustration)" },
+      { caption: "Secretariat equipment kit", alt: "A green science kit with thermometers, stopwatches, graph paper and a safety card (AI-generated illustration)" },
+    ],
     chain: [
       "DSKP topic",
       "Local issue",
