@@ -140,7 +140,7 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 **Commits:**
 1. Tokens: `app/globals.css` theme colours from SPEC 6; Plus Jakarta Sans headings with `next/font` (no new package); focus ring; reduced-motion rule.
 2. Shell: `SiteHeader`, `StepHeader` (pill with the current step filled), `LanguageSwitch` (segmented pill).
-3. Home: heading "Terokai Sains, Mencetus Pemikir Lestari" (owner, 10 Dec 2026; English pending); hero band with contour-line background, the sample lesson card (SAMPLE label kept), five-step chain, three steps, fact strip. Dot-grid page background elsewhere.
+3. Home: heading "Terokai Sains, Mencetus Pemikir Lestari" (owner, 10 Dec 2026; English pending); hero band with contour-line background, the sample lesson card (SAMPLE label kept), five-step chain, three steps, fact strip. Below the steps, a "Di bilik darjah" row of three photos (owner, 10 Dec 2026). All photos are AI-generated illustrations, compressed, stored in `public/images/` and labelled as illustrations in their alt text and on the page. Dot-grid page background elsewhere.
 4. Create: option buttons for form, theme (with icons), proficiency and language as real radio groups (keyboard: arrows move, Space selects); standard shown as a card with code, edition and SAMPLE label. Same seven fields, same validation and error states.
 5. Generating: the waiting state from Round 2 with the teacher's choices; no ticks for checks that have not run; animation off under reduced motion.
 6. Results: lesson banner with actions (Tayang slaid, Cetak & PDF, PowerPoint), AI-draft notice, tabs, summary cards, worksheet shown as a page with "Tiada jawapan"; slide mode colours.
