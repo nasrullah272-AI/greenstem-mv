@@ -138,7 +138,7 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 **Outcome:** A teacher opening GreenSTEM finds it clear, warm and inviting on a phone and a laptop, and nothing about how it works has changed.
 **Design:** Round 2 (SPEC 6, design tokens). Export the six screens to `mockups/round2/` first.
 **Commits:**
-1. Tokens: `app/globals.css` theme colours from SPEC 6; Bricolage Grotesque headings with `next/font` (no new package); focus ring; reduced-motion rule.
+1. Tokens: `app/globals.css` theme colours from SPEC 6; Plus Jakarta Sans headings with `next/font` (no new package); focus ring; reduced-motion rule.
 2. Shell: `SiteHeader`, `StepHeader` (pill with the current step filled), `LanguageSwitch` (segmented pill).
 3. Home: hero with the sample lesson card (SAMPLE label kept), five-step chain, three steps, fact strip. Heading text unchanged unless the owner confirms the new one.
 4. Create: option buttons for form, theme (with icons), proficiency and language as real radio groups (keyboard: arrows move, Space selects); standard shown as a card with code, edition and SAMPLE label. Same seven fields, same validation and error states.

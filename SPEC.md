@@ -175,7 +175,7 @@ Before the pilot, consider an expert-reviewed list of approved videos per DSKP t
 | Ink | `#0E2A1C` | Body text |
 | Muted | `#3B5446` | Secondary text (passes 4.5:1 on white and mint) |
 | 5E ramp | `#F5B83D`, `#8FD19B`, `#2E9E5B`, `#1A6B40`, `#0E2A1C` | Libat → Nilai on the timing bar; stages differ in lightness, not hue alone |
-| Headings | Bricolage Grotesque (700–800) | Loaded with `next/font`, self-hosted at build time |
+| Headings | Plus Jakarta Sans (600–700) | Loaded with `next/font`, self-hosted at build time. Corners 8–14 px, no decorative shapes, a thin official identity strip at the top (owner request for a professional look, 10 Dec 2026) |
 | Body | Inter (400–700) | As now |
 
 Rules that come with it:
