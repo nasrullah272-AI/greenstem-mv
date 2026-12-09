@@ -20,7 +20,8 @@ In (version 1):
 - Related videos as YouTube **search** links built from suggested search terms; the AI never writes video links, and the teacher previews every video (owner decision, 4 Dec 2026)
 
 Pending owner approval: an optional ninth field, *Konteks tempatan* (local context), shown in the Round 1 mockups. Not in the MVP; built later only if approved.
-Proposed 10 Dec 2026, not in the MVP: UNESCO ESD lesson plans adapted as exemplars (licence check first), and equipment kit loans from the secretariat, handled outside the app so it still collects no personal data (SPEC 16, items 14–15).
+Proposed 10 Dec 2026, not in the MVP: UNESCO ESD lesson plans adapted as exemplars (licence check first; SPEC 16, item 14).
+Decided by the owner 10 Dec 2026, after the MVP: teachers request a loan of the secretariat's equipment kit directly in the app (SPEC 16, item 15). This is the one place the app will collect personal data (name, school code, official email), only with consent, only for the loan, kept by KPM/PPSTEM; lessons are still never stored. It needs data-governance sign-off before it is built.
 The MVP is exactly what "Done means" below describes, built in 11 tickets (TICKETS.md). Extras shown in the mockups (progress steps, "Built from" panel, conflict choices, teacher checklist) come after the MVP.
 
 Out (not in version 1), with the reason:

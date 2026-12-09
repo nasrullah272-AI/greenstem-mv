@@ -222,6 +222,7 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 | A3 | Three choices when a regenerated section clashes | `review-teach.html` | A plain warning plus editing covers F07 |
 | A4 | Teacher checklist before teaching | `review-teach.html` | A reminder only; the AI-draft notice carries the same message |
 | A5 | Rubric descriptors on official TP levels | `assessment.html` | Needs BPK confirmation of the format |
+| T12 | Kit loan requests in the app (owner decision, 10 Dec 2026): kit badge on the materials list, request form (name, school code, official email, week, number of classes, consent), confirmation with reference number | Round 2 design, `KitRequest` screen; SPEC 16 item 15 | Builds only after data-governance sign-off, a decided request store, and the secretariat's loan rules. The first feature that keeps personal data, so it is planned separately |
 
 Revisit after the first user test with a real teacher: build only the items teachers actually miss.
 
