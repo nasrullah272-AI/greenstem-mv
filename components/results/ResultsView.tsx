@@ -10,6 +10,7 @@ import GuideTab from "./GuideTab";
 import { PrintArea, PrintPanel, usePrint } from "./PrintCenter";
 import SlideMode from "./SlideMode";
 import { buildSlides } from "@/lib/slides";
+import { kitForTopic } from "@/lib/kits";
 import SummaryTab from "./SummaryTab";
 import { Badge } from "./ui";
 
@@ -40,6 +41,8 @@ export default function ResultsView({ lang }: { lang: Lang }) {
   }
 
   const { lesson, input } = current;
+  const kitFound = kitForTopic(input.topicId);
+  const kit = kitFound ? { name: kitFound.name[lang], href: lang === "en" ? "/kit?lang=en" : "/kit" } : null;
 
   const select = (next: Tab, focus = false) => {
     setTab(next);
@@ -150,6 +153,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
             t={r}
             sampleLabel={t.create.sampleLabel}
             onOpenDecision={() => select("decision", true)}
+            kit={kit}
           />
         )}
         {tab === "guide" && <GuideTab lesson={lesson} t={r} />}
