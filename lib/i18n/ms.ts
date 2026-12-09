@@ -9,6 +9,8 @@ const ms = {
     footer: "Prototaip capstone PRESTIJ CPS-SC · Pusat Pendidikan STEM, KPM",
     back: "Kembali ke Laman Utama",
     skip: "Langkau ke kandungan utama",
+    identity: "Pusat Pendidikan STEM · Kementerian Pendidikan Malaysia",
+    prototype: "Prototaip · Data SAMPEL",
   },
   steps: {
     label: "Langkah",

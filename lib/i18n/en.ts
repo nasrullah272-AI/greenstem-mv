@@ -10,6 +10,8 @@ const en: Dictionary = {
     footer: "PRESTIJ CPS-SC capstone prototype · STEM Education Centre, Ministry of Education Malaysia",
     back: "Back to Home",
     skip: "Skip to main content",
+    identity: "STEM Education Centre · Ministry of Education Malaysia",
+    prototype: "Prototype · SAMPLE data",
   },
   steps: {
     label: "Step",
