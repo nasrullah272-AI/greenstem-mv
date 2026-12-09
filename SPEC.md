@@ -183,7 +183,8 @@ Rules that come with it:
 - **Contrast and targets.** Text meets 4.5:1; touch targets are at least 44 px; visible focus ring (Sun on Forest, Forest on white).
 - **Motion.** The Generating animation stops when the device asks for reduced motion.
 - **Honesty is unchanged.** The SAMPLE label, the AI-draft notice, "attached by the system" on curriculum, and "time saving: being tested, not proven" keep the prominence they have in Round 2.
-- **Home heading [pending owner wording].** Round 2 proposes *"Ajar Sains. Bina pemikir lestari."* in place of the heading agreed on 3 Dec. Build with the agreed heading until the owner confirms.
+- **Home heading [Decided — owner, 10 Dec 2026].** *"Terokai Sains, Mencetus Pemikir Lestari"* replaces the heading agreed on 3 Dec. English wording to be confirmed by the owner (suggested: *"Explore Science, Inspire Sustainable Thinkers"*).
+- **Background.** Home hero: soft mint gradient with faint contour lines; other pages: a faint dot grid on mint. Decoration stays behind content and never lowers text contrast; print drops it.
 
 **Language:** Bahasa Melayu first, with a BM | EN switch **[Mockup R1 — pending: confirm BM as default]**.
 
