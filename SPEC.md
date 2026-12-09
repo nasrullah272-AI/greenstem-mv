@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 1.8, 4 December 2026. Supersedes v1.7 and earlier. The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 1.9, 10 December 2026. Supersedes v1.8 and earlier. The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Confirmed MVP requirements; stack decisions made (T00); Round 1 screen mockups exist in `mockups/`. No application code has been built, tested or piloted yet.
 
 ---
@@ -17,7 +17,7 @@ The repository follows the *Build With Me* method (Eizaz Azhar, 1st edition, 8 N
 | What is in scope? | `BRIEF.md` (one page) | Wins on scope |
 | What exactly is required, and what has been decided? | `SPEC.md` (this file) | Follows BRIEF |
 | How is it built? Pages, routes, data, code layout | `ARCHITECTURE.md` | Follows SPEC |
-| What should the screens look like? | `mockups/` (Round 1; open `mockups/index.html`) | Design reference. Where a mockup and SPEC differ, SPEC wins until the owner approves the change (section 16, item 13) |
+| What should the screens look like? | **Round 2 design** (visual style; owner-approved 10 Dec 2026, to be exported to `mockups/round2/`) and `mockups/` Round 1 (layout and wording) | Design reference. Where a mockup and SPEC differ, SPEC wins until the owner approves the change (section 16, item 13) |
 | In what order is it built? | `TICKETS.md` | Follows ARCHITECTURE; each screen ticket names its mockup |
 | How must the coding agent behave? | `AGENTS.md` (+ `CLAUDE.md` pointer) | Eight rules; points to the documents above |
 | Strategy and capstone narrative | GreenSTEM Master Context (living document outside the repo; short summary in `docs/`) | Not a build document |
@@ -163,6 +163,28 @@ Before the pilot, consider an expert-reviewed list of approved videos per DSKP t
 **Design reference:** the Round 1 mockups in `mockups/` (nine screens; start at `mockups/index.html`). They set layout, wording and flow. Items marked [Mockup R1 — pending] still need owner approval.
 
 **Identity:** modern, minimalist EdTech. Green and white sustainability theme with restrained colourful accents.
+
+**Round 2 visual design [Decided — owner, 10 Dec 2026].** The Round 2 design (six screens: Home, Create, Generating, Results with four tabs, slide mode, Results on a phone) sets the **visual style**: colours, type, spacing, cards and buttons. Round 1 still sets layout, wording and flow wherever Round 2 does not show a screen. Round 2 changes no requirement, field, rule or test.
+
+| Token | Value | Use |
+|---|---|---|
+| Forest | `#0F4D2E` | Primary buttons, header bands, selected options |
+| Leaf | `#187540` | Labels, links, focus of selected cards (5.3:1 on mint; the lighter `#1F8A4C` failed 4.5:1 for small text) |
+| Sun | `#F5B83D` | One accent per screen: slide button, step number, small highlights. Never body text on white |
+| Mint | `#F3F8F2` | Page background |
+| Ink | `#0E2A1C` | Body text |
+| Muted | `#3B5446` | Secondary text (passes 4.5:1 on white and mint) |
+| 5E ramp | `#F5B83D`, `#8FD19B`, `#2E9E5B`, `#1A6B40`, `#0E2A1C` | Libat → Nilai on the timing bar; stages differ in lightness, not hue alone |
+| Headings | Plus Jakarta Sans (600–700) | Loaded with `next/font`, self-hosted at build time. Corners 8–14 px, no decorative shapes, a thin official identity strip at the top (owner request for a professional look, 10 Dec 2026) |
+| Body | Inter (400–700) | As now |
+
+Rules that come with it:
+- **Print stays plain.** Print styles drop the dark bands and coloured backgrounds: black text on white, thin rules, the 5E bar kept. A printed worksheet must not use a school's ink on decoration.
+- **Contrast and targets.** Text meets 4.5:1; touch targets are at least 44 px; visible focus ring (Sun on Forest, Forest on white).
+- **Motion.** The Generating animation stops when the device asks for reduced motion.
+- **Honesty is unchanged.** The SAMPLE label, the AI-draft notice, "attached by the system" on curriculum, and "time saving: being tested, not proven" keep the prominence they have in Round 2.
+- **Home heading [Decided — owner, 10 Dec 2026].** *"Terokai Sains, Mencetus Pemikir Lestari"* replaces the heading agreed on 3 Dec. English wording to be confirmed by the owner (suggested: *"Explore Science, Inspire Sustainable Thinkers"*).
+- **Background.** Home hero: soft mint gradient with faint contour lines; other pages: a faint dot grid on mint. Decoration stays behind content and never lowers text contrast; print drops it.
 
 **Language:** Bahasa Melayu first, with a BM | EN switch **[Mockup R1 — pending: confirm BM as default]**.
 
@@ -486,6 +508,9 @@ This small pilot shows feasibility and gives preliminary evidence. It does **not
 | 11 | Approval of all **[v1.1 — proposed]** and **[v1.3 — proposed]** items | Pilot | Product owner |
 | 12 | Capstone presentation date | Milestone dates | [OPEN] |
 | 13 | Round 1 mockup assumptions: (a) BM as default language; (b) optional *Konteks tempatan* field, a scope change; (c) rubric on TP levels as PBD evidence, format with BPK; (d) three ESD dimensions, or add cultural (gap B2) | T03, T05 | **[Mockup R1 — pending]**, owner (T00) |
+| 14 | **UNESCO lesson plans as a source** (owner idea, 10 Dec 2026): adapt existing UNESCO ESD lesson plans into GreenSTEM exemplars that ground the AI. Needs: which collection; a licence check per item (many UNESCO titles are CC BY-SA 3.0 IGO, so adaptations must keep attribution and the same licence; some are All Rights Reserved; partner materials may be No-Derivatives and cannot be adapted); DSKP mapping and expert review as for any exemplar. Used as grounding and credited in the lesson's sources, **not** a browsable library (BRIEF: resource library is Out) | M6 exemplars | **[Proposed — owner]** |
+| 15 | **Equipment kit loans from the secretariat**, modelled on New Zealand's House of Science (teachers book a topic kit, it is delivered to the school, returned after a set period). **Owner decision, 10 Dec 2026:** kits and budget exist; teachers request a loan **directly in the app**, from the lesson's materials list. Shown in the Round 2 design (Kit Haba &amp; Suhu → *Mohon pinjaman kit* → confirmation). This is a **scope change** to two BRIEF rules: the app would collect personal data (teacher name, school code, official email) and keep a record of requests. Before it is built: (a) KPM data-governance and PDPA sign-off, with consent text, purpose limited to managing the loan, and a retention period; (b) where requests are kept: a store owned by KPM/PPSTEM (a small database, or delivery straight to the secretariat's official mailbox or system), separate from lessons, which are still never stored; (c) the loan rules: kit list per topic, stock, loan period, delivery, damage and safety; (d) who answers requests and how fast. Lessons stay unstored; only the loan request is kept | Pilot (M7) | **[Decided — owner, design only]**. Build after the MVP as ticket T12, once (a)–(d) are settled |
+| 16 | **Start from a module lesson, then adapt** (owner idea, 10 Dec 2026): when a validated module lesson exists for the chosen DSKP standard, the teacher opens it as written (no AI call), then optionally asks the AI to adapt it, with quick options (40 minutes, low proficiency, no lab, limited equipment, rural setting) and an optional instruction of at most 300 characters. The AI returns only the changed parts; the screen shows each change as module → adapted, with a reason, and the teacher accepts all or returns to the module version. DSKP codes and ESD competencies stay locked; the T09 checks run on the adapted lesson. The instruction is data, never instructions, and never logged (as the T10 regenerate instruction). Shown in the Round 2 design (Create → *Guna pelajaran modul* → adaptation screen). Needs: which module(s) and their licence or KPM permission (the repo is public); module lessons converted to the lesson schema and expert-reviewed; offered only through the DSKP standard picker, not a browsable library (BRIEF Out) | M6 exemplars; T10 | **[Proposed — owner]** |
 
 UI defaults, API schema, A4 print layout, measurement details and pilot length may be refined without expanding confirmed scope. Agree changes with the product owner before the pilot.
 
@@ -503,6 +528,7 @@ Commands: `npm ci`, `npm run dev`, `npm run build`, `npm run lint`, `npm run typ
 
 | Version | Date | Change |
 |---|---|---|
+| 1.9 | 10 Dec 2026 | Owner decision: Round 2 visual design adopted for visual style (6, design tokens, print-stays-plain rule); ticket T06d. Home heading change pending. UNESCO lesson plans as exemplar source proposed (16, item 14). Equipment kit loans requested in the app decided by the owner for the design, build after MVP with data-governance conditions (16, item 15). Aligned with BRIEF 1.6, TICKETS 2.3 |
 | 1.8 | 4 Dec 2026 | Owner decision: teaching slides (slide mode and PowerPoint download, derived from the lesson, no answers) and related videos as YouTube search links from suggested terms; the AI never writes video URLs (5.2). `videoSearchTerms` added to the lesson. pptxgenjs approved. Aligned with BRIEF 1.5, ARCHITECTURE 0.7, TICKETS 2.2 |
 | 1.7 | 4 Dec 2026 | Owner decision: no materials input. The form has seven fields; materials become an output (component 5: what to prepare for the topic, with quantities and low-cost alternatives; prompt rule added in 9). The form has no free-text field. Aligned with BRIEF 1.4, ARCHITECTURE 0.6, TICKETS 2.1 |
 | 1.6 | 3 Dec 2026 | MVP cut. Tickets reduced to T00 + 11 (TICKETS.md 2.0), with larger tickets built in small commits (14.1). [After MVP] marker added: the Generating screen's cancel, progress steps and "Built from" panel; the three conflict choices (a plain warning stays); the teacher checklist; *Konteks tempatan* (6, 4). Milestones remapped (14). Official data load becomes data task D1; account move becomes pilot preparation P1. No requirement in BRIEF or tests F01–F12 removed. Aligned with BRIEF 1.3, ARCHITECTURE 0.5, TICKETS 2.0 |

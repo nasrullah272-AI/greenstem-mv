@@ -1,10 +1,10 @@
 # TICKETS: GreenSTEM Lesson Builder — MVP
 
-Version 2.2, 4 December 2026. Aligned with BRIEF.md v1.5, SPEC.md v1.8, ARCHITECTURE.md v0.7, AGENTS.md and the Round 1 mockups in `mockups/`.
+Version 2.3, 10 December 2026. Aligned with BRIEF.md v1.6, SPEC.md v1.9, ARCHITECTURE.md v0.7, AGENTS.md and the Round 1 mockups in `mockups/`.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
-**Count:** T00 (owner decisions) + **11 build tickets** + 3 added on 4 Dec 2026 (T06a–T06c: slides and video links). Outside the build: one data task (D1) and one pilot-preparation task (P1).
+**Count:** T00 (owner decisions) + **11 build tickets** + 3 added on 4 Dec 2026 (T06a–T06c: slides and video links) + 1 added on 10 Dec 2026 (T06d: visual refresh). Outside the build: one data task (D1) and one pilot-preparation task (P1).
 **January capstone guaranteed line:** T00–T06 (working screens on a mock lesson). **Stretch:** T07–T10 (real AI, editing and regeneration). **Before any teacher uses it:** T11, D1, P1.
 
 **How tickets are built.** These are larger than *Build With Me*'s one-hour tickets (owner decision, 3 Dec 2026). To keep review useful, each ticket lists its **commits in order**. Build and commit them one at a time; Codex reviews the ticket commit by commit. Every ticket follows the loop and definition of done in SPEC 14.1 (main-path and failure-path tests, server-side validation, safe errors with reference code, no secrets, plain-English commit messages with a "why").
@@ -134,6 +134,22 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 
 ---
 
+### T06d · Visual refresh (Round 2 design)
+**Outcome:** A teacher opening GreenSTEM finds it clear, warm and inviting on a phone and a laptop, and nothing about how it works has changed.
+**Design:** Round 2 (SPEC 6, design tokens). Export the six screens to `mockups/round2/` first.
+**Commits:**
+1. Tokens: `app/globals.css` theme colours from SPEC 6; Plus Jakarta Sans headings with `next/font` (no new package); focus ring; reduced-motion rule.
+2. Shell: `SiteHeader`, `StepHeader` (pill with the current step filled), `LanguageSwitch` (segmented pill).
+3. Home: heading "Terokai Sains, Mencetus Pemikir Lestari" (owner, 10 Dec 2026; English pending); hero band with contour-line background, the sample lesson card (SAMPLE label kept), five-step chain, three steps, fact strip. Dot-grid page background elsewhere.
+4. Create: option buttons for form, theme (with icons), proficiency and language as real radio groups (keyboard: arrows move, Space selects); standard shown as a card with code, edition and SAMPLE label. Same seven fields, same validation and error states.
+5. Generating: the waiting state from Round 2 with the teacher's choices; no ticks for checks that have not run; animation off under reduced motion.
+6. Results: lesson banner with actions (Tayang slaid, Cetak & PDF, PowerPoint), AI-draft notice, tabs, summary cards, worksheet shown as a page with "Tiada jawapan"; slide mode colours.
+7. Print pass: all printouts plain (SPEC 6 rule); summary still one A4 page (F04); worksheet still has no answers (F09).
+**Acceptance:** screens match Round 2 at 390 px, 768 px and 1280 px; all existing tests pass unchanged; F04, F09 and F10 re-checked and recorded; contrast checked on every text colour pair; no new library.
+**Out:** New features, wording changes other than the few new Round 2 labels (e.g. "Tayang slaid", "Tiada jawapan"), each added in BM and English in `lib/i18n`, the "Built from" panel, kit loans. **Risk:** L–M (print layout can break). **Needs:** T06c
+
+---
+
 ## M4–M5: Stretch
 
 ### T07 · Spending and abuse limits (before any AI call)
@@ -206,6 +222,7 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 | A3 | Three choices when a regenerated section clashes | `review-teach.html` | A plain warning plus editing covers F07 |
 | A4 | Teacher checklist before teaching | `review-teach.html` | A reminder only; the AI-draft notice carries the same message |
 | A5 | Rubric descriptors on official TP levels | `assessment.html` | Needs BPK confirmation of the format |
+| T12 | Kit loan requests in the app (owner decision, 10 Dec 2026): kit badge on the materials list, request form (name, school code, official email, week, number of classes, consent), confirmation with reference number | Round 2 design, `KitRequest` screen; SPEC 16 item 15 | Builds only after data-governance sign-off, a decided request store, and the secretariat's loan rules. The first feature that keeps personal data, so it is planned separately |
 
 Revisit after the first user test with a real teacher: build only the items teachers actually miss.
 
@@ -215,6 +232,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 2.3 | 10 Dec 2026 | Owner decision: T06d visual refresh to the Round 2 design added (SPEC 6). No functional change |
 | 2.2 | 4 Dec 2026 | Owner decision: T06a slide mode, T06b PowerPoint download, T06c YouTube search links added after the January line (SPEC 5.2) |
 | 2.1 | 4 Dec 2026 | Owner decision: no materials input. T02, T03 and T08 updated; the form has seven fields and the lesson lists the materials to prepare |
 | 2.0 | 3 Dec 2026 | **MVP cut.** 38 tickets reduced to 11, each with ordered commits for review. Mapping from v1.2: T01 ← T01–T04, T12; T02 ← T05–T07, T09, T10; T03 ← T08, T11, T13; T04 ← T14, T15, T22; T05 ← T16–T18; T06 ← T19, T20, T32; T07 ← T21; T08 ← T23, T24; T09 ← T25–T27; T10 ← T29–T31, T33; T11 ← T28, T34, T36, T37. T35 → data task D1; T38 → pilot preparation P1; T13a and mockup extras → After the MVP (A1–A5). Decision 8 added. Nothing required by BRIEF or tests F01–F12 removed |
