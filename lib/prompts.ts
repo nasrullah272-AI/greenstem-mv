@@ -64,8 +64,23 @@ export function systemPrompt(language: LessonInput["language"], proficiency: Les
   ].join("\n");
 }
 
-function exemplarFor(theme: LessonInput["theme"]): Exemplar | null {
-  return EXEMPLARS.find((e) => e.theme === theme) ?? EXEMPLARS[0] ?? null;
+/** Added after the rules only when a pathway is chosen (SPEC 18.10). An ordinary request does not carry them. */
+export const PATHWAY_RULES = [
+  "A STEM challenge was requested. DATA.request.pathway names the pathway. Fill in the challenge field and set challenge.pathway to it.",
+  "explore: a guided fair investigation. engineer: students also design, build, test and improve something. transform: an engineer challenge set in a real local problem.",
+  "fairTest has exactly one change, a control without that change, one measurement and the things kept the same. The hypothesis field is a sentence frame: students write the hypothesis themselves.",
+  "designOptions are possibilities, never answers. Never state or imply which will perform best, or that any will beat the control.",
+  "Students may recommend only what they tested. Mark every decision option with testStatus: model_test if students can test it on a model in this lesson, otherwise not_tested. An engineer lesson compares at least two model_test options.",
+  "limits says what the test cannot show, for example that a model's result cannot be applied directly to a real building.",
+  "Give building and testing realistic time: explore at least 15 minutes; an engineer lesson at least 60 minutes in total.",
+  "DATA.request.resources, if present, says what equipment to plan for: essential (existing and recycled items), enhanced (digital sensors), advanced (specialist equipment). The core learning stays the same.",
+  "teacherGuidance is for the teacher only. Never present expected or example values as measured results.",
+].map((rule, i) => `P${i + 1}. ${rule}`).join("\n");
+
+/** A lesson of the same kind (with or without a challenge), on the same theme if there is one. */
+function exemplarFor(input: LessonInput): Exemplar | null {
+  const sameKind = EXEMPLARS.filter((e) => (e.lesson.challenge !== undefined) === (input.pathway !== undefined));
+  return sameKind.find((e) => e.theme === input.theme) ?? sameKind[0] ?? null;
 }
 
 function curriculumData(record: CurriculumRecord, lang: LessonInput["language"]) {
@@ -102,6 +117,8 @@ function baseData({ input, record }: Pick<GenerateRequest, "input" | "record">) 
       sustainabilityTheme: input.theme,
       proficiency: input.proficiency,
       language: lang === "ms" ? "Bahasa Melayu" : "English",
+      ...(input.pathway ? { pathway: input.pathway } : {}),
+      ...(input.resources ? { resources: input.resources } : {}),
     },
     curriculum: curriculumData(record, lang),
     esdCompetencies: ESD.competencies.map((c) => ({ id: c.id, name: c.name[lang], summary: c.summary[lang] })),
@@ -114,7 +131,7 @@ function baseData({ input, record }: Pick<GenerateRequest, "input" | "record">) 
 
 export function buildLessonPrompt(request: GenerateRequest, opts: PromptOptions = {}): LessonPrompt {
   const { input, problems } = request;
-  const exemplar = exemplarFor(input.theme);
+  const exemplar = exemplarFor(input);
 
   const data = {
     ...baseData(request),
@@ -124,7 +141,7 @@ export function buildLessonPrompt(request: GenerateRequest, opts: PromptOptions 
   };
 
   return {
-    system: systemPrompt(input.language, input.proficiency),
+    system: systemPrompt(input.language, input.proficiency) + (input.pathway ? `\n\nPathway rules:\n${PATHWAY_RULES}` : ""),
     user: `DATA = ${JSON.stringify(data)}`,
     exemplarId: exemplar?.id ?? null,
   };
@@ -151,7 +168,7 @@ export function buildRegeneratePrompt(request: RegenerateRequest): LessonPrompt 
     ...(instruction ? { teacherNote: instruction } : {}),
   };
   return {
-    system: `${systemPrompt(input.language, input.proficiency)}\n\nRewriting one section:\n${REGENERATE_RULES}`,
+    system: `${systemPrompt(input.language, input.proficiency)}\n\nRewriting one section:\n${REGENERATE_RULES}${lesson.challenge ? `\n\nPathway rules (keep the lesson consistent with its challenge):\n${PATHWAY_RULES}` : ""}`,
     user: `DATA = ${JSON.stringify(data)}`,
     exemplarId: null,
   };

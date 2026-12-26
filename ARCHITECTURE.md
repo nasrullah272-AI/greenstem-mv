@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.4, 26 December 2026. Reads with BRIEF.md v2.4 (what and why), SPEC.md v2.4 (full detail), TICKETS.md v3.4 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.5, 26 December 2026. Reads with BRIEF.md v2.5 (what and why), SPEC.md v2.5 (full detail), TICKETS.md v3.5 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -198,14 +198,14 @@ Why not a Vercel environment variable or a private server file: both would place
 
 **Standalone fallback.** A service worker does not run on a page opened from a file, and it needs a successful earlier visit. So the last resort is separate: a folder holding one self-contained HTML page with the prepared journey, plus the ready-made PowerPoint and PDFs. It needs no server, installation or Node. It uses the same data and calculation code as the app, so the two cannot disagree. This replaces the earlier idea of running the app server on the laptop.
 
-### 5.5 Lesson quality, readiness and the journey **[Proposed for T15a and T15b; not built]**
+### 5.5 Lesson quality, readiness and the journey **[Lesson built in T15a; readiness and journey approved for T15b, not built]**
 
-- **Lesson:** one optional block and one optional mark in `lib/schema.ts`. Gemini refused a full lesson schema as too complex on 4 December, so a request without a pathway keeps today's exact shape. Engineer generation is offered only after a real Gemini run succeeds.
+- **Lesson:** `challengeSchema` and `testStatus` in `lib/schema.ts`, both optional. `lib/ai/lesson-json-schema.ts` leaves them out of an ordinary AI request, because Gemini refused a full lesson schema as too complex on 4 December. With a pathway, the request also carries the pathway rules and the matching exemplar; this path is tested with the mock only. `optionStatus()` in `lib/results.ts` decides what may be claimed, for screen, slides, printouts and copied text. `teacherGuidance` is read only by the teaching guide.
 - **Readiness:** `lib/readiness.ts` with rules in `data/readiness-rules.json`. It runs in the browser and makes no request.
 - **Journey:** one record in memory, shared by all stages and cleared on refresh. It is never saved automatically.
 - **Offline pack:** gains the new screens and a topic list. The list is optional in the pack schema, so content already downloaded stays usable. Production still lists validated records only.
 
-### 5.6 Visual resources **[Proposed for T15v; not built]**
+### 5.6 Visual resources **[Approved for T15v; not built]**
 
 - **Where they live:** `lib/visuals/`, as code. They join the app's own files, so the offline pack needs no change for them.
 - **PowerPoint:** the browser draws the SVG onto a canvas and adds the PNG. Tried on 26 December in Chrome, from a file, under the image and script rules of both the website and the standalone copy: it worked with no network request. The standalone build makes its pictures in Chrome.
@@ -314,6 +314,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.5 | 26 Dec 2026 | T15a as built (5.5); the standalone folder carries Cool School and the heat lesson as fallback. Aligned with BRIEF 2.5, SPEC 2.5, TICKETS 3.5 |
 | 1.4 | 26 Dec 2026 | Proposed design for visual resources (5.6). Aligned with BRIEF 2.4, SPEC 2.4, TICKETS 3.4 |
 | 1.3 | 26 Dec 2026 | Proposed design for lesson quality, readiness and the shared journey (5.5). Aligned with BRIEF 2.3, SPEC 2.3, TICKETS 3.3 |
 | 1.2 | 26 Dec 2026 | Opt-in saving only: offline page moves must keep the lesson in memory instead of saving it automatically (5.4). Aligned with BRIEF 2.2, SPEC 2.2, TICKETS 3.2 |

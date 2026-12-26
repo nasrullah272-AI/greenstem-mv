@@ -7,7 +7,7 @@
  * checked against the full Zod schema on the server.
  */
 import { z } from "zod";
-import { lessonSchema } from "../schema";
+import { challengeSchema, lessonSchema } from "../schema";
 import { sectionSchema, type SectionId } from "../sections";
 
 /** What the AI writes: the lesson minus the fields the server attaches. */
@@ -49,22 +49,33 @@ export function toGeminiSchema(node: unknown): unknown {
   return out;
 }
 
-let cached: unknown;
-
-/** The schema sent with every lesson request, built once per server instance. */
-export function lessonDraftJsonSchema(): unknown {
-  cached ??= toGeminiSchema(z.toJSONSchema(lessonDraftSchema, { unrepresentable: "any" }));
-  return cached;
+/** Leaves the test mark out of an ordinary request, so that request stays exactly as it was before T15a. */
+function withoutTestStatus(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(withoutTestStatus);
+  if (!node || typeof node !== "object") return node;
+  return Object.fromEntries(Object.entries(node).filter(([k]) => k !== "testStatus").map(([k, v]) => [k, withoutTestStatus(v)]));
 }
 
-const sectionCache = new Map<SectionId, unknown>();
+let cached: unknown;
+let cachedWithChallenge: unknown;
+
+/** The schema sent with every lesson request, built once per server instance. The challenge is asked for only with a pathway. */
+export function lessonDraftJsonSchema(withChallenge = false): unknown {
+  const make = (schema: z.ZodType) => toGeminiSchema(z.toJSONSchema(schema, { unrepresentable: "any" }));
+  if (withChallenge) return (cachedWithChallenge ??= make(lessonDraftSchema.extend({ challenge: challengeSchema })));
+  return (cached ??= withoutTestStatus(make(lessonDraftSchema.omit({ challenge: true }))));
+}
+
+const sectionCache = new Map<string, unknown>();
 
 /** The schema for rewriting one section (T10): only that section's fields. */
-export function sectionJsonSchema(id: SectionId): unknown {
-  let schema = sectionCache.get(id);
+export function sectionJsonSchema(id: SectionId, withChallenge = false): unknown {
+  const key = `${id}:${withChallenge}`;
+  let schema = sectionCache.get(key);
   if (!schema) {
     schema = toGeminiSchema(z.toJSONSchema(sectionSchema(id), { unrepresentable: "any" }));
-    sectionCache.set(id, schema);
+    if (!withChallenge) schema = withoutTestStatus(schema);
+    sectionCache.set(key, schema);
   }
   return schema;
 }

@@ -10,6 +10,10 @@
  * us, never by the AI or the teacher. The sentence is shown to the AI when it
  * is asked to try again, so it knows what to fix.
  *
+ * Four more checks apply only to a lesson with a pathway (SPEC 18.10): fair test,
+ * evidence, time to test, and design. They prove that the parts exist, not that the
+ * science or the teaching is good.
+ *
  * Quality is not judged here. That is the expert reviewers' job.
  */
 import sdgJson from "../data/sdg-mapping.json";
@@ -25,7 +29,11 @@ export type CheckCode =
   | "sdg_theme"
   | "worksheet_answers"
   | "language"
-  | "malay_spelling";
+  | "malay_spelling"
+  | "fair_test"
+  | "evidence"
+  | "test_time"
+  | "design";
 
 export type CheckFailure = { code: CheckCode; fix: string };
 
@@ -247,5 +255,54 @@ export function checkLesson(lesson: Lesson, input: LessonInput, opts: CheckOptio
     }
   }
 
+  if (input.pathway || lesson.challenge) failures.push(...checkChallenge(lesson, input));
+
+  return failures;
+}
+
+/** An Engineer lesson needs at least this long, with this much for building and testing. */
+const ENGINEER_MINUTES = 60;
+const EXPLORE_MINUTES = 15;
+const HANDS_ON_MINUTES = 30;
+
+function checkChallenge(lesson: Lesson, input: LessonInput): CheckFailure[] {
+  const c = lesson.challenge;
+  if (!c || (input.pathway && c.pathway !== input.pathway)) {
+    return [
+      {
+        code: "fair_test",
+        fix: `Include a challenge for the ${input.pathway} pathway, with a fair test: one change, a control, one measurement and what is kept the same.`,
+      },
+    ];
+  }
+  const failures: CheckFailure[] = [];
+  const add = (code: CheckCode, fix: string) => failures.push({ code, fix });
+  const engineer = c.pathway === "engineer";
+  const options = lesson.decisionMaking.options;
+  const [engage, explore, explain, elaborate, evaluate] = lesson.teachingSequence.map((s) => s.minutes) as [number, number, number, number, number];
+  const total = engage + explore + explain + elaborate + evaluate;
+
+  if (new Set(c.fairTest.keptSame.map(normalise)).size < 2) {
+    add("fair_test", "Name at least two different things that are kept the same in the fair test.");
+  }
+  if (options.some((o) => !o.testStatus)) {
+    add("evidence", "Mark every decision option as model_test or not_tested.");
+  } else if (engineer && options.filter((o) => o.testStatus === "model_test").length < 2) {
+    add("evidence", "An Engineer lesson must compare at least two options that students can test on a model.");
+  }
+
+  const stages = c.sessions?.flatMap((s) => s.stageIds);
+  if (stages && stages.join() !== lesson.teachingSequence.map((s) => s.id).join()) {
+    add("test_time", "The linked lessons must cover the five stages once each, in order.");
+  } else if (explore < EXPLORE_MINUTES || (engineer && (total < ENGINEER_MINUTES || explore + elaborate < HANDS_ON_MINUTES))) {
+    add(
+      "test_time",
+      `Give explore at least ${EXPLORE_MINUTES} minutes. An Engineer lesson needs at least ${ENGINEER_MINUTES} minutes in total and ${HANDS_ON_MINUTES} for explore and elaborate together.`,
+    );
+  }
+
+  if (engineer && !(c.constraints && c.designOptions && c.buildSteps && c.improve)) {
+    add("design", "An Engineer lesson needs constraints, at least two design options, build steps and a way to improve the design.");
+  }
   return failures;
 }

@@ -28,7 +28,14 @@ const text = (max: number) => z.string().trim().min(1).max(max);
 // ---------------------------------------------------------------------------
 // Teacher input: the seven fields of the Create form (SPEC 4).
 // No free text: materials are an output of the lesson, not an input (owner, 4 Dec 2026).
+// Pathway and resources are optional (SPEC 18.10). No screen offers them yet: Classroom
+// Readiness will (T15b), and AI generation with them waits for a real Gemini run.
 // ---------------------------------------------------------------------------
+
+/** Pedagogical pathways of this project, not official KPM levels. */
+export const pathwaySchema = z.enum(["explore", "engineer", "transform"]);
+export type Pathway = z.infer<typeof pathwaySchema>;
+export const resourceLevelSchema = z.enum(["essential", "enhanced", "advanced"]);
 
 export function makeInputSchema(config: AppConfig = CONFIG) {
   const d = config.durationMinutes;
@@ -41,6 +48,8 @@ export function makeInputSchema(config: AppConfig = CONFIG) {
       theme: themeSchema,
       proficiency: proficiencySchema,
       language: languageSchema,
+      pathway: pathwaySchema.optional(),
+      resources: resourceLevelSchema.optional(),
     })
     .strict();
 }
@@ -87,8 +96,50 @@ const tradeOffOption = z
     environmental: text(300),
     social: text(300),
     economic: text(300),
+    /**
+     * Can students' own model test say anything about this option? In a lesson with a
+     * challenge, an option without this mark is shown as "not tested" (optionStatus).
+     */
+    testStatus: z.enum(["model_test", "not_tested"]).optional(),
   })
   .strict();
+
+/**
+ * An authentic STEM challenge (SPEC 18.10). Optional: lessons without one stay valid.
+ * Parts that only an engineering lesson needs are optional here and required for the
+ * Engineer pathway by lib/checks.ts.
+ */
+export const challengeSchema = z
+  .object({
+    pathway: pathwaySchema,
+    /** Who has the problem, and what they ask of the students. */
+    brief: text(500),
+    drivingQuestion: text(300),
+    constraints: z.array(text(300)).min(1).max(6).optional(),
+    /** A sentence frame. Students write the hypothesis; it is never written for them. */
+    hypothesis: text(300),
+    fairTest: z
+      .object({ changed: text(300), control: text(300), measured: text(300), keptSame: z.array(text(200)).min(2).max(10) })
+      .strict(),
+    /** Possible designs, never answers. */
+    designOptions: z.array(z.object({ name: text(120), description: text(300) }).strict()).min(2).max(5).optional(),
+    buildSteps: z.array(text(300)).min(1).max(10).optional(),
+    testSteps: z.array(text(300)).min(1).max(10),
+    improve: text(400).optional(),
+    /** What the test cannot show. */
+    limits: z.array(text(300)).min(1).max(8),
+    /** For the teacher only: never on slides or the worksheet. */
+    teacherGuidance: z.array(text(500)).min(1).max(8),
+    /** Linked lessons, in order, covering all five stages once. */
+    sessions: z.array(z.object({ title: text(120), stageIds: z.array(stageIdSchema).min(1).max(5) }).strict()).min(2).max(4).optional(),
+    /** A shorter way to teach it: minutes for the five stages, and what is left out. */
+    shortVersion: z
+      .object({ minutes: z.array(z.number().int().min(1).max(120)).length(5), changes: z.array(text(300)).min(1).max(6) })
+      .strict()
+      .optional(),
+  })
+  .strict();
+export type Challenge = z.infer<typeof challengeSchema>;
 
 /** Student worksheet. Deliberately has no field that could hold an answer. */
 export const worksheetSchema = z
@@ -161,6 +212,8 @@ export const lessonSchema = z
         actionOrReflection: text(300),
       })
       .strict(),
+    // Authentic STEM challenge, where the lesson has one (SPEC 18.10)
+    challenge: challengeSchema.optional(),
     // 7. Formative assessment tied to the objectives
     formativeAssessment: z
       .array(z.object({ stageId: stageIdSchema, method: text(300), lookFor: text(300) }).strict())
@@ -247,12 +300,17 @@ export const REGENERABLE_SECTIONS = [
   "homeworkExtension",
 ] as const;
 
+/** The challenge can be edited but not regenerated until AI generation of one has been tried (SPEC 18.10). */
+export const EDITABLE_SECTIONS = [...REGENERABLE_SECTIONS, "challenge"] as const;
+
 export const exemplarSchema = z
   .object({
     id: z.string().regex(/^E-\d{2}$/),
     reviewStatus: z.enum(["sample", "reviewed"]),
     reviewer: z.string().nullable(),
     date: z.string().nullable(),
+    /** Set only when an AI model wrote the lesson, whoever added it to this file. */
+    writtenBy: z.literal("ai").optional(),
     theme: themeSchema,
     lesson: lessonSchema,
   })

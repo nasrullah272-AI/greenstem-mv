@@ -1,9 +1,20 @@
 import type { ReactNode } from "react";
 
 /** Small shared building blocks for the results tabs. */
-export function Card({ title, children, className = "" }: { title?: ReactNode; children: ReactNode; className?: string }) {
+export function Card({
+  title,
+  children,
+  className = "",
+  long = false,
+}: {
+  title?: ReactNode;
+  children: ReactNode;
+  className?: string;
+  /** May continue on the next printed page. Without it, a card taller than what is left of a page leaves a gap. */
+  long?: boolean;
+}) {
   return (
-    <section className={`rounded-lg border border-line bg-white p-6 print:break-inside-avoid ${className}`}>
+    <section className={`rounded-lg border border-line bg-white p-6 ${long ? "" : "print:break-inside-avoid"} ${className}`}>
       {title && <h2 className="mb-3 font-sans text-sm font-bold uppercase tracking-wide text-leaf">{title}</h2>}
       {children}
     </section>

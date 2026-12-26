@@ -106,6 +106,11 @@ function Screen({ lang, lesson, input, label, version }: StandaloneProps & { lan
 
         <p role="note" className="rounded-lg border border-[#f1d79a] bg-sun-soft p-4 text-sun-ink">
           {text.notice}
+          {lesson.warnings.map((w) => (
+            <span key={w} lang={lesson.language} className="mt-1 block text-sm">
+              {w}
+            </span>
+          ))}
         </p>
 
         <div role="tablist" aria-label={r.tabsLabel} className="flex gap-1 overflow-x-auto border-b border-line">

@@ -7,7 +7,7 @@
  */
 import { z } from "zod";
 import type { LessonLabel } from "../labels";
-import { lessonInputSchema, lessonSchema, REGENERABLE_SECTIONS } from "../schema";
+import { EDITABLE_SECTIONS, lessonInputSchema, lessonSchema } from "../schema";
 
 const labelSchema = z.union([
   z.object({ origin: z.enum(["mock", "new_ai_draft", "prior_ai_draft"]) }).strict(),
@@ -22,7 +22,7 @@ export const savedLessonSchema = z
     input: lessonInputSchema,
     reference: z.string().max(40),
     label: labelSchema,
-    edited: z.array(z.enum(REGENERABLE_SECTIONS)),
+    edited: z.array(z.enum(EDITABLE_SECTIONS)),
   })
   .strict();
 export type SavedLesson = z.infer<typeof savedLessonSchema>;

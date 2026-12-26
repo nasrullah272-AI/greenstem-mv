@@ -2,6 +2,7 @@ import type { Dictionary } from "@/lib/i18n";
 import { totalMinutes } from "@/lib/results";
 import type { Lesson } from "@/lib/schema";
 import { youtubeSearchUrl } from "@/lib/video";
+import ChallengeCard from "./ChallengeCard";
 import { Card, List } from "./ui";
 
 // Follows mockups/guide.html (editing and regenerating arrive in T10).
@@ -21,6 +22,8 @@ export default function GuideTab({
       <p className="text-sm text-muted">
         {t.total}: {mins.join(" + ")} = <strong className="text-ink">{totalMinutes(lesson)} {t.minutes}</strong>
       </p>
+
+      <ChallengeCard lesson={lesson} t={t} />
 
       <ol className="flex flex-col gap-3">
         {lesson.teachingSequence.map((s) => (

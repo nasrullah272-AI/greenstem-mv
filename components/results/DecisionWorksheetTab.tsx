@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/lib/i18n";
-import { studentWorksheet } from "@/lib/results";
+import { optionStatus, studentWorksheet } from "@/lib/results";
 import type { Lesson } from "@/lib/schema";
 import StudentWorksheet from "./StudentWorksheet";
 import { Badge, Card, List } from "./ui";
@@ -33,17 +33,29 @@ export default function DecisionWorksheetTab({
               </tr>
             </thead>
             <tbody>
-              {d.options.map((o, oIndex) => (
+              {d.options.map((o, oIndex) => {
+                const status = optionStatus(lesson, o);
+                return (
                 <tr key={oIndex} className="align-top">
-                  <th scope="row" className="border-b border-line p-2 text-left font-semibold">{o.name}</th>
+                  <th scope="row" className="border-b border-line p-2 text-left font-semibold">
+                    {o.name}
+                    {status && (
+                      <span className="mt-1 block font-normal">
+                        <Badge tone={status === "model_test" ? "brand" : "sample"}>{t.challenge.status[status]}</Badge>
+                      </span>
+                    )}
+                  </th>
                   <td className="border-b border-line p-2">{o.environmental}</td>
                   <td className="border-b border-line p-2">{o.social}</td>
                   <td className="border-b border-line p-2">{o.economic}</td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
+
+        {lesson.challenge && <p className="mt-2 text-sm text-muted">{t.challenge.evidenceNote}</p>}
 
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           <div>

@@ -9,7 +9,7 @@ import { editableFields, setAt, validateSection } from "@/lib/edit";
 import { format, type Dictionary, type Lang } from "@/lib/i18n";
 import { checkConnection, reportAi } from "@/lib/offline/store";
 import type { Lesson } from "@/lib/schema";
-import { INSTRUCTION_MAX, pickSection, type SectionId, type SectionValue } from "@/lib/sections";
+import { canRegenerate, INSTRUCTION_MAX, pickSection, type SectionId, type SectionValue } from "@/lib/sections";
 
 type Strings = Dictionary["results"];
 type Mode = { id: SectionId; kind: "edit" | "regenerate" } | null;
@@ -59,14 +59,16 @@ export default function SectionTools({
             >
               {t.edit.button}
             </button>
-            <button
-              type="button"
-              onClick={() => open(id, "regenerate")}
-              aria-expanded={mode?.id === id && mode.kind === "regenerate"}
-              className="rounded px-2 py-0.5 text-brand underline hover:bg-brand-soft"
-            >
-              {t.regenerate.button}
-            </button>
+            {canRegenerate(id) && (
+              <button
+                type="button"
+                onClick={() => open(id, "regenerate")}
+                aria-expanded={mode?.id === id && mode.kind === "regenerate"}
+                className="rounded px-2 py-0.5 text-brand underline hover:bg-brand-soft"
+              >
+                {t.regenerate.button}
+              </button>
+            )}
           </li>
         ))}
       </ul>

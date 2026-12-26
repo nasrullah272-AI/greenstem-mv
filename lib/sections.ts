@@ -6,12 +6,14 @@
  * the science bridge. Curriculum and sources are server-owned and never a section.
  * Shared by the browser (editing, merging) and the server (regenerating, checking).
  */
-import { lessonSchema, REGENERABLE_SECTIONS, type Lesson } from "./schema";
+import { EDITABLE_SECTIONS, lessonSchema, REGENERABLE_SECTIONS, type Lesson } from "./schema";
 
-export type SectionId = (typeof REGENERABLE_SECTIONS)[number];
+export type SectionId = (typeof EDITABLE_SECTIONS)[number];
 export type LessonKey = keyof Lesson;
 
-export const SECTION_IDS: readonly SectionId[] = REGENERABLE_SECTIONS;
+export const SECTION_IDS: readonly SectionId[] = EDITABLE_SECTIONS;
+
+export const canRegenerate = (id: SectionId) => (REGENERABLE_SECTIONS as readonly string[]).includes(id);
 
 export const SECTION_KEYS = {
   objectives: ["objectives", "successCriteria"],
@@ -26,12 +28,13 @@ export const SECTION_KEYS = {
   teacherAnswers: ["teacherAnswers"],
   crossCurricularStem: ["crossCurricularStem"],
   homeworkExtension: ["homeworkExtension"],
+  challenge: ["challenge"],
 } as const satisfies Record<SectionId, readonly LessonKey[]>;
 
 /** Which sections each results tab shows, for the per-tab edit and regenerate buttons. */
 export const TAB_SECTIONS = {
   summary: ["objectives", "esdSdgAlignment", "materialsPreparation"],
-  guide: ["teachingSequence", "materialsPreparation", "differentiation", "crossCurricularStem", "homeworkExtension"],
+  guide: ["challenge", "teachingSequence", "materialsPreparation", "differentiation", "crossCurricularStem", "homeworkExtension"],
   decision: ["decisionMaking", "worksheet"],
   assessment: ["formativeAssessment", "rubric", "teacherAnswers"],
 } as const satisfies Record<string, readonly SectionId[]>;
@@ -56,7 +59,7 @@ export function sectionSchema(id: SectionId) {
 /** A copy of one section's fields from a lesson. */
 export function pickSection(lesson: Lesson, id: SectionId): SectionValue {
   const out: Record<string, unknown> = {};
-  for (const key of SECTION_KEYS[id]) out[key] = structuredClone(lesson[key]);
+  for (const key of SECTION_KEYS[id]) if (lesson[key] !== undefined) out[key] = structuredClone(lesson[key]);
   return out as SectionValue;
 }
 

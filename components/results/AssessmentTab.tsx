@@ -7,7 +7,7 @@ import { Badge, Card } from "./ui";
 export function RubricCard({ lesson, t }: { lesson: Lesson; t: Dictionary["results"] }) {
   const isSample = lesson.curriculum.validationStatus === "sample";
   return (
-    <Card title={t.rubric}>
+    <Card title={t.rubric} long>
       <p className="text-sm text-muted">{t.pbdNote}</p>
       {isSample && (
         <p className="mt-2">
@@ -15,7 +15,7 @@ export function RubricCard({ lesson, t }: { lesson: Lesson; t: Dictionary["resul
         </p>
       )}
       {lesson.rubric.criteria.map((c, cIndex) => (
-        <div key={cIndex} className="mt-4 overflow-x-auto print:overflow-visible">
+        <div key={cIndex} className="mt-4 overflow-x-auto print:break-inside-avoid print:overflow-visible">
           <table className="w-full border-collapse text-sm">
             <caption className="mb-2 text-left font-semibold">{c.criterion}</caption>
             <thead>

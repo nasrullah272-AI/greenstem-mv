@@ -5,7 +5,7 @@
  */
 import { competencyName } from "./esd";
 import type { Dictionary, Lang } from "./i18n";
-import { stageName, studentWorksheet, totalMinutes } from "./results";
+import { optionStatus, stageName, studentWorksheet, totalMinutes } from "./results";
 import { lessonLabelText, labelLine, type LessonLabel } from "./labels";
 import type { Lesson } from "./schema";
 
@@ -37,7 +37,9 @@ export function partText(lesson: Lesson, part: PrintPart, t: Dictionary["results
     push(t.objectives.toUpperCase(), ...bullets(lesson.objectives), ...bullets(lesson.successCriteria), "");
     push(`${t.sequence.toUpperCase()} · ${totalMinutes(lesson)} ${t.minutes}`);
     push(...lesson.teachingSequence.map((s) => `• ${s.name}: ${s.minutes} ${t.minutes}`), "");
-    push(t.decisionTask.toUpperCase(), lesson.decisionMaking.question, "");
+    push(t.decisionTask.toUpperCase(), lesson.decisionMaking.question);
+    if (lesson.challenge) push(...lesson.decisionMaking.options.map((o) => `• ${o.name}: ${t.challenge.status[optionStatus(lesson, o)!]}`), t.challenge.evidenceNote);
+    push("");
     push(t.competencies.toUpperCase());
     push(...lesson.esdCompetencies.map((e) => `• ${competencyName(e.id, lang)} (${stageName(lesson, e.stageId)}): ${e.evidence}`));
     push(`${t.scienceBridge}: ${lesson.scienceBridge}`);
@@ -47,6 +49,19 @@ export function partText(lesson: Lesson, part: PrintPart, t: Dictionary["results
   }
 
   if (part === "guide") {
+    const c = lesson.challenge;
+    if (c) {
+      const s = t.challenge;
+      push(`${s.title.toUpperCase()} · ${s.pathways[c.pathway]}`, c.drivingQuestion, c.brief);
+      if (c.constraints) push(`${s.constraints}:`, ...bullets(c.constraints));
+      if (c.designOptions) push(`${s.designOptions}:`, ...bullets(c.designOptions.map((o) => `${o.name}: ${o.description}`)), s.notAnswers);
+      push(`${s.hypothesis}: ${c.hypothesis}`, `${s.fairTest}:`);
+      push(...bullets([`${s.changed}: ${c.fairTest.changed}`, `${s.control}: ${c.fairTest.control}`, `${s.measured}: ${c.fairTest.measured}`, `${s.keptSame}: ${c.fairTest.keptSame.join("; ")}`]));
+      if (c.buildSteps) push(`${s.build}:`, ...bullets(c.buildSteps));
+      push(`${s.test}:`, ...bullets(c.testSteps));
+      if (c.improve) push(`${s.improve}: ${c.improve}`);
+      push(`${s.limits}:`, ...bullets(c.limits), `${s.guidance} (${s.teacherOnly}):`, ...bullets(c.teacherGuidance), "");
+    }
     push(`${t.sequence.toUpperCase()} · ${totalMinutes(lesson)} ${t.minutes}`);
     for (const s of lesson.teachingSequence) {
       push("", `${s.name} · ${s.minutes} ${t.minutes}`, `${t.teacher}:`, ...bullets(s.teacherActions), `${t.students}:`, ...bullets(s.studentActions));

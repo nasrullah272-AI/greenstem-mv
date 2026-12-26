@@ -13,6 +13,7 @@ export function exemplarInput({ lesson, theme }: Exemplar): LessonInput {
     theme,
     proficiency: "mixed",
     language: lesson.language,
+    ...(lesson.challenge ? { pathway: lesson.challenge.pathway } : {}),
   };
 }
 
@@ -21,5 +22,6 @@ export function packLessons(data: unknown, { production }: { production: boolean
   return exemplarsFileSchema
     .parse(data)
     .filter((e) => !production || (exemplarLabel(e).origin === "reviewed_exemplar" && e.lesson.curriculum.validationStatus === "validated"))
+    .sort((a, b) => Number(b.lesson.challenge !== undefined) - Number(a.lesson.challenge !== undefined)) // the flagship first
     .map((exemplar) => ({ exemplar, input: exemplarInput(exemplar) }));
 }

@@ -166,3 +166,27 @@ Tester: Claude, in Chrome on a production build, in Malay and English. The websi
 - Offline download on the Vercel preview itself, which this workspace cannot reach.
 
 **Owner acceptance, 26 Dec 2026:** T14b accepted on the reported results at `c2387d9`. Checks on the Vercel preview and the presentation laptop remain outstanding.
+
+---
+
+# T15a: lesson quality and Cool School, 26 Dec 2026
+
+Checked in this workspace in Chrome, with the mock provider. "Pass" means the software does what the test says. It does not mean that the science, safety or teaching is right: that needs a teacher.
+
+| Test | Result |
+|---|---|
+| F28 Real investigation required | **Pass.** Cool School passes all checks. The two altered lessons from the inspection (no investigation; one-minute investigation) now fail when a pathway is chosen. Each check also fails on its own when its part is removed |
+| F29 "Not tested" marks | **Pass** on screen, slides, summary and copied text, in both languages |
+| F30 Nothing breaks | **Pass.** An ordinary AI request is identical to before, by fingerprint. E-03, lessons saved on a device and requests without a pathway work as before |
+| Regression | **Pass.** 283 of 283 automated tests (34 new); website journeys 24 of 24 and offline tests 41 of 41 in each language; each standalone copy 34 of 34 with the network removed |
+| Cool School offline | **Pass** in both languages: opens from the downloaded content, can be edited, exports PowerPoint |
+
+**Found and fixed while checking the real output:** the one-page summary ran to two pages; the guide and rubric printed a nearly empty first page; slides cut off text on a phone; a long PowerPoint title covered the line below it; set-up and safety slides came after the design slides, although students test first.
+
+**Not tested or not done**
+
+- No Science teacher has reviewed the lesson. Nobody has tried the experiment or its timing.
+- No real Gemini lesson with a pathway. No screen offers it.
+- PowerPoint was opened in LibreOffice, not Microsoft PowerPoint.
+- The worksheet still asks for data on ruled lines; its table, graph and sketch space are T15v.
+- The owner actions listed under T14b remain pending.

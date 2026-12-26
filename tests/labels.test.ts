@@ -41,7 +41,8 @@ describe("F13 for lessons: what the lesson is (SPEC 18.4)", () => {
   });
 
   it("today's exemplar file holds no reviewed lesson", () => {
-    for (const e of exemplars) expect(exemplarLabel(e).origin).toBe("mock");
+    for (const e of exemplars) expect(exemplarLabel(e).origin).not.toBe("reviewed_exemplar");
+    expect(exemplars.map((e) => [e.id, exemplarLabel(e).origin])).toEqual([["E-03", "mock"], ["E-04", "prior_ai_draft"]]);
   });
 
   it.each(LANGS)("the four lesson types read differently, and a mock is never called an AI draft (%s)", (lang) => {
@@ -50,6 +51,8 @@ describe("F13 for lessons: what the lesson is (SPEC 18.4)", () => {
     expect(new Set(badges).size).toBe(4);
     const mock = Object.values(lessonLabelText({ origin: "mock" }, t)).join(" ");
     expect(mock).not.toMatch(/Draf AI|AI draft|AI-generated draft/);
+    // Who first typed the sample is not certain, so the notice speaks only for this app's AI service.
+    expect(mock).toMatch(/perkhidmatan AI aplikasi ini|this app's AI service/);
   });
 
   it("a reviewed exemplar names its reviewer and date", () => {

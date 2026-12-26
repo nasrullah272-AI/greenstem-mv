@@ -147,13 +147,13 @@ export function makeGeminiProvider(opts: GeminiOptions): LessonProvider {
     name: `gemini:${opts.model}`,
     async generateLesson(request: GenerateRequest): Promise<ProviderResult> {
       const prompt = buildLessonPrompt(request);
-      const schema = opts.schema ? opts.schema() : lessonDraftJsonSchema();
+      const schema = opts.schema ? opts.schema() : lessonDraftJsonSchema(request.input.pathway !== undefined);
       const { draft, tokens } = await call(prompt, schema, request.timeoutMs);
       return { draft, exemplarId: prompt.exemplarId, tokens };
     },
     async regenerateSection(request: RegenerateRequest): Promise<SectionResult> {
       const prompt = buildRegeneratePrompt(request);
-      const schema = opts.schema ? opts.schema() : sectionJsonSchema(request.sectionId);
+      const schema = opts.schema ? opts.schema() : sectionJsonSchema(request.sectionId, request.lesson.challenge !== undefined);
       return call(prompt, schema, request.timeoutMs);
     },
   };

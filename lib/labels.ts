@@ -12,12 +12,12 @@ export type LessonLabel =
   | { origin: "mock" | "new_ai_draft" | "prior_ai_draft" }
   | { origin: "reviewed_exemplar"; reviewer: string; date: string };
 
-/** The label of a fixed lesson in data/exemplars.json. Anything not fully reviewed is a mock. */
-export function exemplarLabel(e: Pick<Exemplar, "reviewStatus" | "reviewer" | "date">): LessonLabel {
+/** The label of a fixed lesson in data/exemplars.json. Reviewed only with a name and a date; otherwise what it really is. */
+export function exemplarLabel(e: Pick<Exemplar, "reviewStatus" | "reviewer" | "date" | "writtenBy">): LessonLabel {
   const reviewer = e.reviewer?.trim();
   const date = e.date?.trim();
   if (e.reviewStatus === "reviewed" && reviewer && date) return { origin: "reviewed_exemplar", reviewer, date };
-  return { origin: "mock" };
+  return { origin: e.writtenBy === "ai" ? "prior_ai_draft" : "mock" };
 }
 
 export type LabelText = { badge: string; short: string; notice: string };

@@ -5,16 +5,18 @@ import { describe, expect, it } from "vitest";
 import exemplarsJson from "../data/exemplars.json";
 import { exemplarLabel } from "../lib/labels";
 import { exemplarsFileSchema, lessonInputSchema } from "../lib/schema";
-import { STANDALONE_ID, standaloneInput } from "../standalone/lesson";
+import { FALLBACK_ID, STANDALONE_ID, standaloneInput } from "../standalone/lesson";
 import StandaloneLesson from "../standalone/StandaloneLesson";
 
-const exemplar = exemplarsFileSchema.parse(exemplarsJson).find((e) => e.id === STANDALONE_ID)!;
-const html = renderToStaticMarkup(
-  createElement(StandaloneLesson, { lesson: exemplar.lesson, input: standaloneInput(exemplar), label: exemplarLabel(exemplar), version: "test" }),
-);
-const part = (id: string) => html.split(`data-part="${id}"`)[1]!.split("data-part=")[0]!;
-
-describe("standalone flagship lesson (T14a, F26)", () => {
+describe.each([
+  [STANDALONE_ID, "Draf AI terdahulu", "Previously generated AI draft"],
+  [FALLBACK_ID, "Output mock", "Mock output"],
+])("standalone lesson %s (T14a, F26)", (id, badgeMs, badgeEn) => {
+  const exemplar = exemplarsFileSchema.parse(exemplarsJson).find((e) => e.id === id)!;
+  const html = renderToStaticMarkup(
+    createElement(StandaloneLesson, { lesson: exemplar.lesson, input: standaloneInput(exemplar), label: exemplarLabel(exemplar), version: "test" }),
+  );
+  const part = (name: string) => html.split(`data-part="${name}"`)[1]!.split("data-part=")[0]!;
   it("uses a valid set of lesson choices", () => {
     expect(lessonInputSchema.safeParse(standaloneInput(exemplar)).success).toBe(true);
   });
@@ -39,12 +41,10 @@ describe("standalone flagship lesson (T14a, F26)", () => {
     expect(part(`${lang}-answers`)).toContain(exemplar.lesson.teacherAnswers[0]!.answer);
   });
 
-  it("shows both labels and never calls the mock an AI draft", () => {
-    expect(html).toContain("Output mock");
-    expect(html).toContain("Rekod kurikulum SAMPEL");
-    expect(html).toContain("Mock output");
-    expect(html).toContain("SAMPLE curriculum record");
-    expect(html).not.toMatch(/Draf AI|AI draft/);
+  it("shows what the lesson is and that its curriculum record is a SAMPLE", () => {
+    for (const text of [badgeMs, badgeEn, "Rekod kurikulum SAMPEL", "SAMPLE curriculum record"]) expect(html).toContain(text);
+    if (id === FALLBACK_ID) expect(html).not.toMatch(/Draf AI|AI draft/);
+    else expect(html).not.toMatch(/Output mock|Mock output/);
   });
 
   it("is never committed: the built folder is ignored by git", () => {

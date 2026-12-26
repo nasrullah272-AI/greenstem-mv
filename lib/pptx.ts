@@ -10,6 +10,8 @@ const BRAND = "17693F";
 const INK = "10231A";
 const MUTED = "4A5D52";
 const FONT = "Arial";
+/** About how many characters of a title fit on one line at 32 pt. */
+const TITLE_LINE = 50;
 
 /** "GreenSTEM - Kenapa Kelas 2 Bestari lebih panas.pptx": letters, digits, spaces and . _ - only. */
 export function pptxFileName(title: string): string {
@@ -33,14 +35,16 @@ export function fillDeck(pptx: PptxGenJS, slides: Slide[]): PptxGenJS {
     const slide = pptx.addSlide();
     slide.background = { color: "FFFFFF" };
     slide.addShape(pptx.ShapeType.rect, { x: 0.6, y: 0.45, w: 1.0, h: 0.08, fill: { color: BRAND }, line: { color: BRAND } });
-    slide.addText(s.title, { x: 0.6, y: 0.65, w: 12.1, h: 1.0, fontFace: FONT, fontSize: 32, bold: true, color: INK, valign: "top" });
+    // A long title takes a second line: everything below moves down, so nothing overlaps.
+    const down = s.title.length > TITLE_LINE ? 0.5 : 0;
+    slide.addText(s.title, { x: 0.6, y: 0.65, w: 12.1, h: 1.0 + down, fontFace: FONT, fontSize: 32, bold: true, color: INK, valign: "top" });
     if (s.subtitle) {
-      slide.addText(s.subtitle, { x: 0.6, y: 1.6, w: 12.1, h: 0.7, fontFace: FONT, fontSize: 20, color: MUTED, valign: "top" });
+      slide.addText(s.subtitle, { x: 0.6, y: 1.6 + down, w: 12.1, h: 0.7, fontFace: FONT, fontSize: 20, color: MUTED, valign: "top" });
     }
     if (s.bullets.length > 0) {
       slide.addText(
         s.bullets.map((b) => ({ text: b, options: { bullet: true, breakLine: true } })),
-        { x: 0.6, y: s.subtitle ? 2.4 : 1.9, w: 12.1, h: 4.4, fontFace: FONT, fontSize: 20, color: INK, valign: "top", paraSpaceAfter: 8, fit: "shrink" },
+        { x: 0.6, y: (s.subtitle ? 2.4 : 1.9) + down, w: 12.1, h: 4.4 - down, fontFace: FONT, fontSize: 20, color: INK, valign: "top", paraSpaceAfter: 8, fit: "shrink" },
       );
     }
     slide.addText(`GreenSTEM · ${s.label} · ${i + 1}/${slides.length}`, { x: 0.6, y: 6.9, w: 12.1, h: 0.35, fontFace: FONT, fontSize: 10, color: MUTED, align: "right" });

@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM
 
-Version 3.4, 26 December 2026. Aligned with BRIEF.md v2.4, SPEC.md v2.4, ARCHITECTURE.md v1.4 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
+Version 3.5, 26 December 2026. Aligned with BRIEF.md v2.5, SPEC.md v2.5, ARCHITECTURE.md v1.5 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -226,9 +226,9 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 | 0 | **T13 One baseline** | AI, design, kit demo and documents work as one | All tests from both lines pass; safeguards kept; offline review recorded; `main` untouched | 26 Dec |
 | 1 | **T14a Standalone fallback and true labels** (accepted by the owner, 26 Dec 2026) | The flagship lesson can be shown with no website and no network | F26, and F13 for lessons. One folder: lesson, slides, worksheet, rubric, PowerPoint, PDFs. A mock no longer carries the "AI draft" notice, and SAMPLE curriculum no longer says it comes from a validated record. The approved identity wording replaces the KPM header | 27 Dec |
 | 2 | **T14b Installable offline app** (accepted by the owner, 26 Dec 2026; checks on the preview and laptop pending) | A teacher installs once, disconnects and keeps teaching | F22–F25. Manifest, service worker, content pack, status label, AI disabled with a reason, lessons saved on the device; "not saved" wording corrected | 28 Dec |
-| 3 | **T15a Lesson quality and Cool School** *(proposed)* | Students investigate, design, test and recommend only what they tested | F28, F29, F30. Lesson and checks as SPEC 18.10; teacher review requested | 27 Dec |
-| 4 | **T15v Visual resources** *(proposed)* | Students and teachers get diagrams, illustrated steps, tables, blank graphs and sketch spaces in every output | F34–F38. Seven templates (SPEC 18.11); no answers on student materials; teacher checks every diagram | 28 Dec |
-| 5 | **T15b Classroom Readiness and journey bar** *(proposed)* | A teacher learns a feasible way to teach the challenge, and sees one journey | F14, F27, F31, F32, F33. Overrides kept; works offline | 29 Dec |
+| 3 | **T15a Lesson quality and Cool School** (built 26 Dec 2026, awaiting owner review) | Students investigate, design, test and recommend only what they tested | F28, F29, F30. Lesson and checks as SPEC 18.10; teacher review requested | 27 Dec |
+| 4 | **T15v Visual resources** (approved; starts after the T15a review) | Students and teachers get diagrams, illustrated steps, tables, blank graphs and sketch spaces in every output | F34–F38. Seven templates (SPEC 18.11); no answers on student materials; teacher checks every diagram | 28 Dec |
+| 5 | **T15b Classroom Readiness and journey bar** (approved; starts after T15v) | A teacher learns a feasible way to teach the challenge, and sees one journey | F14, F27, F31, F32, F33. Overrides kept; works offline | 29 Dec |
 | 6 | **T17 Mobilise and Connect, one screen** | A teacher sees what to use first and which local challenge fits | F15, F17. Asset First order; KitShare and KitDirect as proposed services; the kit banner no longer claims an unconfirmed kit has everything | 30 Dec |
 | 7 | **T18 Measure: GSCA** | A leader sees what a pilot would measure | F16, F27. Percentage points; missing stays missing; targets never look like results | 30 Dec |
 | 8 | **T16 Identify and Improve, one screen, with the basic Public Value Simulator** | A leader sees need, trade-offs and the decision to make | F13, F18, F27. Synthetic figures; three models with editable assumptions; no model favoured | 31 Dec |
@@ -244,7 +244,7 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 
 **Owner's part:** the presentation laptop is needed by 28 December for a real installation test, because a managed KPM device may block installing web apps.
 
-**Water lesson gate, 29 December:** see SPEC 18.6. Heat stays ready as the fallback.
+**Water lesson:** moved to the proposed consultancy pilot (owner, 26 Dec 2026). The original heat lesson is the technical fallback.
 
 ---
 
@@ -267,6 +267,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 3.5 | 26 Dec 2026 | T15 approved; T15a built and awaiting review; water lesson moved to the pilot |
 | 3.4 | 26 Dec 2026 | Proposed: T15v visual resources added; T17 and T16 reduced to one screen each; dates and cut order revised |
 | 3.3 | 26 Dec 2026 | T14b accepted. Proposed: T15 split into T15a (lesson quality) and T15b (readiness and journey); order and dates revised; deferrals listed |
 | 3.2 | 26 Dec 2026 | T13 accepted, T14a authorised; header wording moved from T14 to T14a |

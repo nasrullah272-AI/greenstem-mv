@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.4, 26 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.5, 26 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -593,7 +593,7 @@ The actual December 2026 Teacher Needs Assessment findings are not authorised fo
 
 The sample data currently places water and solutions in Form 1. It is labelled SAMPLE, but it should move to Form 2 when the water lesson is prepared.
 
-**Update, 26 December:** the water lesson remains a preferred consultancy pilot option. **[Proposed]** It leaves the defence scope if Cool School (18.10) is approved, and this gate then lapses.
+**Decided, 26 December (owner):** Cool School, Zero Energy (18.10) is the flagship. The water lesson moves to the proposed consultancy pilot, subject to curriculum verification and review, so the gate below has lapsed.
 
 **Decision gate, 29 December.** Water becomes the flagship only if the owner has supplied the official DSKP page and a named reviewer has checked the lesson. Otherwise the heat lesson is shown. The heat lesson is itself a fixed mock on SAMPLE curriculum, not a reviewed exemplar, and is labelled that way.
 
@@ -678,7 +678,7 @@ That was the T13 baseline. T14a added a separate standalone copy of the flagship
 
 **Future production capabilities (not in the prototype):** curriculum and equipment guide packs; offline assessment recording under data governance; draft equipment requests sent on reconnection; authorised synchronisation with institutional systems; low-bandwidth delivery.
 
-### 18.10 Authentic STEM learning **[Principle decided — owner, 26 Dec 2026; design proposed, awaiting approval]**
+### 18.10 Authentic STEM learning **[Decided — owner, 26 Dec 2026; T15a built, awaiting review]**
 
 **Principle:** Science First. Authentic STEM Learning. Sustainability Through Evidence-Based Decisions.
 
@@ -703,15 +703,19 @@ All three resource pathways aim at comparable core learning. Not every lesson ne
 - None of the 18 AI rules mentions a hypothesis, variable, control, fair test, design, building or improving.
 - With the investigation removed, or cut to one minute, E-03 still passes the schema and every check.
 
-**Proposed minimum changes (T15a).** An optional `challenge` block (pathway, client brief, fair test, design and test steps, limits); an evidence mark on each decision option (tested in class, supplied data, not tested); optional pathway and resource choices in the request; four checks that apply only when a pathway is chosen; an evidence rule in the prompt. Every new field is optional, so E-03, lessons saved on devices and requests without a pathway stay valid.
+**Built in T15a.** An optional `challenge` block (pathway, brief, limits on the design, hypothesis frame, fair test, design options, build and test steps, improvement, limits of the evidence, teacher-only guidance, linked lessons, short version); a mark on each decision option (`model_test` or `not_tested`; no mark counts as not tested); optional pathway and resource level in the request. Four checks apply only to a lesson with a pathway: fair test, evidence, time to test, and design. They prove that the parts exist, not that the science or teaching is good, and the teaching guide says so.
 
-**Proposed flagship: Cool School, Zero Energy (E-04).** *How can we reduce classroom heat gain without increasing electricity consumption?* Two linked 60-minute lessons on the Engineer pathway, with a 60-minute short version. Each group compares an unchanged control model with one passive change. Students may recommend only what the class tested. The lesson states its limits: a model's temperature difference cannot be applied to a real room; surface temperature is not air temperature; air temperature is not thermal comfort; "zero energy" means no extra electricity in use. It is labelled as a previously generated AI draft on SAMPLE curriculum until a named teacher reviews it and the official DSKP record is checked. E-03 stays as the labelled technical fallback.
+**AI generation with a pathway is prepared but not offered on any screen**, until one real Gemini run succeeds. A request without a pathway sends the AI exactly what it sent before; a test compares fingerprints. For that reason the planned evidence rule applies only when a pathway is chosen. The challenge itself can be edited but not regenerated.
+
+**True origin [Decided].** A lesson an AI model wrote is labelled "Previously generated AI draft". One developed by hand or assembled from templates would be labelled "Prototype lesson exemplar — pending expert review"; no such lesson exists yet, so that label is not built. The E-03 notice now says only that it was not generated by this app's AI service.
+
+**Flagship: Cool School, Zero Energy (E-04).** *How can we reduce the heat entering a classroom without using more electricity?* Two linked 60-minute lessons on the Engineer pathway, with a 60-minute short version. Each group tests two unchanged models (Test 1), then changes one and tests both again (Test 2). Test 1 shows how much two "identical" models differ anyway, so a smaller difference in Test 2 is not evidence. Reflective roof, outside shading, roof insulation or the group's own idea are options, not answers; the change may fail to beat the control, and that is a valid result. Students may recommend only what the class tested. The lesson states its limits: a model's temperature difference cannot be applied to a real room; surface temperature is not air temperature; air temperature is not thermal comfort; "zero energy" means no extra electricity in use. Claude, an AI model, wrote it during development, so it is labelled a previously generated AI draft, on SAMPLE curriculum. No expert has reviewed it and nobody has tried the experiment. E-03 stays as the labelled technical fallback.
 
 **Readiness (T15b, proposed).** Fixed rules, offline, no AI. Topic, standard, time and class ability are asked once and carried into the form. The objective comes from the chosen standard. New questions: pathway, working equipment, internet, familiarity and constraints. Each recommendation shows its reason and can be overridden. No score, and no claim about safety or compliance.
 
 **Teaching quality is judged by people.** A Science teacher scores twelve items from 1 to 4, including correct diagrams and visuals that help students do the work: accuracy and limits; evidence collected before recommending; a fair and feasible test; real design choices; realistic timing; equal challenge on the Essential pathway; safety; trade-offs from students' own data; an observable rubric; usable by a teacher new to the approach. A score of 1 on accuracy, evidence, fair test, safety or diagram correctness blocks use as the flagship.
 
-### 18.11 Visual resources **[Requirement decided — owner, 26 Dec 2026; design proposed, awaiting approval]**
+### 18.11 Visual resources **[Decided — owner, 26 Dec 2026; T15v, not built]**
 
 **Inspection.** E-03 has about 600 words and no diagram, photograph or chart. A slide holds only a title, subtitle and bullets. The worksheet offers ruled lines only, although the lesson asks for a table and a graph.
 
@@ -721,8 +725,9 @@ All three resource pathways aim at comparable core learning. Not every lesson ne
 |---|---|
 | One source | Web, slide mode, PDF, teacher guide and standalone copy use the same drawing. PowerPoint uses a PNG made from it on the device, offline. The library's own SVG fallback is not a real picture, so SVG is not placed in PowerPoint directly |
 | Audience | Every visual is "student" or "teacher only". Worksheets, slides and PowerPoint accept student visuals only, and a test fails the build otherwise |
-| Illustrative data | Labelled inside the drawing: "Illustrative data, not experimental results". The Cool School graph shows a possible shape with no temperature values |
+| Illustrative data | Labelled inside the drawing. No numbers: "Illustrative trend — not experimental results". Numbers: labelled as synthetic. The Cool School graph shows a possible shape with no temperature values |
 | Science | Arrows show direction, never amount. Each kind of heat transfer has its own line style |
+| Look by purpose | Slides: colourful and made for projection. Worksheets: clean, ink-efficient, interactive. Activity guides: illustrated set-up, build and test steps. Teacher guides: annotated diagrams and data interpretation. All from the same drawings |
 | Accessibility | Description in both languages; never colour alone; legible in black and white, on A4 and when projected |
 | Languages | Labels in BM and English, chosen with the interface or lesson language |
 | Photographs | Used only with a recorded source, licence and permission, and no identifiable students |
@@ -737,6 +742,7 @@ All three resource pathways aim at comparable core learning. Not every lesson ne
 
 | Version | Date | Change |
 |---|---|---|
+| 2.5 | 26 Dec 2026 | T15 approved by the owner. T15a built: challenge block, evidence marks, four checks, Cool School (18.10). Rule for a lesson's true origin; look by purpose and graph labels (18.11). Aligned with BRIEF 2.5, ARCHITECTURE 1.5, TICKETS 3.5 |
 | 2.4 | 26 Dec 2026 | Owner decision: visual learning materials are mandatory. Proposed template framework (18.11) and tests F34–F38. Aligned with BRIEF 2.4, ARCHITECTURE 1.4, TICKETS 3.4 |
 | 2.3 | 26 Dec 2026 | Owner decision: authentic STEM principle, learning and resource pathways, eight-stage journey (18.1, 18.10). Inspection findings and proposed design for T15a and T15b; tests F28–F33. Aligned with BRIEF 2.3, ARCHITECTURE 1.3, TICKETS 3.3 |
 | 2.2 | 26 Dec 2026 | Owner decisions: manual opt-in saving only; lesson and curriculum labels kept separate; approved identity wording. Aligned with BRIEF 2.2, ARCHITECTURE 1.2, TICKETS 3.2 |

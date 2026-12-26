@@ -5,10 +5,10 @@ import type { Dictionary } from "@/lib/i18n";
 import { downloadPptx } from "@/lib/pptx";
 import type { Slide } from "@/lib/slides";
 
-/** One slide, sized 16:9. Used on screen and in the landscape PDF. */
+/** One slide, sized 16:9 (on a phone it grows with its text). Used on screen and in the landscape PDF. */
 export function SlideFrame({ slide, index, total }: { slide: Slide; index: number; total: number }) {
   return (
-    <div className="flex aspect-video w-full flex-col overflow-hidden rounded-xl border border-line bg-white p-[4%] text-ink print:rounded-none print:border-0">
+    <div className="flex min-h-56 w-full flex-col sm:aspect-video print:aspect-video overflow-hidden rounded-xl border border-line bg-white p-[4%] text-ink print:rounded-none print:border-0">
       <div className="mb-[2%] h-1.5 w-16 rounded bg-sun print:bg-brand" aria-hidden="true" />
       <h2 className="font-display text-[clamp(1.2rem,3.4vw,2.6rem)] font-bold leading-tight text-brand print:text-[26pt]">{slide.title}</h2>
       {slide.subtitle && (

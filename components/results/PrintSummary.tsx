@@ -1,7 +1,7 @@
 import type { Dictionary, Lang } from "@/lib/i18n";
 import { competencyName } from "@/lib/esd";
 import { labelLine, type LessonLabel } from "@/lib/labels";
-import { stageName, totalMinutes } from "@/lib/results";
+import { optionStatus, stageName, totalMinutes } from "@/lib/results";
 import type { Lesson, LessonInput } from "@/lib/schema";
 
 /**
@@ -47,6 +47,11 @@ export default function PrintSummary({
           <p>
             <strong>{c.learningStandardCode}</strong> {c.learningStandardText}
           </p>
+          {lesson.successCriteria.map((s, sIndex) => (
+            <p key={sIndex} className="mt-0.5 italic">
+              {s}
+            </p>
+          ))}
         </section>
 
         <section>
@@ -56,11 +61,6 @@ export default function PrintSummary({
               <li key={oIndex}>{o}</li>
             ))}
           </ul>
-          {lesson.successCriteria.map((s, sIndex) => (
-            <p key={sIndex} className="mt-0.5 italic">
-              {s}
-            </p>
-          ))}
         </section>
 
         <section className="col-span-2">
@@ -85,7 +85,9 @@ export default function PrintSummary({
           <h2 className={h}>{t.decisionTask}</h2>
           <p className="font-semibold">{lesson.decisionMaking.question}</p>
           <p>
-            {lesson.decisionMaking.options.map((o) => o.name).join(" · ")}
+            {lesson.decisionMaking.options
+              .map((o) => `${o.name}${optionStatus(lesson, o) === "not_tested" ? ` (${t.challenge.status.not_tested})` : ""}`)
+              .join(" · ")}
           </p>
           <p className="text-[8.5pt] text-muted">
             {t.dimensions.environmental} · {t.dimensions.social} · {t.dimensions.economic}
@@ -114,9 +116,6 @@ export default function PrintSummary({
               <li key={mIndex}>{m}</li>
             ))}
           </ul>
-          <p className="mt-0.5">
-            <strong>{t.safety}:</strong> {lesson.materialsPreparation.safety.join(" ")}
-          </p>
         </section>
 
         <section>
@@ -136,6 +135,11 @@ export default function PrintSummary({
           <p className="mt-0.5">
             {t.prepTime}: {lesson.estimatedPreparationMinutes} {t.minutes} ({t.estimate})
           </p>
+        </section>
+
+        <section className="col-span-2">
+          <h2 className={h}>{t.safety}</h2>
+          <p>{lesson.materialsPreparation.safety.join(" ")}</p>
         </section>
       </div>
     </div>

@@ -3,12 +3,12 @@
  * Used by slide mode, the landscape PDF and the PowerPoint download.
  *
  * Slides are what students see, so they never carry teacher answers, rubric
- * descriptors or the option-by-option analysis (weighing the options is the
- * students' task). Teacher actions go in the notes, which students do not see.
+ * descriptors, the challenge's teacher guidance or the option-by-option analysis
+ * (weighing the options is the students' task). Teacher actions go in the notes, which students do not see.
  */
 import type { Dictionary } from "./i18n";
 import { labelLine, lessonLabelText, type LessonLabel } from "./labels";
-import { studentWorksheet } from "./results";
+import { optionStatus, studentWorksheet } from "./results";
 import type { Lesson, LessonInput } from "./schema";
 
 export type Slide = {
@@ -27,6 +27,33 @@ export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary, l
   const c = lesson.curriculum;
   const d = lesson.decisionMaking;
   const sheet = studentWorksheet(lesson);
+  const ch = lesson.challenge;
+  const x = r.challenge;
+
+  // A lesson with a challenge shows how to do it, in the order of the lesson: students set up safely and
+  // run the matched test first, then design and write a hypothesis before testing their change.
+  const howTo: Omit<Slide, "label">[] = ch
+    ? [
+        {
+          id: "fair-test",
+          title: x.fairTest,
+          bullets: [
+            `${x.changed}: ${ch.fairTest.changed}`,
+            `${x.control}: ${ch.fairTest.control}`,
+            `${x.measured}: ${ch.fairTest.measured}`,
+            `${x.keptSame}: ${ch.fairTest.keptSame.join("; ")}`,
+          ],
+          notes: [],
+        },
+        { id: "safety", title: r.safety, bullets: lesson.materialsPreparation.safety, notes: [] },
+        ...(ch.buildSteps ? [{ id: "build", title: x.build, bullets: ch.buildSteps, notes: [] }] : []),
+        { id: "test", title: x.test, bullets: ch.testSteps, notes: [] },
+        ...(ch.designOptions
+          ? [{ id: "design", title: x.designOptions, subtitle: x.notAnswers, bullets: ch.designOptions.map((o) => `${o.name}: ${o.description}`), notes: [] }]
+          : []),
+        { id: "hypothesis", title: x.hypothesis, bullets: [ch.hypothesis], notes: [] },
+      ]
+    : [];
 
   const slides: Omit<Slide, "label">[] = [
     {
@@ -42,19 +69,21 @@ export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary, l
     },
     { id: "objectives", title: s.objectives, bullets: lesson.objectives, notes: [] },
     { id: "success", title: s.success, bullets: lesson.successCriteria, notes: [] },
-    ...lesson.teachingSequence.map((stage) => ({
+    ...(ch ? [{ id: "challenge", title: x.title, subtitle: ch.drivingQuestion, bullets: [ch.brief, ...(ch.constraints ?? [])], notes: [x.pathways[ch.pathway]] }] : []),
+    ...lesson.teachingSequence.flatMap((stage) => [{
       id: `stage-${stage.id}`,
       title: stage.name,
       subtitle: `${stage.minutes} ${r.minutes}`,
       bullets: stage.studentActions,
       notes: stage.teacherActions,
-    })),
+    }, ...(stage.id === "explore" ? howTo : [])]),
+    ...(ch ? [{ id: "limits", title: x.limits, bullets: ch.limits, notes: [] }] : []),
     {
       id: "decision",
       title: r.decisionTask,
       subtitle: d.question,
-      bullets: [d.context, ...d.options.map((o) => o.name)],
-      notes: [`${r.scienceBridge}: ${lesson.scienceBridge}`, r.teacherNote],
+      bullets: [d.context, ...d.options.map((o) => (ch ? `${o.name} (${x.status[optionStatus(lesson, o)!]})` : o.name))],
+      notes: [`${r.scienceBridge}: ${lesson.scienceBridge}`, r.teacherNote, ...(ch ? [x.evidenceNote] : [])],
     },
     {
       id: "weigh",
@@ -70,7 +99,8 @@ export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary, l
       id: "worksheet",
       title: sheet.title,
       subtitle: r.worksheet,
-      bullets: sheet.sections.flatMap((sec) => sec.prompts.map((p) => `${sec.heading}: ${p}`)),
+      // A challenge worksheet is too long to project: the slide lists its parts.
+      bullets: ch ? sheet.sections.map((sec) => sec.heading) : sheet.sections.flatMap((sec) => sec.prompts.map((p) => `${sec.heading}: ${p}`)),
       notes: [],
     },
     {

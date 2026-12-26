@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { editableFields, setAt, validateSection } from "../lib/edit";
 import { dictionary } from "../lib/i18n";
-import { exemplarsFileSchema, REGENERABLE_SECTIONS, type Lesson } from "../lib/schema";
+import { EDITABLE_SECTIONS, exemplarsFileSchema, REGENERABLE_SECTIONS, type Lesson } from "../lib/schema";
 import { mergeSection, pickSection, SECTION_KEYS, sectionSchema, TAB_SECTIONS } from "../lib/sections";
 import exemplarsJson from "../data/exemplars.json";
 
@@ -13,7 +13,7 @@ describe("sections", () => {
   it("every regenerable section has fields, and every section is reachable from a tab", () => {
     for (const id of REGENERABLE_SECTIONS) expect(SECTION_KEYS[id].length).toBeGreaterThan(0);
     const onTabs = new Set(Object.values(TAB_SECTIONS).flat());
-    expect([...onTabs].sort()).toEqual([...REGENERABLE_SECTIONS].sort());
+    expect([...onTabs].sort()).toEqual([...EDITABLE_SECTIONS].sort());
   });
 
   it("never includes the server-owned curriculum or sources", () => {

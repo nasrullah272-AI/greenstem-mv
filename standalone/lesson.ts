@@ -1,4 +1,5 @@
-/** Which lesson the standalone copy carries. Changing the flagship means changing this ID. */
+/** Which lessons the standalone copy carries. Changing the flagship means changing the first ID. */
 export { exemplarInput as standaloneInput } from "@/lib/offline/lessons";
 
-export const STANDALONE_ID = "E-03"; // classroom heat lesson; water only after the 29 December gate (SPEC 18.6)
+export const STANDALONE_ID = "E-04"; // Cool School, Zero Energy: the flagship (owner, 26 Dec 2026)
+export const FALLBACK_ID = "E-03"; // the original heat lesson: the technical fallback

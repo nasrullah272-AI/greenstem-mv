@@ -194,7 +194,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
       </div>
 
       <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} tabIndex={0}>
-        <SectionTools key={tab} sections={TAB_SECTIONS[tab]} lang={lang} t={r} onConflicts={setConflicts} />
+        <SectionTools key={tab} sections={TAB_SECTIONS[tab].filter((id) => id !== "challenge" || lesson.challenge)} lang={lang} t={r} onConflicts={setConflicts} />
         {tab === "summary" && (
           <SummaryTab
             lesson={lesson}
