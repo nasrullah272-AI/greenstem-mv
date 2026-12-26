@@ -17,7 +17,7 @@ import {
 import { friendlyError } from "@/lib/client-errors";
 import type { Bilingual } from "@/lib/errors";
 import { dictionary, format, type Lang } from "@/lib/i18n";
-import type { Lesson } from "@/lib/schema";
+import type { GenerateSuccess } from "@/lib/generate";
 
 type Topic = { topicId: string; title: string; edition: string; isSample: boolean };
 type Standard = {
@@ -159,11 +159,11 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
         body: JSON.stringify(input),
       });
       const body = (await res.json().catch(() => null)) as
-        | { lesson: Lesson; reference: string }
+        | GenerateSuccess
         | { error: { message: Bilingual; reference: string } }
         | null;
       if (res.ok && body && "lesson" in body) {
-        setCurrent({ lesson: body.lesson, input, reference: body.reference });
+        setCurrent({ lesson: body.lesson, input, reference: body.reference, label: { origin: body.origin } });
         router.push(lang === "en" ? "/results?lang=en" : "/results");
         return; // stay in the waiting state while the next page opens
       }

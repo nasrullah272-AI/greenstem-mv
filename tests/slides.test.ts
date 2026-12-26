@@ -14,7 +14,7 @@ const input: LessonInput = {
   proficiency: "mixed",
   language: "ms",
 };
-const slides = buildSlides(lesson, input, dictionary("ms"));
+const slides = buildSlides(lesson, input, dictionary("ms"), { origin: "new_ai_draft" });
 const everything = JSON.stringify(slides);
 const onScreen = JSON.stringify(slides.map((s) => ({ title: s.title, subtitle: s.subtitle, bullets: s.bullets })));
 

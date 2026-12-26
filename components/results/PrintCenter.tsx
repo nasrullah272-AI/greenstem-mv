@@ -4,6 +4,7 @@ import { useState } from "react";
 import { flushSync } from "react-dom";
 import { PRINT_PARTS, partText, type PrintPart } from "@/lib/export";
 import type { Dictionary, Lang } from "@/lib/i18n";
+import { labelLine, type LessonLabel } from "@/lib/labels";
 import { studentWorksheet } from "@/lib/results";
 import type { Lesson, LessonInput } from "@/lib/schema";
 import { buildSlides } from "@/lib/slides";
@@ -18,6 +19,7 @@ type Props = {
   input: LessonInput;
   lang: Lang;
   t: Dictionary;
+  label: LessonLabel;
 };
 
 /**
@@ -25,13 +27,13 @@ type Props = {
  * Each part prints on its own; the browser's print dialog also saves as PDF.
  * The worksheet part renders studentWorksheet() only, so it never prints answers.
  */
-export function PrintPanel({ lesson, lang, t, onPrint }: Props & { onPrint: (part: PrintPart) => void }) {
+export function PrintPanel({ lesson, lang, t, label, onPrint }: Props & { onPrint: (part: PrintPart) => void }) {
   const r = t.results;
   const [part, setPart] = useState<PrintPart>("summary");
   const [status, setStatus] = useState<string | null>(null);
 
   async function copy() {
-    const text = partText(lesson, part, r, lang);
+    const text = partText(lesson, part, r, lang, label);
     setStatus((await copyText(text)) ? r.copied : r.copyFailed);
   }
 
@@ -130,16 +132,15 @@ async function copyText(text: string): Promise<boolean> {
 export type PrintTarget = PrintPart | "slides";
 
 /** Print-only copies of each part. Hidden on screen; only the chosen part prints. */
-export function PrintArea({ lesson, input, lang, t, part }: Props & { part: PrintTarget | null }) {
+export function PrintArea({ lesson, input, lang, t, label, part }: Props & { part: PrintTarget | null }) {
   const r = t.results;
   const teacherHeader = (
     <p className="mb-3 border-b border-line pb-2 text-[9pt] text-muted">
-      GreenSTEM · {lesson.title} · {r.aiDraftShort}
-      {lesson.curriculum.validationStatus === "sample" && ` · ${t.create.sampleLabel}`}
+      GreenSTEM · {lesson.title} · {labelLine(label, lesson, r)}
     </p>
   );
   const show = (p: PrintTarget) => (part === p ? "hidden print:block" : "hidden");
-  const slides = part === "slides" ? buildSlides(lesson, input, t) : [];
+  const slides = part === "slides" ? buildSlides(lesson, input, t, label) : [];
   return (
     <div data-print-area>
       <section data-part="summary" className={show("summary")}>
@@ -148,11 +149,11 @@ export function PrintArea({ lesson, input, lang, t, part }: Props & { part: Prin
           input={input}
           lang={lang}
           t={r}
+          label={label}
           labels={{
             theme: t.create.themeOptions[input.theme],
             ability: t.create.proficiencyOptions[input.proficiency],
             language: t.create.languageOptions[input.language],
-            sample: t.create.sampleLabel,
           }}
         />
       </section>

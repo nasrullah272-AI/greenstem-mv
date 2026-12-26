@@ -22,7 +22,7 @@ export function SlideFrame({ slide, index, total }: { slide: Slide; index: numbe
         </ul>
       )}
       <p className="mt-auto text-right text-[clamp(0.6rem,1vw,0.8rem)] text-muted print:text-[8pt]">
-        GreenSTEM · {index + 1}/{total}
+        GreenSTEM · {slide.label} · {index + 1}/{total}
       </p>
     </div>
   );

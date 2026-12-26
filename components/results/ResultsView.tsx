@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useLessonState } from "@/components/LessonState";
 import { dictionary, format, type Lang } from "@/lib/i18n";
+import { lessonLabelText } from "@/lib/labels";
 import { totalMinutes } from "@/lib/results";
 import { TAB_SECTIONS } from "@/lib/sections";
 import AssessmentTab from "./AssessmentTab";
@@ -56,7 +57,8 @@ export default function ResultsView({ lang }: { lang: Lang }) {
     );
   }
 
-  const { lesson, input } = current;
+  const { lesson, input, label } = current;
+  const labelText = lessonLabelText(label, r);
   const total = totalMinutes(lesson);
   const minutesClash = total !== input.durationMinutes;
   const kitFound = kitForTopic(input.topicId);
@@ -99,7 +101,8 @@ export default function ResultsView({ lang }: { lang: Lang }) {
             {r.ability}: {t.create.proficiencyOptions[input.proficiency]}
           </Badge>
           <Badge tone="onDark">{t.create.languageOptions[input.language]}</Badge>
-          {lesson.curriculum.validationStatus === "sample" && <Badge tone="sample">{t.create.sampleLabel}</Badge>}
+          <Badge tone="sample">{labelText.badge}</Badge>
+          <Badge tone="sample">{r.records[lesson.curriculum.validationStatus].badge}</Badge>
         </p>
         <h1 className="text-3xl font-bold leading-tight md:text-4xl">{lesson.title}</h1>
         <p>
@@ -130,7 +133,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7a4b00" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" className="shrink-0">
           <path d="M12 3l10 18H2zM12 10v5M12 18v.5" />
         </svg>
-        <span>{r.aiDraft}</span>
+        <span>{labelText.notice}</span>
       </p>
 
       {(minutesClash || conflicts.length > 0) && (
@@ -197,7 +200,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
         {tab === "assessment" && <AssessmentTab lesson={lesson} t={r} />}
       </div>
 
-      <PrintPanel lesson={lesson} input={input} lang={lang} t={t} onPrint={print} />
+      <PrintPanel lesson={lesson} input={input} lang={lang} t={t} label={label} onPrint={print} />
 
       <Link href={createHref} className="w-fit font-semibold text-leaf underline">
         {r.newLesson}
@@ -205,13 +208,13 @@ export default function ResultsView({ lang }: { lang: Lang }) {
     </div>
     {slidesOpen && (
       <SlideMode
-        slides={buildSlides(lesson, input, t)}
+        slides={buildSlides(lesson, input, t, label)}
         t={r.slides}
         onClose={() => setSlidesOpen(false)}
         onPrint={() => print("slides")}
       />
     )}
-    <PrintArea lesson={lesson} input={input} lang={lang} t={t} part={printPart} />
+    <PrintArea lesson={lesson} input={input} lang={lang} t={t} label={label} part={printPart} />
     </>
   );
 }

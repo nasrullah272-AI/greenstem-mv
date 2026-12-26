@@ -25,7 +25,7 @@ describe("PowerPoint download (T06b)", () => {
   });
 
   it("produces a real .pptx file (a zip) with every slide", async () => {
-    const slides = buildSlides(lesson, input, dictionary("ms"));
+    const slides = buildSlides(lesson, input, dictionary("ms"), { origin: "mock" });
     const deck = fillDeck(new PptxGenJS(), slides);
     const data = (await deck.write({ outputType: "nodebuffer" })) as Buffer;
     expect(data.subarray(0, 2).toString("latin1")).toBe("PK");

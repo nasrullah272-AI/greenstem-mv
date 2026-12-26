@@ -45,7 +45,7 @@ export default function SummaryTab({
             <dd className="text-sm">{c.learningStandardText}</dd>
           </div>
         </dl>
-        <p className="mt-3 text-xs text-muted">{t.curriculumNote}</p>
+        <p className="mt-3 text-xs text-muted">{t.records[c.validationStatus].note}</p>
       </Card>
 
       <Card title={t.objectives}>

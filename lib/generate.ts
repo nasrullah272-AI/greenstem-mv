@@ -24,7 +24,12 @@ import { lessonInputSchema, lessonSchema, type Lesson, type LessonInput } from "
 
 const ROUTE = "/api/generate";
 
-export type GenerateSuccess = { lesson: Lesson; reference: string };
+export type GenerateSuccess = {
+  lesson: Lesson;
+  reference: string;
+  /** Said by the server, never guessed on screen: a mock must not look like an AI draft (SPEC 18.4). */
+  origin: "mock" | "new_ai_draft";
+};
 
 /** The official curriculum, always from the validated record, never from the AI or the browser. */
 export function canonicalCurriculum(record: CurriculumRecord, lang: LessonInput["language"]): Lesson["curriculum"] {
@@ -96,6 +101,7 @@ export async function handleGenerate(request: Request, provider: GenerateProvide
   if (!record) return errorResponse("bad_input", ROUTE, startedAt);
 
   // 4–6. Ask, check, and retry with the problems named.
+  let origin: GenerateSuccess["origin"] = "new_ai_draft";
   const result = await runAttempts<Lesson>(startedAt, async (problems, timeoutMs) => {
     const draft = await provider.generateLesson({ input, record, problems, timeoutMs });
     const lesson = lessonSchema.safeParse(withServerFields(draft.draft, record, input, draft.exemplarId));
@@ -111,6 +117,7 @@ export async function handleGenerate(request: Request, provider: GenerateProvide
         tokens: draft.tokens,
       };
     }
+    origin = draft.mock === true ? "mock" : "new_ai_draft";
     return { ok: true, value: lesson.data, tokens: draft.tokens };
   });
 
@@ -135,6 +142,6 @@ export async function handleGenerate(request: Request, provider: GenerateProvide
     // Why earlier attempts were retried, if any (e.g. "check_minutes").
     ...(result.trail ? { cause: result.trail } : {}),
   });
-  const payload: GenerateSuccess = { lesson: result.value, reference };
+  const payload: GenerateSuccess = { lesson: result.value, reference, origin };
   return Response.json(payload);
 }

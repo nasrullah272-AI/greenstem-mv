@@ -2,15 +2,10 @@
 // revisions of 3–4 Dec 2026 (Home heading; "Cipta Rancangan Pengajaran" / "Jana Rancangan Pengajaran").
 const ms = {
   common: {
-    brand: "GreenSTEM",
-    tagline: "Pembina Pelajaran Sains Lestari",
     languageSwitch: "Bahasa antara muka",
     sampleNote: "Data dalam prototaip ini ialah SAMPEL",
-    footer: "Prototaip capstone PRESTIJ CPS-SC · Pusat Pendidikan STEM, KPM",
     back: "Kembali ke Laman Utama",
     skip: "Langkau ke kandungan utama",
-    identity: "Pusat Pendidikan STEM · Kementerian Pendidikan Malaysia",
-    prototype: "Prototaip · Data SAMPEL",
   },
   steps: {
     label: "Langkah",
@@ -53,7 +48,7 @@ const ms = {
       {
         label: "1 · Anda pilih",
         title: "Tingkatan, topik DSKP, masa, tema, tahap murid",
-        note: "Senarai topik dan standard pembelajaran diambil daripada rekod DSKP yang disahkan.",
+        note: "Prototaip ini menggunakan rekod SAMPEL. Versi sebenar hanya memaparkan rekod DSKP yang disahkan.",
       },
       {
         label: "2 · AI mendraf",
@@ -69,7 +64,7 @@ const ms = {
     facts: [
       "SDG 4.7 · Pendidikan untuk Pembangunan Lestari",
       "Selari dengan DSKP · tiada subjek atau program baharu",
-      "Penjimatan masa · sedang diuji melalui kajian rintis, belum dibuktikan",
+      "Penjimatan masa · akan diuji dalam kajian rintis, belum dibuktikan",
     ],
   },
   create: {
@@ -134,8 +129,38 @@ const ms = {
     kitBanner: "Tiada alatan? Semua bahan ini ada dalam {kit} urusetia.",
     kitButton: "Mohon pinjaman kit",
     title: "Rancangan pengajaran anda",
-    aiDraft: "Draf AI. Semak ketepatan sains, keselamatan dan kesesuaian kurikulum sebelum digunakan. Anda membuat keputusan akhir.",
-    curriculumNote: "Dilampirkan oleh sistem daripada rekod yang disahkan. AI tidak menulis bahagian ini.",
+    origins: {
+      mock: {
+        badge: "Output mock",
+        short: "Output mock: contoh tetap, bukan pelajaran yang disemak",
+        notice: "Output mock. Ini contoh tetap untuk demonstrasi: tidak dijana oleh AI dan belum disemak oleh pakar. Jangan gunakan di bilik darjah tanpa semakan.",
+      },
+      new_ai_draft: {
+        badge: "Draf AI baharu",
+        short: "Draf AI: semak sebelum digunakan",
+        notice: "Draf AI. Semak ketepatan sains, keselamatan dan kesesuaian kurikulum sebelum digunakan. Anda membuat keputusan akhir.",
+      },
+      prior_ai_draft: {
+        badge: "Draf AI terdahulu",
+        short: "Draf AI terdahulu: semak sebelum digunakan",
+        notice: "Draf AI terdahulu. Pelajaran ini dijana oleh AI lebih awal, bukan sekarang, dan belum disemak oleh pakar. Semak ketepatan sains, keselamatan dan kesesuaian kurikulum sebelum digunakan.",
+      },
+      reviewed_exemplar: {
+        badge: "Eksemplar statik yang disemak",
+        short: "Eksemplar disemak oleh {reviewer}, {date}",
+        notice: "Eksemplar statik, disemak oleh {reviewer} pada {date}. Sahkan kesesuaiannya untuk kelas anda sebelum digunakan.",
+      },
+    },
+    records: {
+      sample: {
+        badge: "Rekod kurikulum SAMPEL",
+        note: "Dilampirkan oleh sistem daripada rekod SAMPEL, bukan DSKP rasmi. AI tidak menulis bahagian ini.",
+      },
+      validated: {
+        badge: "Rekod kurikulum disahkan",
+        note: "Dilampirkan oleh sistem daripada rekod yang disahkan. AI tidak menulis bahagian ini.",
+      },
+    },
     minutes: "minit",
     emptyTitle: "Tiada rancangan pengajaran dibuka.",
     emptyText: "Rancangan pengajaran hanya disimpan semasa halaman dibuka. Sila cipta yang baharu.",
@@ -214,7 +239,6 @@ const ms = {
     copied: "Teks disalin.",
     copyFailed: "Tidak dapat menyalin. Sila pilih dan salin teks secara manual.",
     notSaved: "Pelajaran tidak disimpan. Simpan sebagai PDF sebelum menutup halaman ini.",
-    aiDraftShort: "Draf AI: semak sebelum digunakan",
     sectionToolsLabel: "Sunting atau jana semula bahagian dalam tab ini",
     sections: {
       objectives: "Objektif & kriteria kejayaan",

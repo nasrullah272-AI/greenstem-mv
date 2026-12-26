@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { LessonStateProvider } from "@/components/LessonState";
+import { IDENTITY } from "@/lib/identity";
 import "./globals.css";
 
 // Fonts are downloaded at build time and served from our own domain (no request to Google from the teacher's browser).
@@ -9,7 +10,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-jakarta", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "GreenSTEM: Pembina Pelajaran Sains Lestari",
+  title: `${IDENTITY.brand}: ${IDENTITY.strapline}`,
   description:
     "Prototaip: membantu guru Sains Tingkatan 1–3 membawa kelestarian ke dalam pelajaran DSKP.",
 };

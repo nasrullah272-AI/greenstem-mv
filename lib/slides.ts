@@ -7,6 +7,7 @@
  * students' task). Teacher actions go in the notes, which students do not see.
  */
 import type { Dictionary } from "./i18n";
+import { labelLine, lessonLabelText, type LessonLabel } from "./labels";
 import { studentWorksheet } from "./results";
 import type { Lesson, LessonInput } from "./schema";
 
@@ -16,23 +17,25 @@ export type Slide = {
   subtitle?: string;
   bullets: string[];
   notes: string[];
+  /** What the lesson and its curriculum record are; shown on every slide. */
+  label: string;
 };
 
-export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary): Slide[] {
+export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary, label: LessonLabel): Slide[] {
   const r = t.results;
   const s = r.slides;
   const c = lesson.curriculum;
   const d = lesson.decisionMaking;
   const sheet = studentWorksheet(lesson);
 
-  const slides: Slide[] = [
+  const slides: Omit<Slide, "label">[] = [
     {
       id: "title",
       title: lesson.title,
       subtitle: `${r.form} ${input.form} · ${c.topicTitle} · ${input.durationMinutes} ${r.minutes}`,
       bullets: [],
       notes: [
-        r.aiDraftShort,
+        lessonLabelText(label, r).short,
         `${c.learningStandardCode} ${c.learningStandardText}`,
         ...(c.validationStatus === "sample" ? [t.create.sampleLabel] : []),
       ],
@@ -77,5 +80,6 @@ export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary): 
       notes: [],
     },
   ];
-  return slides;
+  const line = labelLine(label, lesson, r);
+  return slides.map((slide) => ({ ...slide, label: line }));
 }

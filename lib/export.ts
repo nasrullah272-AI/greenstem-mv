@@ -6,6 +6,7 @@
 import { competencyName } from "./esd";
 import type { Dictionary, Lang } from "./i18n";
 import { stageName, studentWorksheet, totalMinutes } from "./results";
+import { lessonLabelText, labelLine, type LessonLabel } from "./labels";
 import type { Lesson } from "./schema";
 
 export const PRINT_PARTS = ["summary", "guide", "worksheet", "rubric", "answers"] as const;
@@ -13,7 +14,7 @@ export type PrintPart = (typeof PRINT_PARTS)[number];
 
 const bullets = (items: string[]) => items.map((x) => `• ${x}`);
 
-export function partText(lesson: Lesson, part: PrintPart, t: Dictionary["results"], lang: Lang): string {
+export function partText(lesson: Lesson, part: PrintPart, t: Dictionary["results"], lang: Lang, label: LessonLabel): string {
   const c = lesson.curriculum;
   const lines: string[] = [];
   const push = (...xs: string[]) => lines.push(...xs);
@@ -29,10 +30,10 @@ export function partText(lesson: Lesson, part: PrintPart, t: Dictionary["results
     return lines.join("\n");
   }
 
-  push(lesson.title, `${t.aiDraftShort}`, "");
+  push(lesson.title, lessonLabelText(label, t).short, labelLine(label, lesson, t), "");
 
   if (part === "summary") {
-    push(`${t.curriculum.toUpperCase()}`, `${c.contentStandardCode} ${c.contentStandardText}`, `${c.learningStandardCode} ${c.learningStandardText}`, "");
+    push(`${t.curriculum.toUpperCase()}`, `${c.contentStandardCode} ${c.contentStandardText}`, `${c.learningStandardCode} ${c.learningStandardText}`, t.records[c.validationStatus].note, "");
     push(t.objectives.toUpperCase(), ...bullets(lesson.objectives), ...bullets(lesson.successCriteria), "");
     push(`${t.sequence.toUpperCase()} · ${totalMinutes(lesson)} ${t.minutes}`);
     push(...lesson.teachingSequence.map((s) => `• ${s.name}: ${s.minutes} ${t.minutes}`), "");

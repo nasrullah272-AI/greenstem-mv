@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Dictionary, Lang } from "@/lib/i18n";
+import { IDENTITY } from "@/lib/identity";
 import LanguageSwitch from "./LanguageSwitch";
 
 /** Leaf mark: decorative, the brand name beside it is the accessible label. */
@@ -25,16 +26,19 @@ export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string
       {/* Thin identity strip (SPEC 6, Round 2). Text only, no logo. */}
       <div className="bg-brand-deep text-xs text-[#cfe6d4]">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-4 gap-y-1 px-6 py-1.5">
-          <span>{t.identity}</span>
-          <span>{t.prototype}</span>
+          <span>{IDENTITY.status}</span>
+          <span>{IDENTITY.philosophy}</span>
         </div>
       </div>
       <div className="border-b border-line bg-white/95">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
           <Link href={lang === "en" ? "/?lang=en" : "/"} className="flex items-center gap-2.5 text-ink no-underline">
             <LeafMark />
-            <span className="font-display text-xl font-bold tracking-tight">{t.brand}</span>
-            <span className="hidden border-l border-line pl-2.5 text-sm text-muted sm:inline">{t.tagline}</span>
+            <span className="font-display text-xl font-bold tracking-tight">{IDENTITY.brand}</span>
+            <span className="hidden border-l border-line pl-2.5 text-sm leading-tight text-muted sm:block">
+              <span className="block font-semibold text-ink">{IDENTITY.strapline}</span>
+              {IDENTITY.system}
+            </span>
           </Link>
           <LanguageSwitch lang={lang} path={path} label={t.languageSwitch} />
         </div>
@@ -46,8 +50,11 @@ export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string
 export function SiteFooter({ t }: { t: Dictionary["common"] }) {
   return (
     <footer className="border-t border-line bg-white print:hidden">
-      <div className="mx-auto max-w-6xl px-6 py-5 text-sm text-muted">
-        {t.footer} · {t.sampleNote}
+      <div className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-5 text-sm text-muted">
+        <p className="font-semibold text-ink">{IDENTITY.promise}</p>
+        <p>
+          {IDENTITY.status} · {t.sampleNote}
+        </p>
       </div>
     </footer>
   );

@@ -43,7 +43,7 @@ export function fillDeck(pptx: PptxGenJS, slides: Slide[]): PptxGenJS {
         { x: 0.6, y: s.subtitle ? 2.4 : 1.9, w: 12.1, h: 4.4, fontFace: FONT, fontSize: 20, color: INK, valign: "top", paraSpaceAfter: 8, fit: "shrink" },
       );
     }
-    slide.addText(`GreenSTEM · ${i + 1}/${slides.length}`, { x: 9.7, y: 6.9, w: 3.0, h: 0.35, fontFace: FONT, fontSize: 10, color: MUTED, align: "right" });
+    slide.addText(`GreenSTEM · ${s.label} · ${i + 1}/${slides.length}`, { x: 0.6, y: 6.9, w: 12.1, h: 0.35, fontFace: FONT, fontSize: 10, color: MUTED, align: "right" });
     if (s.notes.length > 0) slide.addNotes(s.notes.join("\n"));
   });
   return pptx;

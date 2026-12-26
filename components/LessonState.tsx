@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import type { LessonLabel } from "@/lib/labels";
 import type { Lesson, LessonInput } from "@/lib/schema";
 import { mergeSection, type SectionId, type SectionValue } from "@/lib/sections";
 
@@ -13,6 +14,8 @@ export type CurrentLesson = {
   lesson: Lesson;
   input: LessonInput;
   reference: string;
+  /** What this lesson is: mock, AI draft or reviewed exemplar. */
+  label: LessonLabel;
   /** Sections the teacher has edited, so regenerating one can warn that the edits will be replaced. */
   edited?: SectionId[];
 };

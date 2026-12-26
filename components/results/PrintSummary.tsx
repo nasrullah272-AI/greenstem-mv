@@ -1,5 +1,6 @@
 import type { Dictionary, Lang } from "@/lib/i18n";
 import { competencyName } from "@/lib/esd";
+import { labelLine, type LessonLabel } from "@/lib/labels";
 import { stageName, totalMinutes } from "@/lib/results";
 import type { Lesson, LessonInput } from "@/lib/schema";
 
@@ -12,13 +13,15 @@ export default function PrintSummary({
   input,
   lang,
   t,
+  label,
   labels,
 }: {
   lesson: Lesson;
   input: LessonInput;
   lang: Lang;
   t: Dictionary["results"];
-  labels: { theme: string; ability: string; language: string; sample: string };
+  label: LessonLabel;
+  labels: { theme: string; ability: string; language: string };
 }) {
   const c = lesson.curriculum;
   const h = "mb-1 text-[8.5pt] font-bold uppercase tracking-wide text-brand";
@@ -26,8 +29,7 @@ export default function PrintSummary({
     <div className="text-[9pt] leading-snug text-ink">
       <header className="mb-2 border-b border-line pb-2">
         <p className="text-[8pt] text-muted">
-          GreenSTEM · {t.aiDraftShort}
-          {c.validationStatus === "sample" && ` · ${labels.sample}`}
+          GreenSTEM · {labelLine(label, lesson, t)}
         </p>
         <h1 className="text-[15pt] font-bold leading-tight">{lesson.title}</h1>
         <p className="text-[8.5pt]">
