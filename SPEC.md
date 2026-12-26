@@ -1,10 +1,10 @@
-# GreenSTEM MVP — Specification
+# GreenSTEM — Specification
 
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 1.10, 4 December 2026. Supersedes v1.9 and earlier. The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
-**Status:** Confirmed MVP requirements; stack decisions made (T00); Round 1 screen mockups exist in `mockups/`. No application code has been built, tested or piloted yet.
+**Version:** 2.0, 26 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
 
@@ -19,7 +19,7 @@ The repository follows the *Build With Me* method (Eizaz Azhar, 1st edition, 8 N
 | How is it built? Pages, routes, data, code layout | `ARCHITECTURE.md` | Follows SPEC |
 | What should the screens look like? | **Round 2 design** (visual style; owner-approved 10 Dec 2026, to be exported to `mockups/round2/`) and `mockups/` Round 1 (layout and wording) | Design reference. Where a mockup and SPEC differ, SPEC wins until the owner approves the change (section 16, item 13) |
 | In what order is it built? | `TICKETS.md` | Follows ARCHITECTURE; each screen ticket names its mockup |
-| How must the coding agent behave? | `AGENTS.md` (+ `CLAUDE.md` pointer) | Eight rules; points to the documents above |
+| How must the coding agent behave? | `AGENTS.md` (+ `CLAUDE.md` pointer) | Ten rules; points to the documents above |
 | Strategy and capstone narrative | GreenSTEM Master Context (living document outside the repo; short summary in `docs/`) | Not a build document |
 
 **Change flows downward.** If a ticket reveals that something must change, update the document above it first, then the ones below. Each document states the versions of the others it was aligned with.
@@ -75,6 +75,7 @@ Approach: **hybrid, grounded generation.** Validated curriculum and framework da
 
 - **Primary:** Form 1–3 Science teachers, including those in low-resource and rural schools.
 - **Secondary (review only, outside the app):** expert reviewers (BPK Science specialists, experienced Science teachers, IPG lecturers) who validate exemplars and outputs.
+- **Demonstration audience (V3.0):** policy and programme leaders and the capstone panel. They need no account.
 - No student-facing use. No accounts.
 
 ---
@@ -417,9 +418,9 @@ Average ≥ 3/4 with no critical errors. Record issues and retest after correcti
 
 ## 13. Out of scope
 
-Full national platform; separate AI project generator; standalone resource library; student accounts; teacher accounts; school registration; admin panels; badges or STEM Play Pass; impact dashboards; permanent lesson history; external database; model training; vector database; automatic nationwide rollout.
+Full national platform; separate AI project generator; standalone resource library; student accounts; teacher accounts; school registration; admin panels; badges or STEM Play Pass; live dashboards on school, teacher or student data; real bookings, inventories or partner directories; permanent lesson history; external database; model training; vector database; automatic nationwide rollout.
 
-Do not add any of these without an explicit, approved scope change.
+Do not add any of these without an explicit, approved scope change. The V3.0 change (section 18) allows labelled demonstration views only.
 
 ---
 
@@ -492,7 +493,7 @@ Activities: technical and security testing; expert content validation; teacher u
 
 Data collected (outside the app): baseline manual planning time and comparable assisted planning time; teacher usefulness and ease ratings; expert lesson reviews; classroom evidence of scientific understanding and sustainability decision-making (student work and rubric ratings); feedback on barriers and revisions. Record sample size, missing data and limitations.
 
-This small pilot shows feasibility and gives preliminary evidence. It does **not** establish national causal effectiveness. No evaluation dashboard inside the app.
+This small pilot shows feasibility and gives preliminary evidence. It does **not** establish national causal effectiveness. No evaluation dashboard on real data inside the app; the V3.0 Impact view shows synthetic data only (18.3).
 
 **[v1.1 — proposed]** Where possible, choose a PPD, or one of the two schools, that includes a low-resource or rural setting, so equity can at least be described.
 
@@ -514,10 +515,10 @@ This small pilot shows feasibility and gives preliminary evidence. It does **not
 | 9 | KPM guidance on generative AI use by teachers | Pilot | [OPEN] |
 | 10 | School/PPD approvals, schedule, consent and evaluation instruments | M7 | [OPEN] |
 | 11 | Approval of all **[v1.1 — proposed]** and **[v1.3 — proposed]** items | Pilot | Product owner |
-| 12 | Capstone presentation date | Milestone dates | [OPEN] |
+| 12 | Capstone presentation date | Milestone dates | **Decided 26 Dec 2026:** submission 3 January, defence 7 January 2027 (18.7) |
 | 13 | Round 1 mockup assumptions: (a) BM as default language; (b) optional *Konteks tempatan* field, a scope change; (c) rubric on TP levels as PBD evidence, format with BPK; (d) three ESD dimensions, or add cultural (gap B2) | T03, T05 | **[Mockup R1 — pending]**, owner (T00) |
 | 14 | **UNESCO lesson plans as a source** (owner idea, 10 Dec 2026): adapt existing UNESCO ESD lesson plans into GreenSTEM exemplars that ground the AI. Needs: which collection; a licence check per item (many UNESCO titles are CC BY-SA 3.0 IGO, so adaptations must keep attribution and the same licence; some are All Rights Reserved; partner materials may be No-Derivatives and cannot be adapted); DSKP mapping and expert review as for any exemplar. Used as grounding and credited in the lesson's sources, **not** a browsable library (BRIEF: resource library is Out) | M6 exemplars | **[Proposed — owner]** |
-| 15 | **Equipment kit loans from the secretariat**, modelled on New Zealand's House of Science (teachers book a topic kit, it is delivered to the school, returned after a set period). **Owner decision, 10 Dec 2026:** kits and budget exist; teachers request a loan **directly in the app**, from the lesson's materials list. Shown in the Round 2 design (Kit Haba &amp; Suhu → *Mohon pinjaman kit* → confirmation). This is a **scope change** to two BRIEF rules: the app would collect personal data (teacher name, school code, official email) and keep a record of requests. Before it is built: (a) KPM data-governance and PDPA sign-off, with consent text, purpose limited to managing the loan, and a retention period; (b) where requests are kept: a store owned by KPM/PPSTEM (a small database, or delivery straight to the secretariat's official mailbox or system), separate from lessons, which are still never stored; (c) the loan rules: kit list per topic, stock, loan period, delivery, damage and safety; (d) who answers requests and how fast. Lessons stay unstored; only the loan request is kept | Pilot (M7) | **[Decided — owner, design only]**. Build after the MVP as ticket T12, once (a)–(d) are settled |
+| 15 | **Equipment kit loans from the secretariat**, modelled on New Zealand's House of Science (teachers book a topic kit, it is delivered to the school, returned after a set period). **Owner decision, 10 Dec 2026:** kits and budget exist; teachers request a loan **directly in the app**, from the lesson's materials list. Shown in the Round 2 design (Kit Haba &amp; Suhu → *Mohon pinjaman kit* → confirmation). This is a **scope change** to two BRIEF rules: the app would collect personal data (teacher name, school code, official email) and keep a record of requests. Before it is built: (a) KPM data-governance and PDPA sign-off, with consent text, purpose limited to managing the loan, and a retention period; (b) where requests are kept: a store owned by KPM/PPSTEM (a small database, or delivery straight to the secretariat's official mailbox or system), separate from lessons, which are still never stored; (c) the loan rules: kit list per topic, stock, loan period, delivery, damage and safety; (d) who answers requests and how fast. Lessons stay unstored; only the loan request is kept | Pilot (M7) | **[Decided — owner, design only]**. The demonstration (`/kit`) is built with locked sample values. The real service waits for (a)–(d). The kit list, contents and stock shown are samples until the secretariat confirms them |
 | 16 | **Start from a module lesson, then adapt** (owner idea, 10 Dec 2026): when a validated module lesson exists for the chosen DSKP standard, the teacher opens it as written (no AI call), then optionally asks the AI to adapt it, with quick options (40 minutes, low proficiency, no lab, limited equipment, rural setting) and an optional instruction of at most 300 characters. The AI returns only the changed parts; the screen shows each change as module → adapted, with a reason, and the teacher accepts all or returns to the module version. DSKP codes and ESD competencies stay locked; the T09 checks run on the adapted lesson. The instruction is data, never instructions, and never logged (as the T10 regenerate instruction). Shown in the Round 2 design (Create → *Guna pelajaran modul* → adaptation screen). Needs: which module(s) and their licence or KPM permission (the repo is public); module lessons converted to the lesson schema and expert-reviewed; offered only through the DSKP standard picker, not a browsable library (BRIEF Out) | M6 exemplars; T10 | **[Proposed — owner]** |
 
 UI defaults, API schema, A4 print layout, measurement details and pilot length may be refined without expanding confirmed scope. Agree changes with the product owner before the pilot.
@@ -532,13 +533,97 @@ Commands: `npm ci`, `npm run dev`, `npm run build`, `npm run lint`, `npm run typ
 
 ---
 
-## 18. Change log
+## 18. V3.0 demonstration **[Decided — owner, 26 Dec 2026]**
+
+Everything in this section is a labelled demonstration around the working Lesson Builder. It adds no server route, database, account or outside service. Only T13 is authorised; each later ticket needs the owner's go-ahead.
+
+### 18.1 One journey
+
+Policy and school needs → Classroom Readiness → Lesson Builder → resource matching → local context → classroom learning → GSCA → management decision. Every V3.0 screen shows its place in this journey and links to the next step. A screen that does not serve the journey is not built.
+
+LocalConnect and public value stay visible inside it: a local challenge and the expertise it needs appear in the local-context step, and the ownership, sharing and managed-service trade-off appears at the management decision. Their own modules (T20, T21) are stretch work.
+
+### 18.2 Authorised terms
+
+| Term | Meaning | Limits |
+|---|---|---|
+| Classroom Readiness | Connects pedagogy, instructional time, equipment, connectivity and teacher review to find a feasible delivery pathway | Fixed rules, no AI. A draft until teachers and a safety specialist review it |
+| KitShare | Proposed pooled sharing of specialised, relatively expensive or intermittently used STEM equipment | Never shown as automatically cheaper or more sustainable |
+| KitDirect | Proposed school-level provision of affordable, essential or frequently used equipment and consumables | Same |
+| Hab STEM | Proposed resource coordination and support function using suitable existing Malaysian education infrastructure | Do not assume every PPD runs a physical hub, or that the model is approved |
+| LocalConnect | Proposed link between curriculum-based learning and local sustainability challenges, community expertise and partners | Simulated partners are clearly fictional; a real one needs a source and permission |
+| GSCA | GreenSTEM Sustainability Competency Assessment: a proposed, unvalidated student performance-assessment framework | Not an official KPM instrument and not a replacement for PBD |
+
+Resource rule: **Asset First, Purchase Last.** Check school equipment, then a safe low-cost substitute, then sharing, then purchase.
+
+### 18.3 GSCA scoring
+
+Five domains, each scored 0 to 4 (maximum 20): scientific knowledge and understanding; scientific reasoning and systems thinking; sustainability values and ethical consideration; evidence-based decision-making and action; collaboration and communication.
+
+- Percentage = total ÷ 20 × 100. Example: 9/20 is 45%.
+- Pre–post change is in **percentage points**. Example: 45% to 65% is +20 percentage points, not "44% better".
+- A missing score is missing, never zero. **[Proposed]** If any domain is missing, show the total as incomplete rather than rescaling it.
+- **[Proposed]** Class averages of change use only students with complete scores at both points, and state how many were left out.
+- Only synthetic scores appear in the app. No student record is entered, stored or sent.
+
+### 18.4 Data labels
+
+Every figure carries one label, a source and a date: **research finding, pilot target, simulated data, working function** or **future capability**. A prepared lesson also says which it is: **earlier AI draft, reviewed static exemplar** or **mock output**.
+
+### 18.5 Research data
+
+The actual December 2026 Teacher Needs Assessment findings are not authorised for publication. Responses, reports and statistics never enter this repository, any branch, a commit message, a test or a deployment. Public screens use synthetic figures that are not derived from the real ones. Approved aggregates are loaded privately on the presenter's device (ARCHITECTURE 5.3).
+
+### 18.6 Flagship lesson: Form 2 Water Sustainability Challenge
+
+**Assessment, 26 Dec 2026: feasible as a lesson, not yet possible as a verified one.**
+
+| Question | Finding |
+|---|---|
+| Does it fit the curriculum? | Likely yes. A curriculum-alignment document credited to KPM's Bahagian Pembangunan Kurikulum, read on a third-party site, places water and solutions in KSSM Form 2, with content standard 5.3 on water purification and supply (learning standards 5.3.1 to 5.3.4). **Unverified:** check against the official DSKP before any code is used in the app |
+| Inquiry, design, test, decide? | Yes. Students design a small filter, test how clear the water becomes and how fast it flows, then choose a water option on evidence, cost, fairness and environmental effect |
+| Safety | Clear water is not safe water. Nobody drinks a sample, and students do not handle chlorine. Needs specialist review |
+| Time | Design, test and decide is tight in 60 minutes. Use pre-cut materials and a fixed choice of filter media, or two lessons |
+| What is missing? | An official record for the standard, permission to publish DSKP text (this repository is public), an expert-reviewed lesson, a Form 2 water record in the app and a water kit entry |
+
+The sample data currently places water and solutions in Form 1. It is labelled SAMPLE, but it should move to Form 2 when the water lesson is prepared.
+
+**Decision gate, 29 December.** Water becomes the flagship only if the owner has supplied the official DSKP page and a named reviewer has checked the lesson. Otherwise the heat lesson is shown. The heat lesson is itself a fixed mock on SAMPLE curriculum, not a reviewed exemplar, and is labelled that way.
+
+### 18.7 Defence demonstration
+
+About three minutes, using a prepared, labelled lesson. Live AI only in Q&A, if asked. The offline fallback is a laptop copy with a recording behind it.
+
+| Date | Event |
+|---|---|
+| 2 January 2027 | Stable demonstration freeze (target) |
+| 3 January 2027 | Official submission |
+| 7 January 2027, 2:32 PM (Malaysia) | Capstone defence: 15 minutes including the demonstration, then 15 minutes of Q&A |
+
+### 18.8 Added tests
+
+| ID | Pass condition | Ticket |
+|---|---|---|
+| F13 | Every figure has a label, source and date; every prepared lesson states its type | T14 |
+| F14 | Every combination of readiness answers returns one pathway and a reason; an incomplete safety review never returns "ready" | T15 |
+| F15 | The Asset First order holds; kit pages send and store nothing | T17 |
+| F16 | GSCA and other totals match hand-worked cases, including missing scores | T18 |
+| F17 | No organisation appears as verified without a source | T17, T20 |
+| F18 | Simulator results match hand-worked cases, and each model wins at least one | T21 |
+| F19 | The timed run finishes in about 180 seconds online and offline; production refuses demonstration mode | T19 |
+| F20 | F01–F12 behaviour and all earlier tests still hold | Every ticket |
+| F21 | A private figures file is read only on the device: no request, no storage, gone after refresh; a file with individual responses is refused | T14 |
+
+---
+
+## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
-| 1.9 | 10 Dec 2026 | Owner decision: Round 2 visual design adopted for visual style (6, design tokens, print-stays-plain rule); ticket T06d. Home heading change pending. UNESCO lesson plans as exemplar source proposed (16, item 14). Equipment kit loans requested in the app decided by the owner for the design, build after MVP with data-governance conditions (16, item 15). Aligned with BRIEF 1.6, TICKETS 2.3 |
+| 2.0 | 26 Dec 2026 | T13: the AI line (v1.10) and design line (v1.9) combined. Owner approved V3.0 as a demonstration: journey, terms, GSCA scoring, data labels, research-data rule, flagship lesson assessment, defence dates and tests F13–F21 (section 18). Aligned with BRIEF 2.0, ARCHITECTURE 1.0, TICKETS 3.0 |
+| 1.9 (design line) | 10 Dec 2026 | Owner decision: Round 2 visual design adopted for visual style (6, design tokens, print-stays-plain rule); ticket T06d. Home heading change pending. UNESCO lesson plans as exemplar source proposed (16, item 14). Equipment kit loans requested in the app decided by the owner for the design, build after MVP with data-governance conditions (16, item 15). Aligned with BRIEF 1.6, TICKETS 2.3 |
 | 1.10 | 4 Dec 2026 | Owner decision: free-tier Gemini key allowed for the T11 smoke test only (Preview, sample data, no teachers); paid tier before D1 or any teacher use (10) |
-| 1.9 | 4 Dec 2026 | Owner decision: Google Gemini API (paid tier) replaces OpenAI (7, 7.1, 7.2, 10). Model `gemini-3.5-flash`, `gemini-2.5-flash` tested alongside; spend cap USD 25/month, USD 50 in the pilot month. No AI SDK; `GEMINI_API_KEY`. Teachers-only rule added. Item 8a closed. Aligned with BRIEF 1.6, ARCHITECTURE 0.8, TICKETS 2.3 |
+| 1.9 (AI line) | 4 Dec 2026 | Owner decision: Google Gemini API (paid tier) replaces OpenAI (7, 7.1, 7.2, 10). Model `gemini-3.5-flash`, `gemini-2.5-flash` tested alongside; spend cap USD 25/month, USD 50 in the pilot month. No AI SDK; `GEMINI_API_KEY`. Teachers-only rule added. Item 8a closed. Aligned with BRIEF 1.6, ARCHITECTURE 0.8, TICKETS 2.3 |
 | 1.8 | 4 Dec 2026 | Owner decision: teaching slides (slide mode and PowerPoint download, derived from the lesson, no answers) and related videos as YouTube search links from suggested terms; the AI never writes video URLs (5.2). `videoSearchTerms` added to the lesson. pptxgenjs approved. Aligned with BRIEF 1.5, ARCHITECTURE 0.7, TICKETS 2.2 |
 | 1.7 | 4 Dec 2026 | Owner decision: no materials input. The form has seven fields; materials become an output (component 5: what to prepare for the topic, with quantities and low-cost alternatives; prompt rule added in 9). The form has no free-text field. Aligned with BRIEF 1.4, ARCHITECTURE 0.6, TICKETS 2.1 |
 | 1.6 | 3 Dec 2026 | MVP cut. Tickets reduced to T00 + 11 (TICKETS.md 2.0), with larger tickets built in small commits (14.1). [After MVP] marker added: the Generating screen's cancel, progress steps and "Built from" panel; the three conflict choices (a plain warning stays); the teacher checklist; *Konteks tempatan* (6, 4). Milestones remapped (14). Official data load becomes data task D1; account move becomes pilot preparation P1. No requirement in BRIEF or tests F01–F12 removed. Aligned with BRIEF 1.3, ARCHITECTURE 0.5, TICKETS 2.0 |

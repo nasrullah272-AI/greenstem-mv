@@ -1,6 +1,6 @@
-# TICKETS: GreenSTEM Lesson Builder — MVP
+# TICKETS: GreenSTEM
 
-Version 2.3, 4 December 2026. Aligned with BRIEF.md v1.6, SPEC.md v1.10, ARCHITECTURE.md v0.8, AGENTS.md and the Round 1 mockups in `mockups/`.
+Version 3.0, 26 December 2026. Aligned with BRIEF.md v2.0, SPEC.md v2.0, ARCHITECTURE.md v1.0 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -213,6 +213,30 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 
 ---
 
+## V3.0 demonstration (owner decision, 26 Dec 2026; SPEC 18)
+
+**T13 is authorised. T14–T19 are provisionally approved as the critical path: each phase is reviewed before the next begins. T20–T22 are stretch.** Dates are proposals that work back from the 2 January freeze.
+
+If time runs short, protect in this order: reliability; curriculum integrity; one complete journey; professional design; working interactions; accurate calculations; a clear line between actual and simulated.
+
+| Ticket | Outcome | Key acceptance | Target |
+|---|---|---|---|
+| **T13 One baseline** | AI, design, kit demo and documents work as one | All tests from both lines pass; safeguards kept; `main` untouched | 26 Dec |
+| **T14 Labels, private figures and ecosystem home** | A visitor sees one journey and always knows what is real | F13, F21. The four pillars are reachable and unbuilt parts say so. A mock lesson no longer carries the "AI draft" notice, and SAMPLE curriculum no longer says it comes from a validated record. The header does not imply KPM approval | 27 Dec |
+| **T15 Classroom Readiness** | A teacher learns the feasible way to teach the lesson in under a minute | F14. Options only; duration carries into the form; can be skipped | 28 Dec |
+| **T16 Command Centre** | A leader sees policy, need and the decision to make | Synthetic figures by default; ownership, sharing and managed-service trade-off visible at the Continue/Adapt/Scale gate | 29 Dec |
+| **T17 Resource matching and local context** | A teacher sees what to use first and which local challenge fits | F15, F17. Asset First order; KitShare and KitDirect explained; the kit banner no longer claims an unconfirmed kit has everything | 30 Dec |
+| **T18 Impact and GSCA** | A leader sees what a pilot would measure | F16. Percentage points; missing stays missing; targets never look like results | 31 Dec |
+| **T19 Demonstration run and offline fallback** | The presenter can show the journey with or without a network | F19. Rehearsed on the presentation laptop; recording made | 1 Jan |
+| — | **Freeze.** Only blocking fixes after this | Full regression (F20) | 2 Jan |
+| T20 LocalConnect module | *Stretch* | F17 | — |
+| T21 Public Value Simulator | *Stretch* | F18 | — |
+| T22 Kit operations and Hab STEM workflow | *Stretch* | F15 | — |
+
+**Water lesson gate, 29 December:** see SPEC 18.6. Heat stays ready as the fallback.
+
+---
+
 ## After the MVP (designed, deliberately not built yet)
 
 | # | Item | Source | Why it can wait |
@@ -232,8 +256,9 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
-| 2.3 | 10 Dec 2026 | Owner decision: T06d visual refresh to the Round 2 design added (SPEC 6). No functional change |
-| 2.3 | 4 Dec 2026 | Owner decision: Google Gemini API replaces OpenAI (T07 step 1, T08 commit 1, decisions 2 and 5) |
+| 3.0 | 26 Dec 2026 | T13: both v2.3 editions combined; V3.0 tickets T13–T22, target dates and water lesson gate added |
+| 2.3 (design line) | 10 Dec 2026 | Owner decision: T06d visual refresh to the Round 2 design added (SPEC 6). No functional change |
+| 2.3 (AI line) | 4 Dec 2026 | Owner decision: Google Gemini API replaces OpenAI (T07 step 1, T08 commit 1, decisions 2 and 5) |
 | 2.2 | 4 Dec 2026 | Owner decision: T06a slide mode, T06b PowerPoint download, T06c YouTube search links added after the January line (SPEC 5.2) |
 | 2.1 | 4 Dec 2026 | Owner decision: no materials input. T02, T03 and T08 updated; the form has seven fields and the lesson lists the materials to prepare |
 | 2.0 | 3 Dec 2026 | **MVP cut.** 38 tickets reduced to 11, each with ordered commits for review. Mapping from v1.2: T01 ← T01–T04, T12; T02 ← T05–T07, T09, T10; T03 ← T08, T11, T13; T04 ← T14, T15, T22; T05 ← T16–T18; T06 ← T19, T20, T32; T07 ← T21; T08 ← T23, T24; T09 ← T25–T27; T10 ← T29–T31, T33; T11 ← T28, T34, T36, T37. T35 → data task D1; T38 → pilot preparation P1; T13a and mockup extras → After the MVP (A1–A5). Decision 8 added. Nothing required by BRIEF or tests F01–F12 removed |

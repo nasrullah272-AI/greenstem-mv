@@ -4,7 +4,9 @@ Bilingual (BM/English), AI-assisted lesson planner that helps Malaysian Form 1�
 
 PRESTIJ CPS-SC capstone · Pusat Pendidikan STEM (PPSTEM), KPM.
 
-**Status (4 Dec 2026):** MVP tickets T01–T10 built; T11 release check in progress (see [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)). Real Gemini lessons work on the Preview (8/8 in the smoke test, median 33 s); without a key, the free **mock** AI is used. **All curriculum content is SAMPLE, not official DSKP.** Not yet for use by teachers.
+**Status (26 Dec 2026):** the Lesson Builder is built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13; results in [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)). `main` is still at T07. Real Gemini lessons were tested on a Preview on 4 Dec (8/8, median 33 s); without a key, the free **mock** is used. **All curriculum content is SAMPLE, not official DSKP.** Not yet for use by teachers.
+
+V3.0 adds a labelled demonstration of the proposed delivery model around the Lesson Builder (SPEC 18). GreenSTEM is a proposal, not an approved KPM programme.
 
 **This repository is public.** Never commit API keys, `.env` files, personal data, unpublished KPM documents, or DSKP text before reproduction permission is confirmed.
 
@@ -15,10 +17,10 @@ PRESTIJ CPS-SC capstone · Pusat Pendidikan STEM (PPSTEM), KPM.
 | `BRIEF.md` | One-page brief: purpose, scope, user stories, rules that never break. **Wins on scope** |
 | `SPEC.md` | Full specification, decisions, tests, targets, build method |
 | `ARCHITECTURE.md` | What runs where: pages (mapped to mockups), routes, data, failure points |
-| `TICKETS.md` | Build order: T00 decisions + 11 MVP tickets |
+| `TICKETS.md` | Build order: Lesson Builder tickets, then the V3.0 demonstration (T13–T22) |
 | `AGENTS.md` / `CLAUDE.md` | House rules for the AI coding agent |
 | `docs/ACCEPTANCE.md` | F01–F12 acceptance record and the real-AI smoke test |
-| `mockups/` | Round 1 screen mockups (open `mockups/index.html`); the design reference for every screen |
+| `mockups/` | Round 1 screen mockups (open `mockups/index.html`): layout and wording. The Round 2 design sets the visual style |
 | `docs/` | Also the archived original brief (v1.0) and the master-context summary |
 
 Change flows downward: BRIEF → SPEC → ARCHITECTURE → TICKETS. This repository is the master copy.
@@ -34,7 +36,7 @@ Change flows downward: BRIEF → SPEC → ARCHITECTURE → TICKETS. This reposit
 Needs Node 22.
 
 ```bash
-npm ci            # or npm install, until a lockfile is committed
+npm ci
 npm run dev       # http://localhost:3000, uses the mock AI (no key needed)
 npm run ci        # lint, tests, production build: what Vercel runs
 npm run typecheck
@@ -44,7 +46,7 @@ To try the real AI locally, put `GEMINI_API_KEY=` (a development key) in `.env.l
 
 ## Tests
 
-`npm test` runs Vitest: 206 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
+`npm test` runs Vitest: 214 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
 
 `scripts/smoke.mjs` is the **real-AI smoke test**: 8 lessons (BM and English × 4 themes), reporting median and range of seconds against the 60-second target, failures, and whether each lesson has all 14 parts, the official code and correct minutes. Usage is in the file and in `docs/ACCEPTANCE.md`.
 
@@ -89,6 +91,7 @@ The teacher sees "Terlalu banyak permintaan. Sila cuba lagi dalam beberapa minit
 
 ## Privacy and data
 
+- **No research findings.** Actual needs-assessment results never enter this repository or a deployment (ARCHITECTURE 5.3).
 - **No login, no personal data, no lesson storage.** The lesson lives only in the open browser tab and is lost on refresh; the page warns first. Nothing is written to cookies, local storage or a database.
 - **Logs** keep only a reference code, route, status, timing, token count, model and a short failure code. Never prompts, lessons, teacher instructions or keys.
 - **Teachers only.** Gemini's terms require users to be 18 or older and bar apps likely used by under-18s. Students receive printed or projected material only.
@@ -103,7 +106,8 @@ Print or **Save as PDF** from the browser's print window (choose "Save as PDF" a
 
 - **Real AI measured on the free tier only** (8 lessons, sample data). Language and teaching quality of real lessons not yet reviewed by a human (F08).
 - Sample curriculum only, until D1.
-- No lockfile yet: package installs were blocked in the build environment. Add `package-lock.json` when installs are allowed.
+- A production build needs internet access, because fonts download from Google at build time. Build the offline laptop copy beforehand.
+- The mock lesson still shows the general "AI draft" notice beside its MOCK warning, and SAMPLE curriculum still says it was attached from a validated record. Both are fixed in T14.
 - Editing changes existing items only; adding or deleting list items, and the three conflict choices from the mockup, are after the MVP.
 - The rate limit counts per IP, so a school sharing one address shares 40 requests per 10 minutes.
 - Hosted on a personal Vercel Hobby account until P1.

@@ -67,3 +67,32 @@ Mock run on 4 Dec 2026, to prove the script: 8/8 succeeded, median 0.2 s, range 
 
 - Teacher preparation time, acceptance and educational quality (SPEC 12) are pilot measures, not release checks.
 - Expert review of the 3 reference lessons (T00).
+
+---
+
+# T13: combined baseline, 26 Dec 2026
+
+- **Build tested:** `feature/greenstem-v3`, combining `t11-release-check`, `t12-demo-kit-loan` (with T06d) and `docs/ui-round2` on top of `main` at T07. Nothing pushed or deployed.
+- **AI used:** the mock only. Real Gemini was **not** rerun on the combined code.
+- **Tester:** Claude (automated tests and Chrome). Claude also did the merge, so review by a different model is still required.
+
+| Check | Result |
+|---|---|
+| Automated tests | **214 of 214 pass** in 20 files (before the merge: AI line 212, design line 127, largely the same tests) |
+| Lint, type check, `npm ci` from the new lockfile | Pass |
+| Production build | **Not confirmed as committed.** This workspace cannot reach Google Fonts, which the build downloads. The same code built and ran with those two fonts supplied locally. Confirm on the first Vercel preview |
+| Teacher journey in Chrome, BM, 1280 px | Pass: refuse missing fields, create, edit, clash warning, regenerate another section with the edit kept, kit demo and back, slides, PowerPoint (13 slides, edit carried over) |
+| Phone and tablet (390 and 768 px) | Pass on all four tabs after one fix: the 5E bar pushed the summary 37 px too wide in the design line |
+| Print | Summary is one A4 page (F04). The worksheet has no answers (F09) |
+| Privacy | No cookies or local storage, no request to another site, and the kit demo sends nothing |
+| Production safeguards, simulated | SAMPLE topics are hidden and a sample lesson request is refused (400) |
+| Safeguard code | AI, checks, schema, curriculum, routes, data and security headers are identical to the T11 branch |
+| Research data and keys | No reported survey figure or key pattern found in the added lines of the branch |
+
+**Not tested in T13:** real AI on the combined code; the English journey in a browser; Edge; printing on paper; opening the PowerPoint in PowerPoint; a full accessibility pass.
+
+**Known issues, not caused by the merge**
+
+- `/favicon.ico` returns 404 (cosmetic; T14).
+- `npm audit` reports two high-severity entries: `image-size`, and `pptxgenjs` because it uses it. The flaw concerns reading a malicious image, and GreenSTEM adds no images to its slides, so exposure looks low. Review before any teacher use.
+- The label and wording issues listed under T14 and T17 in `TICKETS.md`.

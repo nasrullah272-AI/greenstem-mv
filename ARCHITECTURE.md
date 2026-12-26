@@ -1,6 +1,6 @@
-# ARCHITECTURE: GreenSTEM Lesson Builder
+# ARCHITECTURE: GreenSTEM
 
-Version 0.8 (approved for build), 4 December 2026. Reads with BRIEF.md v1.6 (what and why), SPEC.md v1.10 (full detail), TICKETS.md v2.3 (build order), AGENTS.md (house rules) and the Round 1 mockups in `mockups/` (how the screens look).
+Version 1.0, 26 December 2026. Reads with BRIEF.md v2.0 (what and why), SPEC.md v2.0 (full detail), TICKETS.md v3.0 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -69,11 +69,14 @@ Each page follows its Round 1 mockup, building only the MVP parts; items marked 
 | Page / state | Path | Mockup | What it does |
 |---|---|---|---|
 | Home | `/` | `home.html` | Purpose statement; **Create a Lesson** button. No unmeasured claims |
-| Create | `/create` | `create.html`, `create-mobile.html` | The 7-field form in three groups (A Kurikulum, B Kelas anda, C Bahasa); no materials input; dynamic dropdowns showing code, text and edition; materials as checkboxes plus optional text; inline validation; SAMPLE labels; "you will receive" list; privacy note; duplicate-submit protection. *Konteks tempatan* after MVP, and only if approved (SPEC 4) |
+| Create | `/create` | `create.html`, `create-mobile.html` | The 7-field form in three groups (A Kurikulum, B Kelas anda, C Bahasa); no materials input; dynamic dropdowns showing code, text and edition; inline validation; SAMPLE labels; "you will receive" list; privacy note; duplicate-submit protection. *Konteks tempatan* after MVP, and only if approved (SPEC 4) |
 | Generating | state of `/create` | `generating.html` | MVP: waiting state with the teacher's choices; no duplicate submits. *After MVP:* progress steps, cancel button, "Built from" panel |
 | Results | `/results` | `summary.html`, `guide.html`, `decision-worksheet.html`, `assessment.html` | Tabs: **Ringkasan · Panduan Mengajar · Aktiviti Keputusan & Lembaran Kerja · Pentaksiran**. Edit in place; copy. Persistent "AI draft: check before use" notice |
 | Review and teach | `/results` (review panel) | `review-teach.html` | Regenerate one section with an optional instruction, and a plain warning if it clashes; print/save/copy for each part; "lesson is not saved" warning. *After MVP:* the three conflict choices and the teacher checklist |
+| Kit loan demonstration | `/kit` | Round 2 design | T12 demo: locked sample values, no request, nothing stored |
 | Not found / error | (framework pages) | — | Friendly message in BM/English, with a reference code for errors |
+
+**V3.0 demonstration pages (planned, not built; SPEC 18).** Ecosystem home `/`, with today's Lesson Builder home moving to `/builder` (T14); `/readiness` (T15); `/command` (T16); `/kits` and the local-context step (T17); `/impact` (T18). Stretch: `/local`, `/value`, `/kits/operations` (T20–T22). They read fixed files or in-memory choices. None adds a server route. The two AI routes and the seven-field form stay as they are.
 
 The current lesson lives in a shared client state provider across Create and Results, held in memory only. A refresh loses it, so the page warns first. This is a deliberate choice: no lesson outlives the session.
 
@@ -146,6 +149,19 @@ Three layers:
 - A whole school often reaches the internet through one IP address. Size the per-IP limit for a room of about ten teachers, and tune it during user testing.
 - One community report (October 2026) says the Hobby dashboard asks for a Pro upgrade when a rule is set to return 429. Check this in T01. If it is true, choose between Pro and the Redis fallback before T07.
 
+### 5.3 Private research figures **[Decided — owner, 26 Dec 2026; built in T14]**
+
+The repository and its deployments are public, so real findings never enter them. The presenter loads them instead:
+
+1. The approved **aggregate** figures sit in one JSON file on the presenter's own device, outside the repository.
+2. On the demonstration build, the presenter picks that file. The browser reads it into memory. It is never uploaded, stored or logged, and a refresh clears it.
+3. A schema refuses anything that is not an approved aggregate: each figure needs a value, a base count, a date, a limitation note and an approval reference. Unknown fields are refused, which keeps individual responses out.
+4. Loaded figures are labelled "research finding, loaded privately". With no file, the screen shows synthetic figures labelled "simulated data".
+
+The repository holds only the schema and a synthetic template. `.gitignore` blocks `private/` and `*.private.json` as a second safeguard. A gitignore rule does not stop a forced add, a screenshot or a screen recording, so the presenter still checks before sharing the screen or sending a recording.
+
+Why not a Vercel environment variable or a private server file: both would place the findings inside a public deployment.
+
 ---
 
 ## 6. How a lesson is generated
@@ -209,6 +225,7 @@ There is no `ratelimit.ts`: rate limiting is configured in the Vercel firewall a
 |---|---|---|---|---|
 | Development | Developer's computer | Development key with a low spending limit, or none (mock provider) | Sample + validated | Developer |
 | Preview | Vercel URL per branch | Separate preview key, low limit | Sample + validated | Automatic on push |
+| Offline demonstration (T19) | Presenter's laptop, built beforehand while online (fonts download at build time) | None (prepared lesson) | Sample | Owner |
 | Production | Vercel project `greenstem-mvp`, `main` branch | Production key, hard limit; **never** given to the coding agent | Validated only | Owner, by merging to `main` |
 
 The owner creates every key and enters it in Vercel (T08). Server-only environment variables: `GEMINI_API_KEY`, `AI_MODEL`, limit settings. Gemini is called with `fetch` over its REST API (no SDK), paid tier only. Nothing secret uses the `NEXT_PUBLIC_` prefix. Server functions are pinned to `sin1` (Singapore). The capstone prototype runs on the owner's Vercel Hobby account; before any real teacher uses it, it moves to a KPM- or PPSTEM-owned account (pilot preparation P1).
@@ -241,6 +258,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.0 | 26 Dec 2026 | T13: `/kit` recorded; planned V3.0 pages listed; private research figures (5.3); offline demonstration environment; leftover "materials as checkboxes" removed from Create. Aligned with BRIEF 2.0, SPEC 2.0, TICKETS 3.0 |
 | 0.8 | 4 Dec 2026 | Owner decision: Google Gemini API (paid tier) replaces OpenAI. `ai/gemini.ts` replaces `ai/openai.ts`; `GEMINI_API_KEY`; spend cap plus prepaid credit as the global ceiling; no AI SDK. Aligned with BRIEF 1.6, SPEC 1.9, TICKETS 2.3 |
 | 0.7 | 4 Dec 2026 | Teaching slides (`lib/slides.ts` builds them from the lesson; slide mode on /results; PowerPoint made in the browser with pptxgenjs, loaded only when asked for) and YouTube search links from `videoSearchTerms` (SPEC 5.2). No new server route. Aligned with BRIEF 1.5, SPEC 1.8, TICKETS 2.2 |
 | 0.6 | 4 Dec 2026 | No materials input (owner decision): 7-field form, `materials.json` removed, prompt asks for materials to prepare. Aligned with BRIEF 1.4, SPEC 1.7, TICKETS 2.1 |
