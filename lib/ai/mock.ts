@@ -4,13 +4,19 @@
  * It returns the sample exemplar lesson ("Kenapa Kelas 2 Bestari lebih panas?"),
  * fitted to the teacher's chosen length, so every screen can be built and tested
  * end to end before any real AI call is made. It is labelled as a mock in the
- * lesson's warnings, and its text is in Bahasa Melayu whichever language is chosen.
+ * lesson's warnings, and its text is in Bahasa Melayu whichever language is chosen
+ * (so lib/checks.ts skips its language check). It keeps only the SDG targets
+ * that fit the chosen theme.
  */
 import exemplarsJson from "../../data/exemplars.json";
+import sdgJson from "../../data/sdg-mapping.json";
+import { sdgMappingSchema } from "../data-schema";
 import { exemplarsFileSchema } from "../schema";
-import type { GenerateRequest, LessonProvider, ProviderResult } from "./provider";
+import { pickSection } from "../sections";
+import type { GenerateRequest, LessonProvider, ProviderResult, RegenerateRequest, SectionResult } from "./provider";
 
 const EXEMPLAR = exemplarsFileSchema.parse(exemplarsJson)[0]!;
+const SDG = sdgMappingSchema.parse(sdgJson);
 
 /**
  * Shares `total` minutes across the stages in proportion to `base`, as whole
@@ -33,19 +39,31 @@ export function fitMinutes(base: number[], total: number): number[] {
   return out;
 }
 
+/** The sample lesson fitted to the teacher's choices, as the mock's answer to any request. */
+function mockLesson(input: GenerateRequest["input"]) {
+  const lesson = structuredClone(EXEMPLAR.lesson);
+  const minutes = fitMinutes(
+    lesson.teachingSequence.map((s) => s.minutes),
+    input.durationMinutes,
+  );
+  lesson.teachingSequence.forEach((s, i) => (s.minutes = minutes[i]!));
+  // The sample is an energy lesson: keep only the SDG targets that fit the chosen theme (4.7 always does).
+  const allowed = new Set(SDG.targets.filter((t) => t.always || t.themes.includes(input.theme)).map((t) => t.target));
+  lesson.esdSdgAlignment.sdgs = lesson.esdSdgAlignment.sdgs.filter((s) => allowed.has(s.target));
+  lesson.language = input.language;
+  lesson.warnings = [
+    "MOCK: rancangan contoh tetap untuk pembangunan, bukan dijana oleh AI. / Fixed development sample, not AI-generated.",
+  ];
+  return lesson;
+}
+
 export const mockProvider: LessonProvider = {
   name: "mock",
   async generateLesson({ input }: GenerateRequest): Promise<ProviderResult> {
-    const lesson = structuredClone(EXEMPLAR.lesson);
-    const minutes = fitMinutes(
-      lesson.teachingSequence.map((s) => s.minutes),
-      input.durationMinutes,
-    );
-    lesson.teachingSequence.forEach((s, i) => (s.minutes = minutes[i]!));
-    lesson.language = input.language;
-    lesson.warnings = [
-      "MOCK: rancangan contoh tetap untuk pembangunan, bukan dijana oleh AI. / Fixed development sample, not AI-generated.",
-    ];
-    return { draft: lesson, exemplarId: EXEMPLAR.id, tokens: 0 };
+    return { draft: mockLesson(input), exemplarId: EXEMPLAR.id, tokens: 0, mock: true };
+  },
+  /** Returns the sample's version of the section, so the screens can be tried without cost. */
+  async regenerateSection({ input, sectionId }: RegenerateRequest): Promise<SectionResult> {
+    return { draft: pickSection(mockLesson(input), sectionId), tokens: 0, mock: true };
   },
 };

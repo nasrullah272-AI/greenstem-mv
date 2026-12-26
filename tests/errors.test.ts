@@ -64,6 +64,17 @@ describe("logging", () => {
     );
   });
 
+  it("keeps provider and cause only as short codes, dropping anything that could be content", () => {
+    const ok = JSON.parse(toLogLine({ ...leaky, provider: "gemini:gemini-3.5-flash", cause: "http_429" }));
+    expect(ok.provider).toBe("gemini:gemini-3.5-flash");
+    expect(ok.cause).toBe("http_429");
+    const bad = JSON.parse(
+      toLogLine({ ...leaky, provider: "SECRET key AIza123", cause: "Kenapa Kelas 2 Bestari lebih panas? ".repeat(3) }),
+    );
+    expect(bad.provider).toBeUndefined();
+    expect(bad.cause).toBeUndefined();
+  });
+
   it("never writes prompts, lesson content, teacher text or names", () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const info = vi.spyOn(console, "info").mockImplementation(() => {});

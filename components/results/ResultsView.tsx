@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useLessonState } from "@/components/LessonState";
-import { dictionary, type Lang } from "@/lib/i18n";
+import { dictionary, format, type Lang } from "@/lib/i18n";
+import { totalMinutes } from "@/lib/results";
+import { TAB_SECTIONS } from "@/lib/sections";
 import AssessmentTab from "./AssessmentTab";
 import DecisionWorksheetTab from "./DecisionWorksheetTab";
 import GuideTab from "./GuideTab";
 import { PrintArea, PrintPanel, usePrint } from "./PrintCenter";
 import SlideMode from "./SlideMode";
 import { buildSlides } from "@/lib/slides";
+import SectionTools, { type Conflict } from "./SectionTools";
 import SummaryTab from "./SummaryTab";
 import { Badge } from "./ui";
 
@@ -23,7 +26,20 @@ export default function ResultsView({ lang }: { lang: Lang }) {
   const tabRefs = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({});
   const { part: printPart, print } = usePrint();
   const [slidesOpen, setSlidesOpen] = useState(false);
+  const [conflicts, setConflicts] = useState<Conflict[]>([]);
   const t = dictionary(lang);
+  const hasLesson = current !== null;
+  // The lesson lives only in this tab's memory: warn before a refresh, closing the tab
+  // or leaving the site loses it (SPEC 6). Moving between GreenSTEM pages keeps it.
+  useEffect(() => {
+    if (!hasLesson) return;
+    const beforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = ""; // older browsers need this to show their own warning
+    };
+    window.addEventListener("beforeunload", beforeUnload);
+    return () => window.removeEventListener("beforeunload", beforeUnload);
+  }, [hasLesson]);
   const r = t.results;
   const createHref = lang === "en" ? "/create?lang=en" : "/create";
 
@@ -40,6 +56,8 @@ export default function ResultsView({ lang }: { lang: Lang }) {
   }
 
   const { lesson, input } = current;
+  const total = totalMinutes(lesson);
+  const minutesClash = total !== input.durationMinutes;
 
   const select = (next: Tab, focus = false) => {
     setTab(next);
@@ -95,14 +113,31 @@ export default function ResultsView({ lang }: { lang: Lang }) {
         </p>
         {lesson.warnings.length > 0 && (
           <ul className="mt-3 text-sm text-muted">
-            {lesson.warnings.map((w) => (
-              <li key={w}>
+            {lesson.warnings.map((w, wIndex) => (
+              <li key={wIndex}>
                 {r.warnings}: {w}
               </li>
             ))}
           </ul>
         )}
       </header>
+
+      {(minutesClash || conflicts.length > 0) && (
+        <section role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+          <h2 className="font-semibold">{r.conflicts.title}</h2>
+          <ul className="mt-1 list-disc pl-5">
+            {minutesClash && <li>{format(r.conflicts.minutes, { total, duration: input.durationMinutes })}</li>}
+            {conflicts.map((c, cIndex) => (
+              <li key={cIndex}>{r.conflicts[c]}</li>
+            ))}
+          </ul>
+          {conflicts.length > 0 && (
+            <button type="button" onClick={() => setConflicts([])} className="mt-2 font-semibold underline">
+              {r.conflicts.dismiss}
+            </button>
+          )}
+        </section>
+      )}
 
       <div
         role="tablist"
@@ -135,6 +170,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
       </div>
 
       <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} tabIndex={0}>
+        <SectionTools key={tab} sections={TAB_SECTIONS[tab]} lang={lang} t={r} onConflicts={setConflicts} />
         {tab === "summary" && (
           <SummaryTab
             lesson={lesson}

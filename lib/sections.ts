@@ -1,0 +1,70 @@
+/**
+ * The sections a teacher can edit or regenerate one at a time (SPEC 6; TICKETS T10).
+ *
+ * A section is one or more lesson fields that belong together: objectives come
+ * with their success criteria; the ESD/SDG section carries the competencies and
+ * the science bridge. Curriculum and sources are server-owned and never a section.
+ * Shared by the browser (editing, merging) and the server (regenerating, checking).
+ */
+import { lessonSchema, REGENERABLE_SECTIONS, type Lesson } from "./schema";
+
+export type SectionId = (typeof REGENERABLE_SECTIONS)[number];
+export type LessonKey = keyof Lesson;
+
+export const SECTION_IDS: readonly SectionId[] = REGENERABLE_SECTIONS;
+
+export const SECTION_KEYS = {
+  objectives: ["objectives", "successCriteria"],
+  esdSdgAlignment: ["esdSdgAlignment", "esdCompetencies", "scienceBridge"],
+  teachingSequence: ["teachingSequence"],
+  materialsPreparation: ["materialsPreparation"],
+  decisionMaking: ["decisionMaking"],
+  formativeAssessment: ["formativeAssessment"],
+  differentiation: ["differentiation"],
+  worksheet: ["worksheet"],
+  rubric: ["rubric"],
+  teacherAnswers: ["teacherAnswers"],
+  crossCurricularStem: ["crossCurricularStem"],
+  homeworkExtension: ["homeworkExtension"],
+} as const satisfies Record<SectionId, readonly LessonKey[]>;
+
+/** Which sections each results tab shows, for the per-tab edit and regenerate buttons. */
+export const TAB_SECTIONS = {
+  summary: ["objectives", "esdSdgAlignment", "materialsPreparation"],
+  guide: ["teachingSequence", "materialsPreparation", "differentiation", "crossCurricularStem", "homeworkExtension"],
+  decision: ["decisionMaking", "worksheet"],
+  assessment: ["formativeAssessment", "rubric", "teacherAnswers"],
+} as const satisfies Record<string, readonly SectionId[]>;
+
+export type SectionValue = Partial<Lesson>;
+
+/** The teacher's optional "what should change?" when regenerating: short enough to stay a note. */
+export const INSTRUCTION_MAX = 300;
+
+export function isSectionId(value: unknown): value is SectionId {
+  return typeof value === "string" && (SECTION_IDS as readonly string[]).includes(value);
+}
+
+/** The schema for one section's fields, from the single lesson schema. */
+export function sectionSchema(id: SectionId) {
+  const mask = Object.fromEntries(SECTION_KEYS[id].map((k) => [k, true as const])) as Partial<
+    Record<LessonKey, true>
+  >;
+  return lessonSchema.pick(mask);
+}
+
+/** A copy of one section's fields from a lesson. */
+export function pickSection(lesson: Lesson, id: SectionId): SectionValue {
+  const out: Record<string, unknown> = {};
+  for (const key of SECTION_KEYS[id]) out[key] = structuredClone(lesson[key]);
+  return out as SectionValue;
+}
+
+/** A new lesson with one section replaced and everything else, including edits, untouched. */
+export function mergeSection(lesson: Lesson, id: SectionId, value: SectionValue): Lesson {
+  const next: Lesson = { ...lesson };
+  for (const key of SECTION_KEYS[id]) {
+    if (key in value) (next as Record<string, unknown>)[key] = structuredClone(value[key]);
+  }
+  return next;
+}

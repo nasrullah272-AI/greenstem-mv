@@ -8,9 +8,10 @@ Labels: CONFIRMED = decided/panel-recorded · DECIDED = owner build decision · 
 - No application code yet. Round 1 screen mockups (9 screens, BM first) are in `mockups/`. Next step: finish T00 (Round 1 assumptions, sceptical brief review, capstone date, reviewer recruitment, developer), then T01.
 - Document set, aligned 3 Dec and committed to the public repo `greenstem-mv` (the master copy): `BRIEF.md` v1.3 (wins on scope) → `SPEC.md` v1.6 → `ARCHITECTURE.md` v0.5 → `TICKETS.md` v2.0 (MVP: T00 + 11 tickets; January line T00–T06; extras listed as after MVP) → `AGENTS.md`. Change flows downward.
 - Original 30 Nov brief archived at `docs/brief-v1.0-2026-11-30.md` (superseded).
-- DECIDED (T00): TypeScript + Zod; Next.js on Vercel project `greenstem-mvp`, `sin1`; rate limiting by a Vercel WAF rule plus the OpenAI hard spending limit and per-request caps (no database); owner's Hobby account for the prototype, KPM/PPSTEM account before any teacher use; Claude Code builds, ChatGPT Codex reviews; pilot covers Forms 2–3 on KSSM; repository public.
+- DECIDED (T00): TypeScript + Zod; Next.js on Vercel project `greenstem-mvp`, `sin1`; rate limiting by a Vercel WAF rule plus the AI provider's spend cap and per-request caps (no database); owner's Hobby account for the prototype, KPM/PPSTEM account before any teacher use; Claude Code builds, ChatGPT Codex reviews; pilot covers Forms 2–3 on KSSM; repository public.
 - OPEN (Round 1 mockups): BM as default; optional *Konteks tempatan* field (scope change); rubric on TP levels; three ESD dimensions or add cultural (B2).
-- Checks pending: Hobby WAF rule can return 429 without upgrade (T01); OpenAI limit blocks rather than only alerts (T07).
+- Checks pending: Hobby WAF rule can return 429 without upgrade (T01); Gemini spend cap pauses calls rather than only alerting (before T08's first call).
+- DECIDED (4 Dec 2026): Google Gemini API, paid tier only, replaces OpenAI. Model gemini-3.5-flash, with gemini-2.5-flash tested alongside; spend cap USD 25/month (USD 50 in the pilot month), prepaid credit, owner's Google AI Pro monthly Cloud credits applied first. Teachers only: students never use the app (Gemini terms, 18+).
 
 ## Current position (Rev. 02 Dec 2026 + build documents of 3 Dec 2026)
 - Owner: Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), KPM. LEADERISE-PRESTIJ CPS-SC 2026 capstone.
@@ -33,7 +34,7 @@ Labels: CONFIRMED = decided/panel-recorded · DECIDED = owner build decision · 
 - Targets: ≥50% prep-time reduction; 100% DSKP reference accuracy; ≥80% teacher acceptance (≥4/5 usefulness and ease); ≤60 s generation; 12/12 tests; expert mean ≥3/4, no critical errors.
 - Pilot: two schools in one PPD, 6–10 Science teachers, Forms 2–3, 12 validated exemplars, 2–4 weeks, pre/post.
 - Out of scope: national platform, accounts, dashboards, badges/STEM Play Pass, resource library, lesson history, external DB, nationwide rollout.
-- Blockers: DSKP source data and reproduction permission, ESD references, 12 exemplars, expert reviewers, developer, OpenAI model and budget amount, KPM hosting account and data-governance sign-off, KPM AI guidance, school approvals and evaluation instruments, capstone date, Round 1 assumptions.
+- Blockers: DSKP source data and reproduction permission, ESD references, 12 exemplars, expert reviewers, developer, KPM hosting account and data-governance sign-off, KPM AI guidance, school approvals and evaluation instruments, capstone date, Round 1 assumptions.
 
 ## Evolution
 Phase 1 Malaysia (defence → pivot) → Handout (Forms 1–3 STEM, AI builder) → Phase 2A NZ, 12 Oct–8 Nov 2026 (tool → implementation model; IN/ABOUT/FOR; four dimensions incl. cultural; Continue/Adapt/Scale; Access/Learning/Equity/Durability) → MVP brief 30 Nov → Phase 2B Australia, 9 Nov–12 Dec 2026 (teacher adoption; OzHarvest FEAST) → Rev. 02 Dec A4 → build documents and Round 1 mockups, 3 Dec → Phase 3 Malaysia, Jan 2027.

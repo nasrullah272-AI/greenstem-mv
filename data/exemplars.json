@@ -134,13 +134,13 @@
       },
       "decisionMaking": {
         "context": "Kelas 2 Bestari sangat panas selepas pukul 12 tengah hari. Sekolah mempunyai bajet terhad.",
-        "question": "Pilihan manakah paling sesuai untuk Kelas 2 Bestari?",
+        "question": "Pilihan manakah yang paling sesuai untuk Kelas 2 Bestari?",
         "options": [
           {
             "name": "Kipas tambahan",
             "environmental": "Menggunakan sedikit tenaga elektrik.",
             "social": "Menyejukkan murid berhampiran kipas sahaja.",
-            "economic": "Kos pasang rendah, kos operasi sederhana."
+            "economic": "Kos pemasangan rendah, kos operasi sederhana."
           },
           {
             "name": "Langsir dan pokok teduhan",
@@ -152,7 +152,7 @@
             "name": "Penghawa dingin",
             "environmental": "Penggunaan tenaga tinggi dan pelepasan karbon lebih banyak.",
             "social": "Paling sejuk untuk semua murid.",
-            "economic": "Kos pasang dan operasi tinggi."
+            "economic": "Kos pemasangan dan operasi tinggi."
           }
         ],
         "evidenceRequired": [
@@ -250,7 +250,7 @@
       "crossCurricularStem": [
         {
           "subject": "Matematik",
-          "link": "Murid melukis graf garis suhu melawan masa."
+          "link": "Murid melukis graf garis suhu terhadap masa."
         }
       ],
       "homeworkExtension": {

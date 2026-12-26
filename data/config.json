@@ -12,5 +12,9 @@
   },
   "requestMaxBytes": 65536,
   "maxRetries": 2,
-  "maxOutputTokens": 12000
+  "maxOutputTokens": 16000,
+  "aiModel": "gemini-3.5-flash",
+  "aiTimeoutSeconds": 100,
+  "aiTotalSeconds": 110,
+  "aiThinkingLevel": "LOW"
 }

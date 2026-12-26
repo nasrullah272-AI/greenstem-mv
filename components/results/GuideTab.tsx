@@ -55,8 +55,8 @@ export default function GuideTab({ lesson, t }: { lesson: Lesson; t: Dictionary[
         {lesson.crossCurricularStem.length > 0 && (
           <Card title={t.stem}>
             <ul className="flex flex-col gap-1 text-sm">
-              {lesson.crossCurricularStem.map((s) => (
-                <li key={s.subject + s.link}>
+              {lesson.crossCurricularStem.map((s, sIndex) => (
+                <li key={sIndex}>
                   <strong>{s.subject}</strong> · {s.link}
                 </li>
               ))}
@@ -67,8 +67,8 @@ export default function GuideTab({ lesson, t }: { lesson: Lesson; t: Dictionary[
         {lesson.videoSearchTerms.length > 0 && (
           <Card title={t.videos.title}>
             <ul className="flex flex-col gap-2 text-sm">
-              {lesson.videoSearchTerms.map((term) => (
-                <li key={term}>
+              {lesson.videoSearchTerms.map((term, termIndex) => (
+                <li key={termIndex}>
                   <a
                     href={youtubeSearchUrl(term)}
                     target="_blank"

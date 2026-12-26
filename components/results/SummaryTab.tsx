@@ -46,8 +46,8 @@ export default function SummaryTab({
       <Card title={t.objectives}>
         <List items={lesson.objectives} />
         <ul className="mt-3 flex flex-col gap-1 text-sm">
-          {lesson.successCriteria.map((s) => (
-            <li key={s} className="rounded-lg bg-brand-soft px-3 py-2">
+          {lesson.successCriteria.map((s, sIndex) => (
+            <li key={sIndex} className="rounded-lg bg-brand-soft px-3 py-2">
               {s}
             </li>
           ))}
@@ -58,8 +58,8 @@ export default function SummaryTab({
         <p className="text-sm">{lesson.decisionMaking.context}</p>
         <p className="mt-2 font-medium">{lesson.decisionMaking.question}</p>
         <p className="mt-3 flex flex-wrap gap-2">
-          {(["environmental", "social", "economic"] as const).map((d) => (
-            <Badge key={d} tone="brand">
+          {(["environmental", "social", "economic"] as const).map((d, dIndex) => (
+            <Badge key={dIndex} tone="brand">
               {t.dimensions[d]}
             </Badge>
           ))}
@@ -119,8 +119,8 @@ export default function SummaryTab({
 
       <Card title={t.assessmentOverview} className="md:col-span-2">
         <ul className="flex flex-col gap-1 text-sm">
-          {lesson.formativeAssessment.map((f) => (
-            <li key={f.stageId + f.method}>
+          {lesson.formativeAssessment.map((f, fIndex) => (
+            <li key={fIndex}>
               <strong>{stageName(lesson, f.stageId)}</strong> · {f.method}. {t.lookFor}: {f.lookFor}
             </li>
           ))}
