@@ -1,11 +1,13 @@
 # BRIEF: GreenSTEM (one page, no more)
 
-Version 2.0, 26 December 2026. This file wins on scope. It replaces both documents numbered v1.6 (4 and 10 December). Detail lives in SPEC.md, the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original brief of 30 November is archived in `docs/`.
+Version 2.1, 26 December 2026. This file wins on scope. It replaces both documents numbered v1.6 (4 and 10 December). Detail lives in SPEC.md, the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original brief of 30 November is archived in `docs/`.
 
 ## Position (owner decision, 26 Dec 2026)
 GreenSTEM is an evidence-informed strategic intervention, proposed through the owner's PRESTIJ government sustainability consultancy. It is a proposal, not an approved KPM programme. **The Lesson Builder is the working product. The wider ecosystem is a labelled demonstration of the proposed delivery model.**
 Four pillars: AI Lesson Builder, Hybrid STEM Kits, LocalConnect, Impact Measurement. The Strategic Command Centre and Public Value Simulator support decisions across the pillars; they are not extra pillars.
 One journey, never separate feature demos: policy and school needs → Classroom Readiness → Lesson Builder → resource matching → local context → classroom learning → GSCA → management decision.
+
+**Offline-First, AI-Enabled (mandatory, owner decision 26 Dec 2026).** Reliable internet must never be a condition for teaching a GreenSTEM lesson. AI helps a teacher prepare while online; teaching works without it. AI generation needs the internet, and the app never claims otherwise. A reliable offline defence demonstration comes before any other new feature.
 
 ## Purpose
 For: a lower-secondary Science teacher (Forms 1–3) in a Malaysian national school who must cover the DSKP, record classroom assessment (PBD) evidence, and is now expected to bring sustainability into lessons, with no extra preparation time. *(Replace with a real pilot teacher after the first conversations.)*
@@ -24,7 +26,7 @@ In, working software (Lesson Builder):
 - Teaching slides built from the lesson: a slide mode for projecting, and a PowerPoint download teachers can edit (owner decision, 4 Dec 2026)
 - Related videos as YouTube **search** links built from suggested search terms; the AI never writes video links, and the teacher previews every video (owner decision, 4 Dec 2026)
 
-In, labelled demonstration only (V3.0): ecosystem home, Classroom Readiness, STEM kit pathway (Asset First, Purchase Last), Impact Measurement with GSCA, and the Command Centre. LocalConnect and public value stay visible inside the journey even if their own modules are deferred. The demonstration uses synthetic data, collects no personal data, sends no requests and stores nothing.
+In, labelled demonstration only (V3.0): ecosystem home, Classroom Readiness, STEM kit pathway (Asset First, Purchase Last), Impact Measurement with GSCA, and the Command Centre. LocalConnect and public value stay visible inside the journey even if their own modules are deferred. The demonstration uses synthetic data, collects no personal data, sends no requests and stores nothing on our servers.
 
 Pending owner approval: an optional eighth field, *Konteks tempatan* (local context), shown in the Round 1 mockups. Not in the MVP; built later only if approved.
 The Lesson Builder MVP is exactly what "Done means" below describes. Extras shown in the mockups (progress steps, "Built from" panel, conflict choices, teacher checklist) come after it.
@@ -38,6 +40,7 @@ Out, with the reason:
 - A resource library or separate project generator, because existing initiatives (Mission 4.7, Eco-Schools) already cover this; revisit with partners
 - Live dashboards using school, teacher or student data, because they need governance approval and pilot evidence; revisit at the Continue/Adapt/Scale decision. Labelled demonstration views are allowed
 - Real partner directories, bookings and equipment inventories, because no agreement or verified data exists yet
+- Offline assessment records, equipment requests that send on reconnection, and synchronisation with institutional systems, because they need data governance and agreements first
 - Badges and STEM Play Pass, because they don't test the hypothesis
 - KP2027 Form 1 content, because official documents aren't validated yet; the data model is ready, and content is added when BPK confirms. The 2027 pilot therefore covers Forms 2–3
 - Model training or a vector database, because grounded prompts are enough for 12 exemplars; revisit at national scale
@@ -54,7 +57,7 @@ Out, with the reason:
 - As the product owner, I can cap AI spending, so a bug cannot run up a bill.
 
 ## Data, money and people
-We store: nothing permanently. Curriculum and reference data are read-only files in the repo; the current lesson lives only in the teacher's browser session.
+We store: nothing on our servers. Curriculum and reference data are read-only files in the repo. A lesson can be saved **on the teacher's own device only**, so it can be used offline; the teacher can delete it at any time.
 Money: no payments. Costs are AI calls (Google Gemini API, paid tier; owner decision 4 Dec 2026) and hosting. A hard spending cap is set before the first call.
 Personal data: none requested (no names, no school identifiers). Lesson inputs go to the AI provider, whose retention is documented. Pilot evaluation data is collected outside the app, with consent (PDPA 2010).
 The code repository is public: no secrets, personal data or unpublished KPM material are ever committed.
@@ -69,7 +72,9 @@ AI proposes, code checks, human decides: the AI drafts the lesson → code check
 - A student worksheet never contains answers.
 - Invalid or incomplete AI output is never shown as a finished lesson.
 - The AI key and every AI call stay on the server. Text a teacher types is data, never instructions.
-- No personal data is collected, and no lesson outlives the session.
+- No personal data is collected, and no lesson is stored on our servers. A lesson stays on a device only when the teacher saves it there.
+- Never kept offline: API keys, confidential research data, identifiable student records or sensitive API responses.
+- The screen always shows whether the app is online or offline, and which functions need the internet.
 - AI spending is capped at the provider, and requests are rate-limited by the platform (Vercel firewall), never in server memory.
 - Teachers only. Students never use the app (the AI provider's terms bar apps aimed at, or likely used by, under-18s); they receive printed worksheets.
 
@@ -79,4 +84,4 @@ AI proposes, code checks, human decides: the AI drafts the lesson → code check
 
 ## Done means
 - On a phone and a laptop, in under five minutes: choose Form 2, a validated topic and standard, 60 minutes, water, mixed ability, Bahasa Melayu. Generate. See all 14 parts with the correct DSKP code and 2–3 named ESD competencies. Edit one line. Regenerate the decision task and see the edit is still there. Print the worksheet and confirm no answers appear.
-- V3.0 demonstration: the whole journey above runs in about three minutes, online or on a laptop with no network, and every prepared lesson says whether it is an earlier AI draft, a reviewed exemplar or a mock.
+- V3.0 demonstration: the whole journey above runs in about three minutes, online or with the network disconnected, and a standalone copy opens even if the website is down. Every prepared lesson says whether it is an earlier AI draft, a reviewed exemplar or a mock.
