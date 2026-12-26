@@ -15,3 +15,7 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 coverage/
+
+# private research figures: never commit (ARCHITECTURE 5.3)
+private/
+*.private.json
