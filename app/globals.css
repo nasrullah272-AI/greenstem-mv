@@ -1,24 +1,77 @@
 @import "tailwindcss";
 
-/* Colours taken from the Round 1 mockups (mockups/home.html). */
+/* Round 2 design tokens (SPEC 6, owner-approved 10 Dec 2026). Every pair used for text meets 4.5:1. */
 @theme {
-  --color-brand: #17693f;
-  --color-brand-soft: #eaf5ee;
-  --color-ink: #10231a;
-  --color-muted: #4a5d52;
-  --color-line: #d7e6dc;
-  --color-paper: #f4f9f5;
-  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-brand: #0f4d2e; /* Forest: primary buttons, header bands, selected options */
+  --color-brand-deep: #0b2e1c; /* identity strip, dark overlays */
+  --color-brand-soft: #e4f0e5;
+  --color-leaf: #187540; /* labels and links: 5.3:1 on mint */
+  --color-sun: #f5b83d; /* one accent per screen; never text on white */
+  --color-sun-soft: #fdf0d2;
+  --color-sun-ink: #3d2600;
+  --color-ink: #0e2a1c;
+  --color-muted: #3b5446;
+  --color-line: #d5e6d7;
+  --color-paper: #f3f8f2; /* mint page background */
+  --font-sans: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", var(--font-sans);
 }
 
 html {
   color: var(--color-ink);
-  background: #ffffff;
+  background: var(--color-paper);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Faint dot grid behind page content (decoration only; dropped in print). */
+.page-bg {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(rgb(24 117 64 / 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-brand);
+  outline: 3px solid var(--color-leaf);
   outline-offset: 2px;
+}
+
+/* On dark green surfaces the focus ring turns Sun so it stays visible. */
+.on-dark :focus-visible {
+  outline-color: var(--color-sun);
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slow-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.anim-rise { animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.anim-zoom { animation: slow-zoom 24s ease-in-out infinite alternate; }
+.anim-breathe { animation: breathe 2.6s ease-in-out infinite; }
+.anim-spin { animation: spin-slow 14s linear infinite; }
+
+/* SPEC 6: all motion stops when the device asks for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Printing (T06): A4, clean margins, colours kept, nothing but the chosen part. */
@@ -29,14 +82,22 @@ html {
 
 @media print {
   html,
-  body {
-    background: #ffffff;
+  body,
+  .page-bg {
+    background: #ffffff !important;
+    background-image: none !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
   main {
     padding: 0 !important;
     max-width: none !important;
+  }
+  /* SPEC 6: printouts stay plain. Headings print in ink, never on a coloured band. */
+  h1,
+  h2,
+  h3 {
+    color: #000000;
   }
 }
 

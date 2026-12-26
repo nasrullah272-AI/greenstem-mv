@@ -15,7 +15,7 @@ export default function GuideTab({ lesson, t }: { lesson: Lesson; t: Dictionary[
 
       <ol className="flex flex-col gap-3">
         {lesson.teachingSequence.map((s) => (
-          <li key={s.id} className="rounded-2xl border border-line p-5">
+          <li key={s.id} className="rounded-lg border border-line bg-white p-6">
             <p className="flex items-baseline gap-3">
               <span className="rounded-full bg-brand px-3 py-0.5 text-sm font-semibold text-white">
                 {s.minutes} {t.minutes}

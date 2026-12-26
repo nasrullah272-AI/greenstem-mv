@@ -9,8 +9,8 @@ import type { Slide } from "@/lib/slides";
 export function SlideFrame({ slide, index, total }: { slide: Slide; index: number; total: number }) {
   return (
     <div className="flex aspect-video w-full flex-col overflow-hidden rounded-xl border border-line bg-white p-[4%] text-ink print:rounded-none print:border-0">
-      <div className="mb-[2%] h-1.5 w-16 rounded bg-brand" aria-hidden="true" />
-      <h2 className="text-[clamp(1.2rem,3.4vw,2.6rem)] font-bold leading-tight print:text-[26pt]">{slide.title}</h2>
+      <div className="mb-[2%] h-1.5 w-16 rounded bg-sun print:bg-brand" aria-hidden="true" />
+      <h2 className="font-display text-[clamp(1.2rem,3.4vw,2.6rem)] font-bold leading-tight text-brand print:text-[26pt]">{slide.title}</h2>
       {slide.subtitle && (
         <p className="mt-2 text-[clamp(0.9rem,2vw,1.5rem)] text-muted print:text-[15pt]">{slide.subtitle}</p>
       )}
@@ -68,7 +68,7 @@ export default function SlideMode({
       aria-modal="true"
       aria-label={t.open}
       tabIndex={-1}
-      className="fixed inset-0 z-50 flex flex-col gap-3 overflow-y-auto bg-ink p-3 outline-none sm:p-6 print:hidden"
+      className="on-dark fixed inset-0 z-50 flex flex-col gap-3 overflow-y-auto bg-brand-deep p-3 outline-none sm:p-6 print:hidden"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 text-white">
         <p className="text-sm" aria-live="polite">
@@ -115,7 +115,7 @@ export default function SlideMode({
           type="button"
           onClick={() => setI((n) => Math.max(n - 1, 0))}
           disabled={i === 0}
-          className="rounded-lg bg-white/10 px-4 py-2 text-white hover:bg-white/20 disabled:opacity-40"
+          className="min-h-12 rounded-lg border border-white/40 px-5 py-2 font-semibold text-white hover:bg-white/10 disabled:opacity-40"
         >
           ← {t.previous}
         </button>
@@ -124,14 +124,14 @@ export default function SlideMode({
           type="button"
           onClick={() => setI((n) => Math.min(n + 1, slides.length - 1))}
           disabled={i === slides.length - 1}
-          className="rounded-lg bg-white/10 px-4 py-2 text-white hover:bg-white/20 disabled:opacity-40"
+          className="min-h-12 rounded-lg bg-sun px-5 py-2 font-bold text-ink hover:bg-[#ffcb5c] disabled:opacity-40"
         >
           {t.next} →
         </button>
       </div>
 
       {slide.notes.length > 0 && (
-        <section className="mx-auto w-full max-w-6xl rounded-xl bg-white/10 p-4 text-sm text-white">
+        <section className="mx-auto w-full max-w-6xl rounded-lg bg-white/10 p-4 text-sm text-white">
           <h3 className="font-semibold">{t.notes}</h3>
           <ul className="mt-1 list-disc pl-5">
             {slide.notes.map((n, k) => (

@@ -36,7 +36,7 @@ export function PrintPanel({ lesson, lang, t, onPrint }: Props & { onPrint: (par
   }
 
   return (
-    <section aria-labelledby="print-title" className="rounded-2xl border border-line bg-paper p-5 print:hidden">
+    <section aria-labelledby="print-title" className="rounded-lg border border-line bg-white p-6 print:hidden">
       <h2 id="print-title" className="text-sm font-semibold uppercase tracking-wide text-brand">
         {r.printTitle}
       </h2>
@@ -65,7 +65,7 @@ export function PrintPanel({ lesson, lang, t, onPrint }: Props & { onPrint: (par
         <button
           type="button"
           onClick={() => onPrint(part)}
-          className="rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:opacity-90"
+          className="min-h-12 rounded-lg bg-brand px-5 py-2.5 font-bold text-white hover:bg-[#0b3a22]"
         >
           {r.print}
         </button>
@@ -73,14 +73,14 @@ export function PrintPanel({ lesson, lang, t, onPrint }: Props & { onPrint: (par
           type="button"
           onClick={() => onPrint(part)}
           aria-describedby="pdf-hint"
-          className="rounded-lg border border-brand px-4 py-2 font-semibold text-brand hover:bg-brand-soft"
+          className="min-h-12 rounded-lg border-[1.5px] border-brand px-5 py-2.5 font-semibold text-brand hover:bg-brand-soft"
         >
           {r.savePdf}
         </button>
         <button
           type="button"
           onClick={copy}
-          className="rounded-lg border border-line bg-white px-4 py-2 font-semibold hover:bg-brand-soft"
+          className="min-h-12 rounded-lg border-[1.5px] border-[#b9d3bd] bg-white px-5 py-2.5 font-semibold hover:bg-brand-soft"
         >
           {r.copy}
         </button>
@@ -91,7 +91,7 @@ export function PrintPanel({ lesson, lang, t, onPrint }: Props & { onPrint: (par
       <p role="status" className="mt-1 text-sm">
         {status}
       </p>
-      <p className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{r.notSaved}</p>
+      <p className="mt-3 rounded-lg border border-[#f1d79a] bg-sun-soft p-3 text-sm text-sun-ink">{r.notSaved}</p>
     </section>
   );
 }

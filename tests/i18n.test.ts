@@ -31,7 +31,7 @@ describe("interface text", () => {
     expect(ms.home.cta).toBe("Cipta Rancangan Pengajaran");
     expect(ms.create.title).toBe("Cipta Rancangan Pengajaran");
     expect(ms.create.submit).toBe("Jana Rancangan Pengajaran");
-    expect(ms.home.heading).toBe("Integrasikan kelestarian dalam pengajaran Sains anda.");
+    expect(ms.home.heading).toBe("Terokai Sains, Mencetus Pemikir Lestari");
   });
 
   it("does not claim time saving as proven", () => {

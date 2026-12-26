@@ -24,11 +24,12 @@ export default async function CreatePage({ searchParams }: Props) {
     <div className="flex min-h-screen flex-col" lang={lang}>
       <SiteHeader lang={lang} path="/create" t={t.common} />
 
-      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
+      <main id="main" tabIndex={-1} className="page-bg flex-1">
+        <div className="mx-auto w-full max-w-6xl px-6 py-8">
         <StepHeader current={1} t={t.steps} />
-        <h1 className="mt-6 text-3xl font-semibold">{c.title}</h1>
+        <h1 className="mt-6 text-4xl font-bold">{c.title}</h1>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_18rem]">
+        <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_20rem]">
           <LessonForm
             lang={lang}
             curriculumAvailable={curriculumAvailable}
@@ -40,21 +41,22 @@ export default async function CreatePage({ searchParams }: Props) {
           />
 
           <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
-            <div className="rounded-2xl border border-line bg-paper p-5">
-              <h2 className="font-semibold">{c.receiveHeading}</h2>
-              <ul className="mt-3 flex flex-col gap-2 text-sm">
+            <div className="rounded-lg bg-brand p-6 text-white">
+              <h2 className="text-xl font-bold">{c.receiveHeading}</h2>
+              <ul className="mt-4 flex flex-col gap-2.5 text-[#e3f1e6]">
                 {c.receive.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <span aria-hidden="true" className="text-brand">✓</span>
+                  <li key={item} className="flex gap-2.5">
+                    <span aria-hidden="true" className="font-bold text-sun">✓</span>
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
-            <p className="rounded-2xl border border-line p-5 text-sm text-muted">
+            <p className="rounded-lg border border-line bg-white p-5 text-sm text-muted">
               <strong className="text-ink">{c.privacyHeading}</strong> {c.privacy}
             </p>
           </aside>
+        </div>
         </div>
       </main>
 

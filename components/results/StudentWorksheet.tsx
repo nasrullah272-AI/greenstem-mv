@@ -15,7 +15,7 @@ export default function StudentWorksheet({
   formLabel: string;
 }) {
   return (
-    <article className="rounded-2xl border-2 border-dashed border-line bg-white p-6">
+    <article className="rounded-md border border-line bg-white p-8 shadow-[0_1px_2px_rgb(14_42_28/0.08),0_8px_24px_-12px_rgb(14_42_28/0.2)] print:rounded-none print:shadow-none">
       <h3 className="text-xl font-semibold">{sheet.title}</h3>
       <p className="text-sm text-muted">
         {formLabel} {sheet.subtitle.form} · {sheet.subtitle.topic}
