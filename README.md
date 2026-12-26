@@ -106,7 +106,8 @@ Print or **Save as PDF** from the browser's print window (choose "Save as PDF" a
 
 - **Real AI measured on the free tier only** (8 lessons, sample data). Language and teaching quality of real lessons not yet reviewed by a human (F08).
 - Sample curriculum only, until D1.
-- A production build needs internet access, because fonts download from Google at build time. Build the offline laptop copy beforehand.
+- **Not offline-ready yet.** Only a lesson already on screen survives a lost connection; a refresh loses it. Offline work is next (T14a, T14b).
+- A production build needs internet access, because fonts download from Google at build time.
 - The mock lesson still shows the general "AI draft" notice beside its MOCK warning, and SAMPLE curriculum still says it was attached from a validated record. Both are fixed in T14.
 - Editing changes existing items only; adding or deleting list items, and the three conflict choices from the mockup, are after the MVP.
 - The rate limit counts per IP, so a school sharing one address shares 40 requests per 10 minutes.

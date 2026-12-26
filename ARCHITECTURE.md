@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.0, 26 December 2026. Reads with BRIEF.md v2.0 (what and why), SPEC.md v2.0 (full detail), TICKETS.md v3.0 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.1, 26 December 2026. Reads with BRIEF.md v2.1 (what and why), SPEC.md v2.1 (full detail), TICKETS.md v3.1 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -57,7 +57,8 @@ The rule from *Build With Me* 2.2: **nothing in the browser is a security contro
 | Keep the worksheet free of answers | Renders the separate parts | Returns answers in a separate field from the worksheet |
 | Detect conflicts after regenerating a section (e.g. over time) | Shows the choices | **Always** computes the conflict |
 | Limit requests and spending | Never | **Always**: Vercel WAF per IP; Gemini spend cap; max tokens and at most 2 retries per request in code |
-| Hold the current lesson, the teacher's edits and the review checklist ticks | **Yes**, in memory for the session only | Never stores them |
+| Hold the current lesson, the teacher's edits and the review checklist ticks | **Yes**, in memory; a lesson also on the device if the teacher saves it (5.4, T14b) | Never stores them |
+| Work without internet | **Yes**, from the installed app, content pack and saved lessons (5.4) | Not involved; AI generation always needs it |
 | Print and Save as PDF | Yes, browser print dialog with print styles | Not involved |
 
 ---
@@ -78,7 +79,7 @@ Each page follows its Round 1 mockup, building only the MVP parts; items marked 
 
 **V3.0 demonstration pages (planned, not built; SPEC 18).** Ecosystem home `/`, with today's Lesson Builder home moving to `/builder` (T14); `/readiness` (T15); `/command` (T16); `/kits` and the local-context step (T17); `/impact` (T18). Stretch: `/local`, `/value`, `/kits/operations` (T20–T22). They read fixed files or in-memory choices. None adds a server route. The two AI routes and the seven-field form stay as they are.
 
-The current lesson lives in a shared client state provider across Create and Results, held in memory only. A refresh loses it, so the page warns first. This is a deliberate choice: no lesson outlives the session.
+The current lesson lives in a shared client state provider across Create and Results, held in memory only. A refresh loses it, so the page warns first. From T14b the teacher can choose to save a lesson on the device (5.4). No lesson is ever stored on our servers.
 
 **Honest progress (after MVP).** The Generating mockup shows five ticked steps. Until the server reports real progress (for example by streaming), the screen shows the steps as a sequence in progress and never ticks a check that has not run. The "Built from" panel is filled from the `sources` field the server returns.
 
@@ -162,6 +163,40 @@ The repository holds only the schema and a synthetic template. `.gitignore` bloc
 
 Why not a Vercel environment variable or a private server file: both would place the findings inside a public deployment.
 
+### 5.4 Offline design **[Mandatory — owner, 26 Dec 2026; planned, not built]**
+
+| Option | Verdict | Use |
+|---|---|---|
+| Web App Manifest | Use | Installs GreenSTEM as an app with its own icon |
+| Service Worker | Use, written by hand (no new library) | Serves the downloaded files when offline |
+| Cache API | Use | App screens, fonts, images, PowerPoint code and content packs |
+| IndexedDB | Use | Lessons the teacher saves on the device |
+| Local storage | Preferences only | Language, and whether the install hint was closed |
+| Versioned content packs | Use | One pack for the defence: flagship lesson, slides, worksheet, rubric, answers and synthetic demonstration data |
+
+**Allowlist, not blocklist.** The service worker stores only files named in the pack list. Everything else goes to the network and is not kept.
+
+| Data | Kept on the device? |
+|---|---|
+| App files, content pack | Yes, Cache API |
+| Saved lesson and its choices | Yes, IndexedDB, only when the teacher saves |
+| Replies from `/api/generate` and `/api/regenerate` | Never cached. They stay `no-store`; a saved lesson is a separate, deliberate copy |
+| API keys | Never reach the browser at all |
+| Private research figures | Never: memory only (5.3) |
+| Student names or scores | Never collected |
+
+**Pack updates.** Each pack has a version and a checksum for every file. A new version downloads completely before it replaces the old one, so a dropped connection never leaves half a pack. The screen shows the pack version and date.
+
+**Design points found in the T13 review**
+
+1. **Moving between pages asks the server each time.** Offline, that becomes a full page load, which clears the lesson in memory. The current lesson must be restorable from the device, or the journey breaks between screens.
+2. **Pages are built per request because of `?lang=`.** Each screen must be stored in both languages, or made static.
+3. **The PowerPoint code and the resized images load on demand.** Both must be in the pack in advance.
+4. **SAMPLE curriculum is refused on production.** So a pack with the heat lesson is offered on preview and demonstration builds only. Production gets a pack once a reviewed lesson on validated curriculum exists.
+5. **Previews sit behind a Vercel login, and saved data belongs to one web address.** Install from the fixed branch address, not the address of a single deployment, and test the installation on the real laptop.
+
+**Standalone fallback.** A service worker does not run on a page opened from a file, and it needs a successful earlier visit. So the last resort is separate: a folder holding one self-contained HTML page with the prepared journey, plus the ready-made PowerPoint and PDFs. It needs no server, installation or Node. It uses the same data and calculation code as the app, so the two cannot disagree. This replaces the earlier idea of running the app server on the laptop.
+
 ---
 
 ## 6. How a lesson is generated
@@ -225,7 +260,7 @@ There is no `ratelimit.ts`: rate limiting is configured in the Vercel firewall a
 |---|---|---|---|---|
 | Development | Developer's computer | Development key with a low spending limit, or none (mock provider) | Sample + validated | Developer |
 | Preview | Vercel URL per branch | Separate preview key, low limit | Sample + validated | Automatic on push |
-| Offline demonstration (T19) | Presenter's laptop, built beforehand while online (fonts download at build time) | None (prepared lesson) | Sample | Owner |
+| Offline demonstration | Installed app and standalone folder on the presentation laptop (5.4) | None (prepared lesson) | Sample | Owner, copied before the freeze |
 | Production | Vercel project `greenstem-mvp`, `main` branch | Production key, hard limit; **never** given to the coding agent | Validated only | Owner, by merging to `main` |
 
 The owner creates every key and enters it in Vercel (T08). Server-only environment variables: `GEMINI_API_KEY`, `AI_MODEL`, limit settings. Gemini is called with `fetch` over its REST API (no SDK), paid tier only. Nothing secret uses the `NEXT_PUBLIC_` prefix. Server functions are pinned to `sin1` (Singapore). The capstone prototype runs on the owner's Vercel Hobby account; before any real teacher uses it, it moves to a KPM- or PPSTEM-owned account (pilot preparation P1).
@@ -258,6 +293,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.1 | 26 Dec 2026 | Offline-First design (5.4): service worker, cache, on-device lessons, content packs and standalone folder; findings from the T13 offline review. Aligned with BRIEF 2.1, SPEC 2.1, TICKETS 3.1 |
 | 1.0 | 26 Dec 2026 | T13: `/kit` recorded; planned V3.0 pages listed; private research figures (5.3); offline demonstration environment; leftover "materials as checkboxes" removed from Create. Aligned with BRIEF 2.0, SPEC 2.0, TICKETS 3.0 |
 | 0.8 | 4 Dec 2026 | Owner decision: Google Gemini API (paid tier) replaces OpenAI. `ai/gemini.ts` replaces `ai/openai.ts`; `GEMINI_API_KEY`; spend cap plus prepaid credit as the global ceiling; no AI SDK. Aligned with BRIEF 1.6, SPEC 1.9, TICKETS 2.3 |
 | 0.7 | 4 Dec 2026 | Teaching slides (`lib/slides.ts` builds them from the lesson; slide mode on /results; PowerPoint made in the browser with pptxgenjs, loaded only when asked for) and YouTube search links from `videoSearchTerms` (SPEC 5.2). No new server route. Aligned with BRIEF 1.5, SPEC 1.8, TICKETS 2.2 |

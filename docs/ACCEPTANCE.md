@@ -91,6 +91,8 @@ Mock run on 4 Dec 2026, to prove the script: 8/8 succeeded, median 0.2 s, range 
 
 **Not tested in T13:** real AI on the combined code; the English journey in a browser; Edge; printing on paper; opening the PowerPoint in PowerPoint; a full accessibility pass.
 
+**Offline readiness review (SPEC 18.9): not ready.** With the network disconnected in Chrome, an open lesson's tabs and slides work. A first PowerPoint download, opening another page and refreshing all fail, and a refresh loses the lesson. No offline code was added in T13.
+
 **Known issues, not caused by the merge**
 
 - `/favicon.ico` returns 404 (cosmetic; T14).

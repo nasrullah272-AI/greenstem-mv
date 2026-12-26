@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.0, 26 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.1, 26 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -215,7 +215,7 @@ Four tabs: **Ringkasan** (summary) · **Panduan Mengajar** (5E teaching guide) �
   - Same rules as the checklist above: a reminder, never a block; ticks are not stored; may print with the one-page summary as observation or PBD evidence.
   - Criteria are a **draft** from 5.1 and UNESCO (2017); BPK/IPG experts review them before the pilot. Review time counts against the 50% target (12, watch item), so only the five judgement items are shown open.
 - Print or save: one-page summary, 5E guide, student worksheet (no answers), PBD rubric, teacher answer guide (printed separately). Print, Save as PDF, Copy text.
-- The current lesson lives in session memory only. Warn before navigation or refresh loses work. No permanent lesson storage.
+- The current lesson lives in session memory unless the teacher saves it on the device (18.9, built in T14b). Warn before navigation or refresh loses unsaved work. No lesson storage on our servers.
 
 **[v1.1 — proposed]** Show a persistent, plain-language notice on Results: *"AI-generated draft. Check scientific accuracy, safety and curriculum fit before use."* (BM and English.)
 
@@ -230,7 +230,7 @@ Four tabs: **Ringkasan** (summary) · **Panduan Mengajar** (5E teaching guide) �
 - Structured JSON output; schema and curriculum validation; section regeneration.
 - Print styles and PDF via the browser print dialog.
 - Secure environment variables; rate limiting and cost controls as in section 10.
-- No permanent storage of generated lessons.
+- No server-side storage of generated lessons; on-device saving only, by the teacher's choice (18.9).
 
 **Request flow:** browser form → Vercel firewall rate limit → server validates inputs → retrieves relevant trusted JSON records → builds grounded prompt → AI provider → schema and semantic checks → server attaches canonical DSKP references → browser renders editable lesson → teacher reviews and exports.
 
@@ -376,7 +376,7 @@ Returns only the replacement section. Re-checks dependencies and timings and ret
 | F09 | Print, Save as PDF and copy work; the student worksheet excludes teacher answers |
 | F10 | Home, Create and Results work at desktop, tablet and mobile widths, including keyboard navigation |
 | F11 | Invalid input, malformed model output, rate limits, network errors and timeouts give clear, recoverable states |
-| F12 | API key is not exposed; server validation and rate/cost limits work; no permanent lesson storage exists |
+| F12 | API key is not exposed; server validation and rate/cost limits work; no lesson is stored on our servers; on-device saves are chosen by the teacher and can be deleted |
 
 Test normal and edge cases for every supported form, language and theme:
 - unit tests for validation and curriculum filtering;
@@ -418,7 +418,7 @@ Average ≥ 3/4 with no critical errors. Record issues and retest after correcti
 
 ## 13. Out of scope
 
-Full national platform; separate AI project generator; standalone resource library; student accounts; teacher accounts; school registration; admin panels; badges or STEM Play Pass; live dashboards on school, teacher or student data; real bookings, inventories or partner directories; permanent lesson history; external database; model training; vector database; automatic nationwide rollout.
+Full national platform; separate AI project generator; standalone resource library; student accounts; teacher accounts; school registration; admin panels; badges or STEM Play Pass; live dashboards on school, teacher or student data; real bookings, inventories or partner directories; lesson history on our servers; external database; model training; vector database; automatic nationwide rollout.
 
 Do not add any of these without an explicit, approved scope change. The V3.0 change (section 18) allows labelled demonstration views only.
 
@@ -541,7 +541,7 @@ Everything in this section is a labelled demonstration around the working Lesson
 
 Policy and school needs → Classroom Readiness → Lesson Builder → resource matching → local context → classroom learning → GSCA → management decision. Every V3.0 screen shows its place in this journey and links to the next step. A screen that does not serve the journey is not built.
 
-LocalConnect and public value stay visible inside it: a local challenge and the expertise it needs appear in the local-context step, and the ownership, sharing and managed-service trade-off appears at the management decision. Their own modules (T20, T21) are stretch work.
+LocalConnect and public value stay visible inside it: a local challenge and the expertise it needs appear in the local-context step, and the ownership, sharing and managed-service trade-off appears at the management decision. Their full modules (T20, T21) are stretch work. A **basic** simulator that works offline is part of T16, because the offline requirement makes it defence-critical.
 
 ### 18.2 Authorised terms
 
@@ -592,7 +592,7 @@ The sample data currently places water and solutions in Form 1. It is labelled S
 
 ### 18.7 Defence demonstration
 
-About three minutes, using a prepared, labelled lesson. Live AI only in Q&A, if asked. The offline fallback is a laptop copy with a recording behind it.
+About three minutes, using a prepared, labelled lesson. Live AI only in Q&A, if asked and online. Three layers stand behind the website: the installed offline app; a standalone folder that opens by double-click with no server; and a recording with printed handouts.
 
 | Date | Event |
 |---|---|
@@ -609,10 +609,56 @@ About three minutes, using a prepared, labelled lesson. Live AI only in Q&A, if 
 | F15 | The Asset First order holds; kit pages send and store nothing | T17 |
 | F16 | GSCA and other totals match hand-worked cases, including missing scores | T18 |
 | F17 | No organisation appears as verified without a source | T17, T20 |
-| F18 | Simulator results match hand-worked cases, and each model wins at least one | T21 |
+| F18 | Simulator results match hand-worked cases, and each model wins at least one | T16 (basic), T21 |
 | F19 | The timed run finishes in about 180 seconds online and offline; production refuses demonstration mode | T19 |
 | F20 | F01–F12 behaviour and all earlier tests still hold | Every ticket |
 | F21 | A private figures file is read only on the device: no request, no storage, gone after refresh; a file with individual responses is refused | T14 |
+| F22 | After one online visit, with the network disconnected: the flagship lesson opens, and slides, PowerPoint, worksheet, rubric and print all work, including after a refresh and a browser restart | T14b |
+| F23 | A lesson saved on the device opens offline with its edits, and can be deleted | T14b |
+| F24 | The online/offline label is correct, including when the network is connected but the internet is down; AI buttons are disabled with a reason and nothing is lost | T14b |
+| F25 | The stored files hold no key, research figure, student record or AI route response | T14b, repeated in T19 |
+| F26 | The standalone folder opens by double-click on the presentation laptop with Wi-Fi off and no installation, and carries the whole journey | T14a, repeated in T19 |
+| F27 | Readiness, GSCA and the simulator give the same results offline as online | T15, T16, T18 |
+
+### 18.9 Offline-First, AI-Enabled **[Mandatory — owner, 26 Dec 2026]**
+
+Reliable internet must not be a condition for classroom use. AI is used while online to prepare; everything needed to teach works without it.
+
+**Architecture review of the T13 build (Chrome, network disconnected, 26 Dec 2026)**
+
+| Action offline | Result today |
+|---|---|
+| Move between the four tabs; open slides, for a lesson already on screen | Works |
+| Download the PowerPoint for the first time | Fails: its code is fetched only when asked for |
+| Open another GreenSTEM page | Fails: browser error page |
+| Refresh | Fails, and the lesson is lost even after reconnecting |
+| Start the Create form | Topic list does not load; a message says so |
+
+The build is **not offline-ready**. Offline work therefore comes before new features (TICKETS T14a, T14b).
+
+**What works where (target)**
+
+| Function | Offline, after first install | Needs internet |
+|---|---|---|
+| Open saved lessons and the flagship lesson; edit them | Yes | |
+| Slides, PowerPoint, worksheet, rubric, answers, print and PDF | Yes | |
+| Classroom Readiness, GSCA demonstration, basic Public Value Simulator | Yes: calculated on the device | |
+| Kit, local-context, Impact and Command Centre demonstrations | Yes: synthetic data in the pack | |
+| Private research figures | Yes, if the presenter picks the file again; never kept | |
+| Generate a lesson or regenerate a section with AI | | Yes |
+| YouTube search links | | Yes |
+| First install, content downloads and updates | | Yes |
+
+**Rules**
+
+- **Status.** A visible label says online or offline, in words as well as colour. A browser can report "online" when the internet does not work, so the app confirms with a small request to its own site.
+- **AI offline.** The Generate and Regenerate buttons are disabled with a reason and an offline alternative: open a saved lesson or the flagship lesson. A request that loses its connection keeps the form choices and any existing lesson.
+- **Saving.** The teacher presses *Simpan pada peranti ini* (save on this device). Saved lessons can be listed, opened and deleted one by one or all at once. The save screen says not to write student names and warns about shared computers. **[Proposed]** Saving is a choice, not automatic, because many school computers are shared.
+- **Wording.** Screens that now say a lesson is not saved are corrected in the same ticket that adds saving, never before.
+- **Exemplars.** A downloadable lesson states its type (18.4). No reviewed exemplar exists yet, so today's heat lesson downloads as a mock on SAMPLE curriculum.
+- **Limits.** A browser may clear saved data, and a new device starts empty. The app says so and offers a download. Saving is not a backup.
+
+**Future production capabilities (not in the prototype):** curriculum and equipment guide packs; offline assessment recording under data governance; draft equipment requests sent on reconnection; authorised synchronisation with institutional systems; low-bandwidth delivery.
 
 ---
 
@@ -620,6 +666,7 @@ About three minutes, using a prepared, labelled lesson. Live AI only in Q&A, if 
 
 | Version | Date | Change |
 |---|---|---|
+| 2.1 | 26 Dec 2026 | Owner decision: Offline-First, AI-Enabled (18.9), tests F22–F27. Lessons may be saved on the teacher's own device; never on our servers. A basic Public Value Simulator moves into T16. Aligned with BRIEF 2.1, ARCHITECTURE 1.1, TICKETS 3.1 |
 | 2.0 | 26 Dec 2026 | T13: the AI line (v1.10) and design line (v1.9) combined. Owner approved V3.0 as a demonstration: journey, terms, GSCA scoring, data labels, research-data rule, flagship lesson assessment, defence dates and tests F13–F21 (section 18). Aligned with BRIEF 2.0, ARCHITECTURE 1.0, TICKETS 3.0 |
 | 1.9 (design line) | 10 Dec 2026 | Owner decision: Round 2 visual design adopted for visual style (6, design tokens, print-stays-plain rule); ticket T06d. Home heading change pending. UNESCO lesson plans as exemplar source proposed (16, item 14). Equipment kit loans requested in the app decided by the owner for the design, build after MVP with data-governance conditions (16, item 15). Aligned with BRIEF 1.6, TICKETS 2.3 |
 | 1.10 | 4 Dec 2026 | Owner decision: free-tier Gemini key allowed for the T11 smoke test only (Preview, sample data, no teachers); paid tier before D1 or any teacher use (10) |
