@@ -238,12 +238,16 @@ lib/
   schema.ts                 input schema and lesson schema (single source of truth)
   config.ts                 reads config.json limits
   prompts.ts                prompt templates (BM and English)
+  labels.ts                 what a lesson is, and what its curriculum record is (SPEC 18.4)
+  identity.ts               the approved GreenSTEM wording
   checks.ts                 5E, timing, no-answers, ESD, language, dependency and conflict checks
   ai/provider.ts            the interface: generateLesson(), regenerateSection()
   ai/mock.ts                mock provider for tests and keyless development
   ai/gemini.ts              the only file that knows about Gemini
   errors.ts                 reference codes, safe messages, logging without content
   i18n/                     BM and English interface text (wording taken from the mockups)
+standalone/                 builds the offline flagship lesson from the app's own components (T14a, 5.4);
+                            output in dist-standalone/, never committed or deployed
 data/                       JSON files from section 5.1
 mockups/                    Round 1 static mockups (design reference; not part of the app)
 docs/                       archived 30 Nov brief; master-context summary

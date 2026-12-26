@@ -19,3 +19,6 @@ coverage/
 # private research figures: never commit (ARCHITECTURE 5.3)
 private/
 *.private.json
+
+# standalone offline copy: built on demand, never committed (SAMPLE curriculum)
+dist-standalone/

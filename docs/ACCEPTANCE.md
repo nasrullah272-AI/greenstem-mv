@@ -98,3 +98,28 @@ Mock run on 4 Dec 2026, to prove the script: 8/8 succeeded, median 0.2 s, range 
 - `/favicon.ico` returns 404 (cosmetic; T14).
 - `npm audit` reports two high-severity entries: `image-size`, and `pptxgenjs` because it uses it. The flaw concerns reading a malicious image, and GreenSTEM adds no images to its slides, so exposure looks low. Review before any teacher use.
 - The label and wording issues listed under T14 and T17 in `TICKETS.md`.
+
+---
+
+# T14a: standalone flagship lesson and true labels, 26 Dec 2026
+
+Tester: Claude. Review by a different model is still required.
+
+| Check | Result |
+|---|---|
+| Automated tests | **233 of 233 pass** in 22 files (19 new) |
+| Production build with real fonts | **Pass** on Vercel for commit `b4380e7` (lint, tests, types, build). Closes the open item from T13 |
+| F13, lessons only | **Pass.** The server states whether a lesson is a mock or an AI draft. Lesson type and curriculum record are labelled separately on screen, slides, PowerPoint, teacher printouts and copied text. "Reviewed" needs a named reviewer and a date. Labels for figures come with T14 |
+| F26, standalone copy | **Pass here, laptop test outstanding.** Opened from a file in Chrome with all networking removed: first open and after a browser restart; four tabs, 13 slides, first PowerPoint download, refresh, English and Malay. No network request, nothing stored. **Not yet run on the presentation laptop** |
+| Handouts | Summary, worksheet, rubric and answers one A4 page each; guide two pages. No answers on the worksheet |
+| Website journey in Chrome | **Pass in Malay and English**, 24 checks each, at 1280, 768 and 390 px |
+| PowerPoint | Opens in LibreOffice and passes a file-format reader: 13 slides, both labels on each, no answers. **Not opened in Microsoft PowerPoint** |
+| Production safeguards, simulated | SAMPLE topics hidden; sample request refused (400); sample lesson text absent from public files |
+| Dependencies | `npm audit` clean. `image-size` moved to 2.0.4; pptxgenjs lists it but never loads it |
+
+**Not verified**
+
+- **Real Gemini on the combined branch.** The preview needs a Vercel login and this workspace cannot reach it. The last real run was on the T11 branch, 4 Dec 2026.
+- **F22 to F25 and F27** belong to T14b and later tickets. None is built.
+- Edge, the presentation laptop, paper printing and Microsoft PowerPoint: owner checks.
+- The free-tier key and the provider spending limit are recorded from the owner's earlier statements, not checked here.

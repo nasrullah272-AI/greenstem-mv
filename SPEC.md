@@ -320,7 +320,7 @@ Returns validated topics and learning standards for the active edition. Read-onl
 
 `POST /api/generate`
 Input: form, topic ID, learning standard ID, duration (minutes), theme, proficiency, language.
-Validates body size and IDs against the canonical dataset. Returns a structured lesson (including `sources`, for the "Built from" panel) or a sanitised error.
+Validates body size and IDs against the canonical dataset. Returns a structured lesson (including `sources`, for the "Built from" panel), a reference code and its `origin` (`mock` or `new_ai_draft`; 18.4), or a sanitised error.
 
 `POST /api/regenerate`
 Input: validated original inputs, an allowed section ID, the relevant current lesson context, an optional teacher revision instruction.
@@ -639,7 +639,7 @@ Reliable internet must not be a condition for classroom use. AI is used while on
 | Refresh | Fails, and the lesson is lost even after reconnecting |
 | Start the Create form | Topic list does not load; a message says so |
 
-The build is **not offline-ready**. Offline work therefore comes before new features (TICKETS T14a, T14b).
+The website is **not offline-ready** until T14b. T14a adds a separate standalone copy of the flagship lesson (`npm run standalone`), which works with no network.
 
 **What works where (target)**
 

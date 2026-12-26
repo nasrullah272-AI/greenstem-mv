@@ -44,9 +44,13 @@ npm run typecheck
 
 To try the real AI locally, put `GEMINI_API_KEY=` (a development key) in `.env.local`. That file is ignored by git. Never commit it.
 
+## Standalone offline lesson
+
+`npm run standalone` builds `dist-standalone/GreenSTEM-standalone/`: one `index.html` holding the flagship lesson, slides, worksheet, rubric, answers and PowerPoint, plus the PowerPoint as a file. It opens by double-click in Chrome or Edge with no internet, server or installation. Set `CHROME_PATH` to Chrome or Edge to add the PDF handouts. The folder is ignored by git and never deployed, because the lesson uses SAMPLE curriculum.
+
 ## Tests
 
-`npm test` runs Vitest: 214 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
+`npm test` runs Vitest: 233 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
 
 `scripts/smoke.mjs` is the **real-AI smoke test**: 8 lessons (BM and English × 4 themes), reporting median and range of seconds against the 60-second target, failures, and whether each lesson has all 14 parts, the official code and correct minutes. Usage is in the file and in `docs/ACCEPTANCE.md`.
 
@@ -106,9 +110,8 @@ Print or **Save as PDF** from the browser's print window (choose "Save as PDF" a
 
 - **Real AI measured on the free tier only** (8 lessons, sample data). Language and teaching quality of real lessons not yet reviewed by a human (F08).
 - Sample curriculum only, until D1.
-- **Not offline-ready yet.** Only a lesson already on screen survives a lost connection; a refresh loses it. Offline work is next (T14a, T14b).
+- **The website is not offline-ready yet.** Only a lesson already on screen survives a lost connection; a refresh loses it (T14b). The standalone lesson above does work offline.
 - A production build needs internet access, because fonts download from Google at build time.
-- The mock lesson still shows the general "AI draft" notice beside its MOCK warning, and SAMPLE curriculum still says it was attached from a validated record. Both are fixed in T14.
 - Editing changes existing items only; adding or deleting list items, and the three conflict choices from the mockup, are after the MVP.
 - The rate limit counts per IP, so a school sharing one address shares 40 requests per 10 minutes.
 - Hosted on a personal Vercel Hobby account until P1.
