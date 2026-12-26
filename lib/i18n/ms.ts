@@ -20,7 +20,7 @@ const ms = {
     intro:
       "Pilih topik DSKP yang sedia ada. GreenSTEM mendraf pelajaran 5E lengkap dengan aktiviti membuat keputusan berdasarkan isu sebenar. Anda menyemak, mengubah dan mencetaknya.",
     cta: "Cipta Rancangan Pengajaran",
-    privacy: "Tiada log masuk · Tiada data peribadi · Pelajaran tidak disimpan",
+    privacy: "Tiada log masuk · Tiada data peribadi · Pelajaran tidak disimpan di pelayan",
     secondaryCta: "Lihat cara ia berfungsi",
     heroAlt: "Murid sekolah menengah menjalankan aktiviti sains berkumpulan di halaman sekolah bersama guru (ilustrasi janaan AI)",
     chainHeading: "Apa yang murid lakukan",
@@ -108,7 +108,7 @@ const ms = {
       "Panduan jawapan guru",
     ],
     privacyHeading: "Privasi.",
-    privacy: "Tiada log masuk dan tiada data peribadi diminta. Pelajaran anda tidak disimpan selepas sesi tamat.",
+    privacy: "Tiada log masuk dan tiada data peribadi diminta. Pelajaran tidak disimpan di pelayan GreenSTEM. Anda boleh memilih untuk menyimpannya pada peranti ini sahaja.",
     errorSummary: "perkara yang perlu dibetulkan",
     errors: {
       form: "Pilih tingkatan.",
@@ -238,7 +238,6 @@ const ms = {
     copy: "Salin teks",
     copied: "Teks disalin.",
     copyFailed: "Tidak dapat menyalin. Sila pilih dan salin teks secara manual.",
-    notSaved: "Pelajaran tidak disimpan. Simpan sebagai PDF sebelum menutup halaman ini.",
     sectionToolsLabel: "Sunting atau jana semula bahagian dalam tab ini",
     sections: {
       objectives: "Objektif & kriteria kejayaan",
@@ -258,9 +257,9 @@ const ms = {
       button: "Sunting",
       title: "Sunting",
       hint: "Suntingan disimpan dalam pelayar sahaja dan dipaparkan dalam cetakan, PDF, salinan dan slaid.",
-      save: "Simpan suntingan",
+      save: "Guna suntingan",
       cancel: "Batal",
-      saved: "Suntingan disimpan.",
+      saved: "Suntingan digunakan dalam pelajaran ini.",
       fixErrors: "Betulkan medan yang bertanda sebelum menyimpan.",
       tooLong: "Terlalu panjang: maksimum {max} aksara.",
       empty: "Medan ini tidak boleh kosong.",

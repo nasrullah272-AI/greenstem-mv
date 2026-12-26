@@ -3,6 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { useLessonState } from "@/components/LessonState";
+import AiOfflineNotice from "@/components/offline/AiOfflineNotice";
+import { useOffline } from "@/components/offline/useOffline";
+import { checkConnection, reportAi } from "@/lib/offline/store";
 import { PROFICIENCIES, THEMES } from "@/lib/data-schema";
 import {
   initialValues,
@@ -86,6 +89,7 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
   const [requestError, setRequestError] = useState<{ message: string; reference: string | null } | null>(null);
   const router = useRouter();
   const { setCurrent } = useLessonState();
+  const offline = useOffline().connection === "offline";
   const latest = useRef(0); // ignores slow answers to an earlier choice
   const summaryRef = useRef<HTMLDivElement>(null);
 
@@ -140,7 +144,7 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (sending) return; // one request at a time: no duplicate lessons
+    if (sending || offline) return; // one request at a time: no duplicate lessons; AI needs the internet
     const found = validateForm(values, limits);
     setSubmitted(true);
     setErrors(found);
@@ -163,13 +167,16 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
         | { error: { message: Bilingual; reference: string } }
         | null;
       if (res.ok && body && "lesson" in body) {
-        setCurrent({ lesson: body.lesson, input, reference: body.reference, label: { origin: body.origin } });
+        reportAi(body.origin === "mock" ? "mock" : "worked");
+        setCurrent({ lesson: body.lesson, input, reference: body.reference, label: { origin: body.origin }, unsaved: true });
         router.push(lang === "en" ? "/results?lang=en" : "/results");
         return; // stay in the waiting state while the next page opens
       }
+      if (res.status >= 500) reportAi("failed");
       setRequestError(friendlyError(res.status, body, lang));
     } catch {
       setRequestError({ message: t.networkError, reference: null });
+      void checkConnection();
     }
     setSending(false);
   }
@@ -196,6 +203,7 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
+      {offline && <AiOfflineNotice lang={lang} />}
       <p className="text-sm text-muted">{t.requiredNote}</p>
 
       {errors.length > 0 && (
@@ -441,7 +449,7 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
       <div className="flex flex-col gap-2">
         <button
           type="submit"
-          disabled={!curriculumAvailable || sending}
+          disabled={!curriculumAvailable || sending || offline}
           aria-busy={sending || undefined}
           className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 text-base font-bold text-white hover:bg-[#0b3a22] disabled:opacity-50 sm:w-fit"
         >

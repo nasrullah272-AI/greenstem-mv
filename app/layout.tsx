@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { LessonStateProvider } from "@/components/LessonState";
+import OfflineBoot from "@/components/offline/OfflineBoot";
 import { IDENTITY } from "@/lib/identity";
 import "./globals.css";
 
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ms" className={`${inter.variable} ${jakarta.variable}`}>
       <body className="min-h-screen font-sans antialiased">
+        <OfflineBoot />
         <LessonStateProvider>{children}</LessonStateProvider>
       </body>
     </html>

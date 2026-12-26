@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useLessonState } from "@/components/LessonState";
+import SavePanel from "@/components/offline/SavePanel";
+import { useOffline } from "@/components/offline/useOffline";
+import { OFFLINE_TEXT } from "@/lib/i18n/offline";
 import { dictionary, format, type Lang } from "@/lib/i18n";
 import { lessonLabelText } from "@/lib/labels";
 import { totalMinutes } from "@/lib/results";
@@ -30,18 +33,20 @@ export default function ResultsView({ lang }: { lang: Lang }) {
   const [slidesOpen, setSlidesOpen] = useState(false);
   const [conflicts, setConflicts] = useState<Conflict[]>([]);
   const t = dictionary(lang);
-  const hasLesson = current !== null;
-  // The lesson lives only in this tab's memory: warn before a refresh, closing the tab
+  const offline = useOffline().connection === "offline";
+  const o = OFFLINE_TEXT[lang];
+  const wouldLose = current?.unsaved === true;
+  // Unsaved work lives only in this tab's memory: warn before a refresh, closing the tab
   // or leaving the site loses it (SPEC 6). Moving between GreenSTEM pages keeps it.
   useEffect(() => {
-    if (!hasLesson) return;
+    if (!wouldLose) return;
     const beforeUnload = (e: BeforeUnloadEvent) => {
       e.preventDefault();
       e.returnValue = ""; // older browsers need this to show their own warning
     };
     window.addEventListener("beforeunload", beforeUnload);
     return () => window.removeEventListener("beforeunload", beforeUnload);
-  }, [hasLesson]);
+  }, [wouldLose]);
   const r = t.results;
   const createHref = lang === "en" ? "/create?lang=en" : "/create";
 
@@ -52,6 +57,9 @@ export default function ResultsView({ lang }: { lang: Lang }) {
         <p className="text-muted">{r.emptyText}</p>
         <Link href={createHref} className="inline-flex min-h-12 w-fit items-center rounded-lg bg-brand px-5 py-3 font-bold text-white hover:bg-[#0b3a22]">
           {t.create.title}
+        </Link>
+        <Link href={lang === "en" ? "/offline?lang=en" : "/offline"} className="inline-flex min-h-11 w-fit items-center font-semibold text-leaf underline">
+          {o.openOffline}
         </Link>
       </div>
     );
@@ -136,6 +144,8 @@ export default function ResultsView({ lang }: { lang: Lang }) {
         <span>{labelText.notice}</span>
       </p>
 
+      <SavePanel lang={lang} />
+
       {(minutesClash || conflicts.length > 0) && (
         <section role="alert" className="rounded-lg border border-[#f1d79a] bg-sun-soft p-4 text-sm text-sun-ink">
           <h2 className="font-semibold">{r.conflicts.title}</h2>
@@ -195,7 +205,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
             kit={kit}
           />
         )}
-        {tab === "guide" && <GuideTab lesson={lesson} t={r} />}
+        {tab === "guide" && <GuideTab lesson={lesson} t={r} videosNeedInternet={offline ? o.videosOffline : undefined} />}
         {tab === "decision" && <DecisionWorksheetTab lesson={lesson} t={r} formLabel={r.form} />}
         {tab === "assessment" && <AssessmentTab lesson={lesson} t={r} />}
       </div>

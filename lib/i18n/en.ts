@@ -21,7 +21,7 @@ const en: Dictionary = {
     intro:
       "Choose an existing DSKP topic. GreenSTEM drafts a complete 5E lesson with a decision-making activity based on a real issue. You review, edit and print it.",
     cta: "Create a Lesson Plan",
-    privacy: "No login · No personal data · Lessons are not stored",
+    privacy: "No login · No personal data · Lessons are not stored on our servers",
     secondaryCta: "See how it works",
     heroAlt: "Secondary school students doing a group science activity in the school courtyard with their teacher (AI-generated illustration)",
     chainHeading: "What students do",
@@ -109,7 +109,7 @@ const en: Dictionary = {
       "Teacher answer guide",
     ],
     privacyHeading: "Privacy.",
-    privacy: "No login and no personal data requested. Your lesson is not stored after the session ends.",
+    privacy: "No login and no personal data requested. Lessons are not stored on GreenSTEM servers. You can choose to save one on this device only.",
     errorSummary: "things need fixing",
     errors: {
       form: "Choose a form.",
@@ -239,7 +239,6 @@ const en: Dictionary = {
     copy: "Copy text",
     copied: "Text copied.",
     copyFailed: "Could not copy. Please select and copy the text by hand.",
-    notSaved: "This lesson is not saved. Save it as a PDF before closing this page.",
     sectionToolsLabel: "Edit or regenerate the sections on this tab",
     sections: {
       objectives: "Objectives & success criteria",
@@ -259,9 +258,9 @@ const en: Dictionary = {
       button: "Edit",
       title: "Edit",
       hint: "Edits stay in this browser only and appear in print, PDF, copied text and slides.",
-      save: "Save edits",
+      save: "Apply edits",
       cancel: "Cancel",
-      saved: "Edits saved.",
+      saved: "Edits applied to this lesson.",
       fixErrors: "Fix the marked fields before saving.",
       tooLong: "Too long: at most {max} characters.",
       empty: "This field cannot be empty.",

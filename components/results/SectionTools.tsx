@@ -2,9 +2,12 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { useLessonState } from "@/components/LessonState";
+import AiOfflineNotice from "@/components/offline/AiOfflineNotice";
+import { useOffline } from "@/components/offline/useOffline";
 import { friendlyError, type FriendlyError } from "@/lib/client-errors";
 import { editableFields, setAt, validateSection } from "@/lib/edit";
 import { format, type Dictionary, type Lang } from "@/lib/i18n";
+import { checkConnection, reportAi } from "@/lib/offline/store";
 import type { Lesson } from "@/lib/schema";
 import { INSTRUCTION_MAX, pickSection, type SectionId, type SectionValue } from "@/lib/sections";
 
@@ -208,13 +211,14 @@ function RegeneratePanel({
   const [instruction, setInstruction] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<FriendlyError | null>(null);
+  const offline = useOffline().connection === "offline";
   const fieldId = useId();
   if (!current) return null;
   const wasEdited = current.edited?.includes(id) ?? false;
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (sending) return; // one request at a time
+    if (sending || offline) return; // one request at a time; AI needs the internet
     setSending(true);
     setError(null);
     try {
@@ -231,13 +235,16 @@ function RegeneratePanel({
       const body = (await res.json().catch(() => null)) as RegenerateReply | null;
       if (res.ok && body && "section" in body && body.sectionId === id) {
         replaceSection(id, body.section, "regenerated", body.sources);
+        reportAi(current.label.origin === "mock" ? "mock" : "worked");
         // Minutes are checked live on the results page, so they are not repeated here.
         onDone(body.conflicts.filter((c): c is Conflict => c !== "minutes" && c in t.conflicts));
         return;
       }
+      if (res.status >= 500) reportAi("failed");
       setError(friendlyError(res.status, body, lang));
     } catch {
       setError({ message: t.regenerateOffline, reference: null });
+      void checkConnection();
     }
     setSending(false);
   };
@@ -247,6 +254,7 @@ function RegeneratePanel({
       <h3 className="font-semibold">
         {t.regenerate.title}: {t.sections[id]}
       </h3>
+      {offline && <AiOfflineNotice lang={lang} short />}
       {wasEdited && (
         <p role="note" className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
           {t.regenerate.editedWarning}
@@ -281,7 +289,7 @@ function RegeneratePanel({
       <div className="flex gap-2">
         <button
           type="submit"
-          disabled={sending}
+          disabled={sending || offline}
           aria-busy={sending}
           className="rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:opacity-90 disabled:opacity-60"
         >

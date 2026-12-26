@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Dictionary, Lang } from "@/lib/i18n";
 import { IDENTITY } from "@/lib/identity";
 import LanguageSwitch from "./LanguageSwitch";
+import StatusBar from "./offline/StatusBar";
 
 /** Leaf mark: decorative, the brand name beside it is the accessible label. */
 function LeafMark() {
@@ -43,6 +44,7 @@ export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string
           <LanguageSwitch lang={lang} path={path} label={t.languageSwitch} />
         </div>
       </div>
+      <StatusBar lang={lang} />
     </header>
   );
 }

@@ -93,7 +93,6 @@ export function PrintPanel({ lesson, lang, t, label, onPrint }: Props & { onPrin
       <p role="status" className="mt-1 text-sm">
         {status}
       </p>
-      <p className="mt-3 rounded-lg border border-[#f1d79a] bg-sun-soft p-3 text-sm text-sun-ink">{r.notSaved}</p>
     </section>
   );
 }
