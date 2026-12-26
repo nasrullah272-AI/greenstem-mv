@@ -123,3 +123,44 @@ Tester: Claude. Review by a different model is still required.
 - **F22 to F25 and F27** belong to T14b and later tickets. None is built.
 - Edge, the presentation laptop, paper printing and Microsoft PowerPoint: owner checks.
 - The free-tier key and the provider spending limit are recorded from the owner's earlier statements, not checked here.
+
+---
+
+# T14b: installable offline app, 26 Dec 2026
+
+Tester: Claude, in Chrome on a production build, in Malay and English. The website was cut off by stopping its server, so the browser still reported "online". Two fonts were supplied locally. Review by a different model is still required.
+
+| # | Owner's test | Result |
+|---|---|---|
+| 1 | Disconnect the network | **Pass.** Shows offline even while the browser says online |
+| 2 | Close and reopen the application | **Pass** (browser fully closed; same profile reopened) |
+| 3 | Refresh | **Pass** |
+| 4 | Move between offline pages | **Pass**, without reloading, so an open lesson is kept |
+| 5 | Open a saved lesson | **Pass**, with its edits and labels |
+| 6 | Slides, worksheet, rubric | **Pass** |
+| 7 | First PowerPoint download while offline | **Pass** |
+| 8 | Delete a saved lesson; clear all | **Pass**, still gone after a refresh |
+| 9 | Reconnect | **Pass.** Generating works again (mock) |
+| 10 | Interrupted content update | **Pass** for a cut connection and a damaged file. The old pack is unchanged and still works; a complete update replaces it |
+
+**Totals:** 41 of 41 browser checks in each language; 249 of 249 automated tests (16 new); earlier website journeys 24 of 24 in each language; standalone copy 34 of 34.
+
+| Test | Result |
+|---|---|
+| F22 Flagship lesson offline | **Pass** |
+| F23 Saved lessons | **Pass** |
+| F24 Status and AI disabled offline | **Pass** |
+| F25 What is stored | **Pass.** 57 entries, all from the pack list; no API reply. Nothing is saved before the teacher confirms |
+| F27 Readiness, GSCA and simulator offline | **Not built** (T15, T16, T18) |
+
+- **Installable:** Chrome reports no installability errors. Installing it on a real laptop is not tested.
+- **Production mode:** the pack carries no lesson, because none is reviewed on a validated record. SAMPLE topics stay hidden.
+
+**Pending owner actions (not done)**
+
+- Presentation laptop: standalone copy, app installation and offline use.
+- The PowerPoint file in Microsoft PowerPoint.
+- One real Gemini lesson through the protected preview.
+- Google AI Studio spending limit and quota.
+- Official DSKP document and a named expert reviewer for the water lesson.
+- Offline download on the Vercel preview itself, which this workspace cannot reach.

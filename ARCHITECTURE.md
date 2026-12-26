@@ -74,6 +74,7 @@ Each page follows its Round 1 mockup, building only the MVP parts; items marked 
 | Generating | state of `/create` | `generating.html` | MVP: waiting state with the teacher's choices; no duplicate submits. *After MVP:* progress steps, cancel button, "Built from" panel |
 | Results | `/results` | `summary.html`, `guide.html`, `decision-worksheet.html`, `assessment.html` | Tabs: **Ringkasan · Panduan Mengajar · Aktiviti Keputusan & Lembaran Kerja · Pentaksiran**. Edit in place; copy. Persistent "AI draft: check before use" notice |
 | Review and teach | `/results` (review panel) | `review-teach.html` | Regenerate one section with an optional instruction, and a plain warning if it clashes; print/save/copy for each part; "lesson is not saved" warning. *After MVP:* the three conflict choices and the teacher checklist |
+| Offline and saved lessons | `/offline` | Round 2 design | Status, download or update, ready-made lesson, saved lessons: open, delete, clear (T14b) |
 | Kit loan demonstration | `/kit` | Round 2 design | T12 demo: locked sample values, no request, nothing stored |
 | Not found / error | (framework pages) | — | Friendly message in BM/English, with a reference code for errors |
 
@@ -163,7 +164,7 @@ The repository holds only the schema and a synthetic template. `.gitignore` bloc
 
 Why not a Vercel environment variable or a private server file: both would place the findings inside a public deployment.
 
-### 5.4 Offline design **[Mandatory — owner, 26 Dec 2026; planned, not built]**
+### 5.4 Offline design **[Mandatory — owner, 26 Dec 2026; built in T14a and T14b]**
 
 | Option | Verdict | Use |
 |---|---|---|
@@ -171,10 +172,10 @@ Why not a Vercel environment variable or a private server file: both would place
 | Service Worker | Use, written by hand (no new library) | Serves the downloaded files when offline |
 | Cache API | Use | App screens, fonts, images, PowerPoint code and content packs |
 | IndexedDB | Use | Lessons the teacher saves on the device |
-| Local storage | Preferences only | Language, and whether the install hint was closed |
+| Local storage | Not used | No preference needed it; the language stays in the address |
 | Versioned content packs | Use | One pack for the defence: flagship lesson, slides, worksheet, rubric, answers and synthetic demonstration data |
 
-**Allowlist, not blocklist.** The service worker stores only files named in the pack list. Everything else goes to the network and is not kept.
+**Allowlist, not blocklist.** The service worker (`public/sw.js`) only reads. The pack downloader (`lib/offline/pack.ts`) is the only code that stores files, and it stores only what `/offline-pack.json` names. That list is a static file written at build time, not a running service. Requests to `/api/` are never handled by the service worker.
 
 | Data | Kept on the device? |
 |---|---|
@@ -246,6 +247,8 @@ lib/
   ai/gemini.ts              the only file that knows about Gemini
   errors.ts                 reference codes, safe messages, logging without content
   i18n/                     BM and English interface text (wording taken from the mockups)
+lib/offline/                offline pack, saved lessons and the three statuses (T14b)
+public/sw.js                the service worker: reads the pack, never writes
 standalone/                 builds the offline flagship lesson from the app's own components (T14a, 5.4);
                             output in dist-standalone/, never committed or deployed
 data/                       JSON files from section 5.1

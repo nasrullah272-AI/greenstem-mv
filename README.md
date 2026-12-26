@@ -44,13 +44,17 @@ npm run typecheck
 
 To try the real AI locally, put `GEMINI_API_KEY=` (a development key) in `.env.local`. That file is ignored by git. Never commit it.
 
+## Offline app
+
+Open **Luar talian & pelajaran tersimpan** while online and press **Muat turun untuk kegunaan luar talian**. After that the app opens, refreshes and moves between screens with no internet, including slides, worksheet, rubric and PowerPoint. AI generation, topic lists and YouTube search still need the internet. Teachers can save a lesson on their own device by choice; nothing is saved automatically or sent to a server. Use the fixed branch address for a preview, because downloaded content belongs to one web address.
+
 ## Standalone offline lesson
 
 `npm run standalone` builds `dist-standalone/GreenSTEM-standalone/`: one `index.html` holding the flagship lesson, slides, worksheet, rubric, answers and PowerPoint, plus the PowerPoint as a file. It opens by double-click in Chrome or Edge with no internet, server or installation. Set `CHROME_PATH` to Chrome or Edge to add the PDF handouts. The folder is ignored by git and never deployed, because the lesson uses SAMPLE curriculum.
 
 ## Tests
 
-`npm test` runs Vitest: 233 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
+`npm test` runs Vitest: 249 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
 
 `scripts/smoke.mjs` is the **real-AI smoke test**: 8 lessons (BM and English × 4 themes), reporting median and range of seconds against the 60-second target, failures, and whether each lesson has all 14 parts, the official code and correct minutes. Usage is in the file and in `docs/ACCEPTANCE.md`.
 
@@ -96,7 +100,7 @@ The teacher sees "Terlalu banyak permintaan. Sila cuba lagi dalam beberapa minit
 ## Privacy and data
 
 - **No research findings.** Actual needs-assessment results never enter this repository or a deployment (ARCHITECTURE 5.3).
-- **No login, no personal data, no lesson storage.** The lesson lives only in the open browser tab and is lost on refresh; the page warns first. Nothing is written to cookies, local storage or a database.
+- **No login, no personal data, no lesson storage.** A lesson lives in the open browser tab unless the teacher chooses "Save on this device", which keeps it in that browser only, after a shared-device warning. Nothing is written to cookies or a server database. This lowers privacy risk; it does not remove it.
 - **Logs** keep only a reference code, route, status, timing, token count, model and a short failure code. Never prompts, lessons, teacher instructions or keys.
 - **Teachers only.** Gemini's terms require users to be 18 or older and bar apps likely used by under-18s. Students receive printed or projected material only.
 - **Provider retention.** On Gemini's paid tier, Google states it does not use prompts or responses to improve its products, and logs them for a limited time for abuse detection and legal requirements; data may be processed in any country where Google has facilities. The app's "no storage" does not mean zero provider retention. Re-check these terms at P1. The free tier is used only for the pre-release smoke test on sample data, never with official data or teachers.
@@ -110,7 +114,7 @@ Print or **Save as PDF** from the browser's print window (choose "Save as PDF" a
 
 - **Real AI measured on the free tier only** (8 lessons, sample data). Language and teaching quality of real lessons not yet reviewed by a human (F08).
 - Sample curriculum only, until D1.
-- **The website is not offline-ready yet.** Only a lesson already on screen survives a lost connection; a refresh loses it (T14b). The standalone lesson above does work offline.
+- **Offline use needs one download first**, from the "Luar talian & pelajaran tersimpan" page. A browser may later clear downloaded content or saved lessons, so the standalone copy stays the independent fallback.
 - A production build needs internet access, because fonts download from Google at build time.
 - Editing changes existing items only; adding or deleting list items, and the three conflict choices from the mockup, are after the MVP.
 - The rate limit counts per IP, so a school sharing one address shares 40 requests per 10 minutes.

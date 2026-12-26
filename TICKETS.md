@@ -224,8 +224,8 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 | Order | Ticket | Outcome | Key acceptance | Target |
 |---|---|---|---|---|
 | 0 | **T13 One baseline** | AI, design, kit demo and documents work as one | All tests from both lines pass; safeguards kept; offline review recorded; `main` untouched | 26 Dec |
-| 1 | **T14a Standalone fallback and true labels** (built 26 Dec 2026, awaiting owner review) | The flagship lesson can be shown with no website and no network | F26, and F13 for lessons. One folder: lesson, slides, worksheet, rubric, PowerPoint, PDFs. A mock no longer carries the "AI draft" notice, and SAMPLE curriculum no longer says it comes from a validated record. The approved identity wording replaces the KPM header | 27 Dec |
-| 2 | **T14b Installable offline app** | A teacher installs once, disconnects and keeps teaching | F22–F25. Manifest, service worker, content pack, status label, AI disabled with a reason, lessons saved on the device; "not saved" wording corrected | 28 Dec |
+| 1 | **T14a Standalone fallback and true labels** (accepted by the owner, 26 Dec 2026) | The flagship lesson can be shown with no website and no network | F26, and F13 for lessons. One folder: lesson, slides, worksheet, rubric, PowerPoint, PDFs. A mock no longer carries the "AI draft" notice, and SAMPLE curriculum no longer says it comes from a validated record. The approved identity wording replaces the KPM header | 27 Dec |
+| 2 | **T14b Installable offline app** (built 26 Dec 2026, awaiting owner review) | A teacher installs once, disconnects and keeps teaching | F22–F25. Manifest, service worker, content pack, status label, AI disabled with a reason, lessons saved on the device; "not saved" wording corrected | 28 Dec |
 | 3 | **T15 Classroom Readiness** | A teacher learns the feasible way to teach the lesson in under a minute | F14, F27. Options only; duration carries into the form; can be skipped; weak or no internet leads to a complete pathway | 29 Dec |
 | 4 | **T18 Impact and GSCA** | A leader sees what a pilot would measure | F16, F27. Percentage points; missing stays missing; targets never look like results | 29–30 Dec |
 | 5 | **T16 Command Centre and basic Public Value Simulator** | A leader sees policy, need, trade-offs and the decision to make | F18, F27. Synthetic figures by default; three models with editable assumptions; no model favoured | 30 Dec |
@@ -236,6 +236,8 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 | — | T20 LocalConnect module; T21 full Public Value Simulator; T22 Kit operations and Hab STEM workflow | *Stretch* | F17; F18; F15 | — |
 
 **If the schedule slips, cut in this order:** private figures (show them only in the private defence slides); T17, reduced to one screen inside the lesson; T14 home, reduced to a simple journey page. T14a, T14b and T19 are never cut.
+
+**After T14b (owner, 26 Dec 2026):** the integrated journey comes first: Classroom Readiness, STEM kits, LocalConnect, GSCA and the public value decision. The Lesson Builder is one pillar, not the whole intervention. No more time goes into the offline app beyond blocking faults.
 
 **Owner's part:** the presentation laptop is needed by 28 December for a real installation test, because a managed KPM device may block installing web apps.
 

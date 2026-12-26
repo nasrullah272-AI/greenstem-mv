@@ -639,7 +639,7 @@ Reliable internet must not be a condition for classroom use. AI is used while on
 | Refresh | Fails, and the lesson is lost even after reconnecting |
 | Start the Create form | Topic list does not load; a message says so |
 
-The website is **not offline-ready** until T14b. T14a adds a separate standalone copy of the flagship lesson (`npm run standalone`), which works with no network.
+That was the T13 baseline. T14a added a separate standalone copy of the flagship lesson, and T14b made the website itself work offline after one download. Results are in `docs/ACCEPTANCE.md`.
 
 **What works where (target)**
 
@@ -656,7 +656,7 @@ The website is **not offline-ready** until T14b. T14a adds a separate standalone
 
 **Rules**
 
-- **Status.** A visible label says online or offline, in words as well as colour. A browser can report "online" when the internet does not work, so the app confirms with a small request to its own site.
+- **Status.** A visible label says online or offline, in words as well as colour. A browser can report "online" when the internet does not work, so the app confirms with a small request to its own site. Three facts are shown separately **[Decided — owner, 26 Dec 2026]**: the connection, whether the offline content is downloaded and ready, and what happened the last time the AI service was used. Being online is never presented as proof that AI works.
 - **AI offline.** The Generate and Regenerate buttons are disabled with a reason and an offline alternative: open a saved lesson or the flagship lesson. A request that loses its connection keeps the form choices and any existing lesson.
 - **Saving.** The teacher presses *Simpan pada peranti ini* (save on this device). Saved lessons can be opened, deleted one by one, or all cleared. The save screen warns about shared devices, says not to write student names, and explains that lessons are not stored on GreenSTEM servers. **[Decided — owner, 26 Dec 2026]** Saving is manual and opt-in only. Nothing is kept automatically, and the app never claims there is no privacy risk.
 - **Wording.** Screens that now say a lesson is not saved are corrected in the same ticket that adds saving, never before.
