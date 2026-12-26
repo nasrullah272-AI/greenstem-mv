@@ -1,11 +1,13 @@
 # BRIEF: GreenSTEM (one page, no more)
 
-Version 2.2, 26 December 2026. This file wins on scope. It replaces both documents numbered v1.6 (4 and 10 December). Detail lives in SPEC.md, the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original brief of 30 November is archived in `docs/`.
+Version 2.3, 26 December 2026. This file wins on scope. It replaces both documents numbered v1.6 (4 and 10 December). Detail lives in SPEC.md, the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original brief of 30 November is archived in `docs/`.
 
 ## Position (owner decision, 26 Dec 2026)
 GreenSTEM is an evidence-informed strategic intervention, proposed through the owner's PRESTIJ government sustainability consultancy. It is a proposal, not an approved KPM programme. **The Lesson Builder is the working product. The wider ecosystem is a labelled demonstration of the proposed delivery model.**
 Four pillars: AI Lesson Builder, Hybrid STEM Kits, LocalConnect, Impact Measurement. The Strategic Command Centre and Public Value Simulator support decisions across the pillars; they are not extra pillars.
-One journey, never separate feature demos: policy and school needs → Classroom Readiness → Lesson Builder → resource matching → local context → classroom learning → GSCA → management decision.
+One journey in eight stages, never separate feature demos: Identify → Assess (Classroom Readiness) → Plan (Lesson Builder) → Mobilise (STEM Kits) → Connect (LocalConnect) → Deliver → Measure (GSCA) → Improve (public value and management decision). Unbuilt stages say so.
+
+**Science First. Authentic STEM Learning. Sustainability Through Evidence-Based Decisions (owner decision, 26 Dec 2026).** GreenSTEM is an education intervention, not an AI-first product, and never a conventional lesson generator with sustainability words added. Where it suits the topic and time, students investigate, design, test, improve and recommend. They are never asked to recommend a solution on evidence they have not collected. Three proposed pathways: Explore, Engineer, Transform. Three optional resource pathways: Essential, Enhanced, Advanced. Low cost never means low challenge. Classroom Readiness is an integration mechanism, not a pillar.
 
 **Offline-First, AI-Enabled (mandatory, owner decision 26 Dec 2026).** Reliable internet must never be a condition for teaching a GreenSTEM lesson. AI helps a teacher prepare while online; teaching works without it. AI generation needs the internet, and the app never claims otherwise. A reliable offline defence demonstration comes before any other new feature.
 
@@ -80,6 +82,7 @@ AI proposes, code checks, human decides: the AI drafts the lesson → code check
 
 - Every figure on screen shows what it is: research finding, pilot target, simulated data, working function or future capability.
 - Sharing equipment is never presented as automatically cheaper or more sustainable than owning it.
+- Automated checks are never presented as proof that a lesson is scientifically accurate, well taught, safe or curriculum-compliant. Readiness gives reasons, not scores.
 - GSCA is proposed and unvalidated: never shown as a KPM instrument or a replacement for PBD.
 
 ## Done means
