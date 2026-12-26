@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.2, 26 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.3, 26 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -535,11 +535,11 @@ Commands: `npm ci`, `npm run dev`, `npm run build`, `npm run lint`, `npm run typ
 
 ## 18. V3.0 demonstration **[Decided — owner, 26 Dec 2026]**
 
-Everything in this section is a labelled demonstration around the working Lesson Builder. It adds no server route, database, account or outside service. Only T13 is authorised; each later ticket needs the owner's go-ahead.
+Everything in this section is a labelled demonstration around the working Lesson Builder. It adds no server route, database, account or outside service. T13, T14a and T14b are accepted; each later ticket needs the owner's go-ahead.
 
 ### 18.1 One journey
 
-Policy and school needs → Classroom Readiness → Lesson Builder → resource matching → local context → classroom learning → GSCA → management decision. Every V3.0 screen shows its place in this journey and links to the next step. A screen that does not serve the journey is not built.
+**1 Identify** (school needs and policy priorities) → **2 Assess** (Classroom Readiness) → **3 Plan** (Lesson Builder) → **4 Mobilise** (Hybrid STEM Kits) → **5 Connect** (LocalConnect) → **6 Deliver** (authentic classroom learning) → **7 Measure** (GSCA and implementation evidence) → **8 Improve** (public value and management decisions). The stages are not extra pillars. One shared journey is held in memory; unbuilt stages say so. Every V3.0 screen shows its place in this journey and links to the next step. A screen that does not serve the journey is not built.
 
 LocalConnect and public value stay visible inside it: a local challenge and the expertise it needs appear in the local-context step, and the ownership, sharing and managed-service trade-off appears at the management decision. Their full modules (T20, T21) are stretch work. A **basic** simulator that works offline is part of T16, because the offline requirement makes it defence-critical.
 
@@ -593,6 +593,8 @@ The actual December 2026 Teacher Needs Assessment findings are not authorised fo
 
 The sample data currently places water and solutions in Form 1. It is labelled SAMPLE, but it should move to Form 2 when the water lesson is prepared.
 
+**Update, 26 December:** the water lesson remains a preferred consultancy pilot option. **[Proposed]** It leaves the defence scope if Cool School (18.10) is approved, and this gate then lapses.
+
 **Decision gate, 29 December.** Water becomes the flagship only if the owner has supplied the official DSKP page and a named reviewer has checked the lesson. Otherwise the heat lesson is shown. The heat lesson is itself a fixed mock on SAMPLE curriculum, not a reviewed exemplar, and is labelled that way.
 
 ### 18.7 Defence demonstration
@@ -621,6 +623,12 @@ About three minutes, using a prepared, labelled lesson. Live AI only in Q&A, if 
 | F22 | After one online visit, with the network disconnected: the flagship lesson opens, and slides, PowerPoint, worksheet, rubric and print all work, including after a refresh and a browser restart | T14b |
 | F23 | A lesson saved on the device opens offline with its edits, and can be deleted | T14b |
 | F24 | The online/offline label is correct, including when the network is connected but the internet is down; AI buttons are disabled with a reason and nothing is lost | T14b |
+| F28 | A lesson with a pathway passes the four new checks; E-03 with its investigation removed, or cut to one minute, fails them | T15a |
+| F29 | An option students did not test is marked "not tested" on screen, slides and printouts | T15a |
+| F30 | E-03, lessons saved on a device and requests without a pathway work as before | T15a |
+| F31 | Every combination of readiness answers gives reasons and can be overridden; no score, safety or compliance claim appears | T15b |
+| F32 | Choices made in readiness appear in the lesson form and are not asked again | T15b |
+| F33 | The prepared journey keeps its state across the built stages, online and offline; unbuilt stages say so | T15b |
 | F25 | The stored files hold no key, research figure, student record or AI route response | T14b, repeated in T19 |
 | F26 | The standalone folder opens by double-click on the presentation laptop with Wi-Fi off and no installation, and carries the whole journey | T14a, repeated in T19 |
 | F27 | Readiness, GSCA and the simulator give the same results offline as online | T15, T16, T18 |
@@ -665,12 +673,46 @@ That was the T13 baseline. T14a added a separate standalone copy of the flagship
 
 **Future production capabilities (not in the prototype):** curriculum and equipment guide packs; offline assessment recording under data governance; draft equipment requests sent on reconnection; authorised synchronisation with institutional systems; low-bandwidth delivery.
 
+### 18.10 Authentic STEM learning **[Principle decided — owner, 26 Dec 2026; design proposed, awaiting approval]**
+
+**Principle:** Science First. Authentic STEM Learning. Sustainability Through Evidence-Based Decisions.
+
+| Pathway (pedagogical, not an official KPM level) | Meaning |
+|---|---|
+| Explore | Guided scientific investigation and conceptual understanding |
+| Engineer | Investigation, engineering design, construction, testing and evaluation. Preferred for the defence |
+| Transform | Authentic local problem-solving, community involvement and evidence-based recommendations |
+
+| Resource pathway | Meaning |
+|---|---|
+| Essential | Existing school assets, affordable equipment and accessible materials |
+| Enhanced | Digital sensors, data loggers and suitable specialist equipment through KitShare |
+| Advanced | More sophisticated equipment, technical guidance and community expertise |
+
+All three resource pathways aim at comparable core learning. Not every lesson needs every element.
+
+**Inspection of the lesson engine at `c2387d9`**
+
+- E-03 asks students to choose between three cooling options after measuring two places in a room. None of the options is tested.
+- E-03 is the only exemplar, and the AI receives it as "the expected quality" for all four themes.
+- None of the 18 AI rules mentions a hypothesis, variable, control, fair test, design, building or improving.
+- With the investigation removed, or cut to one minute, E-03 still passes the schema and every check.
+
+**Proposed minimum changes (T15a).** An optional `challenge` block (pathway, client brief, fair test, design and test steps, limits); an evidence mark on each decision option (tested in class, supplied data, not tested); optional pathway and resource choices in the request; four checks that apply only when a pathway is chosen; an evidence rule in the prompt. Every new field is optional, so E-03, lessons saved on devices and requests without a pathway stay valid.
+
+**Proposed flagship: Cool School, Zero Energy (E-04).** *How can we reduce classroom heat gain without increasing electricity consumption?* Two linked 60-minute lessons on the Engineer pathway, with a 60-minute short version. Each group compares an unchanged control model with one passive change. Students may recommend only what the class tested. The lesson states its limits: a model's temperature difference cannot be applied to a real room; surface temperature is not air temperature; air temperature is not thermal comfort; "zero energy" means no extra electricity in use. It is labelled as a previously generated AI draft on SAMPLE curriculum until a named teacher reviews it and the official DSKP record is checked. E-03 stays as the labelled technical fallback.
+
+**Readiness (T15b, proposed).** Fixed rules, offline, no AI. Topic, standard, time and class ability are asked once and carried into the form. The objective comes from the chosen standard. New questions: pathway, working equipment, internet, familiarity and constraints. Each recommendation shows its reason and can be overridden. No score, and no claim about safety or compliance.
+
+**Teaching quality is judged by people.** A Science teacher scores ten items from 1 to 4: accuracy and limits; evidence collected before recommending; a fair and feasible test; real design choices; realistic timing; equal challenge on the Essential pathway; safety; trade-offs from students' own data; an observable rubric; usable by a teacher new to the approach. A score of 1 on accuracy, evidence, fair test or safety blocks use as the flagship.
+
 ---
 
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.3 | 26 Dec 2026 | Owner decision: authentic STEM principle, learning and resource pathways, eight-stage journey (18.1, 18.10). Inspection findings and proposed design for T15a and T15b; tests F28–F33. Aligned with BRIEF 2.3, ARCHITECTURE 1.3, TICKETS 3.3 |
 | 2.2 | 26 Dec 2026 | Owner decisions: manual opt-in saving only; lesson and curriculum labels kept separate; approved identity wording. Aligned with BRIEF 2.2, ARCHITECTURE 1.2, TICKETS 3.2 |
 | 2.1 | 26 Dec 2026 | Owner decision: Offline-First, AI-Enabled (18.9), tests F22–F27. Lessons may be saved on the teacher's own device; never on our servers. A basic Public Value Simulator moves into T16. Aligned with BRIEF 2.1, ARCHITECTURE 1.1, TICKETS 3.1 |
 | 2.0 | 26 Dec 2026 | T13: the AI line (v1.10) and design line (v1.9) combined. Owner approved V3.0 as a demonstration: journey, terms, GSCA scoring, data labels, research-data rule, flagship lesson assessment, defence dates and tests F13–F21 (section 18). Aligned with BRIEF 2.0, ARCHITECTURE 1.0, TICKETS 3.0 |

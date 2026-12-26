@@ -164,3 +164,5 @@ Tester: Claude, in Chrome on a production build, in Malay and English. The websi
 - Google AI Studio spending limit and quota.
 - Official DSKP document and a named expert reviewer for the water lesson.
 - Offline download on the Vercel preview itself, which this workspace cannot reach.
+
+**Owner acceptance, 26 Dec 2026:** T14b accepted on the reported results at `c2387d9`. Checks on the Vercel preview and the presentation laptop remain outstanding.

@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM
 
-Version 3.2, 26 December 2026. Aligned with BRIEF.md v2.2, SPEC.md v2.2, ARCHITECTURE.md v1.2 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
+Version 3.3, 26 December 2026. Aligned with BRIEF.md v2.3, SPEC.md v2.3, ARCHITECTURE.md v1.3 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -215,7 +215,7 @@ Risk: **L** low, **M** medium, **H** high (money, secrets, curriculum accuracy o
 
 ## V3.0 demonstration (owner decision, 26 Dec 2026; SPEC 18)
 
-**T13 is accepted and T14a is authorised (owner, 26 Dec 2026). T14b–T19 are provisionally approved as the critical path: each phase is reviewed before the next begins. T20–T22 are stretch.** Dates are proposals that work back from the 2 January freeze.
+**T13, T14a and T14b are accepted (owner, 26 Dec 2026). T15–T19 are provisionally approved as the critical path: each phase is reviewed before the next begins. T20–T22 are stretch.** Dates are proposals that work back from the 2 January freeze.
 
 If time runs short, protect in this order: reliability; curriculum integrity; one complete journey; professional design; working interactions; accurate calculations; a clear line between actual and simulated.
 
@@ -225,17 +225,19 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 |---|---|---|---|---|
 | 0 | **T13 One baseline** | AI, design, kit demo and documents work as one | All tests from both lines pass; safeguards kept; offline review recorded; `main` untouched | 26 Dec |
 | 1 | **T14a Standalone fallback and true labels** (accepted by the owner, 26 Dec 2026) | The flagship lesson can be shown with no website and no network | F26, and F13 for lessons. One folder: lesson, slides, worksheet, rubric, PowerPoint, PDFs. A mock no longer carries the "AI draft" notice, and SAMPLE curriculum no longer says it comes from a validated record. The approved identity wording replaces the KPM header | 27 Dec |
-| 2 | **T14b Installable offline app** (built 26 Dec 2026, awaiting owner review) | A teacher installs once, disconnects and keeps teaching | F22–F25. Manifest, service worker, content pack, status label, AI disabled with a reason, lessons saved on the device; "not saved" wording corrected | 28 Dec |
-| 3 | **T15 Classroom Readiness** | A teacher learns the feasible way to teach the lesson in under a minute | F14, F27. Options only; duration carries into the form; can be skipped; weak or no internet leads to a complete pathway | 29 Dec |
-| 4 | **T18 Impact and GSCA** | A leader sees what a pilot would measure | F16, F27. Percentage points; missing stays missing; targets never look like results | 29–30 Dec |
-| 5 | **T16 Command Centre and basic Public Value Simulator** | A leader sees policy, need, trade-offs and the decision to make | F18, F27. Synthetic figures by default; three models with editable assumptions; no model favoured | 30 Dec |
-| 6 | **T17 Resource matching and local context** | A teacher sees what to use first and which local challenge fits | F15, F17. Asset First order; KitShare and KitDirect explained; the kit banner no longer claims an unconfirmed kit has everything | 31 Dec |
-| 7 | **T14 Ecosystem home and private figures** | A visitor sees one journey and always knows what is real | F13, F21. Four pillars reachable; unbuilt parts say so | 31 Dec |
+| 2 | **T14b Installable offline app** (accepted by the owner, 26 Dec 2026; checks on the preview and laptop pending) | A teacher installs once, disconnects and keeps teaching | F22–F25. Manifest, service worker, content pack, status label, AI disabled with a reason, lessons saved on the device; "not saved" wording corrected | 28 Dec |
+| 3 | **T15a Lesson quality and Cool School** *(proposed)* | Students investigate, design, test and recommend only what they tested | F28, F29, F30. Lesson and checks as SPEC 18.10; teacher review requested | 27 Dec |
+| 4 | **T15b Classroom Readiness and journey bar** *(proposed)* | A teacher learns a feasible way to teach the challenge, and sees one journey | F14, F27, F31, F32, F33. Overrides kept; works offline | 28 Dec |
+| 5 | **T17 Mobilise and Connect** | A teacher sees what to use first and which local challenge fits | F15, F17. Asset First order; KitShare and KitDirect as proposed services; the kit banner no longer claims an unconfirmed kit has everything | 29 Dec |
+| 6 | **T18 Measure: GSCA** | A leader sees what a pilot would measure | F16, F27. Percentage points; missing stays missing; targets never look like results | 30 Dec |
+| 7 | **T16 Identify and Improve, with the basic Public Value Simulator** | A leader sees need, trade-offs and the decision to make | F13, F18, F27. Synthetic figures; three models with editable assumptions; no model favoured | 31 Dec |
 | 8 | **T19 Rehearsal and final offline build** | The presenter can show the journey with or without a network | F19, F25, F26 on the presentation laptop; standalone folder rebuilt with the whole journey; recording made; copies on two USB drives | 1 Jan |
 | — | **Freeze** | Only blocking fixes after this | Full regression (F20), Wi-Fi off | 2 Jan |
 | — | T20 LocalConnect module; T21 full Public Value Simulator; T22 Kit operations and Hab STEM workflow | *Stretch* | F17; F18; F15 | — |
 
-**If the schedule slips, cut in this order:** private figures (show them only in the private defence slides); T17, reduced to one screen inside the lesson; T14 home, reduced to a simple journey page. T14a, T14b and T19 are never cut.
+**If the schedule slips by a day:** reduce T17 and T16 to one screen each. T15a, T18 and T19 are not cut.
+
+**Proposed for after the defence:** Transform generation; Engineer exemplars for other themes; private loading of research figures in the app (F21; show them only in the private defence slides); a separate ecosystem home page (T14), because the journey bar does that job.
 
 **After T14b (owner, 26 Dec 2026):** the integrated journey comes first: Classroom Readiness, STEM kits, LocalConnect, GSCA and the public value decision. The Lesson Builder is one pillar, not the whole intervention. No more time goes into the offline app beyond blocking faults.
 
@@ -264,6 +266,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 3.3 | 26 Dec 2026 | T14b accepted. Proposed: T15 split into T15a (lesson quality) and T15b (readiness and journey); order and dates revised; deferrals listed |
 | 3.2 | 26 Dec 2026 | T13 accepted, T14a authorised; header wording moved from T14 to T14a |
 | 3.1 | 26 Dec 2026 | Offline-First: T14a and T14b added and placed first; order changed so the offline functions come before the ecosystem home; basic simulator moved into T16; cut order and laptop test added |
 | 3.0 | 26 Dec 2026 | T13: both v2.3 editions combined; V3.0 tickets T13–T22, target dates and water lesson gate added |
