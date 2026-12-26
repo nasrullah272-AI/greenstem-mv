@@ -1,6 +1,6 @@
 # BRIEF: GreenSTEM (one page, no more)
 
-Version 2.1, 26 December 2026. This file wins on scope. It replaces both documents numbered v1.6 (4 and 10 December). Detail lives in SPEC.md, the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original brief of 30 November is archived in `docs/`.
+Version 2.2, 26 December 2026. This file wins on scope. It replaces both documents numbered v1.6 (4 and 10 December). Detail lives in SPEC.md, the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original brief of 30 November is archived in `docs/`.
 
 ## Position (owner decision, 26 Dec 2026)
 GreenSTEM is an evidence-informed strategic intervention, proposed through the owner's PRESTIJ government sustainability consultancy. It is a proposal, not an approved KPM programme. **The Lesson Builder is the working product. The wider ecosystem is a labelled demonstration of the proposed delivery model.**
@@ -35,7 +35,7 @@ Decided for later: a real kit-loan request service. It would be the one place th
 
 Out, with the reason:
 - Logins and accounts, because no personal data is needed to test the idea; revisit if pilot teachers ask to save lessons
-- Saved lessons or a lesson database, because storing nothing keeps privacy risk at zero; revisit after the pilot
+- Lessons stored on our servers, or a lesson database, because keeping lessons off our servers reduces privacy risk; revisit after the pilot. This does not exclude lessons a teacher chooses to save on their own device
 - A national platform or rollout, because the pilot must prove value first; revisit at the Continue/Adapt/Scale decision
 - A resource library or separate project generator, because existing initiatives (Mission 4.7, Eco-Schools) already cover this; revisit with partners
 - Live dashboards using school, teacher or student data, because they need governance approval and pilot evidence; revisit at the Continue/Adapt/Scale decision. Labelled demonstration views are allowed
@@ -57,7 +57,7 @@ Out, with the reason:
 - As the product owner, I can cap AI spending, so a bug cannot run up a bill.
 
 ## Data, money and people
-We store: nothing on our servers. Curriculum and reference data are read-only files in the repo. A lesson can be saved **on the teacher's own device only**, so it can be used offline; the teacher can delete it at any time.
+We store: nothing on our servers. Curriculum and reference data are read-only files in the repo. A teacher can choose "Save on this device" to keep a lesson **on that device only**, for offline use. Nothing is saved automatically. The teacher can open saved lessons, delete one, or clear them all, and is warned about shared devices. This lowers privacy risk; it does not remove it.
 Money: no payments. Costs are AI calls (Google Gemini API, paid tier; owner decision 4 Dec 2026) and hosting. A hard spending cap is set before the first call.
 Personal data: none requested (no names, no school identifiers). Lesson inputs go to the AI provider, whose retention is documented. Pilot evaluation data is collected outside the app, with consent (PDPA 2010).
 The code repository is public: no secrets, personal data or unpublished KPM material are ever committed.

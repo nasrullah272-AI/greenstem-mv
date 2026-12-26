@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.1, 26 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.2, 26 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -568,7 +568,12 @@ Five domains, each scored 0 to 4 (maximum 20): scientific knowledge and understa
 
 ### 18.4 Data labels
 
-Every figure carries one label, a source and a date: **research finding, pilot target, simulated data, working function** or **future capability**. A prepared lesson also says which it is: **earlier AI draft, reviewed static exemplar** or **mock output**.
+Every figure carries one label, a source and a date: **research finding, pilot target, simulated data, working function** or **future capability**. A lesson also says two separate things **[Decided — owner, 26 Dec 2026]**:
+
+- **What the lesson is:** mock output, previously generated AI draft, new AI draft, or reviewed static exemplar. "Reviewed" needs a named reviewer and a date.
+- **What the curriculum record is:** validated record or sample record.
+
+**Identity on every screen [Decided — owner, 26 Dec 2026]:** GreenSTEM · From Policy to Practice · Integrated Sustainability Education Delivery System · *Better Learning. Smarter Resources. Sustainable Public Value.* · Offline-First · AI-Enabled · Human-Led · PRESTIJ CPS-SC 2026 — Consultancy Demonstration Prototype. No screen implies KPM endorsement or production readiness.
 
 ### 18.5 Research data
 
@@ -653,7 +658,7 @@ The build is **not offline-ready**. Offline work therefore comes before new feat
 
 - **Status.** A visible label says online or offline, in words as well as colour. A browser can report "online" when the internet does not work, so the app confirms with a small request to its own site.
 - **AI offline.** The Generate and Regenerate buttons are disabled with a reason and an offline alternative: open a saved lesson or the flagship lesson. A request that loses its connection keeps the form choices and any existing lesson.
-- **Saving.** The teacher presses *Simpan pada peranti ini* (save on this device). Saved lessons can be listed, opened and deleted one by one or all at once. The save screen says not to write student names and warns about shared computers. **[Proposed]** Saving is a choice, not automatic, because many school computers are shared.
+- **Saving.** The teacher presses *Simpan pada peranti ini* (save on this device). Saved lessons can be opened, deleted one by one, or all cleared. The save screen warns about shared devices, says not to write student names, and explains that lessons are not stored on GreenSTEM servers. **[Decided — owner, 26 Dec 2026]** Saving is manual and opt-in only. Nothing is kept automatically, and the app never claims there is no privacy risk.
 - **Wording.** Screens that now say a lesson is not saved are corrected in the same ticket that adds saving, never before.
 - **Exemplars.** A downloadable lesson states its type (18.4). No reviewed exemplar exists yet, so today's heat lesson downloads as a mock on SAMPLE curriculum.
 - **Limits.** A browser may clear saved data, and a new device starts empty. The app says so and offers a download. Saving is not a backup.
@@ -666,6 +671,7 @@ The build is **not offline-ready**. Offline work therefore comes before new feat
 
 | Version | Date | Change |
 |---|---|---|
+| 2.2 | 26 Dec 2026 | Owner decisions: manual opt-in saving only; lesson and curriculum labels kept separate; approved identity wording. Aligned with BRIEF 2.2, ARCHITECTURE 1.2, TICKETS 3.2 |
 | 2.1 | 26 Dec 2026 | Owner decision: Offline-First, AI-Enabled (18.9), tests F22–F27. Lessons may be saved on the teacher's own device; never on our servers. A basic Public Value Simulator moves into T16. Aligned with BRIEF 2.1, ARCHITECTURE 1.1, TICKETS 3.1 |
 | 2.0 | 26 Dec 2026 | T13: the AI line (v1.10) and design line (v1.9) combined. Owner approved V3.0 as a demonstration: journey, terms, GSCA scoring, data labels, research-data rule, flagship lesson assessment, defence dates and tests F13–F21 (section 18). Aligned with BRIEF 2.0, ARCHITECTURE 1.0, TICKETS 3.0 |
 | 1.9 (design line) | 10 Dec 2026 | Owner decision: Round 2 visual design adopted for visual style (6, design tokens, print-stays-plain rule); ticket T06d. Home heading change pending. UNESCO lesson plans as exemplar source proposed (16, item 14). Equipment kit loans requested in the app decided by the owner for the design, build after MVP with data-governance conditions (16, item 15). Aligned with BRIEF 1.6, TICKETS 2.3 |

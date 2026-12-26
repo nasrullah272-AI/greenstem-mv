@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.1, 26 December 2026. Reads with BRIEF.md v2.1 (what and why), SPEC.md v2.1 (full detail), TICKETS.md v3.1 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.2, 26 December 2026. Reads with BRIEF.md v2.2 (what and why), SPEC.md v2.2 (full detail), TICKETS.md v3.2 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -189,7 +189,7 @@ Why not a Vercel environment variable or a private server file: both would place
 
 **Design points found in the T13 review**
 
-1. **Moving between pages asks the server each time.** Offline, that becomes a full page load, which clears the lesson in memory. The current lesson must be restorable from the device, or the journey breaks between screens.
+1. **Moving between pages asks the server each time.** Offline, that becomes a full page load, which clears the lesson in memory. The app must therefore move between stored screens without reloading, so an unsaved lesson stays in memory. It must not save the lesson automatically (SPEC 18.9); after a refresh only a lesson the teacher saved, or the content-pack lesson, comes back.
 2. **Pages are built per request because of `?lang=`.** Each screen must be stored in both languages, or made static.
 3. **The PowerPoint code and the resized images load on demand.** Both must be in the pack in advance.
 4. **SAMPLE curriculum is refused on production.** So a pack with the heat lesson is offered on preview and demonstration builds only. Production gets a pack once a reviewed lesson on validated curriculum exists.
@@ -293,6 +293,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.2 | 26 Dec 2026 | Opt-in saving only: offline page moves must keep the lesson in memory instead of saving it automatically (5.4). Aligned with BRIEF 2.2, SPEC 2.2, TICKETS 3.2 |
 | 1.1 | 26 Dec 2026 | Offline-First design (5.4): service worker, cache, on-device lessons, content packs and standalone folder; findings from the T13 offline review. Aligned with BRIEF 2.1, SPEC 2.1, TICKETS 3.1 |
 | 1.0 | 26 Dec 2026 | T13: `/kit` recorded; planned V3.0 pages listed; private research figures (5.3); offline demonstration environment; leftover "materials as checkboxes" removed from Create. Aligned with BRIEF 2.0, SPEC 2.0, TICKETS 3.0 |
 | 0.8 | 4 Dec 2026 | Owner decision: Google Gemini API (paid tier) replaces OpenAI. `ai/gemini.ts` replaces `ai/openai.ts`; `GEMINI_API_KEY`; spend cap plus prepaid credit as the global ceiling; no AI SDK. Aligned with BRIEF 1.6, SPEC 1.9, TICKETS 2.3 |
