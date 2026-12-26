@@ -208,6 +208,11 @@ Four tabs: **Ringkasan** (summary) · **Panduan Mengajar** (5E teaching guide) �
 - Regenerate one section, with an optional "what should change?" instruction.
 - Regeneration preserves unrelated sections and teacher edits. If the new section conflicts with the rest (for example, the lesson now runs over time), **show a plain warning** saying what clashes; the teacher fixes it by editing. **[After MVP]:** the mockup's three choices (adjust another section, accept and edit, keep the old version).
 - **[After MVP]** A teacher checklist before teaching (science accurate for this form; safe for my class; fits the DSKP standard; materials and timing realistic). A reminder only, not a block, and not stored.
+- **[After MVP; proposed by owner, 10 Dec 2026] *Semak ESD* card** on the Ringkasan tab (Round 2 design), making 5.1 visible to the teacher. Two parts:
+  - *Disemak oleh sistem* (ticks, no teacher effort): science bridge stated; three dimensions present; one systems or future question; one action or reflection step; 2–3 UNESCO competencies each linked to a 5E stage; every SDG listed has an activity. These are the T09 checks shown back to the teacher; they confirm presence, not quality.
+  - *Pertimbangan anda* (five tick boxes, teacher judgement): science first (remove the sustainability part and the Science learning still stands); real, local issue; three dimensions argued with the pupils' own data; action feasible for this class; the decision belongs to the pupils (no single imposed answer).
+  - Same rules as the checklist above: a reminder, never a block; ticks are not stored; may print with the one-page summary as observation or PBD evidence.
+  - Criteria are a **draft** from 5.1 and UNESCO (2017); BPK/IPG experts review them before the pilot. Review time counts against the 50% target (12, watch item), so only the five judgement items are shown open.
 - Print or save: one-page summary, 5E guide, student worksheet (no answers), PBD rubric, teacher answer guide (printed separately). Print, Save as PDF, Copy text.
 - The current lesson lives in session memory only. Warn before navigation or refresh loses work. No permanent lesson storage.
 
