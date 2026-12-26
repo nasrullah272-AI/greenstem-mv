@@ -1,6 +1,11 @@
-# BRIEF: GreenSTEM Lesson Builder (one page, no more)
+# BRIEF: GreenSTEM (one page, no more)
 
-Version 1.5, 4 December 2026. This file wins on scope. Detail lives in SPEC.md (v1.8), the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original long brief of 30 November is archived in `docs/` and superseded.
+Version 2.0, 26 December 2026. This file wins on scope. It replaces both documents numbered v1.6 (4 and 10 December). Detail lives in SPEC.md, the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original brief of 30 November is archived in `docs/`.
+
+## Position (owner decision, 26 Dec 2026)
+GreenSTEM is an evidence-informed strategic intervention, proposed through the owner's PRESTIJ government sustainability consultancy. It is a proposal, not an approved KPM programme. **The Lesson Builder is the working product. The wider ecosystem is a labelled demonstration of the proposed delivery model.**
+Four pillars: AI Lesson Builder, Hybrid STEM Kits, LocalConnect, Impact Measurement. The Strategic Command Centre and Public Value Simulator support decisions across the pillars; they are not extra pillars.
+One journey, never separate feature demos: policy and school needs → Classroom Readiness → Lesson Builder → resource matching → local context → classroom learning → GSCA → management decision.
 
 ## Purpose
 For: a lower-secondary Science teacher (Forms 1–3) in a Malaysian national school who must cover the DSKP, record classroom assessment (PBD) evidence, and is now expected to bring sustainability into lessons, with no extra preparation time. *(Replace with a real pilot teacher after the first conversations.)*
@@ -9,7 +14,7 @@ Success looks like: a teacher produces a classroom-ready, DSKP-aligned lesson wi
 Principle: **ESD through Science.** Each lesson teaches its DSKP Science concept first; sustainability enters through how students use that concept, never as an add-on activity.
 
 ## Scope
-In (version 1):
+In, working software (Lesson Builder):
 - A 7-field form: form, topic, DSKP learning standard, duration, theme, proficiency, language
 - Materials are an output, not an input: each lesson lists what the teacher must prepare for the topic, favouring safe, low-cost items with alternatives (owner decision, 4 Dec 2026)
 - AI generation of a 14-part lesson, grounded in validated DSKP data, naming 2–3 UNESCO ESD competencies and the activities that build them
@@ -19,15 +24,21 @@ In (version 1):
 - Teaching slides built from the lesson: a slide mode for projecting, and a PowerPoint download teachers can edit (owner decision, 4 Dec 2026)
 - Related videos as YouTube **search** links built from suggested search terms; the AI never writes video links, and the teacher previews every video (owner decision, 4 Dec 2026)
 
-Pending owner approval: an optional ninth field, *Konteks tempatan* (local context), shown in the Round 1 mockups. Not in the MVP; built later only if approved.
-The MVP is exactly what "Done means" below describes, built in 11 tickets (TICKETS.md). Extras shown in the mockups (progress steps, "Built from" panel, conflict choices, teacher checklist) come after the MVP.
+In, labelled demonstration only (V3.0): ecosystem home, Classroom Readiness, STEM kit pathway (Asset First, Purchase Last), Impact Measurement with GSCA, and the Command Centre. LocalConnect and public value stay visible inside the journey even if their own modules are deferred. The demonstration uses synthetic data, collects no personal data, sends no requests and stores nothing.
 
-Out (not in version 1), with the reason:
+Pending owner approval: an optional eighth field, *Konteks tempatan* (local context), shown in the Round 1 mockups. Not in the MVP; built later only if approved.
+The Lesson Builder MVP is exactly what "Done means" below describes. Extras shown in the mockups (progress steps, "Built from" panel, conflict choices, teacher checklist) come after it.
+Proposed, not built: UNESCO ESD lesson plans adapted as exemplars (licence check first; SPEC 16, item 14).
+Decided for later: a real kit-loan request service. It would be the one place that collects personal data, only with consent and only after data-governance sign-off (SPEC 16, item 15). Today's kit pages are a demonstration with locked sample values.
+
+Out, with the reason:
 - Logins and accounts, because no personal data is needed to test the idea; revisit if pilot teachers ask to save lessons
 - Saved lessons or a lesson database, because storing nothing keeps privacy risk at zero; revisit after the pilot
 - A national platform or rollout, because the pilot must prove value first; revisit at the Continue/Adapt/Scale decision
 - A resource library or separate project generator, because existing initiatives (Mission 4.7, Eco-Schools) already cover this; revisit with partners
-- Dashboards, badges and STEM Play Pass, because they don't test the hypothesis; revisit never, unless evidence asks for it
+- Live dashboards using school, teacher or student data, because they need governance approval and pilot evidence; revisit at the Continue/Adapt/Scale decision. Labelled demonstration views are allowed
+- Real partner directories, bookings and equipment inventories, because no agreement or verified data exists yet
+- Badges and STEM Play Pass, because they don't test the hypothesis
 - KP2027 Form 1 content, because official documents aren't validated yet; the data model is ready, and content is added when BPK confirms. The 2027 pilot therefore covers Forms 2–3
 - Model training or a vector database, because grounded prompts are enough for 12 exemplars; revisit at national scale
 
@@ -44,9 +55,11 @@ Out (not in version 1), with the reason:
 
 ## Data, money and people
 We store: nothing permanently. Curriculum and reference data are read-only files in the repo; the current lesson lives only in the teacher's browser session.
-Money: no payments. Costs are AI calls (OpenAI) and hosting. A hard spending limit is set before the first call.
+Money: no payments. Costs are AI calls (Google Gemini API, paid tier; owner decision 4 Dec 2026) and hosting. A hard spending cap is set before the first call.
 Personal data: none requested (no names, no school identifiers). Lesson inputs go to the AI provider, whose retention is documented. Pilot evaluation data is collected outside the app, with consent (PDPA 2010).
 The code repository is public: no secrets, personal data or unpublished KPM material are ever committed.
+
+Research data: the actual needs-assessment findings are not published. They never enter this repository, any Git branch or any deployment. Public material uses labelled synthetic data; approved aggregates are loaded privately on the presenter's own device (ARCHITECTURE 5.3).
 
 ## How AI is used
 AI proposes, code checks, human decides: the AI drafts the lesson → code checks structure, 5E timings, ESD elements and DSKP references → the teacher reviews (with a short checklist) and edits before use.
@@ -58,6 +71,12 @@ AI proposes, code checks, human decides: the AI drafts the lesson → code check
 - The AI key and every AI call stay on the server. Text a teacher types is data, never instructions.
 - No personal data is collected, and no lesson outlives the session.
 - AI spending is capped at the provider, and requests are rate-limited by the platform (Vercel firewall), never in server memory.
+- Teachers only. Students never use the app (the AI provider's terms bar apps aimed at, or likely used by, under-18s); they receive printed worksheets.
+
+- Every figure on screen shows what it is: research finding, pilot target, simulated data, working function or future capability.
+- Sharing equipment is never presented as automatically cheaper or more sustainable than owning it.
+- GSCA is proposed and unvalidated: never shown as a KPM instrument or a replacement for PBD.
 
 ## Done means
 - On a phone and a laptop, in under five minutes: choose Form 2, a validated topic and standard, 60 minutes, water, mixed ability, Bahasa Melayu. Generate. See all 14 parts with the correct DSKP code and 2–3 named ESD competencies. Edit one line. Regenerate the decision task and see the edit is still there. Print the worksheet and confirm no answers appear.
+- V3.0 demonstration: the whole journey above runs in about three minutes, online or on a laptop with no network, and every prepared lesson says whether it is an earlier AI draft, a reviewed exemplar or a mock.
