@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.3, 26 December 2026. Reads with BRIEF.md v2.3 (what and why), SPEC.md v2.3 (full detail), TICKETS.md v3.3 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.4, 26 December 2026. Reads with BRIEF.md v2.4 (what and why), SPEC.md v2.4 (full detail), TICKETS.md v3.4 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -205,6 +205,13 @@ Why not a Vercel environment variable or a private server file: both would place
 - **Journey:** one record in memory, shared by all stages and cleared on refresh. It is never saved automatically.
 - **Offline pack:** gains the new screens and a topic list. The list is optional in the pack schema, so content already downloaded stays usable. Production still lists validated records only.
 
+### 5.6 Visual resources **[Proposed for T15v; not built]**
+
+- **Where they live:** `lib/visuals/`, as code. They join the app's own files, so the offline pack needs no change for them.
+- **PowerPoint:** the browser draws the SVG onto a canvas and adds the PNG. Tried on 26 December in Chrome, from a file, under the image and script rules of both the website and the standalone copy: it worked with no network request. The standalone build makes its pictures in Chrome.
+- **Safety:** a lesson refers to a template by name and passes only short, checked values, which are escaped. No SVG from the AI or a teacher is ever inserted into a page.
+- **No new library or service.**
+
 ---
 
 ## 6. How a lesson is generated
@@ -307,6 +314,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.4 | 26 Dec 2026 | Proposed design for visual resources (5.6). Aligned with BRIEF 2.4, SPEC 2.4, TICKETS 3.4 |
 | 1.3 | 26 Dec 2026 | Proposed design for lesson quality, readiness and the shared journey (5.5). Aligned with BRIEF 2.3, SPEC 2.3, TICKETS 3.3 |
 | 1.2 | 26 Dec 2026 | Opt-in saving only: offline page moves must keep the lesson in memory instead of saving it automatically (5.4). Aligned with BRIEF 2.2, SPEC 2.2, TICKETS 3.2 |
 | 1.1 | 26 Dec 2026 | Offline-First design (5.4): service worker, cache, on-device lessons, content packs and standalone folder; findings from the T13 offline review. Aligned with BRIEF 2.1, SPEC 2.1, TICKETS 3.1 |

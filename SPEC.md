@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.3, 26 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.4, 26 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -626,6 +626,11 @@ About three minutes, using a prepared, labelled lesson. Live AI only in Q&A, if 
 | F28 | A lesson with a pathway passes the four new checks; E-03 with its investigation removed, or cut to one minute, fails them | T15a |
 | F29 | An option students did not test is marked "not tested" on screen, slides and printouts | T15a |
 | F30 | E-03, lessons saved on a device and requests without a pathway work as before | T15a |
+| F34 | Each Cool School visual appears where intended in the web lesson, slides, PowerPoint, PDF, teacher guide and standalone copy, in both languages | T15v |
+| F35 | No teacher visual, plotted graph or completed table reaches the worksheet, slides or PowerPoint; a deliberate attempt fails the build | T15v |
+| F36 | Every illustrative graph carries its label inside the picture | T15v |
+| F37 | Every visual has a description in both languages and is legible in black and white, on A4 and when projected | T15v |
+| F38 | All visuals and the first PowerPoint export with pictures work with the network off | T15v |
 | F31 | Every combination of readiness answers gives reasons and can be overridden; no score, safety or compliance claim appears | T15b |
 | F32 | Choices made in readiness appear in the lesson form and are not asked again | T15b |
 | F33 | The prepared journey keeps its state across the built stages, online and offline; unbuilt stages say so | T15b |
@@ -704,7 +709,27 @@ All three resource pathways aim at comparable core learning. Not every lesson ne
 
 **Readiness (T15b, proposed).** Fixed rules, offline, no AI. Topic, standard, time and class ability are asked once and carried into the form. The objective comes from the chosen standard. New questions: pathway, working equipment, internet, familiarity and constraints. Each recommendation shows its reason and can be overridden. No score, and no claim about safety or compliance.
 
-**Teaching quality is judged by people.** A Science teacher scores ten items from 1 to 4: accuracy and limits; evidence collected before recommending; a fair and feasible test; real design choices; realistic timing; equal challenge on the Essential pathway; safety; trade-offs from students' own data; an observable rubric; usable by a teacher new to the approach. A score of 1 on accuracy, evidence, fair test or safety blocks use as the flagship.
+**Teaching quality is judged by people.** A Science teacher scores twelve items from 1 to 4, including correct diagrams and visuals that help students do the work: accuracy and limits; evidence collected before recommending; a fair and feasible test; real design choices; realistic timing; equal challenge on the Essential pathway; safety; trade-offs from students' own data; an observable rubric; usable by a teacher new to the approach. A score of 1 on accuracy, evidence, fair test, safety or diagram correctness blocks use as the flagship.
+
+### 18.11 Visual resources **[Requirement decided — owner, 26 Dec 2026; design proposed, awaiting approval]**
+
+**Inspection.** E-03 has about 600 words and no diagram, photograph or chart. A slide holds only a title, subtitle and bullets. The worksheet offers ruled lines only, although the lesson asks for a table and a graph.
+
+**Proposed framework (T15v): seven templates drawn as SVG by the app.** Concept diagram, model set-up, step strip, data table, graph, sketch space and decision grid. A lesson names the templates it uses in an optional field; it never carries drawings of its own.
+
+| Rule | Detail |
+|---|---|
+| One source | Web, slide mode, PDF, teacher guide and standalone copy use the same drawing. PowerPoint uses a PNG made from it on the device, offline. The library's own SVG fallback is not a real picture, so SVG is not placed in PowerPoint directly |
+| Audience | Every visual is "student" or "teacher only". Worksheets, slides and PowerPoint accept student visuals only, and a test fails the build otherwise |
+| Illustrative data | Labelled inside the drawing: "Illustrative data, not experimental results". The Cool School graph shows a possible shape with no temperature values |
+| Science | Arrows show direction, never amount. Each kind of heat transfer has its own line style |
+| Accessibility | Description in both languages; never colour alone; legible in black and white, on A4 and when projected |
+| Languages | Labels in BM and English, chosen with the interface or lesson language |
+| Photographs | Used only with a recorded source, licence and permission, and no identifiable students |
+| AI | The AI service never draws. For AI-written lessons the app may add a blank table, graph and sketch space from the lesson's own test |
+| Printing | Light grids, no dark fills, at most four A4 pages for each group |
+
+**Cool School visuals:** how heat enters the model; control and test models; thermometer position; build and test steps; data table; blank graph in two versions; design sketch space; decision grid; and, for teachers only, an illustrative temperature-time graph and an annotated answer diagram. Each is marked "not expert-reviewed" until a teacher has checked it.
 
 ---
 
@@ -712,6 +737,7 @@ All three resource pathways aim at comparable core learning. Not every lesson ne
 
 | Version | Date | Change |
 |---|---|---|
+| 2.4 | 26 Dec 2026 | Owner decision: visual learning materials are mandatory. Proposed template framework (18.11) and tests F34–F38. Aligned with BRIEF 2.4, ARCHITECTURE 1.4, TICKETS 3.4 |
 | 2.3 | 26 Dec 2026 | Owner decision: authentic STEM principle, learning and resource pathways, eight-stage journey (18.1, 18.10). Inspection findings and proposed design for T15a and T15b; tests F28–F33. Aligned with BRIEF 2.3, ARCHITECTURE 1.3, TICKETS 3.3 |
 | 2.2 | 26 Dec 2026 | Owner decisions: manual opt-in saving only; lesson and curriculum labels kept separate; approved identity wording. Aligned with BRIEF 2.2, ARCHITECTURE 1.2, TICKETS 3.2 |
 | 2.1 | 26 Dec 2026 | Owner decision: Offline-First, AI-Enabled (18.9), tests F22–F27. Lessons may be saved on the teacher's own device; never on our servers. A basic Public Value Simulator moves into T16. Aligned with BRIEF 2.1, ARCHITECTURE 1.1, TICKETS 3.1 |
