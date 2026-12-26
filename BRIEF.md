@@ -1,6 +1,6 @@
 # BRIEF: GreenSTEM (one page, no more)
 
-Version 2.3, 26 December 2026. This file wins on scope. It replaces both documents numbered v1.6 (4 and 10 December). Detail lives in SPEC.md, the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original brief of 30 November is archived in `docs/`.
+Version 2.4, 26 December 2026. This file wins on scope. It replaces both documents numbered v1.6 (4 and 10 December). Detail lives in SPEC.md, the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original brief of 30 November is archived in `docs/`.
 
 ## Position (owner decision, 26 Dec 2026)
 GreenSTEM is an evidence-informed strategic intervention, proposed through the owner's PRESTIJ government sustainability consultancy. It is a proposal, not an approved KPM programme. **The Lesson Builder is the working product. The wider ecosystem is a labelled demonstration of the proposed delivery model.**
@@ -8,6 +8,7 @@ Four pillars: AI Lesson Builder, Hybrid STEM Kits, LocalConnect, Impact Measurem
 One journey in eight stages, never separate feature demos: Identify → Assess (Classroom Readiness) → Plan (Lesson Builder) → Mobilise (STEM Kits) → Connect (LocalConnect) → Deliver → Measure (GSCA) → Improve (public value and management decision). Unbuilt stages say so.
 
 **Science First. Authentic STEM Learning. Sustainability Through Evidence-Based Decisions (owner decision, 26 Dec 2026).** GreenSTEM is an education intervention, not an AI-first product, and never a conventional lesson generator with sustainability words added. Where it suits the topic and time, students investigate, design, test, improve and recommend. They are never asked to recommend a solution on evidence they have not collected. Three proposed pathways: Explore, Engineer, Transform. Three optional resource pathways: Essential, Enhanced, Advanced. Low cost never means low challenge. Classroom Readiness is an integration mechanism, not a pillar.
+**Visual by design (mandatory, owner decision 26 Dec 2026).** A lesson package gives classroom-ready visual materials, not only text: diagrams, set-ups, illustrated steps, data tables, blank graphs and sketch spaces where they help learning. They are drawn by the app, work offline, have labels in both languages, and look the same in every output. Cloud image generation is never required.
 
 **Offline-First, AI-Enabled (mandatory, owner decision 26 Dec 2026).** Reliable internet must never be a condition for teaching a GreenSTEM lesson. AI helps a teacher prepare while online; teaching works without it. AI generation needs the internet, and the app never claims otherwise. A reliable offline defence demonstration comes before any other new feature.
 
@@ -71,7 +72,8 @@ AI proposes, code checks, human decides: the AI drafts the lesson → code check
 
 ## Rules that must never break
 - Official DSKP codes and text come only from validated records, attached by the server. The AI never writes them.
-- A student worksheet never contains answers.
+- A student worksheet never contains answers, including completed model graphs or annotated answer diagrams.
+- Illustrative data is labelled inside the picture and never shown as an experimental result.
 - Invalid or incomplete AI output is never shown as a finished lesson.
 - The AI key and every AI call stay on the server. Text a teacher types is data, never instructions.
 - No personal data is collected, and no lesson is stored on our servers. A lesson stays on a device only when the teacher saves it there.
