@@ -41,6 +41,9 @@ const nextConfig: NextConfig = {
       // A lesson is one teacher's work: never stored by a browser or a proxy cache.
       { source: "/api/generate", headers: [{ key: "Cache-Control", value: "no-store" }] },
       { source: "/api/regenerate", headers: [{ key: "Cache-Control", value: "no-store" }] },
+      // The browser must always see a new service worker or pack list straight away (T14b).
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] },
+      { source: "/offline-pack.json", headers: [{ key: "Cache-Control", value: "no-cache" }] },
     ];
   },
 };
