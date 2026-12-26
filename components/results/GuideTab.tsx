@@ -5,7 +5,16 @@ import { youtubeSearchUrl } from "@/lib/video";
 import { Card, List } from "./ui";
 
 // Follows mockups/guide.html (editing and regenerating arrive in T10).
-export default function GuideTab({ lesson, t }: { lesson: Lesson; t: Dictionary["results"] }) {
+export default function GuideTab({
+  lesson,
+  t,
+  videosNeedInternet,
+}: {
+  lesson: Lesson;
+  t: Dictionary["results"];
+  /** Standalone copy: show the search terms as text with this note, because links cannot open offline. */
+  videosNeedInternet?: string;
+}) {
   const mins = lesson.teachingSequence.map((s) => s.minutes);
   return (
     <div className="flex flex-col gap-4">
@@ -15,7 +24,7 @@ export default function GuideTab({ lesson, t }: { lesson: Lesson; t: Dictionary[
 
       <ol className="flex flex-col gap-3">
         {lesson.teachingSequence.map((s) => (
-          <li key={s.id} className="rounded-lg border border-line bg-white p-6">
+          <li key={s.id} className="rounded-lg border border-line bg-white p-6 print:break-inside-avoid">
             <p className="flex items-baseline gap-3">
               <span className="rounded-full bg-brand px-3 py-0.5 text-sm font-semibold text-white">
                 {s.minutes} {t.minutes}
@@ -66,21 +75,26 @@ export default function GuideTab({ lesson, t }: { lesson: Lesson; t: Dictionary[
 
         {lesson.videoSearchTerms.length > 0 && (
           <Card title={t.videos.title}>
+            {videosNeedInternet && <p className="mb-2 text-sm text-muted">{videosNeedInternet}</p>}
             <ul className="flex flex-col gap-2 text-sm">
               {lesson.videoSearchTerms.map((term, termIndex) => (
                 <li key={termIndex}>
-                  <a
-                    href={youtubeSearchUrl(term)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-brand underline"
-                  >
-                    {t.videos.search}: “{term}” ↗
-                  </a>
+                  {videosNeedInternet ? (
+                    <>“{term}”</>
+                  ) : (
+                      <a
+                        href={youtubeSearchUrl(term)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-brand underline"
+                      >
+                        {t.videos.search}: “{term}” ↗
+                      </a>
+                  )}
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-muted">{t.videos.note}</p>
+            {!videosNeedInternet && <p className="mt-3 text-xs text-muted">{t.videos.note}</p>}
           </Card>
         )}
 

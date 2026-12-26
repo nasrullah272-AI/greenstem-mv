@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /** Small shared building blocks for the results tabs. */
 export function Card({ title, children, className = "" }: { title?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-lg border border-line bg-white p-6 ${className}`}>
+    <section className={`rounded-lg border border-line bg-white p-6 print:break-inside-avoid ${className}`}>
       {title && <h2 className="mb-3 font-sans text-sm font-bold uppercase tracking-wide text-leaf">{title}</h2>}
       {children}
     </section>
