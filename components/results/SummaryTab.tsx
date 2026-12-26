@@ -26,7 +26,7 @@ export default function SummaryTab({
   const c = lesson.curriculum;
   const total = totalMinutes(lesson);
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <Card title={t.curriculum} className="md:col-span-2">
         {c.validationStatus === "sample" && (
           <p className="mb-3">
