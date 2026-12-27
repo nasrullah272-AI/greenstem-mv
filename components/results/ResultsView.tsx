@@ -56,7 +56,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
       <div className="mt-6 flex flex-col gap-3 rounded-lg border border-line bg-white p-8">
         <h1 className="text-2xl font-bold">{r.emptyTitle}</h1>
         <p className="text-muted">{r.emptyText}</p>
-        <Link href={createHref} className="inline-flex min-h-12 w-fit items-center rounded-lg bg-brand px-5 py-3 font-bold text-white hover:bg-[#0b3a22]">
+        <Link href={createHref} className="inline-flex min-h-12 w-fit items-center rounded-lg bg-brand px-5 py-3 font-bold text-white hover:bg-brand-deep">
           {t.create.title}
         </Link>
         <Link href={lang === "en" ? "/offline?lang=en" : "/offline"} className="inline-flex min-h-11 w-fit items-center font-semibold text-leaf underline">
@@ -117,7 +117,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
           <button
             type="button"
             onClick={() => setSlidesOpen(true)}
-            className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-sun px-5 py-3 font-bold text-ink hover:bg-[#ffcb5c]"
+            className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-sun px-5 py-3 font-bold text-ink hover:bg-[#efd7a6]"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="12" rx="2" />
@@ -127,7 +127,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
           </button>
         </p>
         {lesson.warnings.length > 0 && (
-          <ul className="text-sm text-[#cfe6d4]">
+          <ul className="text-sm text-[#c9d8d3]">
             {lesson.warnings.map((w, wIndex) => (
               <li key={wIndex}>
                 {r.warnings}: {w}
@@ -139,8 +139,8 @@ export default function ResultsView({ lang }: { lang: Lang }) {
 
       <ReadinessCarry lang={lang} topicId={input.topicId} where="lesson" />
 
-      <p role="note" className="flex items-start gap-3 rounded-lg border border-[#f1d79a] bg-sun-soft p-4 text-sun-ink">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7a4b00" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" className="shrink-0">
+      <p role="note" className="flex items-start gap-3 rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sun-ink">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7f5a16" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" className="shrink-0">
           <path d="M12 3l10 18H2zM12 10v5M12 18v.5" />
         </svg>
         <span>{labelText.notice}</span>
@@ -149,7 +149,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
       <SavePanel lang={lang} />
 
       {(minutesClash || conflicts.length > 0) && (
-        <section role="alert" className="rounded-lg border border-[#f1d79a] bg-sun-soft p-4 text-sm text-sun-ink">
+        <section role="alert" className="rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sm text-sun-ink">
           <h2 className="font-semibold">{r.conflicts.title}</h2>
           <ul className="mt-1 list-disc pl-5">
             {minutesClash && <li>{format(r.conflicts.minutes, { total, duration: input.durationMinutes })}</li>}
@@ -187,7 +187,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
             onClick={() => select(id)}
             className={
               tab === id
-                ? "-mb-px min-h-12 shrink-0 border-b-[3px] border-leaf px-4 py-3 font-semibold text-brand"
+                ? "-mb-px min-h-12 shrink-0 border-b-[3px] border-teal px-4 py-3 font-semibold text-brand"
                 : "-mb-px min-h-12 shrink-0 border-b-[3px] border-transparent px-4 py-3 font-semibold text-muted hover:text-ink"
             }
           >

@@ -99,10 +99,10 @@ type Words = {
 };
 
 const ms: Words = {
-  title: "Gerakkan sumber dan hubungkan komuniti",
-  intro: "Apa yang kelas ini perlukan, dari mana ia datang, dan siapa di luar sekolah boleh membantu murid belajar.",
+  title: "Terokai kit STEM",
+  intro: "Mulakan dengan soalan murid. Guna alat sekolah dahulu, dan pinjam hanya alat khusus yang tiada.",
   demoLabel: "SIMULASI",
-  demo: "Hab STEM, KitShare, KitDirect dan LocalConnect ialah cadangan. Tiada inventori, pembelian, tempahan atau mesej yang sebenar. Rakan yang dipadankan ialah rekaan.",
+  demo: "Hab STEM, KitShare dan KitDirect ialah cadangan. Tiada inventori, pembelian, tempahan atau penghantaran yang sebenar.",
   jump: { kit: "Kit khusus", needs: "Keperluan", workflow: "Aliran Hab STEM", guide: "Panduan alatan", connect: "LocalConnect", catalogue: "Katalog" },
   start: {
     title: "Mulakan dengan keadaan kelas",
@@ -307,10 +307,10 @@ const ms: Words = {
 };
 
 const en: Words = {
-  title: "Mobilise resources and connect the community",
-  intro: "What this class needs, where it comes from, and who outside the school can help students learn.",
+  title: "Explore STEM kits",
+  intro: "Start with the students' question. Use school equipment first, and borrow only the specialist instruments that are missing.",
   demoLabel: "SIMULATION",
-  demo: "Hab STEM, KitShare, KitDirect and LocalConnect are proposals. No inventory, purchase, booking or message is real. The matched partners are invented.",
+  demo: "Hab STEM, KitShare and KitDirect are proposals. No inventory, purchase, booking or delivery is real.",
   jump: { kit: "Specialist kit", needs: "What is needed", workflow: "Hab STEM workflow", guide: "Equipment guide", connect: "LocalConnect", catalogue: "Catalogue" },
   start: {
     title: "Start with the class",

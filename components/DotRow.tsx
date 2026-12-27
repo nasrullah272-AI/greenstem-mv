@@ -9,10 +9,10 @@ export function Legend({ lang }: { lang: Lang }) {
   return (
     <p className="mb-3 flex gap-5 text-sm" aria-hidden="true">
       <span className="flex items-center gap-2">
-        <span className="h-3.5 w-3.5 rounded-full border-[2.5px] border-leaf bg-white" /> {o.pre}
+        <span className="h-3.5 w-3.5 rounded-full border-[2.5px] border-teal bg-white" /> {o.pre}
       </span>
       <span className="flex items-center gap-2">
-        <span className="h-3.5 w-3.5 rounded-full bg-leaf" /> {o.post}
+        <span className="h-3.5 w-3.5 rounded-full bg-teal" /> {o.post}
       </span>
     </p>
   );
@@ -31,13 +31,13 @@ export default function DotRow({ name, pre, post, text, missing }: Props) {
       <div aria-hidden="true" className="flex items-center gap-2 text-xs text-muted">
         0
       <div className="relative mx-2 h-6 flex-1">
-        <div className="absolute inset-x-0 top-1/2 h-px bg-[#9ab8a0]" />
+        <div className="absolute inset-x-0 top-1/2 h-px bg-edge" />
         {[0, 1, 2, 3, 4].map((n) => (
-          <span key={n} className="absolute top-1/2 h-2 w-px -translate-y-1/2 bg-[#9ab8a0]" style={{ left: at(n) }} />
+          <span key={n} className="absolute top-1/2 h-2 w-px -translate-y-1/2 bg-edge" style={{ left: at(n) }} />
         ))}
-        {pre !== null && post !== null && pre !== post && <span className="absolute top-1/2 h-0.5 -translate-y-1/2 bg-leaf" style={{ left: at(Math.min(pre, post)), width: at(Math.abs(post - pre)) }} />}
-        {post !== null && <span className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-leaf ring-2 ring-white" style={{ left: at(post) }} />}
-        {pre !== null && <span className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[2.5px] border-leaf ${pre === post ? "h-6 w-6" : "h-3.5 w-3.5 bg-white"}`} style={{ left: at(pre) }} />}
+        {pre !== null && post !== null && pre !== post && <span className="absolute top-1/2 h-0.5 -translate-y-1/2 bg-teal" style={{ left: at(Math.min(pre, post)), width: at(Math.abs(post - pre)) }} />}
+        {post !== null && <span className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal ring-2 ring-white" style={{ left: at(post) }} />}
+        {pre !== null && <span className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[2.5px] border-teal ${pre === post ? "h-6 w-6" : "h-3.5 w-3.5 bg-white"}`} style={{ left: at(pre) }} />}
       </div>
         4
       </div>

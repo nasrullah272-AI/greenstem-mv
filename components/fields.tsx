@@ -13,11 +13,11 @@ export const FIELD_ID: Record<FieldKey, string> = {
 };
 
 export const inputClass =
-  "min-h-12 w-full rounded-lg border-[1.5px] border-[#b9d3bd] bg-white px-4 py-3 text-base text-ink aria-[invalid=true]:border-red-600 disabled:bg-paper disabled:text-muted";
+  "min-h-12 w-full rounded-lg border-[1.5px] border-edge bg-white px-4 py-3 text-base text-ink aria-[invalid=true]:border-red-600 disabled:bg-paper disabled:text-muted";
 
 // Options are real radio buttons, drawn as large buttons. Keyboard: arrows move, Space selects.
 export const chipClass =
-  "flex min-h-12 items-center justify-center rounded-lg border-[1.5px] border-[#b9d3bd] bg-white px-4 py-2.5 text-center font-semibold text-ink peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf peer-disabled:opacity-50";
+  "flex min-h-12 items-center justify-center rounded-lg border-[1.5px] border-edge bg-white px-4 py-2.5 text-center font-semibold text-ink peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf peer-disabled:opacity-50";
 
 export function fieldHelpers(lang: Lang, limits: FormLimits, errors: FieldKey[]) {
   const t = dictionary(lang).create;

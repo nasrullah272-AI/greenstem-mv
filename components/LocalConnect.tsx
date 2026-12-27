@@ -59,7 +59,7 @@ export default function LocalConnect({ lang, topicId }: { lang: Lang; topicId: s
               {LEARNING.map((id, i) => {
                 const s = t.journey[id];
                 return (
-                  <li key={id} className={`rounded-lg border p-4 text-sm ${s.byArrangement ? "border-[#8fd19b] bg-brand-soft" : "border-line"}`}>
+                  <li key={id} className={`rounded-lg border p-4 text-sm ${s.byArrangement ? "border-[#7fb5b9] bg-brand-soft" : "border-line"}`}>
                     <p className="font-bold">
                       {i + 1}. {s.name}
                     </p>
@@ -130,7 +130,7 @@ function PartnerCard({ lang, m, kit, chosen, onChoose }: { lang: Lang; m: Match;
     [f.verification, t.verification],
   ];
   return (
-    <li className={`flex flex-col gap-3 rounded-lg border bg-white p-5 ${chosen ? "border-2 border-leaf" : "border-line"}`} data-partner={p.id} data-open={m.open}>
+    <li className={`flex flex-col gap-3 rounded-lg border bg-white p-5 ${chosen ? "border-2 border-teal" : "border-line"}`} data-partner={p.id} data-open={m.open}>
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone="brand">{t.arrangements[p.arrangement].name}</Badge>
         <Badge tone="sample">{t.synthetic}</Badge>
@@ -148,7 +148,7 @@ function PartnerCard({ lang, m, kit, chosen, onChoose }: { lang: Lang; m: Match;
         <p className="text-sm font-bold">{m.open ? format(t.toCheck, { n: m.open }) : t.allChecked}</p>
         <ul className="mt-1 flex flex-col gap-0.5 text-sm">
           {m.checks.map((c) => (
-            <li key={c.key} data-check={c.key} data-ok={c.ok} className={c.ok ? "" : "font-semibold text-[#7a4b00]"}>
+            <li key={c.key} data-check={c.key} data-ok={c.ok} className={c.ok ? "" : "font-semibold text-ochre"}>
               <span aria-hidden="true">{c.ok ? "✓" : "!"}</span> {t.checks[c.key][c.ok ? 0 : 1]}
             </li>
           ))}
@@ -165,7 +165,7 @@ function PartnerCard({ lang, m, kit, chosen, onChoose }: { lang: Lang; m: Match;
           ))}
         </dl>
       </details>
-      <button type="button" aria-pressed={chosen} onClick={onChoose} className={`min-h-11 w-fit rounded-lg px-4 py-2 font-bold ${chosen ? "bg-leaf text-white" : "border-[1.5px] border-brand text-brand hover:bg-brand-soft"}`}>
+      <button type="button" aria-pressed={chosen} onClick={onChoose} className={`min-h-11 w-fit rounded-lg px-4 py-2 font-bold ${chosen ? "bg-teal text-white" : "border-[1.5px] border-brand text-brand hover:bg-brand-soft"}`}>
         {chosen ? `✓ ${t.chosen}` : t.choose}
       </button>
     </li>

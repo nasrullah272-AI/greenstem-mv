@@ -19,7 +19,7 @@ export default async function MeasurePage({ searchParams }: Props) {
           <Measure lang={lang} />
         </div>
       </main>
-      <SiteFooter t={t.common} />
+      <SiteFooter lang={lang} t={t.common} />
     </div>
   );
 }

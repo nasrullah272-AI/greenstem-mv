@@ -97,7 +97,7 @@ const ms: Words = {
     rows: [["Asas", "Termometer dan jadual ditulis tangan", "Ujian adil, tafsiran data, cadangan"], ["Dipertingkat", "Sensor, anemometer atau meter cahaya", "Ujian adil, tafsiran data, cadangan"], ["Lanjutan", "Pencatat data atau kamera terma", "Ujian adil, tafsiran data, cadangan"]],
   },
   measures: {
-    title: "Ukuran pelaksanaan yang lebih luas", intro: "Skor murid sahaja tidak menunjukkan sama ada GreenSTEM berjaya dilaksanakan. Ukuran ini disediakan untuk Pusat Arahan Strategik dan Simulator Nilai Awam (T16).",
+    title: "Ukuran pelaksanaan yang lebih luas", intro: "Skor murid sahaja tidak menunjukkan sama ada GreenSTEM berjaya dilaksanakan. Ukuran ini disediakan untuk Pusat Arahan Strategik dan Simulator Nilai Awam.",
     head: ["Ukuran", "Cara mengukur dalam perintis", "Dalam demonstrasi ini"], notMeasured: "Belum diukur",
     items: {
       activities: { name: "Aktiviti dirancang dan dilaksanakan", how: "Kira pelajaran yang dirancang dan yang benar-benar diajar." },
@@ -185,7 +185,7 @@ const en: Words = {
     rows: [["Essential", "Thermometers and a handwritten table", "Fair test, data interpretation, recommendation"], ["Enhanced", "Sensors, an anemometer or a light meter", "Fair test, data interpretation, recommendation"], ["Advanced", "A data logger or thermal camera", "Fair test, data interpretation, recommendation"]],
   },
   measures: {
-    title: "Wider delivery measures", intro: "Student scores alone do not show whether GreenSTEM was delivered well. These measures are prepared for the Strategic Command Centre and Public Value Simulator (T16).",
+    title: "Wider delivery measures", intro: "Student scores alone do not show whether GreenSTEM was delivered well. These measures are prepared for the Strategic Command Centre and Public Value Simulator.",
     head: ["Measure", "How a pilot would measure it", "In this demonstration"], notMeasured: "Not measured yet",
     items: {
       activities: { name: "Activities planned and carried out", how: "Count the lessons planned and the lessons really taught." },

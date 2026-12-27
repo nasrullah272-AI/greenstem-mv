@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import LessonForm from "@/components/LessonForm";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
-import StepHeader from "@/components/StepHeader";
+import PlanSteps from "@/components/teacher/PlanSteps";
 import { CONFIG, hasCurriculum } from "@/lib/curriculum";
 import { dictionary, parseLang } from "@/lib/i18n";
 
@@ -26,7 +26,7 @@ export default async function CreatePage({ searchParams }: Props) {
 
       <main id="main" tabIndex={-1} className="page-bg flex-1">
         <div className="mx-auto w-full max-w-6xl px-6 py-8">
-        <StepHeader current={1} t={t.steps} />
+        <PlanSteps lang={lang} current={1} />
         <h1 className="mt-6 text-4xl font-bold">{c.title}</h1>
 
         <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_20rem]">
@@ -43,7 +43,7 @@ export default async function CreatePage({ searchParams }: Props) {
           <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
             <div className="rounded-lg bg-brand p-6 text-white">
               <h2 className="text-xl font-bold">{c.receiveHeading}</h2>
-              <ul className="mt-4 flex flex-col gap-2.5 text-[#e3f1e6]">
+              <ul className="mt-4 flex flex-col gap-2.5 text-[#e4ece9]">
                 {c.receive.map((item) => (
                   <li key={item} className="flex gap-2.5">
                     <span aria-hidden="true" className="font-bold text-sun">✓</span>
@@ -60,7 +60,7 @@ export default async function CreatePage({ searchParams }: Props) {
         </div>
       </main>
 
-      <SiteFooter t={t.common} />
+      <SiteFooter lang={lang} t={t.common} />
     </div>
   );
 }

@@ -21,7 +21,7 @@ export default async function KitPage({ searchParams }: Props) {
           <Mobilise lang={lang} />
         </div>
       </main>
-      <SiteFooter t={t.common} />
+      <SiteFooter lang={lang} t={t.common} />
     </div>
   );
 }

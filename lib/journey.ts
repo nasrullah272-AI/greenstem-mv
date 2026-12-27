@@ -13,7 +13,7 @@ export const STAGES = [
   { id: "assess", path: "/readiness", status: "working" },
   { id: "plan", path: "/create", status: "working" },
   { id: "mobilise", path: "/kit", status: "demo" },
-  { id: "connect", path: "/kit#connect", status: "demo" },
+  { id: "connect", path: "/connect", status: "demo" },
   { id: "deliver", path: "/results", status: "working" },
   { id: "measure", path: "/measure", status: "demo" },
   { id: "improve", path: "/decide", status: "demo" },

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { changeOf, DOMAINS, EVIDENCE, OCCASIONS, resultOf, SCORES, stateOf, withMark, type Evidence, type Mark, type Occasion, type StudentRecord } from "@/lib/gsca";
+import { changeOf, DOMAINS, EVIDENCE, nextFocus, OCCASIONS, resultOf, SCORES, stateOf, withMark, type Evidence, type Mark, type Occasion, type StudentRecord } from "@/lib/gsca";
 import { format, type Lang } from "@/lib/i18n";
 import { GSCA_TEXT } from "@/lib/i18n/gsca";
+import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import DotRow, { Legend, signed } from "./DotRow";
 import { chipClass } from "./fields";
 import { Badge, Card } from "./results/ui";
@@ -16,6 +17,8 @@ export default function StudentAssessment({ lang, record, records, onChange }: {
   const a = record[occasion];
   const result = resultOf(a);
   const change = changeOf(record);
+  const w = TEACHER_TEXT[lang];
+  const focus = nextFocus(record.post);
   const set = (d: (typeof DOMAINS)[number], value: Mark) => onChange(withMark(records, record.id, occasion, d, value));
   return (
     <div className="flex min-w-0 flex-col gap-4" data-assessment={record.id}>
@@ -30,6 +33,11 @@ export default function StudentAssessment({ lang, record, records, onChange }: {
         <p className="mt-4 text-lg font-bold" role="status" data-student-change>
           {change === null ? t.noChange : format(t.changeText, { change: signed(change) })}
         </p>
+        <div className="mt-3 border-t border-line pt-3" data-next-focus>
+          <p className="text-sm font-semibold text-muted">{w.focus}</p>
+          <p className="text-lg font-bold">{!resultOf(record.post).complete ? w.focusNone : focus.length ? focus.map((d) => g.domains[d].short).join(", ") : w.focusTop}</p>
+          <p className="text-sm text-muted">{w.focusNote}</p>
+        </div>
       </Card>
 
       <Card title={t.occasion}>

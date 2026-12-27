@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { IDENTITY } from "@/lib/identity";
+import { CONNECT_TEXT } from "@/lib/i18n/connect";
+import { SHOWCASE_TEXT } from "@/lib/i18n/showcase";
+import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { dictionary, format, parseLang } from "../lib/i18n";
 
 /** Every key path, with array lengths, so BM and English must match exactly. */
@@ -26,19 +30,19 @@ describe("interface text", () => {
     }
   });
 
-  it("uses the owner's wording on the Home button and the form", () => {
+  it("uses the owner's wording on the form and the homepage", () => {
     const ms = dictionary("ms");
-    expect(ms.home.cta).toBe("Cipta Rancangan Pengajaran");
     expect(ms.create.title).toBe("Cipta Rancangan Pengajaran");
     expect(ms.create.submit).toBe("Jana Rancangan Pengajaran");
-    expect(ms.home.heading).toBe("Terokai Sains, Mencetus Pemikir Lestari");
+    const en = TEACHER_TEXT.en.actions;
+    expect(Object.values(en).map((a) => a.word)).toEqual(["CREATE", "ACCESS", "CONNECT", "MEASURE"]);
+    expect(IDENTITY.tagline).toBe("AI-enabled. Human-led. Offline-first.");
   });
 
-  it("does not claim time saving as proven", () => {
-    for (const lang of ["ms", "en"] as const) {
-      const facts = dictionary(lang).home.facts.join(" ");
-      expect(facts).toMatch(/belum dibuktikan|not yet proven/);
-    }
+  it("claims no time saving, endorsement or proven effect to teachers or an audience", () => {
+    for (const lang of ["ms", "en"] as const)
+      for (const text of [TEACHER_TEXT[lang], SHOWCASE_TEXT[lang], CONNECT_TEXT[lang]])
+        for (const s of strings(text)) expect(s).not.toMatch(/save[sd]? time|jimat masa|menjimatkan masa|endorsed|diiktiraf|proven|terbukti|certified|diperakui/i);
   });
 });
 

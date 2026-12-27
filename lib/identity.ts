@@ -9,5 +9,7 @@ export const IDENTITY = {
   system: "Integrated Sustainability Education Delivery System",
   promise: "Better Learning. Smarter Resources. Sustainable Public Value.",
   philosophy: "Offline-First · AI-Enabled · Human-Led",
+  /** V3.1: shown to teachers and in the showcase (owner wording, 27 Dec 2026). */
+  tagline: "AI-enabled. Human-led. Offline-first.",
   status: "PRESTIJ CPS-SC 2026 — Consultancy Demonstration Prototype",
 } as const;

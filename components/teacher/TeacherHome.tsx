@@ -1,0 +1,77 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import type { Lang } from "@/lib/i18n";
+import { TEACHER_TEXT } from "@/lib/i18n/teacher";
+import { IDENTITY } from "@/lib/identity";
+import { pictureOf } from "@/lib/scenes";
+import { DEMO_LESSON } from "@/lib/showcase";
+import { ACTIONS } from "@/lib/teacher";
+import { shot } from "../showcase/Film";
+import { usePreparedLesson } from "../usePreparedLesson";
+
+/** The default page: what a teacher can do today. No strategy, no stages, no figures. */
+export default function TeacherHome({ lang }: { lang: Lang }) {
+  const t = TEACHER_TEXT[lang];
+  const prepared = usePreparedLesson(lang);
+  const to = (path: string) => (lang === "en" ? `${path}?lang=en` : path);
+  const hero = pictureOf("hero")!;
+  return (
+    <>
+      <section className="on-dark bg-brand text-white lg:grid lg:min-h-[26rem] lg:grid-cols-[5fr_7fr]">
+        <div className="flex flex-col justify-center gap-5 px-6 py-12 lg:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] lg:pr-10">
+          <h1 className="text-4xl leading-[1.08] md:text-5xl">{t.headline}</h1>
+          <p className="max-w-md text-lg leading-relaxed text-[#e4ece9]">{t.intro}</p>
+          <p className="text-lg font-bold text-sun">{IDENTITY.tagline}</p>
+        </div>
+        <div className="relative aspect-[3/2] overflow-hidden lg:aspect-auto">
+          <Image src={hero.src} alt={shot(lang, hero).alt} fill priority sizes="(min-width: 64rem) 60vw, 100vw" className="object-cover object-[78%_center]" />
+        </div>
+      </section>
+      <div className="mx-auto w-full max-w-6xl px-6 pb-12 pt-8">
+        <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" data-actions>
+          {ACTIONS.map(({ id, path, scenes }) => {
+            const w = t.actions[id];
+            const p = scenes.map((s) => pictureOf(s)).find((x) => x !== null);
+            return (
+              <li key={id}>
+                <Link href={to(path)} className="group flex h-full flex-col border-t-4 border-teal text-ink no-underline" data-action={id}>
+                  <span className="relative block aspect-[3/2] overflow-hidden bg-brand">
+                    {p ? (
+                      <Image src={p.src} alt="" fill sizes="(min-width: 64rem) 17rem, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    ) : (
+                      // Until the photograph is supplied, words rather than a drawing of people.
+                      <span className="absolute inset-0 flex items-end p-4 font-display text-xl font-semibold leading-tight text-white">{t.scenes[scenes[0]!].caption}</span>
+                    )}
+                  </span>
+                  <span className="mt-3 text-sm font-bold text-leaf">{w.word}</span>
+                  <span className="text-xl font-bold leading-snug group-hover:underline">{w.name}</span>
+                  <span className="mt-1 text-muted">{w.text}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <section aria-labelledby="ready-title" className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 bg-paper px-6 py-5" data-ready>
+          <div className="min-w-64 flex-1">
+            <h2 id="ready-title" className="font-sans text-xl font-bold">
+              {t.ready}
+            </h2>
+            <p className="mt-0.5 text-muted">
+              {t.readyText} <strong className="text-ink">{t.prepared}.</strong>
+            </p>
+            {prepared.failed && <p role="alert" className="mt-2 font-semibold text-red-800">{t.unavailable}</p>}
+          </div>
+          <button type="button" onClick={() => void prepared.open(DEMO_LESSON)} className="min-h-12 bg-teal px-6 text-lg font-bold text-white hover:bg-teal-deep" data-home-lesson>
+            {t.open}
+          </button>
+          <Link href={to("/offline")} className="inline-flex min-h-11 items-center font-semibold text-leaf underline">
+            {t.saved}
+          </Link>
+        </section>
+        <p className="mt-6 text-sm text-muted">{t.illustration}</p>
+      </div>
+    </>
+  );
+}

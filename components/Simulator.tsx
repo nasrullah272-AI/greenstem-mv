@@ -89,7 +89,7 @@ export default function Simulator({ lang }: { lang: Lang }) {
     const keys = (["equipment", "basic", "maintenance", "service", "consumables", "delivery"] as const).filter((k) => parts.some((p) => p[k] > 0));
     return (
       <>
-        <p className="rounded-lg border-[1.5px] border-[#8fd19b] bg-white p-4 text-lg font-bold" data-finding>
+        <p className="rounded-lg border-[1.5px] border-[#7fb5b9] bg-white p-4 text-lg font-bold" data-finding>
           {span(finding, years)}
         </p>
         <Card title={t.chart}>
@@ -105,8 +105,8 @@ export default function Simulator({ lang }: { lang: Lang }) {
                           <span>{t.models[r.m].name}</span>
                           <strong className="tabular-nums">{rm(r.total)}</strong>
                         </p>
-                        <div aria-hidden="true" className="mt-1 h-3.5 border-l border-[#9ab8a0]">
-                          <div className="h-full rounded-r bg-leaf" style={{ width: `${(r.total / max) * 100}%` }} />
+                        <div aria-hidden="true" className="mt-1 h-3.5 border-l border-edge">
+                          <div className="h-full rounded-r bg-teal" style={{ width: `${(r.total / max) * 100}%` }} />
                         </div>
                         {r.m !== "own" && (
                           <p className="text-xs text-muted">

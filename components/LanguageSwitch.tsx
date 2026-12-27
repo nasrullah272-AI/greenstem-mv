@@ -15,8 +15,8 @@ export default function LanguageSwitch({ lang, path, label }: { lang: Lang; path
         aria-current={active ? "true" : undefined}
         className={
           active
-            ? "flex min-h-9 items-center rounded-full bg-brand px-3.5 text-sm font-semibold text-white"
-            : "flex min-h-9 items-center rounded-full px-3.5 text-sm font-semibold text-ink hover:bg-brand-soft"
+            ? "flex min-h-10 items-center bg-brand px-3 text-sm font-semibold text-white"
+            : "flex min-h-10 items-center px-3 text-sm font-semibold text-ink hover:bg-brand-soft"
         }
       >
         {text}
@@ -24,7 +24,7 @@ export default function LanguageSwitch({ lang, path, label }: { lang: Lang; path
     );
   };
   return (
-    <nav aria-label={label} className="flex items-center gap-1 rounded-full border border-line bg-white p-1">
+    <nav aria-label={label} className="flex items-center border border-brand bg-white">
       {option("ms", "BM")}
       {option("en", "EN")}
     </nav>

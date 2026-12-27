@@ -67,7 +67,7 @@ export function PrintPanel({ lesson, lang, t, label, onPrint }: Props & { onPrin
         <button
           type="button"
           onClick={() => onPrint(part)}
-          className="min-h-12 rounded-lg bg-brand px-5 py-2.5 font-bold text-white hover:bg-[#0b3a22]"
+          className="min-h-12 rounded-lg bg-teal px-5 py-2.5 font-bold text-white hover:bg-teal-deep"
         >
           {r.print}
         </button>
@@ -82,7 +82,7 @@ export function PrintPanel({ lesson, lang, t, label, onPrint }: Props & { onPrin
         <button
           type="button"
           onClick={copy}
-          className="min-h-12 rounded-lg border-[1.5px] border-[#b9d3bd] bg-white px-5 py-2.5 font-semibold hover:bg-brand-soft"
+          className="min-h-12 rounded-lg border-[1.5px] border-edge bg-white px-5 py-2.5 font-semibold hover:bg-brand-soft"
         >
           {r.copy}
         </button>

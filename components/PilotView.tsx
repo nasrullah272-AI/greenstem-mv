@@ -54,7 +54,7 @@ export default function PilotView({ lang }: { lang: Lang }) {
                     {t.lines[l]}
                   </th>
                   <td aria-hidden="true" className="w-1/3 border-b border-line py-2">
-                    <div className="h-2.5 rounded-r bg-leaf" style={{ width: `${(PILOT.budget[l] / PILOT.budget.kitShare) * 100}%` }} />
+                    <div className="h-2.5 rounded-r bg-teal" style={{ width: `${(PILOT.budget[l] / PILOT.budget.kitShare) * 100}%` }} />
                   </td>
                   <td className="border-b border-line py-2 pl-3 text-right font-semibold">{rm(PILOT.budget[l])}</td>
                 </tr>

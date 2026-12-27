@@ -47,7 +47,7 @@ export default function SavePanel({ lang }: { lang: Lang }) {
           </p>
           <p className="mt-2">{t.notOnServer}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" onClick={save} className="min-h-11 rounded-lg bg-brand px-4 py-2 font-bold text-white hover:bg-[#0b3a22]">
+            <button type="button" onClick={save} className="min-h-11 rounded-lg bg-brand px-4 py-2 font-bold text-white hover:bg-brand-deep">
               {t.saveConfirm}
             </button>
             <button type="button" onClick={() => setAsking(false)} className="min-h-11 rounded-lg bg-white px-4 py-2 font-semibold text-brand ring-1 ring-line">

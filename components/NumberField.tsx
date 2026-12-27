@@ -26,7 +26,7 @@ export default function NumberField({ id, label, value, min, max, step, hint, on
           setDraft(e.target.value);
           onChange(e.target.value === "" ? NaN : Number(e.target.value));
         }}
-        className="min-h-11 w-full rounded-lg border-[1.5px] border-[#b9d3bd] bg-white px-3 py-2 tabular-nums aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-red-50"
+        className="min-h-11 w-full rounded-lg border-[1.5px] border-edge bg-white px-3 py-2 tabular-nums aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-red-50"
       />
       <p id={`${id}-hint`} className={`mt-0.5 text-xs ${bad ? "font-bold text-red-800" : "text-muted"}`}>
         {hint}

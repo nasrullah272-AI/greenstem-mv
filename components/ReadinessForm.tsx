@@ -18,7 +18,7 @@ import { useCurriculumLists } from "./useCurriculumLists";
 import { usePreparedLesson } from "./usePreparedLesson";
 
 const section = "flex flex-col gap-6 rounded-lg border border-line bg-white p-6";
-const primary = "inline-flex min-h-12 items-center rounded-lg bg-brand px-5 py-2.5 font-bold text-white hover:bg-[#0b3a22]";
+const primary = "inline-flex min-h-12 items-center rounded-lg bg-teal px-5 py-2.5 font-bold text-white hover:bg-teal-deep";
 const secondary = "inline-flex min-h-12 items-center rounded-lg border-[1.5px] border-brand bg-white px-5 py-2.5 font-semibold text-brand hover:bg-brand-soft";
 
 /** Classroom Readiness: the class questions, what the class really has, then recommendations as soon as all is answered. */
@@ -84,7 +84,7 @@ export default function ReadinessForm({ lang, limits, curriculumAvailable }: { l
 
   return (
     <div className="mt-6 flex flex-col gap-6">
-      <p role="note" className="rounded-lg border border-[#f1d79a] bg-sun-soft p-4 text-sm text-sun-ink">
+      <p role="note" className="rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sm text-sun-ink">
         <strong>{t.draftTitle}</strong> {t.draft}
       </p>
 
@@ -109,14 +109,14 @@ export default function ReadinessForm({ lang, limits, curriculumAvailable }: { l
         <p className="rounded-xl border border-line bg-paper p-4 text-sm">{create.noCurriculum}</p>
       )}
       {journey.example && (
-        <p role="status" className="font-semibold text-[#7a4b00]">
+        <p role="status" className="font-semibold text-ochre">
           {t.exampleOn}
         </p>
       )}
 
       <section className={section}>
         <div>
-          <h2 className="font-display text-xl font-bold">{t.classTitle}</h2>
+          <h2 className="font-sans text-xl font-bold">{t.classTitle}</h2>
           <p className="text-sm text-muted">{t.classNote}</p>
         </div>
         <CurriculumPicker lang={lang} values={values} onChange={setClass} errors={[]} limits={limits} available={curriculumAvailable} lists={lists} />
@@ -125,7 +125,7 @@ export default function ReadinessForm({ lang, limits, curriculumAvailable }: { l
 
       <section className={section}>
         <div>
-          <h2 className="font-display text-xl font-bold">{t.realityTitle}</h2>
+          <h2 className="font-sans text-xl font-bold">{t.realityTitle}</h2>
           <p className="text-sm text-muted">{t.privacy}</p>
         </div>
         {choice("pathway")}
@@ -320,7 +320,7 @@ function RecommendationCard({ lang, r, onChoose, justification, onJustify }: { l
         </div>
       )}
       {wantsReason && (
-        <fieldset className="mt-3 rounded-lg border-[1.5px] border-[#f1d79a] p-3 text-sm" data-justify>
+        <fieldset className="mt-3 rounded-lg border-[1.5px] border-[#dcc48f] p-3 text-sm" data-justify>
           <legend className="px-1 font-bold">{t.justify.title}</legend>
           {r.pending && <p role="status" className="mb-2">{format(t.justify.pending, { choice: w.options[r.pending]! })}</p>}
           {JUSTIFICATIONS.map((j) => (

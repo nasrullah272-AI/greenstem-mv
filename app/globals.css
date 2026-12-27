@@ -1,53 +1,60 @@
 @import "tailwindcss";
 
-/* Round 2 design tokens (SPEC 6, owner-approved 10 Dec 2026). Every pair used for text meets 4.5:1. */
+/* V3.1 design tokens (SPEC 18.19, owner palette 27 Dec 2026). Every pair used for text meets 4.5:1. */
 @theme {
-  --color-brand: #0f4d2e; /* Forest: primary buttons, header bands, selected options */
-  --color-brand-deep: #0b2e1c; /* identity strip, dark overlays */
-  --color-brand-soft: #e4f0e5;
-  --color-leaf: #187540; /* labels and links: 5.3:1 on mint */
-  --color-sun: #f5b83d; /* one accent per screen; never text on white */
-  --color-sun-soft: #fdf0d2;
-  --color-sun-ink: #3d2600;
-  --color-ink: #0e2a1c;
-  --color-muted: #3b5446;
-  --color-line: #d5e6d7;
-  --color-paper: #f3f8f2; /* mint page background */
+  --color-brand: #103e34; /* Forest: decisions, selected options, dark bands */
+  --color-brand-deep: #0a2a23;
+  --color-brand-soft: #e3eeef;
+  --color-teal: #087f8c; /* Teal: main buttons, bars, dots. White text on it is 4.8:1 */
+  --color-teal-deep: #066b76;
+  --color-leaf: #066b76; /* teal for text: the plain teal is too pale on tinted panels */
+  --color-gold: #b48732; /* fills and rules only, never small text */
+  --color-sun: #e3c384; /* pale gold: text on Forest, small labels under Slate text */
+  --color-sun-soft: #fbf3e2;
+  --color-sun-ink: #4a2f06;
+  --color-ochre: #7f5a16; /* gold for text on light panels */
+  --color-ink: #172b36; /* Slate */
+  --color-muted: #465a66;
+  --color-line: #d5dde2;
+  --color-edge: #9fb3bd; /* form fields and dividers that must be seen */
+  --color-paper: #f5f7fa; /* Mist */
   --font-sans: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-jakarta), "Plus Jakarta Sans", var(--font-sans);
+  --font-display: var(--font-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Square geometry: rules and space separate content, not rounded boxes. */
+  --radius-md: 1px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
 }
 
 html {
   color: var(--color-ink);
-  background: var(--color-paper);
+  background: #ffffff;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  letter-spacing: -0.01em;
-}
-
-/* Faint dot grid behind page content (decoration only; dropped in print). */
-.page-bg {
-  background-color: var(--color-paper);
-  background-image: radial-gradient(rgb(24 117 64 / 0.14) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Guided demonstration (T19): larger text for a projector, and room for the bar at the bottom. */
-@media screen and (min-width: 64rem) {
-  html[data-demo] {
-    font-size: 112.5%;
+/* The serif is for large headings only. Smaller ones and all figures stay in the sans-serif. */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
   }
 }
-html[data-demo] body {
-  padding-bottom: 9rem;
+
+.page-bg {
+  background-color: var(--color-paper);
+}
+
+/* Product Showcase: everything grows with the screen, so it reads the same on a laptop and a projector. */
+@media screen and (min-width: 64rem) {
+  html[data-showcase] {
+    font-size: clamp(16px, min(1.18vw, 2.1vh), 30px);
+  }
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-leaf);
+  outline: 3px solid var(--color-teal);
   outline-offset: 2px;
 }
 
@@ -71,6 +78,17 @@ html[data-demo] body {
 @keyframes spin-slow {
   to { transform: rotate(360deg); }
 }
+/* Showcase film: each photograph drifts slowly while it is on screen. */
+@keyframes drift-in {
+  from { transform: scale(1.02) translate(0, 0); }
+  to { transform: scale(1.1) translate(-1.5%, -1%); }
+}
+@keyframes drift-out {
+  from { transform: scale(1.1) translate(1.5%, -1%); }
+  to { transform: scale(1.02) translate(0, 0); }
+}
+.film-0 { animation: drift-in 7s ease-out both; }
+.film-1 { animation: drift-out 7s ease-out both; }
 .anim-rise { animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .anim-zoom { animation: slow-zoom 24s ease-in-out infinite alternate; }
 .anim-breathe { animation: breathe 2.6s ease-in-out infinite; }
@@ -95,7 +113,6 @@ html[data-demo] body {
   body,
   .page-bg {
     background: #ffffff !important;
-    background-image: none !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

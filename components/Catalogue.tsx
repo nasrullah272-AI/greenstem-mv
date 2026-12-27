@@ -24,7 +24,7 @@ export default function Catalogue({ lang }: { lang: Lang }) {
           {THEMES.map((id, i) => {
             const w = c.themes[id];
             return (
-              <li key={id} className={`flex flex-col gap-3 rounded-lg border bg-white p-5 ${i === 0 ? "border-2 border-leaf" : "border-line"}`} data-theme={id}>
+              <li key={id} className={`flex flex-col gap-3 rounded-lg border bg-white p-5 ${i === 0 ? "border-2 border-teal" : "border-line"}`} data-theme={id}>
                 <div className="flex items-center gap-3">
                   <KitArt name={id} className="h-20 w-20" />
                   <h3 className="text-lg font-bold leading-snug">

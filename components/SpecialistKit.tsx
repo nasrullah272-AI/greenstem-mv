@@ -26,7 +26,7 @@ export function OwnedQuestion({ lang, item }: { lang: Lang; item: Instrument }) 
             {t.owned[v]}
           </label>
         ))}
-        {now === "unknown" && <span className="font-semibold text-[#7a4b00]">{t.owned.unknown}</span>}
+        {now === "unknown" && <span className="font-semibold text-ochre">{t.owned.unknown}</span>}
       </div>
     </fieldset>
   );
@@ -58,7 +58,7 @@ export default function SpecialistKit({ lang }: { lang: Lang }) {
             const on = chosen.includes(i);
             const owned = ownedOf(a, i);
             return (
-              <li key={i} className={`flex flex-col gap-3 rounded-lg border bg-white p-4 ${on ? "border-2 border-leaf" : "border-line"}`} data-instrument={i} data-on={on}>
+              <li key={i} className={`flex flex-col gap-3 rounded-lg border bg-white p-4 ${on ? "border-2 border-teal" : "border-line"}`} data-instrument={i} data-on={on}>
                 <div className="flex items-start gap-3">
                   <KitArt name={i} />
                   <div>

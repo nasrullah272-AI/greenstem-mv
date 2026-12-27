@@ -1,28 +1,34 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { beforeOf, DIMENSIONS, indicators, RISKS, type Indicator } from "@/lib/command";
 import { format, type Lang } from "@/lib/i18n";
+import { AREAS, GOVERNMENT_TEXT, type Area } from "@/lib/i18n/government";
 import { JOURNEY_TEXT } from "@/lib/i18n/journey";
 import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
 import { VALUE_TEXT } from "@/lib/i18n/value";
 import { COOL_SCHOOL_JOURNEY, type Journey } from "@/lib/journey";
 import { impactInputs, type ImpactInputs } from "@/lib/measures";
 import { PARTNERS } from "@/lib/mobilise";
-import { DECISIONS, KINDS, rm } from "@/lib/value";
+import { ORGANISATIONS } from "@/lib/opportunities";
+import { BASELINE, capacityOf, costOf, DECISIONS, KINDS, PILOT, rm, TARGETS, type Kind } from "@/lib/value";
+import { SYNTHETIC_RECORDS, summarise } from "@/lib/gsca";
 import { signed } from "./DotRow";
 import { useJourney } from "./JourneyState";
+import ContractView from "./ContractView";
 import KindBadge from "./KindBadge";
 import PilotView from "./PilotView";
 import { Card, List } from "./results/ui";
 import Simulator from "./Simulator";
 
-const TABS = ["centre", "pilot", "simulator"] as const;
+const TABS = ["centre", "pilot", "simulator", "contract"] as const;
 type Tab = (typeof TABS)[number];
 
 /** Stages 1 and 8 (T16): the need, what is known, and the decision. Nothing is sent, stored or approved here. */
 export default function Decide({ lang }: { lang: Lang }) {
   const t = VALUE_TEXT[lang];
+  const w = GOVERNMENT_TEXT[lang];
   const { journey, start } = useJourney();
   const [tab, setTab] = useState<Tab>("centre");
   const buttons = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({});
@@ -42,14 +48,14 @@ export default function Decide({ lang }: { lang: Lang }) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-4xl font-bold">{t.title}</h1>
-        <p className="mt-2 max-w-3xl text-lg text-muted">{t.intro}</p>
+        <h1 className="text-4xl font-bold">{w.title}</h1>
+        <p className="mt-2 max-w-3xl text-lg text-muted">{w.intro}</p>
       </div>
-      <p role="note" className="flex items-start gap-3 rounded-lg border border-[#f1d79a] bg-sun-soft p-4 text-sun-ink">
+      <p role="note" className="flex items-start gap-3 rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sun-ink">
         <span className="shrink-0 rounded bg-sun px-2 py-0.5 text-xs font-bold text-ink">{t.label}</span>
         <span className="font-semibold">{t.note}</span>
       </p>
-      <div role="tablist" aria-label={t.title} className="flex flex-wrap gap-2 border-b border-line print:hidden">
+      <div role="tablist" aria-label={t.title} className="flex flex-wrap gap-x-7 border-b border-line print:hidden">
         {TABS.map((id, i) => (
           <button
             key={id}
@@ -67,26 +73,84 @@ export default function Decide({ lang }: { lang: Lang }) {
               if (e.key === "ArrowRight") go(TABS[(i + 1) % TABS.length]!);
               if (e.key === "ArrowLeft") go(TABS[(i + TABS.length - 1) % TABS.length]!);
             }}
-            className={`min-h-12 rounded-t-lg px-5 py-2 font-bold ${tab === id ? "bg-brand text-white" : "bg-white text-brand hover:bg-brand-soft"}`}
+            className={`-mb-px min-h-12 border-b-4 px-1 py-2 text-lg ${tab === id ? "border-teal font-bold text-ink" : "border-transparent font-semibold text-muted hover:text-ink"}`}
           >
-            {t.tabs[id]}
+            {id === "contract" ? w.tab : t.tabs[id]}
           </button>
         ))}
       </div>
       <div role="tabpanel" id="decide-panel" aria-labelledby={`tab-${tab}`} data-tab={tab}>
-        {tab === "centre" ? <Centre lang={lang} journey={journey} onLoad={() => start(COOL_SCHOOL_JOURNEY)} /> : tab === "pilot" ? <PilotView lang={lang} /> : <Simulator lang={lang} />}
+        {tab === "centre" ? <Centre lang={lang} journey={journey} onLoad={() => start(COOL_SCHOOL_JOURNEY)} onTab={setTab} /> : tab === "pilot" ? <PilotView lang={lang} /> : tab === "simulator" ? <Simulator lang={lang} /> : <ContractView lang={lang} />}
       </div>
     </div>
   );
 }
 
-function Centre({ lang, journey, onLoad }: { lang: Lang; journey: Journey; onLoad: () => void }) {
+/** Where each area's detail lives: another tab, another page, or a part of the full evidence below. */
+const GO: Record<Area, { tab?: Tab; anchor?: string; page?: string }> = {
+  pilot: { tab: "pilot" }, resources: { tab: "pilot" }, finance: { tab: "simulator" }, partners: { page: "/connect" },
+  outcomes: { anchor: "dimension-policy" }, equity: { anchor: "dimension-equity" }, value: { anchor: "dimensions-title" }, governance: { anchor: "conditions" },
+};
+const AREA_KIND: Record<Area, Kind> = { pilot: "assumption", outcomes: "synthetic", resources: "assumption", partners: "notMeasured", equity: "notMeasured", finance: "assumption", value: "notMeasured", governance: "notMeasured" };
+
+/** One line for each area a programme owner asks about, worked out from the same rules as the detail. */
+function Areas({ lang, onTab }: { lang: Lang; onTab: (t: Tab) => void }) {
+  const w = GOVERNMENT_TEXT[lang];
+  const s = summarise(SYNTHETIC_RECORDS);
+  const cap = capacityOf(PILOT.kits, PILOT.schools, BASELINE);
+  const own = costOf("own", BASELINE, 5).total;
+  const values: Record<Area, Record<string, string | number>> = {
+    pilot: { schools: PILOT.schools, pupils: PILOT.pupils },
+    outcomes: { change: signed(s.change!), n: s.matched },
+    resources: { needed: cap.needed, slots: cap.slots, percent: cap.utilisation.toFixed(1) },
+    partners: { n: ORGANISATIONS.filter((o) => o.kind === "real").length },
+    equity: { target: TARGETS.access },
+    finance: { pool: rm(costOf("pool", BASELINE, 5).total - own), provider: rm(costOf("provider", BASELINE, 5).total - own) },
+    value: {},
+    governance: { n: RISKS.filter((r) => beforeOf(r) === "pilot").length },
+  };
+  const link = "mt-auto inline-flex min-h-11 w-fit items-center pt-1 font-semibold text-leaf underline";
+  const show = (anchor: string) => {
+    const el = document.getElementById(anchor);
+    el?.closest("details")?.setAttribute("open", "");
+    el?.scrollIntoView({ block: "start" });
+  };
+  return (
+    <section aria-labelledby="areas-title">
+      <h2 id="areas-title" className="text-2xl">
+        {w.areasTitle}
+      </h2>
+      <p className="mt-1">{w.noOutcome}</p>
+      <ul className="mt-4 grid gap-x-7 gap-y-5 sm:grid-cols-2 lg:grid-cols-4" data-areas>
+        {AREAS.map((a) => {
+          const { tab, anchor, page } = GO[a];
+          return (
+            <li key={a} className="flex flex-col gap-1 border-t-2 border-ink pt-3" data-area={a}>
+              <h3 className="text-lg font-bold leading-snug">{w.areas[a].name}</h3>
+              {/* A count of public web pages is not a measurement of the programme, so it carries no measurement label. */}
+              {a !== "partners" && <p><KindBadge lang={lang} kind={AREA_KIND[a]} /></p>}
+              <p className="text-sm">{format(w.areas[a].now, values[a])}</p>
+              {page ? (
+                <Link href={lang === "en" ? `${page}?lang=en` : page} className={link}>{w.areas[a].open}</Link>
+              ) : (
+                <button type="button" onClick={() => (tab ? onTab(tab) : show(anchor!))} className={link}>{w.areas[a].open}</button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function Centre({ lang, journey, onLoad, onTab }: { lang: Lang; journey: Journey; onLoad: () => void; onTab: (t: Tab) => void }) {
   const t = VALUE_TEXT[lang];
   const x = impactInputs(journey);
   const rows = indicators(journey);
   return (
     <div className="flex flex-col gap-6">
       <Decision lang={lang} />
+      <Areas lang={lang} onTab={onTab} />
       <section id="need" className="scroll-mt-4">
         <Card title={t.need.title}>
           <p className="max-w-4xl font-semibold">{t.need.text}</p>
@@ -94,6 +158,9 @@ function Centre({ lang, journey, onLoad }: { lang: Lang; journey: Journey; onLoa
           <p className="mt-3 text-sm text-muted">{t.need.evidence}</p>
         </Card>
       </section>
+      <details className="border-t-2 border-ink pt-1" data-evidence>
+        <summary className="min-h-12 cursor-pointer py-3 text-xl font-bold text-leaf underline">{GOVERNMENT_TEXT[lang].allTitle}</summary>
+        <div className="flex flex-col gap-6 pt-3">
       <Card title={t.kindsTitle}>
         <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5" data-legend>
           {KINDS.map((k) => (
@@ -108,13 +175,13 @@ function Centre({ lang, journey, onLoad }: { lang: Lang; journey: Journey; onLoa
       </Card>
       <Context lang={lang} x={x} onLoad={onLoad} />
       <section aria-labelledby="dimensions-title" className="flex flex-col gap-3">
-        <h2 id="dimensions-title" className="text-2xl font-bold">
+        <h2 id="dimensions-title" className="scroll-mt-4 text-2xl font-bold">
           {t.dimensionsTitle}
         </h2>
         <p>{t.noScore}</p>
         <div className="grid items-start gap-4 lg:grid-cols-2">
           {DIMENSIONS.map((d, i) => (
-            <section key={d} className={`rounded-lg border border-line bg-white p-5 ${i === 0 ? "lg:col-span-2" : ""}`} data-dimension={d}>
+            <section key={d} id={`dimension-${d}`} className={`scroll-mt-4 rounded-lg border border-line bg-white p-5 ${i === 0 ? "lg:col-span-2" : ""}`} data-dimension={d}>
               <h3 className="text-lg font-bold">
                 {i + 1}. {t.dimensions[d].name}
               </h3>
@@ -130,15 +197,17 @@ function Centre({ lang, journey, onLoad }: { lang: Lang; journey: Journey; onLoa
       </section>
       <div className="grid items-start gap-4 lg:grid-cols-2">
         {x.gsca && x.students !== null && <Groups lang={lang} x={x} />}
-        <Card title={t.risksTitle}>
+        <div id="conditions" className="scroll-mt-4"><Card title={t.risksTitle}>
           {(["pilot", "scale"] as const).map((b) => (
             <div key={b} className="mb-3" data-risks={b}>
               <h3 className="mb-1 font-sans text-sm font-bold">{t.risksBefore[b]}</h3>
               <List items={RISKS.filter((r) => beforeOf(r) === b).map((r) => t.risks[r])} className="text-sm" />
             </div>
           ))}
-        </Card>
+        </Card></div>
       </div>
+        </div>
+      </details>
     </div>
   );
 }
@@ -151,7 +220,7 @@ function Decision({ lang }: { lang: Lang }) {
         {t.title}
       </h2>
       <p className="mt-1 text-3xl font-bold leading-tight">{t.recommendation}</p>
-      <p className="mt-2 max-w-4xl text-[#e3f1e6]">{t.because}</p>
+      <p className="mt-2 max-w-4xl text-[#e4ece9]">{t.because}</p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
         {DECISIONS.map((d) => (
           <li key={d} className={`rounded-md p-3 text-sm ${d === "continue" ? "bg-white text-ink" : "bg-white/10"}`} data-option={d}>
@@ -162,7 +231,7 @@ function Decision({ lang }: { lang: Lang }) {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-sm text-[#cfe6d4]">{t.human}</p>
+      <p className="mt-3 text-sm text-[#c9d8d3]">{t.human}</p>
     </section>
   );
 }
@@ -175,7 +244,7 @@ function Context({ lang, x, onLoad }: { lang: Lang; x: ImpactInputs; onLoad: () 
     return (
       <Card title={t.title}>
         <p>{t.none}</p>
-        <button type="button" onClick={onLoad} className="mt-3 min-h-12 rounded-lg bg-brand px-5 py-2.5 font-bold text-white hover:bg-[#0b3a22]" data-example>
+        <button type="button" onClick={onLoad} className="mt-3 min-h-12 rounded-lg bg-teal px-5 py-2.5 font-bold text-white hover:bg-teal-deep" data-example>
           {t.load}
         </button>
       </Card>

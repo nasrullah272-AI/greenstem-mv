@@ -8,7 +8,7 @@ import { OFFLINE_TEXT } from "@/lib/i18n/offline";
 export default function AiOfflineNotice({ lang, short }: { lang: Lang; short?: boolean }) {
   const t = OFFLINE_TEXT[lang];
   return (
-    <div role="status" className="rounded-lg border border-[#f1d79a] bg-sun-soft p-4 text-sm text-sun-ink">
+    <div role="status" className="rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sm text-sun-ink">
       {short ? (
         <p>{t.aiOfflineShort}</p>
       ) : (

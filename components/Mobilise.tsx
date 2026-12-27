@@ -5,7 +5,8 @@ import Link from "next/link";
 import { format, type Lang } from "@/lib/i18n";
 import { JOURNEY_TEXT } from "@/lib/i18n/journey";
 import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
-import { GSCA_TEXT } from "@/lib/i18n/gsca";
+import { CONNECT_TEXT } from "@/lib/i18n/connect";
+import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { SPECIALIST_TEXT } from "@/lib/i18n/specialist";
 import { COOL_SCHOOL_JOURNEY, readinessOf, SHORTAGE_JOURNEY } from "@/lib/journey";
 import { allocate, PARTNERS, requested, STORY, SUPPORT, WORKFLOW, type Line } from "@/lib/mobilise";
@@ -17,12 +18,10 @@ import EquipmentGuide from "./EquipmentGuide";
 import { chipClass } from "./fields";
 import GapList from "./GapList";
 import { useJourney } from "./JourneyState";
-import { useLessonState } from "./LessonState";
-import LocalConnect from "./LocalConnect";
 import { Card, List } from "./results/ui";
 import SpecialistKit, { Factors, OwnedQuestion } from "./SpecialistKit";
 
-const primary = "inline-flex min-h-12 items-center rounded-lg bg-brand px-5 py-2.5 font-bold text-white hover:bg-[#0b3a22]";
+const primary = "inline-flex min-h-12 items-center rounded-lg bg-teal px-5 py-2.5 font-bold text-white hover:bg-teal-deep";
 const secondary = "inline-flex min-h-12 items-center rounded-lg border-[1.5px] border-brand bg-white px-5 py-2.5 font-semibold text-brand hover:bg-brand-soft";
 
 /**
@@ -33,9 +32,7 @@ export default function Mobilise({ lang }: { lang: Lang }) {
   const t = MOBILISE_TEXT[lang];
   const j = JOURNEY_TEXT[lang];
   const { journey, start } = useJourney();
-  const { current } = useLessonState();
   const result = readinessOf(journey);
-  const topicId = result ? journey.classInfo!.topicId : (current?.input.topicId ?? "");
   const readinessHref = lang === "en" ? "/readiness?lang=en" : "/readiness";
 
   return (
@@ -44,13 +41,13 @@ export default function Mobilise({ lang }: { lang: Lang }) {
         <h1 className="text-4xl font-bold">{t.title}</h1>
         <p className="mt-2 max-w-3xl text-lg text-muted">{t.intro}</p>
       </div>
-      <p role="note" className="flex items-start gap-3 rounded-lg border border-[#f1d79a] bg-sun-soft p-4 text-sun-ink print:hidden">
+      <p role="note" className="flex items-start gap-3 rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sun-ink print:hidden">
         <span className="shrink-0 rounded bg-sun px-2 py-0.5 text-xs font-bold text-ink">{t.demoLabel}</span>
         <span>{t.demo}</span>
       </p>
-      <nav aria-label={t.title} className="flex flex-wrap gap-2 print:hidden">
-        {([...(result?.arrangement ? [["kit", t.jump.kit] as const] : []), ["needs", t.jump.needs], ["workflow", t.jump.workflow], ["guide", t.jump.guide], ["connect", t.jump.connect], ["catalogue", t.jump.catalogue]] as const).map(([id, label]) => (
-          <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 font-semibold text-leaf hover:bg-brand-soft">
+      <nav aria-label={t.title} className="flex flex-wrap gap-x-6 border-b border-line print:hidden">
+        {([...(result?.arrangement ? [["kit", t.jump.kit] as const] : []), ["needs", t.jump.needs], ["workflow", t.jump.workflow], ["guide", t.jump.guide], ["catalogue", t.jump.catalogue]] as const).map(([id, label]) => (
+          <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center font-semibold text-leaf underline">
             {label}
           </a>
         ))}
@@ -58,13 +55,11 @@ export default function Mobilise({ lang }: { lang: Lang }) {
 
       {result ? (
         <>
-          <Story lang={lang} r={result} />
           {result.arrangement && <SpecialistKit lang={lang} />}
-          {result.arrangement && <ActivityCard lang={lang} />}
           <Needs lang={lang} r={result} readinessHref={readinessHref} />
         </>
       ) : (
-        <section id="needs" className="rounded-lg border-[1.5px] border-[#8fd19b] bg-white p-6 print:hidden" data-start>
+        <section id="needs" className="rounded-lg border-[1.5px] border-[#7fb5b9] bg-white p-6 print:hidden" data-start>
           <h2 className="text-2xl font-bold">{t.start.title}</h2>
           <p className="mt-2 max-w-3xl text-muted">{t.start.text}</p>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -81,14 +76,19 @@ export default function Mobilise({ lang }: { lang: Lang }) {
           <p className="mt-3 text-sm text-muted">{j.exampleNote} {SPECIALIST_TEXT[lang].shortage.note}</p>
         </section>
       )}
+      <Link href={lang === "en" ? "/connect?lang=en" : "/connect"} className={`${primary} w-fit print:hidden`} data-to-connect>
+        {CONNECT_TEXT[lang].title}
+      </Link>
       <EquipmentGuide lang={lang} />
-      <LocalConnect lang={lang} topicId={topicId} />
-      {result && (
-        <Link href={lang === "en" ? "/measure?lang=en" : "/measure"} className={`${primary} w-fit print:hidden`} data-to-measure>
-          {GSCA_TEXT[lang].title}
-        </Link>
-      )}
-      <Catalogue lang={lang} />
+      {/* Useful, but not needed for the first decision. */}
+      <details className="border-t border-line pt-1" data-more>
+        <summary className="min-h-12 cursor-pointer py-3 text-lg font-bold text-leaf underline print:hidden">{TEACHER_TEXT[lang].more}</summary>
+        <div className="flex flex-col gap-8 pt-3">
+          {result && <Story lang={lang} r={result} />}
+          {result?.arrangement && <ActivityCard lang={lang} />}
+          <Catalogue lang={lang} />
+        </div>
+      </details>
     </div>
   );
 }
@@ -120,7 +120,7 @@ function Story({ lang, r }: { lang: Lang; r: Readiness }) {
     assess: t.story.assess,
   };
   return (
-    <section aria-labelledby="story-title" className="rounded-lg border-[1.5px] border-[#8fd19b] bg-white p-5 print:hidden" data-story>
+    <section aria-labelledby="story-title" className="rounded-lg border-[1.5px] border-[#7fb5b9] bg-white p-5 print:hidden" data-story>
       <h2 id="story-title" className="font-sans text-sm font-bold uppercase tracking-wide text-leaf">
         {t.story.title}
       </h2>
@@ -154,7 +154,7 @@ function Needs({ lang, r, readinessHref }: { lang: Lang; r: Readiness; readiness
   const topic = topicRule(journey.classInfo!.topicId);
   const count = (l: Line) =>
     l.short !== null && l.have !== null && l.need !== null ? format(n.counts, { have: l.have, need: l.need, short: l.short }) : l.need !== null ? format(n.needOnly, { need: l.need }) : "–";
-  const tone = (l: Line) => (l.source === "unresolved" ? "bg-red-50 text-red-900 ring-1 ring-red-300" : l.source === "assets" ? "bg-brand-soft text-brand" : l.source === "notChosen" || l.source === "check" ? "bg-paper text-muted" : "bg-sun-soft text-[#7a4b00]");
+  const tone = (l: Line) => (l.source === "unresolved" ? "bg-red-50 text-red-900 ring-1 ring-red-300" : l.source === "assets" ? "bg-brand-soft text-brand" : l.source === "notChosen" || l.source === "check" ? "bg-paper text-muted" : "bg-sun-soft text-ochre");
   return (
     <>
       <section id="needs" aria-labelledby="needs-title" className="flex scroll-mt-4 flex-col gap-4 print:hidden">
@@ -169,7 +169,7 @@ function Needs({ lang, r, readinessHref }: { lang: Lang; r: Readiness; readiness
             {j.carry.title}: {j.carry.edit.toLowerCase()}
           </Link>
         </div>
-        {journey.example && <p className="text-sm font-semibold text-[#7a4b00]">{j.exampleOn}</p>}
+        {journey.example && <p className="text-sm font-semibold text-ochre">{j.exampleOn}</p>}
         {r.arrangement ? (
           <p className="font-semibold">
             {j.recommendations.grouping.options[r.recommendations.grouping.chosen]}. {format(j.countText, { groups: r.arrangement.groups, size: r.arrangement.size, controls: r.arrangement.controls })}
@@ -258,7 +258,7 @@ function Workflow({ lang, items }: { lang: Lang; items: Line[] }) {
           <h2 id="workflow-title" className="text-2xl font-bold">
             {f.title} <span className="ml-1 rounded bg-sun px-2 py-0.5 align-middle font-sans text-xs font-bold text-ink">{t.demoLabel}</span>
           </h2>
-          <p className="mt-1 max-w-3xl text-[#cfe6d4]">{f.intro}</p>
+          <p className="mt-1 max-w-3xl text-[#c9d8d3]">{f.intro}</p>
         </div>
         <Image src="/images/kit-urusetia.jpg" alt={f.imageAlt} title={f.imageAlt} width={168} height={112} className="hidden rounded-md object-cover sm:block" />
       </div>
@@ -305,7 +305,7 @@ function Workflow({ lang, items }: { lang: Lang; items: Line[] }) {
           </div>
         </>
       )}
-      <p className="border-t border-white/15 pt-3 text-sm text-[#cfe6d4]">{f.hub}</p>
+      <p className="border-t border-white/15 pt-3 text-sm text-[#c9d8d3]">{f.hub}</p>
     </section>
   );
 }

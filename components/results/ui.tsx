@@ -41,7 +41,7 @@ export function Badge({
 }) {
   const styles = {
     neutral: "rounded bg-white px-2 py-0.5 text-ink ring-1 ring-line",
-    sample: "rounded bg-sun-soft px-2 py-0.5 font-bold text-[#7a4b00]",
+    sample: "rounded bg-sun-soft px-2 py-0.5 font-bold text-ochre",
     brand: "rounded bg-brand-soft px-2 py-0.5 font-semibold text-brand",
     onDark: "rounded-full bg-white/15 px-3 py-1 font-semibold text-white",
   };

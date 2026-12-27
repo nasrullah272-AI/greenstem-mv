@@ -6,8 +6,8 @@ const SCALE = ["#1d1147", "#51127c", "#b63679", "#fb8861", "#fcfdbf"];
 export default function ThermalPicture({ p }: { p: (typeof DETECTIVES)["ms"]["picture"] }) {
   const spot = (x: number, y: number, n: string) => (
     <g>
-      <circle cx={x} cy={y} r="13" fill="#fff" stroke="#0e2a1c" strokeWidth="2" />
-      <text x={x} y={y + 5} textAnchor="middle" fontSize="15" fontWeight="700" fill="#0e2a1c">
+      <circle cx={x} cy={y} r="13" fill="#fff" stroke="#172b36" strokeWidth="2" />
+      <text x={x} y={y + 5} textAnchor="middle" fontSize="15" fontWeight="700" fill="#172b36">
         {n}
       </text>
     </g>
@@ -45,9 +45,9 @@ export default function ThermalPicture({ p }: { p: (typeof DETECTIVES)["ms"]["pi
           {spot(345, 150, p.shade)}
           <rect y="232" width="440" height="58" fill="#fff" />
           <rect x="120" y="242" width="200" height="12" fill="url(#thermal-scale)" />
-          <text x="112" y="253" textAnchor="end" fontSize="14" fill="#0e2a1c">{p.cool}</text>
-          <text x="328" y="253" fontSize="14" fill="#0e2a1c">{p.hot}</text>
-          <text x="220" y="278" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0e2a1c">{p.stamp}</text>
+          <text x="112" y="253" textAnchor="end" fontSize="14" fill="#172b36">{p.cool}</text>
+          <text x="328" y="253" fontSize="14" fill="#172b36">{p.hot}</text>
+          <text x="220" y="278" textAnchor="middle" fontSize="14" fontWeight="700" fill="#172b36">{p.stamp}</text>
         </svg>
       </div>
       <figcaption>

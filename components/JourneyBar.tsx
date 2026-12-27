@@ -27,7 +27,7 @@ export default function JourneyBar({ lang, path }: { lang: Lang; path: string })
           const note = s.status === "demo" ? t.demo : null;
           const inside = (
             <>
-              <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${here ? "bg-sun text-ink" : done[s.id] ? "bg-leaf text-white" : "border border-[#b9d3bd]"}`}>
+              <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${here ? "bg-sun text-ink" : done[s.id] ? "bg-teal text-white" : "border border-edge"}`}>
                 {done[s.id] && !here ? "✓" : i + 1}
               </span>
               <span className="leading-tight">

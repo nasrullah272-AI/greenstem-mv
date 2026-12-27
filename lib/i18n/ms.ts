@@ -7,66 +7,6 @@ const ms = {
     back: "Kembali ke Laman Utama",
     skip: "Langkau ke kandungan utama",
   },
-  steps: {
-    label: "Langkah",
-    of: "daripada",
-    choose: "Pilih",
-    draft: "AI mendraf",
-    review: "Semak & ajar",
-  },
-  home: {
-    eyebrow: "Sains Tingkatan 1–3 · Selari dengan DSKP",
-    heading: "Terokai Sains, Mencetus Pemikir Lestari",
-    intro:
-      "Pilih topik DSKP yang sedia ada. GreenSTEM mendraf pelajaran 5E lengkap dengan aktiviti membuat keputusan berdasarkan isu sebenar. Anda menyemak, mengubah dan mencetaknya.",
-    cta: "Cipta Rancangan Pengajaran",
-    privacy: "Tiada log masuk · Tiada data peribadi · Pelajaran tidak disimpan di pelayan",
-    secondaryCta: "Lihat cara ia berfungsi",
-    heroAlt: "Murid sekolah menengah menjalankan aktiviti sains berkumpulan di halaman sekolah bersama guru (ilustrasi janaan AI)",
-    chainHeading: "Apa yang murid lakukan",
-    chainIntro: "Konsep sains diajar dahulu. Kelestarian masuk melalui cara murid menggunakan konsep itu.",
-    photosHeading: "Di bilik darjah",
-    photosIntro: "Sains yang murid lihat, sentuh dan ukur sendiri.",
-    photosNote: "Gambar ilustrasi janaan AI",
-    photos: [
-      { caption: "Murid mengukur suhu kelas", alt: "Tangan murid memegang termometer di tepi tingkap kelas sambil merekod bacaan suhu (ilustrasi janaan AI)" },
-      { caption: "Perbincangan kumpulan: pilihan penyejukan", alt: "Sekumpulan murid membincangkan carta perbandingan kipas, langsir dan pokok, serta penghawa dingin (ilustrasi janaan AI)" },
-      { caption: "Kit alatan urusetia", alt: "Kit alatan sains hijau berisi termometer, jam randik, kertas graf dan kad keselamatan (ilustrasi janaan AI)" },
-    ],
-    chain: [
-      "Topik DSKP",
-      "Isu tempatan",
-      "Siasat dan kumpul bukti",
-      "Timbang pilihan: alam sekitar, sosial, ekonomi",
-      "Pertahankan keputusan dengan bukti",
-    ],
-    exampleTitle: "Contoh: Kenapa satu kelas lebih panas?",
-    exampleText:
-      "Murid mengukur suhu, membandingkan pilihan penyejukan dari segi kesan alam sekitar, kos dan keadilan, lalu mewajarkan cadangan mereka.",
-    stepsHeading: "Tiga langkah",
-    steps: [
-      {
-        label: "1 · Anda pilih",
-        title: "Tingkatan, topik DSKP, masa, tema, tahap murid",
-        note: "Prototaip ini menggunakan rekod SAMPEL. Versi sebenar hanya memaparkan rekod DSKP yang disahkan.",
-      },
-      {
-        label: "2 · AI mendraf",
-        title: "Rancangan 5E, lembaran kerja, rubrik, panduan jawapan",
-        note: "Draf disemak oleh sistem: struktur, masa dan kod DSKP rasmi.",
-      },
-      {
-        label: "3 · Anda semak & ajar",
-        title: "Sahkan, ubah, cetak atau simpan sebagai PDF",
-        note: "Guru sentiasa membuat keputusan akhir tentang ketepatan dan keselamatan.",
-      },
-    ],
-    facts: [
-      "SDG 4.7 · Pendidikan untuk Pembangunan Lestari",
-      "Selari dengan DSKP · tiada subjek atau program baharu",
-      "Penjimatan masa · akan diuji dalam kajian rintis, belum dibuktikan",
-    ],
-  },
   create: {
     title: "Cipta Rancangan Pengajaran",
     requiredNote: "Semua medan wajib diisi.",

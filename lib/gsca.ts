@@ -98,6 +98,13 @@ export function summarise(records: StudentRecord[]): Summary {
   };
 }
 
+/** What to teach next: the domains with the lowest score, if the picture is complete. It changes no score, and says nothing when all are at the top. */
+export function nextFocus(a: Assessment): Domain[] {
+  if (!resultOf(a).complete) return [];
+  const low = Math.min(...DOMAINS.map((d) => a[d].score!));
+  return low === 4 ? [] : DOMAINS.filter((d) => a[d].score === low);
+}
+
 /** Groups in which every fully assessed member (two or more) has the same five scores: a prompt to look again. */
 export function sameScoreGroups(records: StudentRecord[], occasion: Occasion): number[] {
   const groups = [...new Set(records.map((r) => r.group))];

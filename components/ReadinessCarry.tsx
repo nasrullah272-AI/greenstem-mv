@@ -24,7 +24,7 @@ export default function ReadinessCarry({ lang, topicId, where }: { lang: Lang; t
   const lessonId = topicRule(topicId)?.lessonId;
   const engineer = lessonPathway(r.pathway.chosen) !== "explore";
   return (
-    <section aria-labelledby="carry-title" className="rounded-lg border-[1.5px] border-[#8fd19b] bg-white p-5 print:hidden" data-carry={where}>
+    <section aria-labelledby="carry-title" className="rounded-lg border-[1.5px] border-[#7fb5b9] bg-white p-5 print:hidden" data-carry={where}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="carry-title" className="font-sans text-sm font-bold uppercase tracking-wide text-leaf">
           {t.carry.title}
@@ -33,7 +33,7 @@ export default function ReadinessCarry({ lang, topicId, where }: { lang: Lang; t
           {t.carry.edit}
         </Link>
       </div>
-      {journey.example && <p className="mb-2 text-sm font-semibold text-[#7a4b00]">{t.exampleOn}</p>}
+      {journey.example && <p className="mb-2 text-sm font-semibold text-ochre">{t.exampleOn}</p>}
       <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
         {SHOW[where].map((id) => (
           <div key={id}>
@@ -64,7 +64,7 @@ export default function ReadinessCarry({ lang, topicId, where }: { lang: Lang; t
         <div className="mt-3 rounded-lg bg-sun-soft p-3 text-sm text-sun-ink">
           <p>{t.carry.pathwayNotOffered}</p>
           {lessonId && (
-            <button type="button" onClick={() => void prepared.open(lessonId)} className="mt-2 min-h-11 rounded-lg bg-brand px-4 py-2 font-bold text-white hover:bg-[#0b3a22]">
+            <button type="button" onClick={() => void prepared.open(lessonId)} className="mt-2 min-h-11 rounded-lg bg-brand px-4 py-2 font-bold text-white hover:bg-brand-deep">
               {t.next.openLesson}
             </button>
           )}

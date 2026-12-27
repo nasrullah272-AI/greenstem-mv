@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { LessonStateProvider } from "@/components/LessonState";
 import { JourneyStateProvider } from "@/components/JourneyState";
 import OfflineBoot from "@/components/offline/OfflineBoot";
 import { IDENTITY } from "@/lib/identity";
 import "./globals.css";
 
-// Fonts are downloaded at build time and served from our own domain (no request to Google from the teacher's browser).
+// Inter is downloaded at build time. Both fonts are served from our own domain (no request to Google from the teacher's browser).
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-jakarta", display: "swap" });
+// Source Serif 4, for large headings. SIL Open Font License: app/fonts/OFL.txt.
+const serif = localFont({ src: "./fonts/source-serif-4.woff2", weight: "200 900", variable: "--font-serif", display: "swap" });
 
 export const metadata: Metadata = {
   title: `${IDENTITY.brand}: ${IDENTITY.strapline}`,
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
 // Bahasa Melayu is the default interface language (Round 1 mockups; owner to confirm in T00).
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ms" className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang="ms" className={`${inter.variable} ${serif.variable}`}>
       <body className="min-h-screen font-sans antialiased">
         <OfflineBoot />
         <JourneyStateProvider>

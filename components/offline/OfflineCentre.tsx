@@ -11,7 +11,7 @@ import { clearLessons, deleteLesson, labelWhenReopened, listLessons, type SavedL
 import { downloadPack, removePack } from "@/lib/offline/store";
 import { useOffline } from "./useOffline";
 
-const primary = "min-h-11 rounded-lg bg-brand px-4 py-2 font-bold text-white hover:bg-[#0b3a22] disabled:opacity-50";
+const primary = "min-h-11 rounded-lg bg-brand px-4 py-2 font-bold text-white hover:bg-brand-deep disabled:opacity-50";
 const secondary = "min-h-11 rounded-lg border-[1.5px] border-brand bg-white px-4 py-2 font-semibold text-brand hover:bg-brand-soft disabled:opacity-50";
 
 export default function OfflineCentre({ lang }: { lang: Lang }) {

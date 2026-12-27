@@ -19,7 +19,7 @@ export default async function DecidePage({ searchParams }: Props) {
           <Decide lang={lang} />
         </div>
       </main>
-      <SiteFooter t={t.common} />
+      <SiteFooter lang={lang} t={t.common} />
     </div>
   );
 }

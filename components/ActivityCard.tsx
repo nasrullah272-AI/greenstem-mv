@@ -8,7 +8,7 @@ import ThermalPicture from "./ThermalPicture";
 export default function ActivityCard({ lang }: { lang: Lang }) {
   const c = DETECTIVES[lang];
   return (
-    <details id="activity" className="scroll-mt-4 rounded-lg border-[1.5px] border-[#8fd19b] bg-white print:border-0" data-activity>
+    <details id="activity" className="scroll-mt-4 rounded-lg border-[1.5px] border-[#7fb5b9] bg-white print:border-0" data-activity>
       <summary className="flex min-h-16 cursor-pointer flex-wrap items-center gap-4 p-4 print:list-none">
         <KitArt name="camera" className="h-14 w-14" />
         <span className="flex-1">
@@ -58,7 +58,7 @@ export default function ActivityCard({ lang }: { lang: Lang }) {
               <thead>
                 <tr>
                   {c.columns.map((x) => (
-                    <th key={x} scope="col" className="border border-[#9ab8a0] p-2 text-left">
+                    <th key={x} scope="col" className="border border-edge p-2 text-left">
                       {x}
                     </th>
                   ))}
@@ -69,7 +69,7 @@ export default function ActivityCard({ lang }: { lang: Lang }) {
                 {[0, 1, 2, 3, 4, 5, 6, 7].map((r) => (
                   <tr key={r}>
                     {c.columns.map((x) => (
-                      <td key={x} className="h-10 border border-[#9ab8a0] print:h-7" />
+                      <td key={x} className="h-10 border border-edge print:h-7" />
                     ))}
                   </tr>
                 ))}
@@ -83,8 +83,8 @@ export default function ActivityCard({ lang }: { lang: Lang }) {
           {c.answers.map((x) => (
             <div key={x} className="mb-3">
               <p className="font-semibold">{x}</p>
-              <div aria-hidden="true" className="h-8 border-b border-[#9ab8a0] print:h-7" />
-              <div aria-hidden="true" className="h-8 border-b border-[#9ab8a0] print:h-7" />
+              <div aria-hidden="true" className="h-8 border-b border-edge print:h-7" />
+              <div aria-hidden="true" className="h-8 border-b border-edge print:h-7" />
             </div>
           ))}
         </div>

@@ -8,66 +8,6 @@ const en: Dictionary = {
     back: "Back to Home",
     skip: "Skip to main content",
   },
-  steps: {
-    label: "Step",
-    of: "of",
-    choose: "Choose",
-    draft: "AI drafts",
-    review: "Review & teach",
-  },
-  home: {
-    eyebrow: "Science Forms 1–3 · Aligned with the DSKP",
-    heading: "Explore Science, Inspire Sustainable Thinkers",
-    intro:
-      "Choose an existing DSKP topic. GreenSTEM drafts a complete 5E lesson with a decision-making activity based on a real issue. You review, edit and print it.",
-    cta: "Create a Lesson Plan",
-    privacy: "No login · No personal data · Lessons are not stored on our servers",
-    secondaryCta: "See how it works",
-    heroAlt: "Secondary school students doing a group science activity in the school courtyard with their teacher (AI-generated illustration)",
-    chainHeading: "What students do",
-    chainIntro: "The Science concept comes first. Sustainability comes in through how students use that concept.",
-    photosHeading: "In the classroom",
-    photosIntro: "Science that students see, handle and measure for themselves.",
-    photosNote: "AI-generated illustrations",
-    photos: [
-      { caption: "Students measuring classroom temperature", alt: "Students' hands holding a thermometer by a classroom window while recording temperature readings (AI-generated illustration)" },
-      { caption: "Group discussion: cooling options", alt: "A group of students discussing a chart comparing a fan, curtains and trees, and an air conditioner (AI-generated illustration)" },
-      { caption: "Secretariat equipment kit", alt: "A green science kit with thermometers, stopwatches, graph paper and a safety card (AI-generated illustration)" },
-    ],
-    chain: [
-      "DSKP topic",
-      "Local issue",
-      "Investigate and gather evidence",
-      "Weigh options: environmental, social, economic",
-      "Defend a decision with evidence",
-    ],
-    exampleTitle: "Example: Why is one classroom hotter?",
-    exampleText:
-      "Students measure temperatures, compare cooling options for environmental impact, cost and fairness, and justify their recommendation.",
-    stepsHeading: "Three steps",
-    steps: [
-      {
-        label: "1 · You choose",
-        title: "Form, DSKP topic, time, theme, student level",
-        note: "This prototype uses SAMPLE records. The live version shows only validated DSKP records.",
-      },
-      {
-        label: "2 · AI drafts",
-        title: "5E plan, worksheet, rubric, answer guide",
-        note: "The system checks the draft: structure, timing and official DSKP codes.",
-      },
-      {
-        label: "3 · You review & teach",
-        title: "Confirm, edit, print or save as PDF",
-        note: "The teacher always makes the final call on accuracy and safety.",
-      },
-    ],
-    facts: [
-      "SDG 4.7 · Education for Sustainable Development",
-      "Aligned with the DSKP · no new subject or programme",
-      "Time saving · to be tested in a pilot, not yet proven",
-    ],
-  },
   create: {
     title: "Create a Lesson Plan",
     requiredNote: "All fields are required.",

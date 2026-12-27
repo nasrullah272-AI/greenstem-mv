@@ -25,14 +25,14 @@ type Props = {
 };
 
 const sectionClass = "flex flex-col gap-6 rounded-lg border border-line bg-white p-6";
-const sectionTitle = "flex items-center gap-3 font-display text-lg font-bold text-ink";
+const sectionTitle = "flex items-center gap-3 font-sans text-lg font-bold text-ink";
 
 // Theme icons (decorative): drop, bin, bolt, leaf.
 const THEME_ICON: Record<string, { path: string; tint: string; ink: string }> = {
   water: { path: "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z", tint: "#ddeef8", ink: "#1c5f8a" },
   waste: { path: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13", tint: "#efe7dc", ink: "#6b4a1f" },
-  energy: { path: "M13 2L4 14h7l-1 8 9-12h-7z", tint: "#fdf0d2", ink: "#7a4b00" },
-  biodiversity: { path: "M5 19c0-9 6-14 15-14 0 9-6 14-15 14zM5 19l7-7", tint: "#e4f0e5", ink: "#0f4d2e" },
+  energy: { path: "M13 2L4 14h7l-1 8 9-12h-7z", tint: "#fdf0d2", ink: "#7f5a16" },
+  biodiversity: { path: "M5 19c0-9 6-14 15-14 0 9-6 14-15 14zM5 19l7-7", tint: "#e4f0e5", ink: "#103e34" },
 };
 
 function SectionLetter({ children }: { children: string }) {
@@ -171,7 +171,7 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
                   onChange={() => update({ ...values, theme: th })}
                   className="peer sr-only"
                 />
-                <span className="flex flex-col items-start gap-3 rounded-lg border-[1.5px] border-line bg-white p-4 font-semibold peer-checked:border-leaf peer-checked:bg-[#f7fbf6] peer-checked:ring-4 peer-checked:ring-[#dceedc] peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf">
+                <span className="flex flex-col items-start gap-3 rounded-lg border-[1.5px] border-line bg-white p-4 font-semibold peer-checked:border-teal peer-checked:bg-[#f7fbf6] peer-checked:ring-4 peer-checked:ring-[#dceedc] peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf">
                   <span
                     aria-hidden="true"
                     className="flex h-10 w-10 items-center justify-center rounded-md"
@@ -223,9 +223,9 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
           type="submit"
           disabled={!curriculumAvailable || sending || offline}
           aria-busy={sending || undefined}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 text-base font-bold text-white hover:bg-[#0b3a22] disabled:opacity-50 sm:w-fit"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-teal px-6 py-3 text-base font-bold text-white hover:bg-brand-deep disabled:opacity-50 sm:w-fit"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5b83d" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3c384" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z" />
           </svg>
           {t.submit}
@@ -237,39 +237,39 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
           <div role="status" className="on-dark fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-brand p-6 text-white">
             <div className="flex w-full max-w-2xl flex-col items-center gap-7 text-center">
               <div aria-hidden="true" className="relative h-36 w-36">
-                <div className="anim-breathe absolute inset-0 rounded-full bg-leaf" />
+                <div className="anim-breathe absolute inset-0 rounded-full bg-teal" />
                 <div className="anim-spin absolute inset-3 rounded-full border-[3px] border-dashed border-sun" />
                 <div className="absolute inset-9 flex items-center justify-center rounded-full bg-sun">
-                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0f4d2e" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#103e34" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 19c0-9 6-14 15-14 0 9-6 14-15 14zM5 19l7-7" />
                   </svg>
                 </div>
               </div>
               <div className="flex flex-col gap-2">
                 <p className="font-display text-3xl font-bold leading-tight">{t.generatingTitle}</p>
-                <p className="text-[#cfe6d4]">{t.generatingHint}</p>
+                <p className="text-[#c9d8d3]">{t.generatingHint}</p>
               </div>
               <dl className="grid w-full gap-x-6 gap-y-4 rounded-lg border border-white/15 bg-white/5 p-6 text-left sm:grid-cols-3">
                 <div>
-                  <dt className="text-sm text-[#a9cdb3]">{t.form}</dt>
+                  <dt className="text-sm text-edge">{t.form}</dt>
                   <dd className="mt-1 font-semibold">{values.form}</dd>
                 </div>
                 <div className="sm:col-span-2">
-                  <dt className="text-sm text-[#a9cdb3]">{t.topic}</dt>
+                  <dt className="text-sm text-edge">{t.topic}</dt>
                   <dd className="mt-1 font-semibold">{selectedTopic?.title}</dd>
                 </div>
                 <div>
-                  <dt className="text-sm text-[#a9cdb3]">{t.duration}</dt>
+                  <dt className="text-sm text-edge">{t.duration}</dt>
                   <dd className="mt-1 font-semibold">
                     {values.durationMinutes} {t.minutes}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-sm text-[#a9cdb3]">{t.theme}</dt>
+                  <dt className="text-sm text-edge">{t.theme}</dt>
                   <dd className="mt-1 font-semibold">{values.theme && t.themeOptions[values.theme]}</dd>
                 </div>
                 <div>
-                  <dt className="text-sm text-[#a9cdb3]">{t.language}</dt>
+                  <dt className="text-sm text-edge">{t.language}</dt>
                   <dd className="mt-1 font-semibold">{t.languageOptions[values.language]}</dd>
                 </div>
               </dl>

@@ -89,6 +89,7 @@ describe("identity (SPEC 18.4)", () => {
       "Integrated Sustainability Education Delivery System",
       "Better Learning. Smarter Resources. Sustainable Public Value.",
       "Offline-First · AI-Enabled · Human-Led",
+      "AI-enabled. Human-led. Offline-first.",
       "PRESTIJ CPS-SC 2026 — Consultancy Demonstration Prototype",
     ]);
   });

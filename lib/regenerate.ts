@@ -50,6 +50,8 @@ export type RegenerateSuccess = {
   section: SectionValue;
   sources: Lesson["sources"];
   conflicts: ConflictCode[];
+  /** Said by the server, never guessed on screen: a mock must not look like live AI (SPEC 18.4). */
+  origin: "mock" | "new_ai_draft";
   reference: string;
 };
 
@@ -91,7 +93,7 @@ export async function handleRegenerate(request: Request, provider: RegeneratePro
   const before = new Set(checkLesson(lesson, input, { skipLanguage: true }).map((f) => f.code));
 
   // 4–5. Ask, check, retry what the new section broke.
-  type Value = { section: SectionValue; sources: Lesson["sources"]; conflicts: ConflictCode[] };
+  type Value = Pick<RegenerateSuccess, "section" | "sources" | "conflicts" | "origin">;
   const result = await runAttempts<Value>(startedAt, async (problems, timeoutMs) => {
     const draft = await provider.regenerateSection({
       input,
@@ -127,7 +129,7 @@ export async function handleRegenerate(request: Request, provider: RegeneratePro
     if (sectionId === "worksheet" && lesson.worksheet.sections.some((s) => s.picture || s.space)) conflicts.push("visuals_check");
     return {
       ok: true,
-      value: { section: kept, sources: merged.data.sources, conflicts },
+      value: { section: kept, sources: merged.data.sources, conflicts, origin: draft.mock === true ? ("mock" as const) : ("new_ai_draft" as const) },
       tokens: draft.tokens,
     };
   });

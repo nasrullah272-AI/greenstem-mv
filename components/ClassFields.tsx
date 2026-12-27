@@ -88,7 +88,7 @@ export function CurriculumPicker({ lang, values, onChange, errors, limits, avail
           {errorFor("standard")}
 
           {selectedStandard && (
-            <div className="mt-3 flex items-start gap-3 rounded-lg border-[1.5px] border-leaf bg-[#f7fbf6] p-4">
+            <div className="mt-3 flex items-start gap-3 rounded-lg border-[1.5px] border-teal bg-[#f7fbf6] p-4">
               <span className="shrink-0 rounded-md bg-brand px-2 py-1 font-mono text-sm font-bold text-white">
                 {selectedStandard.learningStandardCode}
               </span>
@@ -99,7 +99,7 @@ export function CurriculumPicker({ lang, values, onChange, errors, limits, avail
                   {t.edition}: {selectedStandard.edition}
                 </span>
                 {selectedStandard.isSample && (
-                  <span className="rounded bg-sun-soft px-2 py-0.5 font-bold text-[#7a4b00]">{t.sampleLabel}</span>
+                  <span className="rounded bg-sun-soft px-2 py-0.5 font-bold text-ochre">{t.sampleLabel}</span>
                 )}
                 {selectedStandard.isUnofficialTranslation && (
                   <span className="rounded bg-white px-2 py-0.5 ring-1 ring-line">{t.unofficialTranslation}</span>

@@ -18,7 +18,7 @@ export function SlideFrame({ slide, index, total, t }: { slide: Slide; index: nu
     <div className="flex min-h-56 w-full flex-col overflow-hidden rounded-xl border border-line bg-white text-ink sm:aspect-video print:aspect-video print:rounded-none print:border-0">
       <div className="border-b-[6px] border-sun bg-brand px-[4%] py-[1.6%] text-white print:border-b-2 print:border-brand print:bg-white print:text-brand">
         <h2 className="font-display text-[clamp(1.15rem,2.9vw,2.2rem)] font-bold leading-tight print:text-[24pt]">{slide.title}</h2>
-        {slide.subtitle && <p className="mt-1 text-[clamp(0.85rem,1.7vw,1.3rem)] text-[#cfe6d4] print:text-[14pt] print:text-muted">{slide.subtitle}</p>}
+        {slide.subtitle && <p className="mt-1 text-[clamp(0.85rem,1.7vw,1.3rem)] text-[#c9d8d3] print:text-[14pt] print:text-muted">{slide.subtitle}</p>}
       </div>
       <div className={`flex min-h-0 flex-1 flex-col px-[4%] py-[1.6%] ${picture && bullets.length > 0 ? "gap-[3%] sm:flex-row sm:items-center print:flex-row print:items-center" : ""}`}>
         {bullets.length > 0 && (
@@ -164,7 +164,7 @@ export default function SlideMode({
           type="button"
           onClick={() => setI((n) => Math.min(n + 1, slides.length - 1))}
           disabled={i === slides.length - 1}
-          className="min-h-12 rounded-lg bg-sun px-5 py-2 font-bold text-ink hover:bg-[#ffcb5c] disabled:opacity-40"
+          className="min-h-12 rounded-lg bg-sun px-5 py-2 font-bold text-ink hover:bg-[#efd7a6] disabled:opacity-40"
         >
           {t.next} →
         </button>

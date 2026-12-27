@@ -22,7 +22,7 @@ export default async function OfflinePage({ searchParams }: Props) {
           <OfflineCentre lang={lang} />
         </div>
       </main>
-      <SiteFooter t={t.common} />
+      <SiteFooter lang={lang} t={t.common} />
     </div>
   );
 }

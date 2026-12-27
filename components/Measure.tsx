@@ -6,6 +6,7 @@ import { DOMAINS, EVIDENCE, OCCASIONS, resultOf, changeOf, directionOf, sameScor
 import { format, type Lang } from "@/lib/i18n";
 import { GSCA_TEXT } from "@/lib/i18n/gsca";
 import { JOURNEY_TEXT } from "@/lib/i18n/journey";
+import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
 import { COOL_SCHOOL_JOURNEY, readinessOf } from "@/lib/journey";
 import { impactInputs, MEASURES, type ImpactInputs, type Measure as MeasureId } from "@/lib/measures";
@@ -15,7 +16,7 @@ import { Badge, Card, List } from "./results/ui";
 import StudentAssessment from "./StudentAssessment";
 import DotRow, { Legend, signed } from "./DotRow";
 
-const primary = "inline-flex min-h-12 items-center rounded-lg bg-brand px-5 py-2.5 font-bold text-white hover:bg-[#0b3a22]";
+const primary = "inline-flex min-h-12 items-center rounded-lg bg-teal px-5 py-2.5 font-bold text-white hover:bg-teal-deep";
 const plain = (n: number) => n.toFixed(1).replace(/\.0$/, "");
 const ARROW: Record<Direction, string> = { improved: "▲", same: "■", declined: "▼", incomplete: "–" };
 
@@ -35,7 +36,7 @@ export default function Measure({ lang }: { lang: Lang }) {
         <h1 className="text-4xl font-bold">{t.title}</h1>
         <p className="mt-2 max-w-3xl text-lg text-muted">{t.intro}</p>
       </div>
-      <div role="note" className="flex flex-col gap-2 rounded-lg border border-[#f1d79a] bg-sun-soft p-4 text-sun-ink">
+      <div role="note" className="flex flex-col gap-2 rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sun-ink">
         <p className="flex items-start gap-3">
           <span className="shrink-0 rounded bg-sun px-2 py-0.5 text-xs font-bold text-ink">{t.label}</span>
           <span className="font-semibold">{t.synthetic}</span>
@@ -44,7 +45,7 @@ export default function Measure({ lang }: { lang: Lang }) {
       </div>
 
       {!ready || !student ? (
-        <section className="rounded-lg border-[1.5px] border-[#8fd19b] bg-white p-6" data-start>
+        <section className="rounded-lg border-[1.5px] border-[#7fb5b9] bg-white p-6" data-start>
           <h2 className="text-2xl font-bold">{t.start.title}</h2>
           <p className="mt-2 max-w-3xl text-muted">{t.start.text}</p>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -62,9 +63,9 @@ export default function Measure({ lang }: { lang: Lang }) {
       ) : (
         <>
           <Context lang={lang} inputs={inputs} />
-          <nav aria-label={t.title} className="flex flex-wrap gap-2 print:hidden">
-            {(["summary", "student", "tasks", "measures"] as const).map((id) => (
-              <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 font-semibold text-leaf hover:bg-brand-soft">
+          <nav aria-label={t.title} className="flex flex-wrap gap-x-6 print:hidden">
+            {(["summary", "student"] as const).map((id) => (
+              <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center font-semibold text-leaf underline">
                 {t.jump[id]}
               </a>
             ))}
@@ -76,6 +77,10 @@ export default function Measure({ lang }: { lang: Lang }) {
           </section>
         </>
       )}
+      {/* The method, in full. A teacher opens it when it is needed. */}
+      <details className="border-t border-line pt-1" data-more>
+        <summary className="min-h-12 cursor-pointer py-3 text-lg font-bold text-leaf underline print:hidden">{TEACHER_TEXT[lang].more}</summary>
+        <div className="flex flex-col gap-8 pt-3">
       <Tasks lang={lang} />
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <Card title={t.rules.title}>
@@ -87,6 +92,8 @@ export default function Measure({ lang }: { lang: Lang }) {
         </Card>
       </div>
       <Measures lang={lang} inputs={inputs} />
+        </div>
+      </details>
     </div>
   );
 }
@@ -136,7 +143,7 @@ function Context({ lang, inputs }: { lang: Lang; inputs: ImpactInputs }) {
     [t.partner, partner ? `${partner.name[lang]} · ${MOBILISE_TEXT[lang].connect.arrangements[partner.arrangement].name}` : t.none],
   ];
   return (
-    <section aria-labelledby="context-title" className="rounded-lg border-[1.5px] border-[#8fd19b] bg-white p-5" data-context>
+    <section aria-labelledby="context-title" className="rounded-lg border-[1.5px] border-[#7fb5b9] bg-white p-5" data-context>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="context-title" className="font-sans text-sm font-bold uppercase tracking-wide text-leaf">
           {t.title}
@@ -206,7 +213,7 @@ function ClassSummary({ lang, records }: { lang: Lang; records: StudentRecord[] 
             {s.assessed} / {s.planned}
           </p>
           <div aria-hidden="true" className="mt-2 h-2.5 overflow-hidden rounded-full bg-brand-soft">
-            <div className="h-full rounded-full bg-leaf" style={{ width: `${(s.assessed / s.planned) * 100}%` }} />
+            <div className="h-full rounded-full bg-teal" style={{ width: `${(s.assessed / s.planned) * 100}%` }} />
           </div>
           <p className="mt-3 text-sm">{format(t.completenessText, { done: s.assessed, all: s.planned })}</p>
         </Card>

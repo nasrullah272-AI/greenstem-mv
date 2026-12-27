@@ -2,7 +2,7 @@ import type { Instrument, Theme } from "@/lib/specialist";
 
 /** Small original drawings for the kit and catalogue (T17r). Generic shapes: no brand, no photograph, works offline. */
 const S = "#0f4a2a";
-const G = "#8fd19b";
+const G = "#7fb5b9";
 const Y = "#f5b83d";
 const B = "#9ccfe8";
 const R = "#d9532c";
