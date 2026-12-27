@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.7, 27 December 2026. Reads with BRIEF.md v2.7 (what and why), SPEC.md v2.7 (full detail), TICKETS.md v3.7 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.8, 27 December 2026. Reads with BRIEF.md v2.8 (what and why), SPEC.md v2.8 (full detail), TICKETS.md v3.8 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -203,6 +203,7 @@ Why not a Vercel environment variable or a private server file: both would place
 - **Lesson:** `challengeSchema` and `testStatus` in `lib/schema.ts`, both optional. `lib/ai/lesson-json-schema.ts` leaves them out of an ordinary AI request, because Gemini refused a full lesson schema as too complex on 4 December. With a pathway, the request also carries the pathway rules and the matching exemplar; this path is tested with the mock only. `optionStatus()` in `lib/results.ts` decides what may be claimed, for screen, slides, printouts and copied text. `teacherGuidance` is read only by the teaching guide.
 - **Readiness:** `assess()` in `lib/readiness.ts`, a pure function with thresholds from `data/readiness-rules.json` and wording in `lib/i18n/journey.ts`. It runs in the browser and makes no request.
 - **Journey:** `components/JourneyState.tsx` holds one record in memory for all screens; it is cleared on refresh and never saved or sent. The lesson form reads and writes the same record, so class questions exist once (`components/ClassFields.tsx`).
+- **Mobilise and Connect (T17):** `lib/mobilise.ts` holds pure rules (`allocate()`, `matchPartners()`) and the checked partner and reference records; wording is in `lib/i18n/mobilise.ts`. The screens (`Mobilise`, `EquipmentGuide`, `LocalConnect`) make no request and read `readinessOf(journey)`, the one place a readiness result comes from. `lib/qr.ts` draws one QR size without a library. It replaces the T12 kit form.
 - **Offline pack:** gained the readiness screen and the topic lists, so the form's lists also work offline. The lists are optional in the pack schema, so content already downloaded stays usable. Production lists validated records only.
 - **Browser code carries no curriculum records.** Settings moved to `lib/config.ts`, because importing them from `lib/curriculum.ts` had put the SAMPLE records inside the browser code of every deployment (hidden by the screens, not secret).
 
@@ -317,6 +318,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.8 | 27 Dec 2026 | Mobilise and Connect as built (5.5). Aligned with BRIEF 2.8, SPEC 2.8, TICKETS 3.8 |
 | 1.7 | 27 Dec 2026 | Readiness and journey as built (5.5); curriculum records removed from browser code. Aligned with BRIEF 2.7, SPEC 2.7, TICKETS 3.7 |
 | 1.6 | 27 Dec 2026 | Visual resources as built (5.6). Aligned with BRIEF 2.6, SPEC 2.6, TICKETS 3.6 |
 | 1.5 | 26 Dec 2026 | T15a as built (5.5); the standalone folder carries Cool School and the heat lesson as fallback. Aligned with BRIEF 2.5, SPEC 2.5, TICKETS 3.5 |

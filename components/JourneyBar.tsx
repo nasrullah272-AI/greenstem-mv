@@ -3,8 +3,7 @@
 import Link from "next/link";
 import type { Lang } from "@/lib/i18n";
 import { JOURNEY_TEXT } from "@/lib/i18n/journey";
-import { STAGES, type StageId } from "@/lib/journey";
-import { assess } from "@/lib/readiness";
+import { readinessOf, STAGES, type StageId } from "@/lib/journey";
 import { useJourney } from "./JourneyState";
 import { useLessonState } from "./LessonState";
 
@@ -14,14 +13,17 @@ export default function JourneyBar({ lang, path }: { lang: Lang; path: string })
   const { journey } = useJourney();
   const { current } = useLessonState();
   const done: Partial<Record<StageId, boolean>> = {
-    assess: assess(journey.classInfo, journey.answers, journey.overrides) !== null,
+    assess: readinessOf(journey) !== null,
     plan: current !== null,
+    connect: journey.partnerId !== null,
   };
   return (
     <nav aria-label={t.label} className="border-b border-line bg-white" data-journey>
       <ol className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-6 py-2 text-sm">
         {STAGES.map((s, i) => {
-          const here = s.path === path;
+          // Mobilise and Connect share one screen, so both light up there.
+          const [page, part] = (s.path ?? "").split("#");
+          const here = page === path;
           const note = s.status === "notBuilt" ? t.notBuilt : s.status === "demo" ? t.demo : null;
           const inside = (
             <>
@@ -41,7 +43,7 @@ export default function JourneyBar({ lang, path }: { lang: Lang; path: string })
           return (
             <li key={s.id} data-stage={s.id} data-status={s.status}>
               {s.path ? (
-                <Link href={lang === "en" ? `${s.path}?lang=en` : s.path} aria-current={here ? "step" : undefined} className={`${box} ${here ? "bg-brand text-white" : "text-ink hover:bg-brand-soft"}`}>
+                <Link href={`${page}${lang === "en" ? "?lang=en" : ""}${part ? `#${part}` : ""}`} aria-current={here ? "step" : undefined} className={`${box} ${here ? "bg-brand text-white" : "text-ink hover:bg-brand-soft"}`}>
                   {inside}
                 </Link>
               ) : (

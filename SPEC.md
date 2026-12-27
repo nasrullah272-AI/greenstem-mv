@@ -762,13 +762,17 @@ CETREE (USM) teacher modules found in the search are marked "all rights reserved
 
 **For the defence [Proposed]:** one panel with Cool School, the heat lesson and a few references, each headed "Candidate source: no agreement exists". No imported content and no retrieval system.
 
-### 18.13 Classroom Readiness and the journey bar **[Decided — owner, 27 Dec 2026; built in T15b, awaiting review; the rules are drafts]**
+### 18.13 Classroom Readiness and the journey bar **[Decided — owner, 27 Dec 2026; built in T15b, conditionally accepted 27 Dec 2026, revised in T17; the rules are drafts]**
 
 **What it does.** It sets the lesson a teacher wants against what the class has, and gives eight recommendations: pathway, grouping, resource level, source of missing items, preparation, support for the teacher, support for students, and delivery. Fixed rules, no AI, no request, the same offline as online.
 
 | Rule | Detail |
 |---|---|
 | Asked once | Form, topic, standard, time and ability are the lesson form's own questions and carry into it. Nothing is assumed: no advice appears until every question is answered |
+| Feasibility warnings (T17) | A choice that does not fit the class is allowed, with a visible warning: too little time, a shortage it creates, no helper, weak internet |
+| Reason needed (T17) | A loan or purchase takes effect only after the teacher picks a reason from a fixed list, when school assets or a substitute would do. No free text |
+| Gaps (T17) | Every open gap has its own line: essential first, optional extras apart. A missing sensor never hides a missing thermometer |
+| Shared control (T17) | Shown with its conditions: test all boxes unchanged first, comparable heat, same measurement, repeat and swap places. A control for every group always stays available |
 | Pathway | Under 60 minutes: Explore. 60 to 119: Engineer, short version. 120: Engineer, full version. Transform only if the teacher asks. Never lowered because of experience, equipment or help |
 | Grouping | Groups of about 5. If thermometers are short: up to 3 groups share a control model, tested side by side, so every group keeps its own design; then larger groups (at most 8) with roles; then one class test if the lesson is this week. If nothing can be measured, obtain equipment or move the date: never invent data |
 | Asset First, Purchase Last | School equipment, regrouping, safe substitute, then a proposed service. KitDirect for basic items used often; KitShare for specialist items used now and then |
@@ -780,9 +784,29 @@ Questions and counts for a prepared challenge (thermometers, boxes) appear only 
 
 **Prepared example.** One button loads a synthetic Cool School class: 30 students, 8 working thermometers, no boxes. Sharing two control models lets six groups work with 8 thermometers instead of 12.
 
-**Journey bar.** Eight stages on every screen; Assess, Plan and Deliver work, Mobilise is the kit demonstration, and Identify, Connect, Measure and Improve say "Not built yet". Decisions appear on the lesson form, the lesson and the kit screen. The record is held in memory and cleared by a refresh.
+**Journey bar.** Eight stages on every screen; Assess, Plan and Deliver work, Mobilise and Connect are one simulated screen (18.14), and Identify, Measure and Improve say "Not built yet". Decisions appear on the lesson form, the lesson and the kit screen. The record is held in memory and cleared by a refresh.
 
 **Needs a Science teacher's judgement:** sharing one control among three groups; the group sizes; whether 60 minutes is realistic.
+
+### 18.14 Mobilise and Connect **[Decided — owner, 27 Dec 2026; built in T17, awaiting review]**
+
+One screen, `/kit`, for stages 4 and 5. It reads the shared journey record, so nothing is asked again. Everything is a simulation or a proposal, and it says so. Fixed rules, no AI; nothing is sent, stored, bought, booked or located.
+
+| Part | Rule |
+|---|---|
+| Allocation | One line for each item: count, source, reason, tier (essential, less preparation, enhanced, advanced). Counts exist only for the heat challenge |
+| KitDirect and KitShare | KitDirect: basic items used often, kept at the school. KitShare: specialist or occasional items, returned. Neither is called cheaper |
+| Ready-made models | Offered through KitShare when preparation time is short. Lists the work that could move and the work that stays. No time saving is claimed |
+| Hab STEM workflow | Seven simulated steps. The teacher states the need and teaches; a designated coordinator or a proposed operator does the rest. Changing the class restarts it. If nothing is needed, no request is made |
+| Hub | Uses suitable existing education spaces first. Not approved, and not present in every district |
+| Smart Equipment Guide | Four entries for the Cool School set. Drafts by the builder, not verified. QR labels are drawn by the app, with no service or library (`lib/qr.ts`) |
+| LocalConnect | A partner appears only if its topic matches the lesson. Visible checks, not a score: age, class size, fee, time for approval, distance, transport, access, connection |
+| Partner records | `data/partners.synthetic.json`. The schema refuses any status except "synthetic" |
+| Real organisations | `data/candidate-references.json`: source and date compulsory, `partner` always false. The Coal Loader is a benchmark |
+| Learning journey | Investigate, observe, expert feedback, design and test, recommend, assess. A visit that gives no evidence students use should not be held |
+| Safeguarding | KPM approval comes first. Contact only between teachers and authorised representatives |
+
+**Not built:** inventory, procurement, contracts, booking, live location, messages, real partner records.
 
 ---
 
@@ -790,6 +814,7 @@ Questions and counts for a prepared challenge (thermometers, boxes) appear only 
 
 | Version | Date | Change |
 |---|---|---|
+| 2.8 | 27 Dec 2026 | T15b conditionally accepted; its four review findings addressed (18.13). T17 built: Mobilise and Connect (18.14). Aligned with BRIEF 2.8, ARCHITECTURE 1.8, TICKETS 3.8 |
 | 2.7 | 27 Dec 2026 | T15v accepted. T15b built (18.13). Worksheet drawings kept only under an unchanged heading. Aligned with BRIEF 2.7, ARCHITECTURE 1.7, TICKETS 3.7 |
 | 2.6 | 27 Dec 2026 | T15a accepted. T15v built (18.11). Owner's strategy "existing knowledge first" and the proposed smallest design for it (18.12). Aligned with BRIEF 2.6, ARCHITECTURE 1.6, TICKETS 3.6 |
 | 2.5 | 26 Dec 2026 | T15 approved by the owner. T15a built: challenge block, evidence marks, four checks, Cool School (18.10). Rule for a lesson's true origin; look by purpose and graph labels (18.11). Aligned with BRIEF 2.5, ARCHITECTURE 1.5, TICKETS 3.5 |

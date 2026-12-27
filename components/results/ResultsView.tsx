@@ -18,7 +18,7 @@ import { PrintArea, PrintPanel, usePrint } from "./PrintCenter";
 import SlideMode from "./SlideMode";
 import { buildSlides } from "@/lib/slides";
 import SectionTools, { type Conflict } from "./SectionTools";
-import { kitForTopic } from "@/lib/kits";
+import { topicRule } from "@/lib/readiness";
 import SummaryTab from "./SummaryTab";
 import { Badge } from "./ui";
 
@@ -70,8 +70,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
   const labelText = lessonLabelText(label, r);
   const total = totalMinutes(lesson);
   const minutesClash = total !== input.durationMinutes;
-  const kitFound = kitForTopic(input.topicId);
-  const kit = kitFound ? { name: kitFound.name[lang], href: lang === "en" ? "/kit?lang=en" : "/kit" } : null;
+  const kitHref = topicRule(input.topicId) ? (lang === "en" ? "/kit?lang=en" : "/kit") : null;
 
   const select = (next: Tab, focus = false) => {
     setTab(next);
@@ -205,7 +204,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
             t={r}
             sampleLabel={t.create.sampleLabel}
             onOpenDecision={() => select("decision", true)}
-            kit={kit}
+            kitHref={kitHref}
           />
         )}
         {tab === "guide" && <GuideTab lesson={lesson} t={r} videosNeedInternet={offline ? o.videosOffline : undefined} />}

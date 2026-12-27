@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Suruhanjaya Tenaga: Bangunan Diamond, Putrajaya",
+    "role": "candidate",
+    "what": {
+      "ms": "Bangunan pejabat cekap tenaga. Laman web rasminya menerangkan ciri reka bentuk dan memberi alamat e-mel untuk pertanyaan lawatan.",
+      "en": "An energy-efficient office building. Its official website describes the design and gives an email address for visit enquiries."
+    },
+    "caution": {
+      "ms": "Kesesuaian untuk murid, tarikh dan kos belum disahkan.",
+      "en": "Suitability for students, dates and costs are not confirmed."
+    },
+    "source": "https://www.st.gov.my/about-us/diamond-building",
+    "checked": "2026-12-27",
+    "partner": false
+  },
+  {
+    "name": "Universiti Teknologi Malaysia: Living Laboratory",
+    "role": "candidate",
+    "what": {
+      "ms": "Laman kampus lestari UTM menyenaraikan makmal hidup, termasuk satu bernama Green School.",
+      "en": "UTM's sustainable campus site lists living laboratories, including one named Green School."
+    },
+    "caution": {
+      "ms": "Program semasa dan kesesuaian dengan pelajaran ini belum disahkan.",
+      "en": "Current programmes and fit with this lesson are not confirmed."
+    },
+    "source": "https://sustainable.utm.my/living-lab/",
+    "checked": "2026-12-27",
+    "partner": false
+  },
+  {
+    "name": "Coal Loader Centre for Sustainability, Sydney, Australia",
+    "role": "benchmark",
+    "what": {
+      "ms": "Tapak industri lama yang dijadikan pusat kelestarian, dengan lawatan sekolah berpaut kurikulum. Percuma untuk sekolah tempatan; sekolah luar kawasan dikenakan yuran bagi setiap murid.",
+      "en": "A former industrial site turned sustainability centre, with curriculum-linked school excursions. Free for local schools; schools from outside the area pay for each student."
+    },
+    "caution": {
+      "ms": "Penanda aras antarabangsa, bukan rakan pelaksana di Malaysia.",
+      "en": "An international benchmark, not a delivery partner in Malaysia."
+    },
+    "source": "https://northsydney.nsw.gov.au/coal-loader-1/coal-loader-school-excursions/print",
+    "checked": "2026-12-27",
+    "partner": false
+  }
+]

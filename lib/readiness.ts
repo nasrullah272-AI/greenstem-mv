@@ -5,7 +5,9 @@
  *
  * Every recommendation carries a reason and can be overridden. An override feeds the rules
  * that come after it. There is no score, no "ready" result, and nothing here says that a
- * lesson is safe or meets the curriculum. Thresholds live in data/readiness-rules.json.
+ * lesson is safe or meets the curriculum. A choice that does not fit the class is allowed but
+ * carries a warning; a loan or purchase beyond the asset-first advice also needs a reason.
+ * Thresholds live in data/readiness-rules.json.
  */
 import rules from "../data/readiness-rules.json";
 import type { FormValues } from "./form";
@@ -48,6 +50,11 @@ export const RECOMMENDATION_IDS = Object.keys(OPTIONS) as RecommendationId[];
 type Option<K extends RecommendationId> = (typeof OPTIONS)[K][number];
 export type Overrides = { [K in RecommendationId]?: Option<K> };
 
+/** Why a teacher may go beyond the asset-first advice. A fixed list: no free text, so no personal data. */
+export const JUSTIFICATIONS = ["unreliable", "frequent", "access", "science"] as const;
+export type Justification = (typeof JUSTIFICATIONS)[number];
+
+type Note = { key: string; values?: Record<string, string | number> };
 export type Recommendation = {
   id: RecommendationId;
   recommended: string;
@@ -57,11 +64,24 @@ export type Recommendation = {
   /** The choices that make sense for this class. */
   options: string[];
   /** Keys into the wording file, with the numbers they mention. */
-  reasons: { key: string; values?: Record<string, string | number> }[];
+  reasons: Note[];
+  /** What the chosen option cannot do in this class. Shown, never blocking: the teacher decides. */
+  warnings: Note[];
+  /** An option the teacher wants that takes effect only once a reason is given. */
+  pending?: string;
 };
+/** One missing item. Essential gaps stop the lesson; optional ones do not. */
+export type ItemGap = { item: "thermometers" | "boxes" | "basics" | "sensors"; tier: "essential" | "optional"; short: number | null };
 export type Gap = { have: number; need: number; short: number };
 export type Arrangement = { groups: number; size: number; controls: number; thermometers: Gap; boxes: Gap; /** Thermometers needed if every group had its own control. */ ideal: number };
-export type Readiness = { recommendations: Record<RecommendationId, Recommendation>; arrangement: Arrangement | null };
+export type Readiness = {
+  recommendations: Record<RecommendationId, Recommendation>;
+  /** Counts exist only for a topic with a prepared challenge; null for every other topic. */
+  arrangement: Arrangement | null;
+  gaps: ItemGap[];
+  /** The reason for going beyond the asset-first advice, if one was needed and given. */
+  justification: Justification | null;
+};
 
 export const topicRule = (topicId: string) =>
   Object.prototype.hasOwnProperty.call(rules.topics, topicId) ? rules.topics[topicId as keyof typeof rules.topics] : null;
@@ -117,16 +137,16 @@ function count(option: Option<"grouping">, students: number, thermometers: numbe
 }
 
 /** All recommendations, or null while an answer is missing. */
-export function assess(info: FormValues | null, a: Answers, overrides: Overrides = {}): Readiness | null {
+export function assess(info: FormValues | null, a: Answers, overrides: Overrides = {}, justification: Justification | null = null): Readiness | null {
   if (!info || missingAnswers(info, a).length > 0) return null;
   const out = {} as Record<RecommendationId, Recommendation>;
   /** An override that no longer fits (the class changed since) is ignored, never forced through. */
   const unavailable = new Set<string>();
-  const decide = <K extends RecommendationId>(id: K, recommended: Option<K>, ...reasons: Recommendation["reasons"]): Option<K> => {
+  const decide = <K extends RecommendationId>(id: K, recommended: Option<K>, ...reasons: Note[]): Option<K> => {
     const options = OPTIONS[id].filter((o) => o === recommended || !unavailable.has(o));
     const wanted = overrides[id] as string | undefined;
     const chosen = (wanted && (options as string[]).includes(wanted) ? wanted : recommended) as Option<K>;
-    out[id] = { id, recommended, chosen, overridden: chosen !== recommended, options: [...options], reasons };
+    out[id] = { id, recommended, chosen, overridden: chosen !== recommended, options: [...options], reasons, warnings: [] };
     return chosen;
   };
 
@@ -142,6 +162,9 @@ export function assess(info: FormValues | null, a: Answers, overrides: Overrides
         ? decide("pathway", "transform", { key: "transform" })
         : decide("pathway", byTime, { key: byTime, values: { minutes } }, ...(!enough && wants !== "recommend" ? [{ key: "notEnoughTime", values: { needed: rules.engineerMinutes } }] : []));
   const explore = pathway === "explore";
+  const warn = (id: RecommendationId, key: string, values?: Note["values"]) => out[id].warnings.push({ key, values });
+  if (pathway === "engineerFull" && minutes < rules.engineerFullMinutes) warn("pathway", "tooShort", { minutes, needed: rules.engineerFullMinutes });
+  if ((pathway === "engineerShort" || pathway === "transform") && minutes < rules.engineerMinutes) warn("pathway", "tooShort", { minutes, needed: rules.engineerMinutes });
 
   // 2. Groups, from the equipment that works.
   const students = a.students!;
@@ -162,6 +185,7 @@ export function assess(info: FormValues | null, a: Answers, overrides: Overrides
       values: { groups: n.groups, size: n.size, need: n.thermometers.need, have: t, ideal: n.ideal, share: rules.groupsPerSharedControl, short: n.thermometers.short },
     });
     arrangement = count(grouping, students, t, b, explore, larger);
+    if (out.grouping.overridden && arrangement.thermometers.short > 0) warn("grouping", "createsShort", { short: arrangement.thermometers.short });
   } else {
     decide("grouping", a.basics === "enough" ? "own" : a.basics === "some" ? "larger" : "classTest", { key: `basics_${a.basics}` });
   }
@@ -173,15 +197,43 @@ export function assess(info: FormValues | null, a: Answers, overrides: Overrides
     { key: a.sensors === "no" ? "noSensors" : a.experience === "new" ? "sensorsNew" : "sensorsWork" },
   );
 
-  // 4. Where the missing items come from: school assets, then a substitute, then a proposed service.
-  const needsSpecialist = resources !== "essential" && a.sensors === "no";
+  // 4. Where missing items come from. Essential gaps first; a missing sensor is a separate, optional gap.
+  const sensorGap = resources !== "essential" && a.sensors === "no";
+  if (sensorGap) warn("resources", "optionalGap");
   const thermometersShort = arrangement ? arrangement.thermometers.short : a.basics === "none" ? 1 : 0;
   const boxesShort = arrangement ? arrangement.boxes.short : a.basics === "some" ? 1 : 0;
-  if (needsSpecialist) decide("source", "kitShare", { key: "specialist" });
-  else if (thermometersShort > 0) {
-    decide("source", "kitDirect", { key: arrangement ? "basicShort" : "basicNone", values: { short: thermometersShort } }, ...(a.when === "thisWeek" ? [{ key: "tooLate" }] : []));
-  } else if (boxesShort > 0) decide("source", "substitute", { key: arrangement ? "boxesShort" : "someShort", values: { short: boxesShort } });
-  else decide("source", "assets", { key: "assets" });
+  const gaps: ItemGap[] = [];
+  if (arrangement) {
+    if (thermometersShort > 0) gaps.push({ item: "thermometers", tier: "essential", short: thermometersShort });
+    if (boxesShort > 0) gaps.push({ item: "boxes", tier: "essential", short: boxesShort });
+  } else if (a.basics !== "enough") gaps.push({ item: "basics", tier: "essential", short: null });
+  if (sensorGap) gaps.push({ item: "sensors", tier: "optional", short: null });
+
+  const alsoSensors: Note[] = sensorGap ? [{ key: "sensorsLater" }] : [];
+  const late: Note[] = a.when === "thisWeek" ? [{ key: "tooLate" }] : [];
+  // A loan or purchase when assets or a substitute would do waits for the teacher's reason.
+  const beyond = (recommended: Option<"source">) => {
+    const wanted = overrides.source;
+    return (wanted === "kitDirect" || wanted === "kitShare") && (recommended === "assets" || recommended === "substitute");
+  };
+  const source = (recommended: Option<"source">, ...reasons: Note[]) => {
+    const wanted = overrides.source;
+    if (beyond(recommended) && !justification) {
+      unavailable.add(wanted!);
+      decide("source", recommended, ...reasons);
+      out.source.options = [...OPTIONS.source];
+      out.source.pending = wanted;
+    } else decide("source", recommended, ...reasons);
+    const chosen = out.source.chosen;
+    const essentialShort = thermometersShort + boxesShort > 0;
+    if (chosen === "assets" && essentialShort) warn("source", "stillShort");
+    if (chosen === "substitute" && arrangement && thermometersShort > 0) warn("source", "noSubstitute");
+    if (beyond(recommended) && justification) warn("source", essentialShort ? "substituteFirst" : "assetsEnough");
+  };
+  if (thermometersShort > 0) source("kitDirect", { key: arrangement ? "basicShort" : "basicNone", values: { short: thermometersShort } }, ...late, ...alsoSensors);
+  else if (boxesShort > 0) source("substitute", { key: arrangement ? "boxesShort" : "someShort", values: { short: boxesShort } }, ...alsoSensors);
+  else if (sensorGap) source("kitShare", { key: "specialist" }, ...late);
+  else source("assets", { key: "assets" });
 
   // 5. Preparation. Models kept from last time remove the cutting; the short version moves work to the teacher.
   const base = topic?.preparationMinutes;
@@ -191,6 +243,9 @@ export function assess(info: FormValues | null, a: Answers, overrides: Overrides
   else if (a.preparation === "over60") decide("preparation", "self", { key: base ? "timeEnough" : "timeEnoughGeneral", values: { base: base ?? 0 } }, ...moved);
   else if (a.preparation === "30to60" && a.helper === "yes") decide("preparation", "helper", { key: base ? "helper" : "helperGeneral", values: { base: base ?? 0 } }, ...moved);
   else decide("preparation", "premade", { key: base ? "premade" : "premadeGeneral", values: { base: base ?? 0 } }, ...moved);
+
+  if (!kept && out.preparation.chosen === "self" && a.preparation !== "over60") warn("preparation", "notEnoughTime");
+  if (out.preparation.chosen === "helper" && a.helper === "no") warn("preparation", "noHelper");
 
   // 6. Support for the teacher. The pathway is never lowered because the teacher is new to it.
   if (a.experience === "new") decide("support", "colleague", { key: "new" });
@@ -204,10 +259,14 @@ export function assess(info: FormValues | null, a: Answers, overrides: Overrides
   else if (info.proficiency === "high") decide("learning", "extension", { key: "high" });
   else decide("learning", "core", { key: "core" });
 
+  if (a.needs === "yes" && out.learning.chosen !== "support") warn("learning", "needsStated");
+
   // 8. Teaching and assessment do not depend on the connection.
   decide("delivery", a.internet === "good" ? "online" : "offline", { key: a.internet === "good" ? "good" : "weak" });
 
-  return { recommendations: out, arrangement };
+  if (out.delivery.chosen === "online" && a.internet !== "good") warn("delivery", "weakInternet");
+
+  return { recommendations: out, arrangement, gaps, justification: out.source.overridden && beyond(out.source.recommended as Option<"source">) ? justification : null };
 }
 
 /** The lesson input's own names for what readiness decided. */

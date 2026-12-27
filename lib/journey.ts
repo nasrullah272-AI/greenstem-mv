@@ -3,14 +3,15 @@
  * in this browser's memory and passed from stage to stage; a refresh clears it.
  */
 import type { FormValues } from "./form";
-import type { Answers, Overrides } from "./readiness";
+import type { ArrangementId, Support } from "./mobilise";
+import { assess, type Answers, type Justification, type Overrides } from "./readiness";
 
 export const STAGES = [
   { id: "identify", path: null, status: "notBuilt" },
   { id: "assess", path: "/readiness", status: "working" },
   { id: "plan", path: "/create", status: "working" },
   { id: "mobilise", path: "/kit", status: "demo" },
-  { id: "connect", path: null, status: "notBuilt" },
+  { id: "connect", path: "/kit#connect", status: "demo" },
   { id: "deliver", path: "/results", status: "working" },
   { id: "measure", path: null, status: "notBuilt" },
   { id: "improve", path: null, status: "notBuilt" },
@@ -22,10 +23,21 @@ export type Journey = {
   classInfo: FormValues | null;
   answers: Answers;
   overrides: Overrides;
+  /** The reason for a loan or purchase beyond the asset-first advice. */
+  justification: Justification | null;
+  /** Simulated: who handles logistics, and how far the pretend request has moved. */
+  support: Support;
+  step: number;
+  /** Simulated LocalConnect choice. */
+  arrangement: ArrangementId | null;
+  partnerId: string | null;
   /** True while the prepared, synthetic Cool School class is in use. */
   example: boolean;
 };
-export const EMPTY_JOURNEY: Journey = { classInfo: null, answers: {}, overrides: {}, example: false };
+export const EMPTY_JOURNEY: Journey = { classInfo: null, answers: {}, overrides: {}, justification: null, support: "coordinator", step: 0, arrangement: null, partnerId: null, example: false };
+
+/** The readiness result for a journey: the one place every screen gets it from. */
+export const readinessOf = (j: Journey) => assess(j.classInfo, j.answers, j.overrides, j.justification);
 
 /** The prepared demonstration class. Synthetic: it describes no real school. */
 export const COOL_SCHOOL_JOURNEY: Journey = {
@@ -43,5 +55,10 @@ export const COOL_SCHOOL_JOURNEY: Journey = {
     when: "later", internet: "weak", experience: "some", helper: "no", needs: "yes",
   },
   overrides: {},
+  justification: null,
+  support: "coordinator",
+  step: 0,
+  arrangement: null,
+  partnerId: null,
   example: true,
 };

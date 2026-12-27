@@ -7,13 +7,15 @@ import type { Answers, Overrides } from "@/lib/readiness";
 
 /**
  * The shared journey, held in this browser's memory only (SPEC 18.1). Every stage reads the same
- * record, so nothing is asked twice. A refresh clears it; nothing is saved or sent.
+ * record, so nothing is asked twice. A change to the class restarts the simulated request. A refresh clears it; nothing is saved or sent.
  */
 type JourneyState = {
   journey: Journey;
   setClass: (value: FormValues) => void;
   setAnswers: (value: Answers) => void;
   setOverrides: (value: Overrides) => void;
+  /** The simulated kit and partner choices. */
+  setMobilise: (value: Partial<Pick<Journey, "support" | "step" | "arrangement" | "partnerId" | "justification">>) => void;
   start: (value: Journey) => void;
 };
 const Context = createContext<JourneyState | null>(null);
@@ -23,9 +25,10 @@ export function JourneyStateProvider({ children }: { children: ReactNode }) {
   const value = useMemo<JourneyState>(
     () => ({
       journey,
-      setClass: (classInfo) => setJourney((j) => ({ ...j, classInfo })),
-      setAnswers: (answers) => setJourney((j) => ({ ...j, answers })),
-      setOverrides: (overrides) => setJourney((j) => ({ ...j, overrides })),
+      setClass: (classInfo) => setJourney((j) => ({ ...j, classInfo, step: 0, partnerId: j.classInfo?.topicId === classInfo.topicId ? j.partnerId : null })),
+      setAnswers: (answers) => setJourney((j) => ({ ...j, answers, step: 0 })),
+      setOverrides: (overrides) => setJourney((j) => ({ ...j, overrides, step: 0 })),
+      setMobilise: (value) => setJourney((j) => ({ ...j, ...value })),
       start: setJourney,
     }),
     [journey],

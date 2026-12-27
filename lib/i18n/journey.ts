@@ -1,5 +1,5 @@
 import type { StageId } from "../journey";
-import type { Missing, QuestionId, RecommendationId } from "../readiness";
+import type { ItemGap, Justification, Missing, QuestionId, RecommendationId } from "../readiness";
 import type { Lang } from "./index";
 
 /** Wording for the journey bar and Classroom Readiness (T15b), kept in one place for proofreading. */
@@ -26,7 +26,11 @@ type Words = {
   recommended: string;
   yourChoice: string;
   change: string;
-  recommendations: Record<RecommendationId, { title: string; options: Record<string, string>; reasons: Record<string, string>; whatChanges: string }>;
+  recommendations: Record<RecommendationId, { title: string; options: Record<string, string>; reasons: Record<string, string>; warnings?: Record<string, string>; whatChanges: string }>;
+  warningTitle: string;
+  justify: { title: string; pending: string; options: Record<Justification, string>; given: string };
+  gaps: { title: string; none: string; essential: string; optional: string; items: Record<ItemGap["item"], string>; notCounted: string };
+  shared: { title: string; items: string[]; keepOwn: string };
   countTitle: string;
   countHead: [string, string, string, string];
   countItems: { thermometers: string; boxes: string };
@@ -37,7 +41,7 @@ type Words = {
   services: string;
   judgeTitle: string;
   judge: string[];
-  next: { openLesson: string; form: string; unavailable: string };
+  next: { openLesson: string; form: string; mobilise: string; unavailable: string };
   carry: { title: string; edit: string; gap: string; noGap: string; pathwayNotOffered: string; shortVersion: string; transform: string; supportGraph: string };
 };
 
@@ -99,6 +103,9 @@ const ms: Words = {
         notEnoughTime: "Laluan pilihan anda memerlukan sekurang-kurangnya {needed} minit.",
         transform: "Anda memilih laluan ini. Ia memerlukan masalah tempatan yang sebenar dan rakan yang bersetuju. Pelajaran sedia untuk laluan ini belum ada.",
       },
+      warnings: {
+        tooShort: "Pelajaran ini {minutes} minit. Laluan ini memerlukan sekurang-kurangnya {needed} minit. Bahagikan kepada beberapa pelajaran, atau pilih laluan yang lebih pendek.",
+      },
       whatChanges: "Tempoh pelajaran atau laluan pilihan anda.",
     },
     grouping: {
@@ -115,6 +122,9 @@ const ms: Words = {
         basics_some: "Alatan tidak cukup untuk semua kumpulan. Beri setiap murid satu peranan.",
         basics_none: "Tanpa alatan, mulakan dengan satu ujian kelas selepas alatan diperoleh.",
       },
+      warnings: {
+        createsShort: "Susunan ini kekurangan {short} termometer. Ia tidak boleh dijalankan sehingga alatan itu diperoleh.",
+      },
       whatChanges: "Bilangan murid, termometer yang berfungsi atau tarikh pelajaran.",
     },
     resources: {
@@ -124,6 +134,9 @@ const ms: Words = {
         noSensors: "Pembelajaran teras tidak memerlukan sensor digital.",
         sensorsNew: "Sensor ada, tetapi anda baharu dengan pendekatan ini. Mulakan dengan alatan biasa.",
         sensorsWork: "Sensor sekolah boleh memberi bacaan yang lebih kerap. Pembelajaran teras tetap sama.",
+      },
+      warnings: {
+        optionalGap: "Sekolah tiada sensor. Ini kekurangan pilihan sahaja: selesaikan alatan asas dahulu.",
       },
       whatChanges: "Sensor yang berfungsi atau pengalaman anda.",
     },
@@ -136,8 +149,15 @@ const ms: Words = {
         someShort: "Semak makmal lain dan gunakan pengganti yang selamat sebelum membeli.",
         basicShort: "{short} termometer lagi diperlukan selepas alatan sekolah dan susunan kumpulan dipertimbangkan. Termometer ialah alatan asas yang kerap digunakan, jadi ia sesuai disimpan di sekolah.",
         basicNone: "Tiada alatan asas yang berfungsi. Senaraikan keperluan dahulu. Alatan yang kerap digunakan sesuai disimpan di sekolah; alatan khusus sesuai dikongsi.",
+        sensorsLater: "Sensor ialah kekurangan pilihan yang berasingan. KitShare (cadangan) boleh dipertimbangkan selepas alatan asas selesai.",
         specialist: "Sensor ialah alatan khusus yang jarang digunakan, jadi perkongsian wajar dipertimbangkan. Perkongsian tidak semestinya lebih murah.",
         tooLate: "Ia mungkin tidak tiba minggu ini. Pertimbangkan susunan lain atau ubah tarikh.",
+      },
+      warnings: {
+        stillShort: "Aset sekolah tidak mencukupi. Kekurangan asas masih belum selesai.",
+        noSubstitute: "Tiada pengganti biasa untuk termometer yang boleh memberi ukuran sah. Kekurangan itu masih belum selesai.",
+        assetsEnough: "Aset sedia ada mencukupi. Pilihan ini melebihi keperluan pelajaran.",
+        substituteFirst: "Pengganti atau bahan terpakai sudah memadai untuk pelajaran ini.",
       },
       whatChanges: "Susunan kumpulan, tahap sumber atau bilangan alatan yang berfungsi.",
     },
@@ -153,6 +173,10 @@ const ms: Words = {
         premade: "Persediaan pertama dianggarkan {base} minit (anggaran, belum diukur), lebih daripada masa anda. Simpan model selepas digunakan supaya kelas berikutnya tidak perlu memotong semula, atau pinjam set siap apabila perkhidmatan itu wujud.",
         premadeGeneral: "Masa anda terhad. Gunakan bahan siap yang boleh disimpan untuk kelas berikutnya.",
         shortMovesWork: "Versi pendek memindahkan sebahagian kerja kepada anda: ujian padanan dibuat sebelum kelas.",
+      },
+      warnings: {
+        notEnoughTime: "Masa anda kurang daripada 60 minit dan model belum disediakan.",
+        noHelper: "Anda menyatakan tiada pembantu.",
       },
       whatChanges: "Model yang disimpan, masa persediaan atau bantuan.",
     },
@@ -177,6 +201,9 @@ const ms: Words = {
         high: "Tambah pengiraan kadar perubahan dan rancangan ujian di kelas sebenar.",
         core: "Mulakan dengan aktiviti teras. Bahan sokongan dan pengayaan ada dalam panduan.",
       },
+      warnings: {
+        needsStated: "Anda menyatakan ada murid yang memerlukan sokongan. Sediakan juga bahan sokongan.",
+      },
       whatChanges: "Tahap kebolehan atau keperluan sokongan murid.",
     },
     delivery: {
@@ -186,6 +213,9 @@ const ms: Words = {
         weak: "Muat turun kandungan luar talian, atau cetak lembaran kerja dan rubrik, sebelum kelas. Slaid, lembaran kerja dan rubrik tidak memerlukan internet.",
         good: "Internet baik, tetapi muat turun kandungan luar talian juga. Pelajaran tidak patut bergantung pada sambungan.",
       },
+      warnings: {
+        weakInternet: "Internet di bilik darjah tidak baik. Muat turun kandungan luar talian dahulu.",
+      },
       whatChanges: "Internet di bilik darjah.",
     },
   },
@@ -193,13 +223,30 @@ const ms: Words = {
   countHead: ["Alatan", "Ada", "Perlu", "Kurang"],
   countItems: { thermometers: "Termometer yang berfungsi", boxes: "Kotak seragam" },
   countText: "{groups} kumpulan, sehingga {size} murid setiap satu; {controls} model kawalan.",
-  avoided: "Susunan asal (kawalan bagi setiap kumpulan) memerlukan {ideal} termometer. Kekurangan {avoided} termometer diselesaikan dengan susunan, bukan pembelian.",
+  avoided: "Kawalan bagi setiap kumpulan memerlukan {ideal} termometer, {avoided} lebih daripada yang ada. Susunan yang dipilih tidak memerlukan pembelian untuk pelajaran ini. Penjimatan sebenar belum dibuktikan, dan guru Sains perlu mengesahkan bahawa ujian ini masih adil.",
+  warningTitle: "Semak dahulu",
+  justify: {
+    title: "Mengapa melebihi aset yang ada?",
+    pending: "Pilihan anda ({choice}) berkuat kuasa selepas anda memilih satu sebab. Cadangan asal kekal buat masa ini.",
+    options: { unreliable: "Alatan sedia ada tidak boleh dipercayai", frequent: "Beberapa kelas akan kerap menggunakannya", access: "Keperluan akses murid", science: "Kawalan bagi setiap kumpulan memberi bukti yang lebih baik" },
+    given: "Sebab anda",
+  },
+  gaps: {
+    title: "Kekurangan yang belum selesai", none: "Tiada kekurangan yang dikira.", essential: "Asas", optional: "Pilihan",
+    items: { thermometers: "{short} termometer", boxes: "{short} kotak seragam", basics: "alatan asas untuk topik ini", sensors: "sensor digital" },
+    notCounted: "Kiraan terperinci hanya ada untuk cabaran haba Cool School. Untuk topik lain, senaraikan sendiri setiap alatan.",
+  },
+  shared: {
+    title: "Syarat untuk berkongsi kawalan",
+    items: ["Uji semua kotak tanpa perubahan dahulu. Jika model kawalan memanas secara berbeza daripada kotak kumpulan, jangan kongsi.", "Letakkan kawalan di tengah kotak yang berkongsi dengannya, supaya semuanya menerima haba yang setara.", "Gunakan masa mula, tempoh, kedudukan termometer dan termometer yang dipadankan yang sama.", "Ulang ujian, tukar kedudukan kotak, dan bandingkan keputusan antara kumpulan."],
+    keepOwn: "Belum disemak oleh guru Sains atau diuji secara fizikal. Kawalan bagi setiap kumpulan kekal sebagai pilihan dan memberi bukti yang lebih kukuh.",
+  },
   ladderTitle: "Aset dahulu, beli kemudian",
   ladder: ["Guna alatan sekolah yang berfungsi", "Ubah susunan kumpulan", "Guna pengganti yang selamat", "Kongsi alatan khusus (KitShare)", "Beli alatan asas yang kerap digunakan (KitDirect)"],
   services: "KitShare dan KitDirect ialah perkhidmatan yang dicadangkan. Ia belum wujud, dan perkongsian tidak semestinya lebih murah.",
   judgeTitle: "Hanya anda boleh memutuskan",
   judge: ["Sama ada bilik, sumber haba dan aktiviti ini selamat untuk kelas anda", "Penyesuaian bagi setiap murid", "Sama ada pelajaran ini sepadan dengan DSKP yang rasmi", "Sama ada alatan yang dikira benar-benar berfungsi"],
-  next: { openLesson: "Buka pelajaran Cool School", form: "Teruskan ke Pembina Pelajaran", unavailable: "Pelajaran sedia tidak dapat dibuka sekarang. Muat turun kandungan luar talian semasa dalam talian, atau guna salinan kendiri." },
+  next: { openLesson: "Buka pelajaran Cool School", form: "Teruskan ke Pembina Pelajaran", mobilise: "Gerakkan sumber", unavailable: "Pelajaran sedia tidak dapat dibuka sekarang. Muat turun kandungan luar talian semasa dalam talian, atau guna salinan kendiri." },
   carry: {
     title: "Daripada Kesediaan Bilik Darjah",
     edit: "Ubah",
@@ -270,6 +317,9 @@ const en: Words = {
         notEnoughTime: "The pathway you prefer needs at least {needed} minutes.",
         transform: "You chose this pathway. It needs a real local problem and a partner who has agreed. No ready-made lesson exists for it yet.",
       },
+      warnings: {
+        tooShort: "The lesson is {minutes} minutes. This pathway needs at least {needed}. Split it over more lessons, or choose a shorter pathway.",
+      },
       whatChanges: "The lesson time or the pathway you prefer.",
     },
     grouping: {
@@ -286,6 +336,9 @@ const en: Words = {
         basics_some: "There is not enough equipment for every group. Give every student a role.",
         basics_none: "Without equipment, start with one class test once some is obtained.",
       },
+      warnings: {
+        createsShort: "This arrangement is {short} thermometers short. It cannot run until they are obtained.",
+      },
       whatChanges: "The number of students, working thermometers or the lesson date.",
     },
     resources: {
@@ -295,6 +348,9 @@ const en: Words = {
         noSensors: "The core learning does not need digital sensors.",
         sensorsNew: "Sensors are available, but this approach is new to you. Start with ordinary equipment.",
         sensorsWork: "The school's sensors can give more frequent readings. The core learning stays the same.",
+      },
+      warnings: {
+        optionalGap: "The school has no sensors. This is an optional gap only: resolve the basic equipment first.",
       },
       whatChanges: "Working sensors or your experience.",
     },
@@ -307,8 +363,15 @@ const en: Words = {
         someShort: "Check other laboratories and use a safe substitute before buying.",
         basicShort: "{short} more thermometers are needed after school equipment and grouping are considered. Thermometers are basic and often used, so they suit being kept at the school.",
         basicNone: "No basic equipment works. List what is needed first. Items used often suit the school; specialist items suit sharing.",
+        sensorsLater: "Sensors are a separate, optional gap. KitShare (proposed) can be considered once the basic equipment is settled.",
         specialist: "Sensors are specialist items used now and then, so sharing is worth considering. Sharing is not always cheaper.",
         tooLate: "They may not arrive this week. Consider another arrangement or move the date.",
+      },
+      warnings: {
+        stillShort: "School assets are not enough. The essential gap is still open.",
+        noSubstitute: "No ordinary substitute for a thermometer gives a valid measurement. That gap is still open.",
+        assetsEnough: "Existing assets are enough. This choice goes beyond what the lesson needs.",
+        substituteFirst: "A substitute or reused items are enough for this lesson.",
       },
       whatChanges: "The group arrangement, resource level or number of working items.",
     },
@@ -324,6 +387,10 @@ const en: Words = {
         premade: "First-time preparation is estimated at {base} minutes (an estimate, not measured), more than you have. Keep the models after use so the next class needs no cutting, or borrow a ready-made set once such a service exists.",
         premadeGeneral: "Your time is limited. Use ready-made items that can be kept for the next class.",
         shortMovesWork: "The short version moves some work to you: the matched test is done before class.",
+      },
+      warnings: {
+        notEnoughTime: "You have under 60 minutes and the models are not made yet.",
+        noHelper: "You said no helper is available.",
       },
       whatChanges: "Models kept from before, preparation time or help.",
     },
@@ -348,6 +415,9 @@ const en: Words = {
         high: "Add the rate of change and a plan for testing a real classroom.",
         core: "Start with the core activity. Support and extension are in the guide.",
       },
+      warnings: {
+        needsStated: "You said some students need support. Prepare the support material too.",
+      },
       whatChanges: "Student ability or support needs.",
     },
     delivery: {
@@ -357,6 +427,9 @@ const en: Words = {
         weak: "Download the offline content, or print the worksheet and rubric, before class. Slides, worksheet and rubric need no internet.",
         good: "The internet is good, but download the offline content too. A lesson should not depend on the connection.",
       },
+      warnings: {
+        weakInternet: "The classroom internet is not good. Download the offline content first.",
+      },
       whatChanges: "The internet in the classroom.",
     },
   },
@@ -364,13 +437,30 @@ const en: Words = {
   countHead: ["Item", "Have", "Need", "Short"],
   countItems: { thermometers: "Working thermometers", boxes: "Matching boxes" },
   countText: "{groups} groups of up to {size} students; {controls} control models.",
-  avoided: "The original arrangement (a control for every group) needs {ideal} thermometers. The shortage of {avoided} is solved by regrouping, not by buying.",
+  avoided: "A control for every group needs {ideal} thermometers, {avoided} more than the school has. The chosen arrangement needs no purchase for this lesson. No real saving has been shown, and a Science teacher must confirm that the test is still fair.",
+  warningTitle: "Check first",
+  justify: {
+    title: "Why go beyond existing assets?",
+    pending: "Your choice ({choice}) takes effect once you pick a reason. The original recommendation stays for now.",
+    options: { unreliable: "Existing items are not reliable", frequent: "Several classes will use it often", access: "Students' access needs", science: "A control for each group gives better evidence" },
+    given: "Your reason",
+  },
+  gaps: {
+    title: "Gaps still open", none: "No counted gap.", essential: "Essential", optional: "Optional",
+    items: { thermometers: "{short} thermometers", boxes: "{short} matching boxes", basics: "basic equipment for this topic", sensors: "digital sensors" },
+    notCounted: "Detailed counts exist only for the Cool School heat challenge. For other topics, list each item yourself.",
+  },
+  shared: {
+    title: "Conditions for sharing a control",
+    items: ["Test all boxes unchanged first. If the control model warms differently from a group's box, do not share it.", "Place the control in the middle of the boxes that share it, so that all receive comparable heat.", "Use the same start time, duration, thermometer position and matched thermometers.", "Repeat the test, swap the boxes' places, and compare results between groups."],
+    keepOwn: "Not yet reviewed by a Science teacher or tried physically. A control for each group stays available and gives stronger evidence.",
+  },
   ladderTitle: "Asset First, Purchase Last",
   ladder: ["Use school equipment that works", "Change the grouping", "Use a safe substitute", "Share specialist equipment (KitShare)", "Buy basic items used often (KitDirect)"],
   services: "KitShare and KitDirect are proposed services. They do not exist yet, and sharing is not always cheaper.",
   judgeTitle: "Only you can judge",
   judge: ["Whether the room, heat source and activity are safe for your class", "Adjustments for each student", "Whether the lesson matches the official DSKP", "Whether the equipment you counted really works"],
-  next: { openLesson: "Open the Cool School lesson", form: "Continue to the Lesson Builder", unavailable: "The ready-made lesson cannot be opened now. Download the offline content while online, or use the standalone copy." },
+  next: { openLesson: "Open the Cool School lesson", form: "Continue to the Lesson Builder", mobilise: "Mobilise resources", unavailable: "The ready-made lesson cannot be opened now. Download the offline content while online, or use the standalone copy." },
   carry: {
     title: "From Classroom Readiness",
     edit: "Change",

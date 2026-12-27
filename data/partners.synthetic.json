@@ -1,0 +1,230 @@
+[
+  {
+    "id": "SYN-01",
+    "name": {
+      "ms": "Pusat Bangunan Hijau Contoh (rekaan)",
+      "en": "Example Green Building Centre (invented)"
+    },
+    "theme": "energy",
+    "topics": [
+      "f2-haba-suhu"
+    ],
+    "relevance": {
+      "ms": "Murid melihat teduhan, penebat dan pengudaraan pada bangunan sebenar, iaitu pilihan yang sama dalam cabaran mereka.",
+      "en": "Students see shading, insulation and ventilation on a real building: the same choices as in their challenge."
+    },
+    "expertise": {
+      "ms": "Pegawai tenaga bangunan",
+      "en": "Building energy officer"
+    },
+    "location": {
+      "ms": "Bandar Contoh",
+      "en": "Example Town"
+    },
+    "distanceKm": 25,
+    "arrangement": "schoolToExpert",
+    "downloadable": false,
+    "fee": {
+      "type": "none",
+      "note": {
+        "ms": "Tiada yuran program (rekaan)",
+        "en": "No programme fee (invented)"
+      }
+    },
+    "transport": {
+      "ms": "Bas sekolah diperlukan. Kos ditanggung sekolah atau penaja.",
+      "en": "A school bus is needed. The school or a sponsor pays."
+    },
+    "forms": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "stepFree": true,
+    "capacity": 40,
+    "verification": "synthetic"
+  },
+  {
+    "id": "SYN-02",
+    "name": {
+      "ms": "Muzium Tenaga Contoh (rekaan)",
+      "en": "Example Energy Museum (invented)"
+    },
+    "theme": "energy",
+    "topics": [
+      "f2-haba-suhu"
+    ],
+    "relevance": {
+      "ms": "Pameran tentang pemindahan haba dan penggunaan tenaga di rumah.",
+      "en": "Exhibits on heat transfer and energy use at home."
+    },
+    "expertise": {
+      "ms": "Pendidik muzium",
+      "en": "Museum educator"
+    },
+    "location": {
+      "ms": "Ibu Negeri Contoh",
+      "en": "Example State Capital"
+    },
+    "distanceKm": 140,
+    "arrangement": "schoolToExpert",
+    "downloadable": false,
+    "fee": {
+      "type": "subsidised",
+      "note": {
+        "ms": "Yuran disubsidi; murid mungkin perlu membayar baki (rekaan)",
+        "en": "Subsidised fee; students may pay the rest (invented)"
+      }
+    },
+    "transport": {
+      "ms": "Perjalanan sehari penuh dengan bas sewa.",
+      "en": "A full-day trip by hired bus."
+    },
+    "forms": [
+      1,
+      2,
+      3
+    ],
+    "stepFree": null,
+    "capacity": 25,
+    "verification": "synthetic"
+  },
+  {
+    "id": "SYN-03",
+    "name": {
+      "ms": "Kelab Jurutera Contoh (rekaan)",
+      "en": "Example Engineers' Club (invented)"
+    },
+    "theme": "energy",
+    "topics": [
+      "f2-haba-suhu"
+    ],
+    "relevance": {
+      "ms": "Jurutera menyoal reka bentuk murid dan bukti mereka sebelum pusingan penambahbaikan.",
+      "en": "An engineer questions students' designs and evidence before they improve them."
+    },
+    "expertise": {
+      "ms": "Jurutera penyejukan bangunan",
+      "en": "Building cooling engineer"
+    },
+    "location": {
+      "ms": "Datang ke sekolah",
+      "en": "Comes to the school"
+    },
+    "distanceKm": 15,
+    "arrangement": "expertToSchool",
+    "downloadable": false,
+    "fee": {
+      "type": "none",
+      "note": {
+        "ms": "Sukarela; tuntutan perjalanan mungkin perlu (rekaan)",
+        "en": "Voluntary; travel costs may need covering (invented)"
+      }
+    },
+    "transport": {
+      "ms": "Tiada pengangkutan murid.",
+      "en": "No student transport."
+    },
+    "forms": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "stepFree": null,
+    "capacity": 35,
+    "verification": "synthetic"
+  },
+  {
+    "id": "SYN-04",
+    "name": {
+      "ms": "Makmal Hidup Universiti Contoh (rekaan)",
+      "en": "Example University Living Laboratory (invented)"
+    },
+    "theme": "energy",
+    "topics": [
+      "f2-haba-suhu"
+    ],
+    "relevance": {
+      "ms": "Lawatan video ke bangunan kampus, dengan soalan pemerhatian untuk murid.",
+      "en": "A video tour of a campus building, with observation questions for students."
+    },
+    "expertise": {
+      "ms": "Penyelidik tenaga bangunan",
+      "en": "Building energy researcher"
+    },
+    "location": {
+      "ms": "Dari jauh",
+      "en": "Remote"
+    },
+    "distanceKm": null,
+    "arrangement": "remote",
+    "downloadable": true,
+    "fee": {
+      "type": "none",
+      "note": {
+        "ms": "Tiada yuran (rekaan)",
+        "en": "No fee (invented)"
+      }
+    },
+    "transport": {
+      "ms": "Tiada.",
+      "en": "None."
+    },
+    "forms": [
+      2,
+      3
+    ],
+    "stepFree": null,
+    "capacity": null,
+    "verification": "synthetic"
+  },
+  {
+    "id": "SYN-05",
+    "name": {
+      "ms": "Loji Air Contoh (rekaan)",
+      "en": "Example Water Plant (invented)"
+    },
+    "theme": "water",
+    "topics": [
+      "contoh-air"
+    ],
+    "relevance": {
+      "ms": "Rawatan air. Tidak berkaitan dengan pelajaran haba.",
+      "en": "Water treatment. Not related to a heat lesson."
+    },
+    "expertise": {
+      "ms": "Jurutera air",
+      "en": "Water engineer"
+    },
+    "location": {
+      "ms": "Bandar Contoh",
+      "en": "Example Town"
+    },
+    "distanceKm": 8,
+    "arrangement": "schoolToExpert",
+    "downloadable": false,
+    "fee": {
+      "type": "none",
+      "note": {
+        "ms": "Tiada yuran (rekaan)",
+        "en": "No fee (invented)"
+      }
+    },
+    "transport": {
+      "ms": "Bas sekolah diperlukan.",
+      "en": "A school bus is needed."
+    },
+    "forms": [
+      1,
+      2,
+      3
+    ],
+    "stepFree": true,
+    "capacity": 40,
+    "verification": "synthetic"
+  }
+]

@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { format, type Lang } from "@/lib/i18n";
 import { JOURNEY_TEXT } from "@/lib/i18n/journey";
-import { assess, lessonPathway, topicRule, type RecommendationId } from "@/lib/readiness";
+import { readinessOf } from "@/lib/journey";
+import { lessonPathway, topicRule, type RecommendationId } from "@/lib/readiness";
 import { useJourney } from "./JourneyState";
 import { usePreparedLesson } from "./usePreparedLesson";
 
-const SHOW: Record<"form" | "lesson" | "kit", RecommendationId[]> = {
+const SHOW: Record<"form" | "lesson", RecommendationId[]> = {
   form: ["pathway", "grouping", "learning"],
   lesson: ["pathway", "grouping", "source", "preparation", "learning", "delivery"],
-  kit: ["grouping", "source", "resources"],
 };
 
 /** What Classroom Readiness decided, shown where it is needed next. Only for the same topic; nothing if not used. */
@@ -18,7 +18,7 @@ export default function ReadinessCarry({ lang, topicId, where }: { lang: Lang; t
   const t = JOURNEY_TEXT[lang];
   const { journey } = useJourney();
   const prepared = usePreparedLesson(lang);
-  const result = assess(journey.classInfo, journey.answers, journey.overrides);
+  const result = readinessOf(journey);
   if (!result || journey.classInfo?.topicId !== topicId) return null;
   const { recommendations: r, arrangement } = result;
   const lessonId = topicRule(topicId)?.lessonId;
@@ -71,7 +71,6 @@ export default function ReadinessCarry({ lang, topicId, where }: { lang: Lang; t
           {prepared.failed && <p role="alert" className="mt-2">{t.next.unavailable}</p>}
         </div>
       )}
-      {where === "kit" && <p className="mt-3 text-sm text-muted">{t.services}</p>}
     </section>
   );
 }

@@ -7,7 +7,8 @@ import { initialValues, type FormLimits } from "@/lib/form";
 import { dictionary, format, type Lang } from "@/lib/i18n";
 import { JOURNEY_TEXT } from "@/lib/i18n/journey";
 import { COOL_SCHOOL_JOURNEY, EMPTY_JOURNEY } from "@/lib/journey";
-import { assess, lessonPathway, missingAnswers, QUESTIONS, RECOMMENDATION_IDS, topicRule, type Answers, type QuestionId, type Recommendation, type RecommendationId } from "@/lib/readiness";
+import GapList from "./GapList";
+import { assess, JUSTIFICATIONS, lessonPathway, missingAnswers, QUESTIONS, RECOMMENDATION_IDS, topicRule, type Answers, type Justification, type QuestionId, type Recommendation, type RecommendationId } from "@/lib/readiness";
 import ClassFields, { CurriculumPicker } from "./ClassFields";
 import { chipClass, inputClass } from "./fields";
 import { useCurriculumLists } from "./useCurriculumLists";
@@ -21,14 +22,14 @@ const secondary = "inline-flex min-h-12 items-center rounded-lg border-[1.5px] b
 export default function ReadinessForm({ lang, limits, curriculumAvailable }: { lang: Lang; limits: FormLimits; curriculumAvailable: boolean }) {
   const t = JOURNEY_TEXT[lang];
   const create = dictionary(lang).create;
-  const { journey, setClass, setAnswers, setOverrides, start } = useJourney();
+  const { journey, setClass, setAnswers, setOverrides, setMobilise, start } = useJourney();
   const prepared = usePreparedLesson(lang);
   const values = journey.classInfo ?? initialValues(lang, limits);
   const lists = useCurriculumLists(values.form, values.topicId, lang);
   const { answers, overrides } = journey;
   const topic = topicRule(values.topicId);
   const missing = missingAnswers(values, answers);
-  const result = assess(values, answers, overrides);
+  const result = assess(values, answers, overrides, journey.justification);
   const badTime = values.durationMinutes !== "" && !(Number(values.durationMinutes) >= limits.min && Number(values.durationMinutes) <= limits.max);
   const loadExample = () => {
     start(COOL_SCHOOL_JOURNEY);
@@ -153,12 +154,20 @@ export default function ReadinessForm({ lang, limits, curriculumAvailable }: { l
                     const next = { ...overrides } as Record<RecommendationId, string | undefined>;
                     next[id] = option === result.recommendations[id].recommended ? undefined : option;
                     setOverrides(next as typeof overrides);
+                    // A reason belongs to one choice of source. A new choice needs its own.
+                    if (id === "source") setMobilise({ justification: null });
                   }}
+                  justification={result.justification}
+                  onJustify={(justification) => setMobilise({ justification, step: 0 })}
                 />
               ))}
             </ul>
 
             <div className="grid gap-4 md:grid-cols-2">
+              <Card title={t.gaps.title}>
+                <GapList lang={lang} gaps={result.gaps} />
+                {!result.arrangement && <p className="mt-3 text-sm text-muted">{t.gaps.notCounted}</p>}
+              </Card>
               {result.arrangement && (
                 <Card title={t.countTitle}>
                   <p className="text-sm">{format(t.countText, { groups: result.arrangement.groups, size: result.arrangement.size, controls: result.arrangement.controls })}</p>
@@ -195,6 +204,16 @@ export default function ReadinessForm({ lang, limits, curriculumAvailable }: { l
                   )}
                 </Card>
               )}
+              {result.arrangement && result.recommendations.grouping.chosen === "shared" && (
+                <Card title={t.shared.title}>
+                  <ul className="flex list-disc flex-col gap-1 pl-5 text-sm" data-shared>
+                    {t.shared.items.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 rounded-lg bg-sun-soft p-3 text-sm text-sun-ink">{t.shared.keepOwn}</p>
+                </Card>
+              )}
               <Card title={t.ladderTitle}>
                 <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm">
                   {t.ladder.map((x) => (
@@ -221,6 +240,9 @@ export default function ReadinessForm({ lang, limits, curriculumAvailable }: { l
               <Link href={to("/create")} className={secondary}>
                 {t.next.form}
               </Link>
+              <Link href={to("/kit")} className={secondary}>
+                {t.next.mobilise}
+              </Link>
             </div>
             {prepared.failed && (
               <p role="alert" className="rounded-lg bg-sun-soft p-3 text-sm text-sun-ink">
@@ -234,9 +256,11 @@ export default function ReadinessForm({ lang, limits, curriculumAvailable }: { l
   );
 }
 
-function RecommendationCard({ lang, r, onChoose }: { lang: Lang; r: Recommendation; onChoose: (option: string) => void }) {
+function RecommendationCard({ lang, r, onChoose, justification, onJustify }: { lang: Lang; r: Recommendation; onChoose: (option: string) => void; justification: Justification | null; onJustify: (j: Justification) => void }) {
   const t = JOURNEY_TEXT[lang];
   const w = t.recommendations[r.id];
+  const wantsReason = r.id === "source" && (r.pending !== undefined || justification !== null);
+  const picked = r.pending ?? r.chosen;
   return (
     <li className="rounded-lg border border-line bg-white p-5" data-recommendation={r.id} data-chosen={r.chosen}>
       <h3 className="text-sm font-semibold text-muted">{w.title}</h3>
@@ -254,6 +278,26 @@ function RecommendationCard({ lang, r, onChoose }: { lang: Lang; r: Recommendati
           <li key={x.key}>{format(w.reasons[x.key]!, x.values ?? {})}</li>
         ))}
       </ul>
+      {r.warnings.length > 0 && (
+        <div className="mt-3 rounded-lg bg-sun-soft p-3 text-sm text-sun-ink" data-warning>
+          <p className="font-bold">{t.warningTitle}</p>
+          {r.warnings.map((x) => (
+            <p key={x.key}>{format(w.warnings![x.key]!, x.values ?? {})}</p>
+          ))}
+        </div>
+      )}
+      {wantsReason && (
+        <fieldset className="mt-3 rounded-lg border-[1.5px] border-[#f1d79a] p-3 text-sm" data-justify>
+          <legend className="px-1 font-bold">{t.justify.title}</legend>
+          {r.pending && <p role="status" className="mb-2">{format(t.justify.pending, { choice: w.options[r.pending]! })}</p>}
+          {JUSTIFICATIONS.map((j) => (
+            <label key={j} className="flex min-h-11 cursor-pointer items-center gap-2">
+              <input type="radio" name="justification" value={j} checked={justification === j} onChange={() => onJustify(j)} className="h-4 w-4 accent-brand" />
+              {t.justify.options[j]}
+            </label>
+          ))}
+        </fieldset>
+      )}
       <details className="mt-3 text-sm">
         <summary className="min-h-11 cursor-pointer py-2 font-semibold text-leaf underline">{t.change}</summary>
         <fieldset>
@@ -261,7 +305,7 @@ function RecommendationCard({ lang, r, onChoose }: { lang: Lang; r: Recommendati
           <div className="flex flex-col gap-1">
             {r.options.map((o) => (
               <label key={o} className="flex min-h-11 cursor-pointer items-center gap-2">
-                <input type="radio" name={`override-${r.id}`} value={o} checked={r.chosen === o} onChange={() => onChoose(o)} className="h-4 w-4 accent-brand" />
+                <input type="radio" name={`override-${r.id}`} value={o} checked={picked === o} onChange={() => onChoose(o)} className="h-4 w-4 accent-brand" />
                 {w.options[o]}
                 {o === r.recommended && <span className="text-muted">({t.recommended.toLowerCase()})</span>}
               </label>

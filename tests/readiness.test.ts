@@ -45,7 +45,7 @@ describe("F14, F31: Classroom Readiness", () => {
       const r = run(info, a);
       for (const id of RECOMMENDATION_IDS) {
         const x = r.recommendations[id];
-        if (!x.options.includes(x.recommended) || x.overridden || x.reasons.length === 0) problems.add(`${id} ${x.recommended}`);
+        if (!x.options.includes(x.recommended) || x.overridden || x.reasons.length === 0 || x.warnings.length > 0) problems.add(`${id} ${x.recommended}`);
         for (const lang of LANGS) {
           const w = JOURNEY_TEXT[lang].recommendations[id];
           if (!w.options[x.recommended]) problems.add(`${lang} ${id}: no name for ${x.recommended}`);
@@ -55,7 +55,7 @@ describe("F14, F31: Classroom Readiness", () => {
           }
         }
       }
-      if (Object.keys(r).sort().join() !== "arrangement,recommendations") problems.add("something other than recommendations");
+      if (Object.keys(r).sort().join() !== "arrangement,gaps,justification,recommendations") problems.add("something other than recommendations");
 
       // Numbers: enough thermometers for the arrangement, unless the reason says they must be obtained first.
       const n = r.arrangement;
@@ -87,7 +87,8 @@ describe("F14, F31: Classroom Readiness", () => {
     const base = run(heat, demo);
     for (const id of RECOMMENDATION_IDS) {
       for (const option of base.recommendations[id].options) {
-        const x = run(heat, demo, { [id]: option } as Overrides).recommendations[id];
+        const x = assess(heat, demo, { [id]: option } as Overrides, "frequent")!.recommendations[id];
+        for (const w of x.warnings) for (const lang of LANGS) expect(JOURNEY_TEXT[lang].recommendations[id].warnings?.[w.key]).toBeTruthy();
         expect(x.chosen).toBe(option);
         expect(x.recommended).toBe(base.recommendations[id].recommended);
         expect(x.overridden).toBe(option !== x.recommended);
@@ -150,8 +151,36 @@ describe("the Cool School scenario: Asset First, Purchase Last", () => {
     expect(r.recommendations.source.recommended).toBe("kitDirect");
   });
 
-  it("choosing sensors the school does not have proposes KitShare, as a specialist item", () => {
-    expect(run(heat, demo, { resources: "enhanced" }).recommendations.source).toMatchObject({ recommended: "kitShare", reasons: [{ key: "specialist" }] });
+  it("choosing sensors never hides an essential gap: both are listed, essential first", () => {
+    const r = run(heat, demo, { resources: "enhanced", grouping: "own" });
+    expect(r.recommendations.source.recommended).toBe("kitDirect");
+    expect(r.recommendations.source.reasons.map((x) => x.key)).toContain("sensorsLater");
+    expect(r.gaps).toEqual([
+      { item: "thermometers", tier: "essential", short: 4 }, { item: "boxes", tier: "essential", short: 12 }, { item: "sensors", tier: "optional", short: null },
+    ]);
+    // Only when nothing essential is missing does the specialist item lead.
+    expect(run(heat, { ...demo, boxes: 8 }, { resources: "enhanced" }).recommendations.source).toMatchObject({ recommended: "kitShare", reasons: [{ key: "specialist" }] });
+  });
+
+  it("a loan or purchase beyond the asset-first advice waits for a reason, then stays marked", () => {
+    const enough = { ...demo, thermometers: 12, boxes: 12 };
+    const waiting = run(heat, enough, { source: "kitDirect" });
+    expect(waiting.recommendations.source).toMatchObject({ chosen: "assets", pending: "kitDirect" });
+    expect(waiting.justification).toBeNull();
+    const given = assess(heat, enough, { source: "kitDirect" }, "unreliable")!;
+    expect(given.recommendations.source).toMatchObject({ chosen: "kitDirect", overridden: true, warnings: [{ key: "assetsEnough" }] });
+    expect(given.justification).toBe("unreliable");
+    // A real shortage needs no such reason, and a leftover reason is not shown.
+    expect(assess(heat, demo, { grouping: "own", source: "kitShare" }, "frequent")).toMatchObject({ justification: null, recommendations: { source: { chosen: "kitShare" } } });
+  });
+
+  it("choices that do not fit the class are allowed, with a warning", () => {
+    const short = { ...heat, durationMinutes: "40" };
+    expect(run(short, demo, { pathway: "engineerFull" }).recommendations.pathway).toMatchObject({ chosen: "engineerFull", warnings: [{ key: "tooShort", values: { minutes: 40, needed: 120 } }] });
+    expect(run(heat, demo, { grouping: "own" }).recommendations.grouping.warnings).toEqual([{ key: "createsShort", values: { short: 4 } }]);
+    expect(run(heat, demo, { grouping: "own", source: "assets" }).recommendations.source.warnings).toEqual([{ key: "stillShort", values: undefined }]);
+    expect(run(heat, demo, { delivery: "online" }).recommendations.delivery.warnings).toHaveLength(1);
+    expect(RECOMMENDATION_IDS.flatMap((id) => run(heat, demo).recommendations[id].warnings)).toEqual([]);
   });
 
   it("models kept from last time remove the need for ready-made ones", () => {
@@ -175,9 +204,9 @@ describe("F33: one journey, online and offline", () => {
     expect(STAGES.map((s) => s.id)).toEqual(["identify", "assess", "plan", "mobilise", "connect", "deliver", "measure", "improve"]);
     for (const s of STAGES) {
       expect(s.path === null).toBe(s.status === "notBuilt");
-      if (s.path) expect(OFFLINE_PAGES).toContain(s.path);
+      if (s.path) expect(OFFLINE_PAGES).toContain(s.path.split("#")[0]);
     }
-    expect(EMPTY_JOURNEY).toEqual({ classInfo: null, answers: {}, overrides: {}, example: false });
+    expect(EMPTY_JOURNEY).toMatchObject({ classInfo: null, answers: {}, overrides: {}, justification: null, step: 0, partnerId: null, example: false });
   });
 
   it("the offline pack carries the topic lists; production carries no sample record", () => {
@@ -188,7 +217,7 @@ describe("F33: one journey, online and offline", () => {
   });
 
   it("code that runs in the browser does not carry the curriculum records", () => {
-    for (const f of ["lib/schema.ts", "lib/curriculum-lists.ts", "lib/offline/lists.ts", "lib/readiness.ts", "components/ReadinessForm.tsx", "components/LessonForm.tsx"]) {
+    for (const f of ["lib/schema.ts", "lib/curriculum-lists.ts", "lib/offline/lists.ts", "lib/readiness.ts", "components/ReadinessForm.tsx", "components/LessonForm.tsx", "lib/mobilise.ts", "components/Mobilise.tsx"]) {
       expect(readFileSync(f, "utf8"), f).not.toMatch(/from "[^"]*\/curriculum"/);
     }
   });

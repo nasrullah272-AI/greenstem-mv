@@ -252,3 +252,38 @@ Checked in this workspace in Chrome, with synthetic data. "Pass" means that the 
 - KitShare and KitDirect are proposals; the kit screen is still the earlier demonstration (T17).
 - The standalone copy does not include readiness yet (T19).
 - Teacher review, physical trial, real Gemini, Microsoft PowerPoint and presentation-laptop tests remain pending.
+
+**Owner decision, 27 Dec 2026:** T15b conditionally accepted for the capstone demonstration. The independent review was static; the 335 tests were not run again by the reviewer.
+
+| Finding from that review | What was done in T17 | What remains |
+|---|---|---|
+| A short lesson could be set to the full Engineer pathway | Still allowed, now with a warning that names the minutes given and needed | The teacher decides |
+| Choosing Enhanced or Advanced could hide a basic shortage | Essential gaps always come first; sensors are a separate optional gap | None known |
+| A purchase or loan could be chosen although assets were enough | It takes effect only after a reason is picked, and carries a warning | A reason is recorded, not judged |
+| Detailed counts exist only for the heat challenge | Said on both screens | Other topics are not counted |
+
+---
+
+# T17: Mobilise and Connect, 27 Dec 2026
+
+Checked in this workspace in Chrome, with synthetic data. "Pass" means that the screen behaves as written, not that the model would work in schools.
+
+| Test | Result |
+|---|---|
+| F15 Asset First | **Pass.** More than 50,000 combinations: a proposed service never supplies an essential item the school has enough of unless a reason was given, and a gap is never shown as met by school assets |
+| Gaps carried forward | **Pass.** Cool School: 8 thermometers from the school, 8 boxes to reuse. With a control for each group: 4 thermometers short, sent to KitDirect |
+| F17 Partners | **Pass.** Only synthetic records are accepted. Real organisations are references with a source and date. Another topic shows no partner |
+| Simulation only | **Pass.** No request other than loading this website, nothing stored, no location, no message |
+| Browser checks | 122 of 122: online and offline, both languages, three screen widths |
+| QR labels | **Pass.** Decoded by software from the screen, and the address opened the right guide. Not tried with a phone camera |
+| Regression | **Pass.** 350 of 350 automated tests; readiness 78 of 78; website journeys 24 of 24 and offline 41 of 41 in each language; Cool School 21 of 21; each standalone copy 34 of 34 with the network removed |
+| Production build | Lists no lesson and no topic, and its browser code holds no SAMPLE curriculum record |
+
+**Found and fixed while testing:** a table that made phones scroll sideways; a support choice that could not be seen on the dark panel; a cut-off drawing; a visit shown with no open issue although transport must always be arranged.
+
+**Not tested or not done**
+
+- No teacher, laboratory assistant, safety specialist or STEM officer has reviewed the allocation rules, the workflow or the equipment guide.
+- No organisation has been contacted. Reference pages were read as search extracts on 27 December 2026, not confirmed with the organisations.
+- The shared control model, the physical trial, real Gemini, Microsoft PowerPoint and the presentation laptop remain pending.
+- The standalone copy does not include readiness or this screen yet (T19).
