@@ -10,16 +10,16 @@
  * Every function takes its data as arguments, with defaults loaded from data/,
  * so tests can prove the rules with their own records.
  */
-import configJson from "../data/config.json";
 import form1 from "../data/dskp-form1.json";
 import form2 from "../data/dskp-form2.json";
 import form3 from "../data/dskp-form3.json";
+import { CONFIG } from "./config";
 import {
-  configSchema,
   curriculumFileSchema,
   type AppConfig,
   type CurriculumRecord,
 } from "./data-schema";
+import type { CurriculumLists, StandardRow, TopicRow } from "./curriculum-lists";
 
 export type Form = 1 | 2 | 3;
 
@@ -30,7 +30,7 @@ export const ALL_RECORDS: readonly CurriculumRecord[] = Object.freeze([
   ...curriculumFileSchema.parse(form3),
 ]);
 
-export const CONFIG: AppConfig = configSchema.parse(configJson);
+export { CONFIG };
 
 /**
  * True only on the live production deployment. Vercel sets VERCEL_ENV to
@@ -106,6 +106,32 @@ export function resolveStandard(
     (r) => r.id === learningStandardId && r.form === form && r.topicId === topicId,
   );
 }
+
+/** What the lesson screens may show of a topic and a standard, in one language. */
+export const topicRows = (form: Form, lang: "ms" | "en", opts: VisibilityOptions = {}): TopicRow[] =>
+  listTopics(form, opts).map((t) => ({ topicId: t.topicId, title: t.title[lang], edition: t.edition, isSample: t.isSample }));
+
+export const standardRows = (form: Form, topicId: string, lang: "ms" | "en", opts: VisibilityOptions = {}): StandardRow[] =>
+  listStandards(form, topicId, opts).map((r) => ({
+    id: r.id,
+    learningStandardCode: r.learningStandardCode,
+    learningStandardText: r.learningStandardText[lang],
+    contentStandardCode: r.contentStandardCode,
+    contentStandardText: r.contentStandardText[lang],
+    edition: r.edition,
+    isSample: r.validationStatus === "sample",
+    // Shown to the teacher when the text is our own translation, not official wording.
+    isUnofficialTranslation: lang !== r.language && r.translationStatus === "unofficial",
+  }));
+
+/** The same lists for every form and language, for the offline pack. Production: validated records only. */
+export const allLists = (opts: VisibilityOptions = {}): CurriculumLists =>
+  ([1, 2, 3] as const).flatMap((form) =>
+    (["ms", "en"] as const).map((lang) => {
+      const topics = topicRows(form, lang, opts);
+      return { form, lang, topics, standards: Object.fromEntries(topics.map((t) => [t.topicId, standardRows(form, t.topicId, lang, opts)])) };
+    }),
+  );
 
 /** Whether any topics are available for a form; false on production until official data is loaded. */
 export function hasCurriculum(form: Form, opts: VisibilityOptions = {}): boolean {

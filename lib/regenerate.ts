@@ -43,7 +43,7 @@ export const regenerateBodySchema = z
  * problems the lesson already had; the two "stale" codes flag parts written for
  * the old section that may no longer match it.
  */
-export type ConflictCode = CheckCode | "answers_stale" | "worksheet_stale";
+export type ConflictCode = CheckCode | "answers_stale" | "worksheet_stale" | "visuals_check";
 
 export type RegenerateSuccess = {
   sectionId: SectionId;
@@ -124,6 +124,7 @@ export async function handleRegenerate(request: Request, provider: RegeneratePro
       };
     }
     const conflicts: ConflictCode[] = [...failures.map((f) => f.code), ...(STALE_AFTER[sectionId] ?? [])];
+    if (sectionId === "worksheet" && lesson.worksheet.sections.some((s) => s.picture || s.space)) conflicts.push("visuals_check");
     return {
       ok: true,
       value: { section: kept, sources: merged.data.sources, conflicts },

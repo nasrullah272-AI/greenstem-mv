@@ -9,6 +9,7 @@
  * fetch and caches are passed in, so tests can interrupt a download on purpose.
  */
 import { z } from "zod";
+import { curriculumListsSchema } from "../curriculum-lists";
 import { exemplarSchema, lessonInputSchema } from "../schema";
 import { ACTIVE_KEY, MANIFEST_KEY, META_CACHE, PACK_PREFIX, storedKey } from "./config";
 
@@ -21,6 +22,8 @@ export const packSchema = z
     files: z.array(z.object({ url: z.string().startsWith("/"), sha256: z.string().length(64), bytes: z.number() }).strict()),
     /** Ready-made lessons. Always empty on production until a reviewed lesson on validated curriculum exists. */
     lessons: z.array(z.object({ exemplar: exemplarSchema, input: lessonInputSchema }).strict()),
+    /** Topic and standard lists, so the form and Classroom Readiness work offline. Optional: older packs have none. */
+    curriculum: curriculumListsSchema.optional(),
   })
   .strict();
 export type OfflinePack = z.infer<typeof packSchema>;

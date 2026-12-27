@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.6, 27 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.7, 27 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -711,11 +711,11 @@ All three resource pathways aim at comparable core learning. Not every lesson ne
 
 **Flagship: Cool School, Zero Energy (E-04).** *How can we reduce the heat entering a classroom without using more electricity?* Two linked 60-minute lessons on the Engineer pathway, with a 60-minute short version. Each group tests two unchanged models (Test 1), then changes one and tests both again (Test 2). Test 1 shows how much two "identical" models differ anyway, so a smaller difference in Test 2 is not evidence. Reflective roof, outside shading, roof insulation or the group's own idea are options, not answers; the change may fail to beat the control, and that is a valid result. Students may recommend only what the class tested. The lesson states its limits: a model's temperature difference cannot be applied to a real room; surface temperature is not air temperature; air temperature is not thermal comfort; "zero energy" means no extra electricity in use. Claude, an AI model, wrote it during development, so it is labelled a previously generated AI draft, on SAMPLE curriculum. No expert has reviewed it and nobody has tried the experiment. E-03 stays as the labelled technical fallback.
 
-**Readiness (T15b, proposed).** Fixed rules, offline, no AI. Topic, standard, time and class ability are asked once and carried into the form. The objective comes from the chosen standard. New questions: pathway, working equipment, internet, familiarity and constraints. Each recommendation shows its reason and can be overridden. No score, and no claim about safety or compliance.
+**Readiness (T15b).** Built: see 18.13.
 
 **Teaching quality is judged by people.** A Science teacher scores twelve items from 1 to 4, including correct diagrams and visuals that help students do the work: accuracy and limits; evidence collected before recommending; a fair and feasible test; real design choices; realistic timing; equal challenge on the Essential pathway; safety; trade-offs from students' own data; an observable rubric; usable by a teacher new to the approach. A score of 1 on accuracy, evidence, fair test, safety or diagram correctness blocks use as the flagship.
 
-### 18.11 Visual resources **[Decided — owner, 26 Dec 2026; built in T15v, awaiting review]**
+### 18.11 Visual resources **[Decided — owner, 26 Dec 2026; built in T15v, accepted 27 Dec 2026]**
 
 **Inspection.** E-03 has about 600 words and no diagram, photograph or chart. A slide holds only a title, subtitle and bullets. The worksheet offers ruled lines only, although the lesson asks for a table and a graph.
 
@@ -731,7 +731,7 @@ All three resource pathways aim at comparable core learning. Not every lesson ne
 | Accessibility | Description in both languages; never colour alone; legible in black and white, on A4 and when projected |
 | Languages | Labels in BM and English, chosen with the interface or lesson language |
 | Photographs | Used only with a recorded source, licence and permission, and no identifiable students |
-| AI | The AI service never draws, and is never asked for or sent a drawing. Rewriting a worksheet with AI keeps its table, graph and sketch space. **Not built:** adding blank templates to AI-written lessons, because no screen offers a pathway lesson yet |
+| AI | The AI service never draws, and is never asked for or sent a drawing. When AI rewrites a worksheet, a table, graph or sketch space stays only under an unchanged heading, and the teacher is told to check it. **Not built:** adding blank templates to AI-written lessons, because no screen offers a pathway lesson yet |
 | Attribution | Every drawing shows its origin: "Original GreenSTEM drawing · not expert-reviewed". An outside drawing must carry title, author, address and licence, and shows them on screen, in print and in PowerPoint |
 | Printing | Light grids, no dark fills, at most four A4 pages for each group |
 
@@ -762,12 +762,35 @@ CETREE (USM) teacher modules found in the search are marked "all rights reserved
 
 **For the defence [Proposed]:** one panel with Cool School, the heat lesson and a few references, each headed "Candidate source: no agreement exists". No imported content and no retrieval system.
 
+### 18.13 Classroom Readiness and the journey bar **[Decided — owner, 27 Dec 2026; built in T15b, awaiting review; the rules are drafts]**
+
+**What it does.** It sets the lesson a teacher wants against what the class has, and gives eight recommendations: pathway, grouping, resource level, source of missing items, preparation, support for the teacher, support for students, and delivery. Fixed rules, no AI, no request, the same offline as online.
+
+| Rule | Detail |
+|---|---|
+| Asked once | Form, topic, standard, time and ability are the lesson form's own questions and carry into it. Nothing is assumed: no advice appears until every question is answered |
+| Pathway | Under 60 minutes: Explore. 60 to 119: Engineer, short version. 120: Engineer, full version. Transform only if the teacher asks. Never lowered because of experience, equipment or help |
+| Grouping | Groups of about 5. If thermometers are short: up to 3 groups share a control model, tested side by side, so every group keeps its own design; then larger groups (at most 8) with roles; then one class test if the lesson is this week. If nothing can be measured, obtain equipment or move the date: never invent data |
+| Asset First, Purchase Last | School equipment, regrouping, safe substitute, then a proposed service. KitDirect for basic items used often; KitShare for specialist items used now and then |
+| Preparation | First-time preparation is shown as an unmeasured estimate (60 minutes for Cool School). Kept or ready-made models are suggested when time is short. The short lesson says that it moves work to the teacher |
+| Overrides | Every recommendation can be changed; later ones are worked out again. An override that no longer fits the class is ignored |
+| Never shown | A score, a "ready" result, a claim of safety, compliance or workload saved, or a service that does not exist shown as available |
+
+Questions and counts for a prepared challenge (thermometers, boxes) appear only for its topic; other topics get one general equipment question. Thresholds are in `data/readiness-rules.json`, marked as a draft by the builder.
+
+**Prepared example.** One button loads a synthetic Cool School class: 30 students, 8 working thermometers, no boxes. Sharing two control models lets six groups work with 8 thermometers instead of 12.
+
+**Journey bar.** Eight stages on every screen; Assess, Plan and Deliver work, Mobilise is the kit demonstration, and Identify, Connect, Measure and Improve say "Not built yet". Decisions appear on the lesson form, the lesson and the kit screen. The record is held in memory and cleared by a refresh.
+
+**Needs a Science teacher's judgement:** sharing one control among three groups; the group sizes; whether 60 minutes is realistic.
+
 ---
 
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.7 | 27 Dec 2026 | T15v accepted. T15b built (18.13). Worksheet drawings kept only under an unchanged heading. Aligned with BRIEF 2.7, ARCHITECTURE 1.7, TICKETS 3.7 |
 | 2.6 | 27 Dec 2026 | T15a accepted. T15v built (18.11). Owner's strategy "existing knowledge first" and the proposed smallest design for it (18.12). Aligned with BRIEF 2.6, ARCHITECTURE 1.6, TICKETS 3.6 |
 | 2.5 | 26 Dec 2026 | T15 approved by the owner. T15a built: challenge block, evidence marks, four checks, Cool School (18.10). Rule for a lesson's true origin; look by purpose and graph labels (18.11). Aligned with BRIEF 2.5, ARCHITECTURE 1.5, TICKETS 3.5 |
 | 2.4 | 26 Dec 2026 | Owner decision: visual learning materials are mandatory. Proposed template framework (18.11) and tests F34–F38. Aligned with BRIEF 2.4, ARCHITECTURE 1.4, TICKETS 3.4 |

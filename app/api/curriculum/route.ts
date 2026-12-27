@@ -6,7 +6,7 @@
  * previews only; ARCHITECTURE 4, SPEC 8.3). Unknown values get a 400 with a
  * reference code. Responses are cached at the edge: lists change only on deploy.
  */
-import { listStandards, listTopics, type Form } from "@/lib/curriculum";
+import { listTopics, standardRows, topicRows, type Form } from "@/lib/curriculum";
 import { errorResponse } from "@/lib/errors";
 
 const ROUTE = "/api/curriculum";
@@ -29,33 +29,10 @@ export async function GET(request: Request): Promise<Response> {
   const topics = listTopics(form);
 
   if (topicId === null) {
-    return Response.json(
-      {
-        form,
-        topics: topics.map((t) => ({
-          topicId: t.topicId,
-          title: t.title[lang],
-          edition: t.edition,
-          isSample: t.isSample,
-        })),
-      },
-      { headers: { "Cache-Control": CACHE } },
-    );
+    return Response.json({ form, topics: topicRows(form, lang) }, { headers: { "Cache-Control": CACHE } });
   }
 
   if (!topics.some((t) => t.topicId === topicId)) return errorResponse("bad_input", ROUTE, startedAt);
 
-  const standards = listStandards(form, topicId).map((r) => ({
-    id: r.id,
-    learningStandardCode: r.learningStandardCode,
-    learningStandardText: r.learningStandardText[lang],
-    contentStandardCode: r.contentStandardCode,
-    contentStandardText: r.contentStandardText[lang],
-    edition: r.edition,
-    isSample: r.validationStatus === "sample",
-    // Shown to the teacher when the text is our own translation, not official wording.
-    isUnofficialTranslation: lang !== r.language && r.translationStatus === "unofficial",
-  }));
-
-  return Response.json({ form, topicId, standards }, { headers: { "Cache-Control": CACHE } });
+  return Response.json({ form, topicId, standards: standardRows(form, topicId, lang) }, { headers: { "Cache-Control": CACHE } });
 }

@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM
 
-Version 3.6, 27 December 2026. Aligned with BRIEF.md v2.6, SPEC.md v2.6, ARCHITECTURE.md v1.6 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
+Version 3.7, 27 December 2026. Aligned with BRIEF.md v2.7, SPEC.md v2.7, ARCHITECTURE.md v1.7 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -227,9 +227,9 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 | 1 | **T14a Standalone fallback and true labels** (accepted by the owner, 26 Dec 2026) | The flagship lesson can be shown with no website and no network | F26, and F13 for lessons. One folder: lesson, slides, worksheet, rubric, PowerPoint, PDFs. A mock no longer carries the "AI draft" notice, and SAMPLE curriculum no longer says it comes from a validated record. The approved identity wording replaces the KPM header | 27 Dec |
 | 2 | **T14b Installable offline app** (accepted by the owner, 26 Dec 2026; checks on the preview and laptop pending) | A teacher installs once, disconnects and keeps teaching | F22–F25. Manifest, service worker, content pack, status label, AI disabled with a reason, lessons saved on the device; "not saved" wording corrected | 28 Dec |
 | 3 | **T15a Lesson quality and Cool School** (accepted by the owner, 27 Dec 2026; curriculum validation, expert review and a physical trial pending) | Students investigate, design, test and recommend only what they tested | F28, F29, F30. Lesson and checks as SPEC 18.10; teacher review requested | 27 Dec |
-| 4 | **T15v Visual resources** (built 27 Dec 2026, awaiting owner review) | Students and teachers get diagrams, illustrated steps, tables, blank graphs and sketch spaces in every output | F34–F38. Seven templates (SPEC 18.11); no answers on student materials; teacher checks every diagram | 28 Dec |
-| 5 | **T15b Classroom Readiness and journey bar** (approved; starts after the T15v review) | A teacher learns a feasible way to teach the challenge, and sees one journey | F14, F27, F31, F32, F33. Overrides kept; works offline | 29 Dec |
-| 5a | **T15c Lesson Bank concept** *(proposed, optional)* | A visitor sees that GreenSTEM uses existing knowledge first | One panel: the two lessons and labelled candidate references (SPEC 18.12). No content imported; no institution shown as a partner. Dropped first if anything slips | 29 Dec, only after T15b |
+| 4 | **T15v Visual resources** (accepted by the owner, 27 Dec 2026; scientific validation, curriculum review and device tests pending) | Students and teachers get diagrams, illustrated steps, tables, blank graphs and sketch spaces in every output | F34–F38. Seven templates (SPEC 18.11); no answers on student materials; teacher checks every diagram | 28 Dec |
+| 5 | **T15b Classroom Readiness and journey bar** (built 27 Dec 2026, awaiting owner review) | A teacher learns a feasible way to teach the challenge, and sees one journey | F14, F27, F31, F32, F33. Overrides kept; works offline | 29 Dec |
+| 5a | **T15c Lesson Bank concept** (approved as optional; starts after the T15b review) | A visitor sees that GreenSTEM uses existing knowledge first | One panel: the two lessons and labelled candidate references (SPEC 18.12). No content imported; no institution shown as a partner. Dropped first if anything slips | 29 Dec, only after T15b |
 | 6 | **T17 Mobilise and Connect, one screen** | A teacher sees what to use first and which local challenge fits | F15, F17. Asset First order; KitShare and KitDirect as proposed services; the kit banner no longer claims an unconfirmed kit has everything | 30 Dec |
 | 7 | **T18 Measure: GSCA** | A leader sees what a pilot would measure | F16, F27. Percentage points; missing stays missing; targets never look like results | 30 Dec |
 | 8 | **T16 Identify and Improve, one screen, with the basic Public Value Simulator** | A leader sees need, trade-offs and the decision to make | F13, F18, F27. Synthetic figures; three models with editable assumptions; no model favoured | 31 Dec |
@@ -268,6 +268,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 3.7 | 27 Dec 2026 | T15v accepted; T15b built; T15c approved as optional; no unrelated Lesson Builder features until the journey is complete |
 | 3.6 | 27 Dec 2026 | T15a accepted; T15v built a day early; T15c proposed as optional |
 | 3.5 | 26 Dec 2026 | T15 approved; T15a built and awaiting review; water lesson moved to the pilot |
 | 3.4 | 26 Dec 2026 | Proposed: T15v visual resources added; T17 and T16 reduced to one screen each; dates and cut order revised |

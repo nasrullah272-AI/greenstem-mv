@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useLessonState } from "@/components/LessonState";
+import ReadinessCarry from "@/components/ReadinessCarry";
 import { dictionary, type Lang } from "@/lib/i18n";
 import { kitForTopic } from "@/lib/kits";
 
@@ -69,6 +70,8 @@ export default function KitDemo({ lang }: { lang: Lang }) {
         <span className="shrink-0 rounded bg-sun px-2 py-0.5 text-xs font-bold text-ink">{k.demoLabel}</span>
         <span>{k.demoNote}</span>
       </p>
+
+      <ReadinessCarry lang={lang} topicId={current.input.topicId} where="kit" />
 
       <div className="grid items-start gap-6 lg:grid-cols-[22rem_1fr]">
         <aside className="on-dark flex flex-col gap-4 rounded-lg bg-brand p-6 text-white">

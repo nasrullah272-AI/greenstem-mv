@@ -216,3 +216,39 @@ Checked in this workspace in Chrome. "Pass" means the drawings appear, are separ
 - PowerPoint was opened in LibreOffice, not Microsoft PowerPoint.
 - The Cool School worksheet is four A4 pages and the full teaching guide is eleven.
 - The owner actions listed under T14b, and the physical trial, remain pending.
+
+**Owner acceptance, 27 Dec 2026:** T15v accepted for the capstone demonstration, subject to scientific validation, curriculum review and presentation-device testing. An independent review read the PDF, PowerPoint, standalone copy and code. It was static: the 316 tests were not run again by the reviewer.
+
+**Residual risks from that review**
+
+| Risk | What was done in T15b | What remains |
+|---|---|---|
+| Checking a drawing's name does not prove that worksheet text holds no answer | The check now also refuses any full sentence of a teacher's answer, not only a whole answer | An answer in other words cannot be caught by code |
+| A rewritten worksheet may keep a table or graph in the wrong part | They stay only under an unchanged heading, and the teacher sees a warning to check | A heading can stay the same while the task changes |
+| Regenerated material | Unchanged | Always needs the teacher's review |
+
+---
+
+# T15b: Classroom Readiness and the journey bar, 27 Dec 2026
+
+Checked in this workspace in Chrome, with synthetic data. "Pass" means that the rules behave as written. It does not mean that the rules are right: that needs teachers.
+
+| Test | Result |
+|---|---|
+| F14, F31 Readiness | **Pass.** About 233,000 combinations of answers, each giving eight recommendations with reasons in both languages. Every option can be chosen instead. No score, safety, compliance or saving is claimed |
+| F32 No repeated questions | **Pass.** Form, topic, standard, time, ability, theme and language are already filled in on the lesson form |
+| F33 One journey | **Pass** online and offline, in both languages. Choices stay while moving between stages and changing language; a refresh clears them; nothing is stored or sent |
+| F27 (readiness part) | **Pass.** The prepared class gives the same results offline |
+| Browser checks | 78 of 78 for readiness and the journey |
+| Regression | **Pass.** 335 of 335 automated tests; website journeys 24 of 24 and offline tests 41 of 41 in each language; each standalone copy 34 of 34 with the network removed |
+| Production build | Lists no lesson and no topic, and its browser code no longer contains the SAMPLE curriculum records |
+
+**Found and fixed:** a circular import that would have broken the offline content; a hidden label that made the lesson page scroll sideways on phones; SAMPLE curriculum records inside the browser code (since before T15b); a kit banner that said the kit holds everything a lesson needs; four warnings with no wording.
+
+**Not tested or not done**
+
+- No teacher has reviewed the rules, the group sizes or the shared control model.
+- The preparation time is an estimate. No workload has been measured.
+- KitShare and KitDirect are proposals; the kit screen is still the earlier demonstration (T17).
+- The standalone copy does not include readiness yet (T19).
+- Teacher review, physical trial, real Gemini, Microsoft PowerPoint and presentation-laptop tests remain pending.

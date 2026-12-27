@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dictionary, Lang } from "@/lib/i18n";
 import { IDENTITY } from "@/lib/identity";
+import JourneyBar from "./JourneyBar";
 import LanguageSwitch from "./LanguageSwitch";
 import StatusBar from "./offline/StatusBar";
 
@@ -45,6 +46,7 @@ export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string
         </div>
       </div>
       <StatusBar lang={lang} />
+      <JourneyBar lang={lang} path={path} />
     </header>
   );
 }

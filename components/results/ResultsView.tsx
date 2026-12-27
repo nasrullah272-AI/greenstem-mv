@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import ReadinessCarry from "@/components/ReadinessCarry";
 import { useLessonState } from "@/components/LessonState";
 import SavePanel from "@/components/offline/SavePanel";
 import { useOffline } from "@/components/offline/useOffline";
@@ -136,6 +137,8 @@ export default function ResultsView({ lang }: { lang: Lang }) {
           </ul>
         )}
       </header>
+
+      <ReadinessCarry lang={lang} topicId={input.topicId} where="lesson" />
 
       <p role="note" className="flex items-start gap-3 rounded-lg border border-[#f1d79a] bg-sun-soft p-4 text-sun-ink">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7a4b00" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" className="shrink-0">

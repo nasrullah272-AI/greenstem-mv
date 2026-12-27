@@ -214,10 +214,13 @@ export function checkLesson(lesson: Lesson, input: LessonInput, opts: CheckOptio
 
   // No suggested answer copied onto the student worksheet.
   const sheet = ` ${normalise(JSON.stringify(lesson.worksheet))} `;
-  const leaked = lesson.teacherAnswers.some((a) => {
-    const answer = normalise(a.answer);
-    return answer.length >= 12 && sheet.includes(` ${answer} `);
-  });
+  // A whole answer, or any full sentence of one. Reworded answers cannot be caught here: the teacher reviews.
+  const leaked = lesson.teacherAnswers.some((a) =>
+    [a.answer, ...a.answer.split(/[.!?]\s+/).filter((s) => normalise(s).length >= 40)].some((x) => {
+      const answer = normalise(x);
+      return answer.length >= 12 && sheet.includes(` ${answer} `);
+    }),
+  );
   if (leaked) {
     failures.push({
       code: "worksheet_answers",

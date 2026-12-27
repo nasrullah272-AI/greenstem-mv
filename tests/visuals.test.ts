@@ -182,16 +182,19 @@ describe("visuals and the AI", () => {
     for (const p of prompts) expect(p.user).not.toMatch(/"visuals"|"picture"|"space"|heat-scene/);
   });
 
-  it("rewriting the worksheet keeps its table, graph and sketch space", async () => {
+  it("rewriting the worksheet keeps a drawing or table only under the same heading, and asks the teacher to check", async () => {
     const rewritten = pickSection(lesson, "worksheet");
     rewritten.worksheet!.sections = rewritten.worksheet!.sections.map((s, i) => ({ heading: i === 3 ? "D. Tajuk baharu" : s.heading, prompts: s.prompts, responseLines: s.responseLines }));
-    expect(keepVisuals(lesson, "worksheet", rewritten).worksheet!.sections.map((s) => s.space?.kind ?? s.picture)).toEqual(lesson.worksheet.sections.map((s) => s.space?.kind ?? s.picture));
+    const kinds = (l: Pick<Lesson, "worksheet">) => l.worksheet.sections.map((s) => s.space?.kind ?? s.picture);
+    expect(kinds(keepVisuals(lesson, "worksheet", rewritten) as Lesson)).toEqual(kinds(lesson).map((k, i) => (i === 3 ? undefined : k)));
 
     vi.spyOn(console, "info").mockImplementation(() => {});
     const provider = { ...mockProvider, regenerateSection: async () => ({ ...(await mockProvider.regenerateSection({ input, record, lesson, sectionId: "worksheet", timeoutMs: 1000 } as never)), draft: rewritten }) };
     const res = await handleRegenerate(new Request("http://localhost/api/regenerate", { method: "POST", body: JSON.stringify({ input, sectionId: "worksheet", lesson }) }), provider);
-    const body = (await res.json()) as { section: { worksheet: Lesson["worksheet"] } };
+    const body = (await res.json()) as { section: { worksheet: Lesson["worksheet"] }; conflicts: string[] };
     expect(body.section.worksheet.sections[4]!.space).toEqual({ kind: "graph" });
+    expect(body.section.worksheet.sections[3]!.space).toBeUndefined();
+    expect(body.conflicts).toContain("visuals_check");
     vi.restoreAllMocks();
   });
 });

@@ -1,0 +1,12 @@
+{
+  "status": "draft",
+  "note": "Proposed by the builder, 27 December 2026. Not reviewed by a teacher or a safety specialist.",
+  "engineerMinutes": 60,
+  "engineerFullMinutes": 120,
+  "groupSize": 5,
+  "largestGroup": 8,
+  "groupsPerSharedControl": 3,
+  "topics": {
+    "f2-haba-suhu": { "lessonId": "E-04", "preparationMinutes": 60 }
+  }
+}

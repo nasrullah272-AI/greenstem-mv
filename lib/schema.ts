@@ -12,7 +12,7 @@
  */
 import { z } from "zod";
 import { STUDENT_VISUALS, TEACHER_VISUALS } from "./visuals";
-import { CONFIG } from "./curriculum";
+import { CONFIG } from "./config";
 import {
   competencyIdSchema,
   editionSchema,

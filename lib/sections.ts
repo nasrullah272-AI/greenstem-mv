@@ -74,14 +74,14 @@ export function mergeSection(lesson: Lesson, id: SectionId, value: SectionValue)
 
 /**
  * The AI rewrites a worksheet's words, never its drawings and answer spaces (SPEC 18.11). They are
- * put back on the same heading, or on the same position when the number of parts is unchanged.
+ * put back only under the same heading: a new heading may mean a new task, and the wrong table
+ * there would mislead students. The teacher is told to check (visuals_check).
  */
 export function keepVisuals(lesson: Lesson, id: SectionId, value: SectionValue): SectionValue {
   if (id !== "worksheet" || !value.worksheet) return value;
   const old = lesson.worksheet.sections;
-  const same = old.length === value.worksheet.sections.length;
-  const sections = value.worksheet.sections.map((s, i) => {
-    const from = old.find((o) => o.heading === s.heading) ?? (same ? old[i] : undefined);
+  const sections = value.worksheet.sections.map((s) => {
+    const from = old.find((o) => o.heading === s.heading);
     return { ...s, ...(from?.picture ? { picture: from.picture } : {}), ...(from?.space ? { space: from.space } : {}) };
   });
   return { ...value, worksheet: { ...value.worksheet, sections } };

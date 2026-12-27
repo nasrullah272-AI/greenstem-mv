@@ -8,7 +8,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import exemplarsJson from "@/data/exemplars.json";
-import { isProductionDeployment } from "@/lib/curriculum";
+import { allLists, isProductionDeployment } from "@/lib/curriculum";
 import { OFFLINE_PAGES } from "@/lib/offline/config";
 import { packLessons } from "@/lib/offline/lessons";
 import type { OfflinePack } from "@/lib/offline/pack";
@@ -35,8 +35,9 @@ function filesIn(dir: string, urlPrefix: string): OfflinePack["files"] {
 export function GET() {
   const files = [...filesIn(".next/static", "/_next/static"), ...filesIn("public/images", "/images"), ...filesIn("public/icons", "/icons")];
   const lessons = packLessons(exemplarsJson, { production: isProductionDeployment() });
+  const curriculum = allLists();
   const commit = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local";
   const builtAt = new Date().toISOString();
-  const version = sha(JSON.stringify([commit, commit === "local" ? builtAt : "", files, lessons, OFFLINE_PAGES])).slice(0, 12);
-  return Response.json({ version, commit, builtAt, pages: [...OFFLINE_PAGES], files, lessons } satisfies OfflinePack);
+  const version = sha(JSON.stringify([commit, commit === "local" ? builtAt : "", files, lessons, curriculum, OFFLINE_PAGES])).slice(0, 12);
+  return Response.json({ version, commit, builtAt, pages: [...OFFLINE_PAGES], files, lessons, curriculum } satisfies OfflinePack);
 }
