@@ -44,7 +44,7 @@ export default function LocalConnect({ lang, topicId }: { lang: Lang; topicId: s
           </fieldset>
           <ul className="grid items-start gap-4 md:grid-cols-2" data-partners>
             {matches.map((m) => (
-              <PartnerCard key={m.partner.id} lang={lang} m={m} chosen={m.partner.id === partnerId} onChoose={() => setMobilise({ partnerId: m.partner.id === partnerId ? null : m.partner.id })} />
+              <PartnerCard key={m.partner.id} lang={lang} m={m} kit={Boolean(answers.investigations?.length)} chosen={m.partner.id === partnerId} onChoose={() => setMobilise({ partnerId: m.partner.id === partnerId ? null : m.partner.id })} />
             ))}
           </ul>
           <p className="text-sm text-muted">
@@ -92,11 +92,9 @@ export default function LocalConnect({ lang, topicId }: { lang: Lang; topicId: s
         <div className="border-t border-line p-5">
           <p className="mb-3 text-sm font-semibold">{t.refIntro}</p>
           <ul className="flex flex-col gap-4 text-sm">
-            {REFERENCES.map((r) => (
+            {REFERENCES.filter((r) => r.role === "candidate").map((r) => (
               <li key={r.name}>
-                <p className="flex flex-wrap items-center gap-2 font-bold">
-                  {r.name} <Badge>{t.refRole[r.role]}</Badge>
-                </p>
+                <p className="font-bold">{r.name}</p>
                 <p>
                   {r.what[lang]} <strong>{r.caution[lang]}</strong>
                 </p>
@@ -116,7 +114,7 @@ export default function LocalConnect({ lang, topicId }: { lang: Lang; topicId: s
   );
 }
 
-function PartnerCard({ lang, m, chosen, onChoose }: { lang: Lang; m: Match; chosen: boolean; onChoose: () => void }) {
+function PartnerCard({ lang, m, kit, chosen, onChoose }: { lang: Lang; m: Match; kit: boolean; chosen: boolean; onChoose: () => void }) {
   const t = MOBILISE_TEXT[lang].connect;
   const p = m.partner;
   const f = t.fields;
@@ -141,6 +139,11 @@ function PartnerCard({ lang, m, chosen, onChoose }: { lang: Lang; m: Match; chos
       <p className="text-sm">
         <strong>{f.relevance}:</strong> {p.relevance[lang]}
       </p>
+      {kit && p.kitLink && (
+        <p className="rounded-lg bg-brand-soft p-3 text-sm" data-kit-link>
+          <strong>{t.kitLink}:</strong> {p.kitLink[lang]}
+        </p>
+      )}
       <div>
         <p className="text-sm font-bold">{m.open ? format(t.toCheck, { n: m.open }) : t.allChecked}</p>
         <ul className="mt-1 flex flex-col gap-0.5 text-sm">

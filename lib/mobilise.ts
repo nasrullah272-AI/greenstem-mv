@@ -9,12 +9,13 @@ import { z } from "zod";
 import partnersJson from "../data/partners.synthetic.json";
 import referencesJson from "../data/candidate-references.json";
 import { topicRule, type Answers, type Readiness } from "./readiness";
+import { INSTRUMENTS, LEVEL, PROFILES, routeFor, type Instrument } from "./specialist";
 
 export type Tier = "essential" | "preparation" | "enhanced" | "advanced";
 /** "unresolved": the teacher's choice leaves a gap. "check": not counted by any question. "notChosen": optional and left out. */
-export type Source = "assets" | "substitute" | "kitDirect" | "kitShare" | "unresolved" | "check" | "notChosen";
+export type Source = "assets" | "substitute" | "kitDirect" | "kitShare" | "localConnect" | "unresolved" | "check" | "notChosen";
 export type Line = {
-  item: "thermometers" | "boxes" | "basics" | "materials" | "models" | "sensors" | "loggers";
+  item: "thermometers" | "boxes" | "basics" | "materials" | "models" | "buildingSystem" | Instrument;
   tier: Tier;
   have: number | null;
   need: number | null;
@@ -41,7 +42,7 @@ export function allocate(r: Readiness, a: Answers): Line[] {
     if (b.short === 0) out.push({ item: "boxes", tier: "essential", ...b, source: "assets", reason: "enough" });
     else if (t.short > 0 || chosen === "substitute") out.push({ item: "boxes", tier: "essential", ...b, source: "substitute", reason: "reuse" });
     else out.push({ item: "boxes", tier: "essential", ...b, source: kit ?? "unresolved", reason: kit ? "byChoice" : "unresolved" });
-    out.push({ item: "materials", tier: "essential", have: null, need: null, short: null, source: "check", reason: "notCounted" });
+    out.push({ item: "materials", tier: "essential", have: null, need: null, short: null, ...(a.basics === "enough" ? { source: "assets", reason: "enough" } : { source: "check", reason: "notCounted" }) });
     if (preparation.chosen === "premade") out.push({ item: "models", tier: "preparation", have: null, need: b.need, short: null, source: "kitShare", reason: "models" });
   } else {
     const gap = r.gaps.some((g) => g.item === "basics");
@@ -49,14 +50,28 @@ export function allocate(r: Readiness, a: Answers): Line[] {
     out.push({ item: "basics", tier: "essential", have: null, need: null, short: null, source: from, reason: !gap ? "enough" : from === "substitute" ? "substituteGeneral" : from === "unresolved" ? "unresolved" : `basic_${from}` });
   }
   // Goes beyond the advice although nothing essential is missing: allowed, because a reason was given.
-  if (r.justification && kit && !out.some((l) => l.source === kit && l.tier === "essential")) {
+  if (r.justification && source.recommended !== "kitShare" && kit && !out.some((l) => l.source === kit && l.tier === "essential")) {
     const first = out[0]!;
     out[0] = { ...first, source: kit, reason: "byChoice" };
   }
 
-  const level = resources.chosen;
-  out.push({ item: "sensors", tier: "enhanced", have: null, need: null, short: null, ...(level === "essential" ? { source: "notChosen", reason: "notChosen" } : a.sensors === "yes" ? { source: "assets", reason: "sensorsOwned" } : { source: "kitShare", reason: "specialist" }) });
-  out.push({ item: "loggers", tier: "advanced", have: null, need: null, short: null, ...(level === "advanced" ? { source: "kitShare", reason: "loggers" } : { source: "notChosen", reason: "notChosen" }) });
+  // Specialist items: first what the school has, and no loan until someone has looked.
+  const essentialGap = r.gaps.some((g) => g.tier === "essential");
+  const blank = { have: null, need: null, short: null };
+  for (const item of INSTRUMENTS) {
+    const tier = LEVEL[item];
+    const wanted = r.specialist.find((x) => x.item === item);
+    if (!wanted) {
+      if (n || item === "sensors" || item === "loggers") out.push({ item, tier, ...blank, source: "notChosen", reason: "notChosen" });
+    } else if (wanted.owned === "yes") out.push({ item, tier, ...blank, source: "assets", reason: "owned" });
+    else if (wanted.owned === "unknown") out.push({ item, tier, ...blank, source: "check", reason: "askFirst" });
+    // With no essential gap, the teacher's choice of source is about these items.
+    else if (!essentialGap && (chosen === "assets" || chosen === "substitute")) out.push({ item, tier, ...blank, source: "notChosen", reason: "declined" });
+    else if (!essentialGap && chosen === "kitDirect") out.push({ item, tier, ...blank, source: "kitDirect", reason: "bought" });
+    else out.push({ item, tier, ...blank, source: routeFor(PROFILES[item]), reason: item });
+  }
+  // Something a school can visit but not borrow.
+  if (n && resources.chosen === "advanced") out.push({ item: "buildingSystem", tier: "advanced", ...blank, source: routeFor(PROFILES.buildingSystem), reason: "buildingSystem" });
   return out;
 }
 
@@ -82,6 +97,7 @@ export const GUIDES = [
   { id: "M1", key: "model", visual: "fair-test-models" },
   { id: "L1", key: "lamp", visual: null },
   { id: "S1", key: "sensor", visual: null },
+  { id: "K1", key: "thermalKit", visual: null },
 ] as const;
 export type GuideKey = (typeof GUIDES)[number]["key"];
 
@@ -108,6 +124,8 @@ export const partnerSchema = z.strictObject({
   forms: z.array(z.number().int().min(1).max(5)).min(1),
   stepFree: z.boolean().nullable(),
   capacity: z.number().int().positive().nullable(),
+  /** How this partner would help a class use the specialist kit, if at all. */
+  kitLink: both.optional(),
   verification: z.literal("synthetic"),
 });
 export type Partner = z.infer<typeof partnerSchema>;
@@ -119,6 +137,8 @@ export const referenceSchema = z.strictObject({
   role: z.enum(["candidate", "benchmark"]),
   what: both,
   caution: both,
+  /** For a benchmark: the idea taken from it. */
+  lesson: both.optional(),
   source: z.url({ protocol: /^https$/ }),
   checked: z.iso.date(),
   partner: z.literal(false),
@@ -159,3 +179,6 @@ export function matchPartners({ topicId, form, answers: a }: ClassFacts, arrange
 /** The linked learning journey exists only for the prepared challenge. */
 export const LEARNING = ["before", "observe", "expert", "design", "recommend", "assess"] as const;
 export const hasLearningJourney = (topicId: string) => topicRule(topicId) !== null;
+
+/** The one-line story of the demonstration, in the owner's order. */
+export const STORY = ["need", "equipment", "expert", "investigate", "design", "assess"] as const;

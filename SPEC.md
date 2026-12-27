@@ -782,20 +782,20 @@ CETREE (USM) teacher modules found in the search are marked "all rights reserved
 
 Questions and counts for a prepared challenge (thermometers, boxes) appear only for its topic; other topics get one general equipment question. Thresholds are in `data/readiness-rules.json`, marked as a draft by the builder.
 
-**Prepared example.** One button loads a synthetic Cool School class: 30 students, 8 working thermometers, no boxes. Sharing two control models lets six groups work with 8 thermometers instead of 12.
+**Prepared examples.** The default class is in 18.15. The original one is kept as a secondary edge case: 30 students, 8 working thermometers, no boxes. Sharing two control models lets six groups work with 8 thermometers instead of 12.
 
 **Journey bar.** Eight stages on every screen; Assess, Plan and Deliver work, Mobilise and Connect are one simulated screen (18.14), and Identify, Measure and Improve say "Not built yet". Decisions appear on the lesson form, the lesson and the kit screen. The record is held in memory and cleared by a refresh.
 
 **Needs a Science teacher's judgement:** sharing one control among three groups; the group sizes; whether 60 minutes is realistic.
 
-### 18.14 Mobilise and Connect **[Decided — owner, 27 Dec 2026; built in T17, awaiting review]**
+### 18.14 Mobilise and Connect **[Decided — owner, 27 Dec 2026; built in T17, conditionally accepted 27 Dec 2026, refined in T17r (18.15)]**
 
 One screen, `/kit`, for stages 4 and 5. It reads the shared journey record, so nothing is asked again. Everything is a simulation or a proposal, and it says so. Fixed rules, no AI; nothing is sent, stored, bought, booked or located.
 
 | Part | Rule |
 |---|---|
 | Allocation | One line for each item: count, source, reason, tier (essential, less preparation, enhanced, advanced). Counts exist only for the heat challenge |
-| KitDirect and KitShare | KitDirect: basic items used often, kept at the school. KitShare: specialist or occasional items, returned. Neither is called cheaper |
+| Routes (T17r) | See 18.15. KitDirect: basic items used often, kept at the school. KitShare: specialist or occasional items, returned. Neither is called cheaper |
 | Ready-made models | Offered through KitShare when preparation time is short. Lists the work that could move and the work that stays. No time saving is claimed |
 | Hab STEM workflow | Seven simulated steps. The teacher states the need and teaches; a designated coordinator or a proposed operator does the rest. Changing the class restarts it. If nothing is needed, no request is made |
 | Hub | Uses suitable existing education spaces first. Not approved, and not present in every district |
@@ -808,12 +808,30 @@ One screen, `/kit`, for stages 4 and 5. It reads the shared journey record, so n
 
 **Not built:** inventory, procurement, contracts, booking, live location, messages, real partner records.
 
+### 18.15 Shared access to specialist equipment **[Decided — owner, 27 Dec 2026; built in T17r, awaiting review]**
+
+GreenSTEM does not claim that Malaysian schools lack basic laboratory equipment. KitShare is about portable specialist instruments that one school may not justify buying.
+
+| Part | Rule |
+|---|---|
+| Default class | Synthetic. 12 thermometers, 12 boxes, apparatus and materials enough; a working light meter; no thermal camera, data logger or anemometer |
+| Question first | Five questions, each needing one instrument of the proposed Smart Building & Thermal Investigation Kit. No question chosen means no specialist item and a complete basic pathway |
+| Check first | "Not checked" is never read as "no". A loan is proposed only for an instrument the school says it does not have. This corrects T17, which proposed data loggers without asking |
+| Four routes | Existing assets; KitDirect (often used, affordable); KitShare (portable, occasional); LocalConnect (cannot be moved). `routeFor()` decides from a profile of use, cost, portability, care and safety. The profiles are the builder's judgement, with no prices |
+| Buying instead of sharing | Needs a reason and carries a warning |
+| Limits shown | Each instrument states what it cannot show: a thermal camera reads surfaces, and misreads shiny foil and glass |
+| Catalogue | Six proposed themes. Only the first has an interactive request. Original drawings |
+| International influences | House of Science, STELR, InspireSTEM (ANU), KIOSC, Coal Loader. Each has a source, a date, the idea taken and an important difference. None is a partner |
+
+**For T16:** compare owning, pooled sharing and a managed service for specialist equipment, with labelled illustrative assumptions. Thermometers are not the main example. No saving is claimed.
+
 ---
 
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.9 | 27 Dec 2026 | T17r: specialist equipment as the default story; check before borrowing; four routes; catalogue; international influences (18.15). Aligned with BRIEF 2.9, ARCHITECTURE 1.9, TICKETS 3.9 |
 | 2.8 | 27 Dec 2026 | T15b conditionally accepted; its four review findings addressed (18.13). T17 built: Mobilise and Connect (18.14). Aligned with BRIEF 2.8, ARCHITECTURE 1.8, TICKETS 3.8 |
 | 2.7 | 27 Dec 2026 | T15v accepted. T15b built (18.13). Worksheet drawings kept only under an unchanged heading. Aligned with BRIEF 2.7, ARCHITECTURE 1.7, TICKETS 3.7 |
 | 2.6 | 27 Dec 2026 | T15a accepted. T15v built (18.11). Owner's strategy "existing knowledge first" and the proposed smallest design for it (18.12). Aligned with BRIEF 2.6, ARCHITECTURE 1.6, TICKETS 3.6 |

@@ -1,14 +1,17 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { format, type Lang } from "../lib/i18n";
+import { JOURNEY_TEXT } from "../lib/i18n/journey";
 import { MOBILISE_TEXT } from "../lib/i18n/mobilise";
-import { COOL_SCHOOL_JOURNEY, readinessOf, type Journey } from "../lib/journey";
+import { SPECIALIST_TEXT } from "../lib/i18n/specialist";
+import { COOL_SCHOOL_JOURNEY, SHORTAGE_JOURNEY, readinessOf, type Journey } from "../lib/journey";
 import { allocate, ARRANGEMENTS, GUIDES, matchPartners, PARTNERS, partnerSchema, REFERENCES, requested, WORKFLOW, type Line } from "../lib/mobilise";
 import { qr } from "../lib/qr";
+import { INSTRUMENTS, PROFILES, routeFor, THEMES, type Instrument } from "../lib/specialist";
 import { QUESTIONS, RECOMMENDATION_IDS, type Answers, type Overrides } from "../lib/readiness";
 
 const LANGS: Lang[] = ["ms", "en"];
-const cool = COOL_SCHOOL_JOURNEY;
+const cool = SHORTAGE_JOURNEY;
 const plan = (change: Partial<Journey> = {}) => {
   const j = { ...cool, ...change };
   return allocate(readinessOf(j)!, j.answers);
@@ -17,8 +20,8 @@ const sources = (lines: Line[]) => Object.fromEntries(lines.map((l) => [l.item, 
 const facts = { topicId: "f2-haba-suhu", form: 2, answers: cool.answers };
 
 describe("F15: Asset First, Purchase Last", () => {
-  it("Cool School: thermometers from the school, boxes reused, models offered to reduce preparation, extras left out", () => {
-    expect(sources(plan())).toEqual({ thermometers: "assets", boxes: "substitute", materials: "check", models: "kitShare", sensors: "notChosen", loggers: "notChosen" });
+  it("shortage example, kept from T17: thermometers from the school, boxes reused, models offered to reduce preparation, extras left out", () => {
+    expect(sources(plan())).toEqual({ thermometers: "assets", boxes: "substitute", materials: "check", models: "kitShare", camera: "notChosen", loggers: "notChosen", sensors: "notChosen", anemometer: "notChosen", lightMeter: "notChosen" });
     expect(plan()[1]).toMatchObject({ have: 0, need: 8, short: 8 });
   });
 
@@ -63,6 +66,89 @@ describe("F15: Asset First, Purchase Last", () => {
   }, 60000);
 });
 
+describe("T17r: shared access to specialist equipment", () => {
+  const main = COOL_SCHOOL_JOURNEY;
+  const lines = (answers: Partial<Answers> = {}, change: Partial<Journey> = {}) => {
+    const j: Journey = { ...main, answers: { ...main.answers, ...answers }, ...change };
+    return allocate(readinessOf(j)!, j.answers);
+  };
+
+  it("the default school has enough basic equipment, and asks only for specialist items it lacks", () => {
+    const r = readinessOf(main)!;
+    expect(r.gaps.filter((g) => g.tier === "essential")).toEqual([]);
+    expect(r.arrangement).toMatchObject({ groups: 6, controls: 6, thermometers: { have: 12, need: 12, short: 0 }, boxes: { short: 0 } });
+    expect(r.recommendations.source.recommended).toBe("kitShare");
+    expect(sources(lines())).toEqual({
+      thermometers: "assets", boxes: "assets", materials: "assets",
+      camera: "kitShare", loggers: "kitShare", sensors: "notChosen", anemometer: "kitShare", lightMeter: "assets", buildingSystem: "localConnect",
+    });
+    expect(requested(lines()).map((l) => l.item)).toEqual(["camera", "loggers", "anemometer"]);
+  });
+
+  it("no loan is suggested until someone has checked the school: the T17 data logger fault", () => {
+    const l = lines({ investigations: undefined, instruments: undefined }, { overrides: { resources: "advanced" } });
+    expect(sources(l)).toMatchObject({ loggers: "check", sensors: "kitShare" });
+    const unchecked = readinessOf({ ...main, answers: { ...main.answers, instruments: {} } })!;
+    expect(unchecked.gaps).toEqual([]);
+    expect(unchecked.recommendations.source.recommended).toBe("assets");
+    expect(unchecked.recommendations.resources.warnings.map((w) => w.key)).toContain("checkFirst");
+  });
+
+  it("without a chosen question there is no specialist request: the basic pathway is complete", () => {
+    const l = lines({ investigations: [] });
+    expect(requested(l)).toEqual([]);
+    expect(readinessOf({ ...main, answers: { ...main.answers, investigations: [] } })!.recommendations.resources.recommended).toBe("essential");
+  });
+
+  it("declining the loan is respected; buying instead of sharing needs a reason", () => {
+    expect(sources(lines({}, { overrides: { source: "assets" } }))).toMatchObject({ camera: "notChosen", lightMeter: "assets" });
+    expect(readinessOf({ ...main, overrides: { source: "kitDirect" } })!.recommendations.source).toMatchObject({ chosen: "kitShare", pending: "kitDirect" });
+    const bought = { overrides: { source: "kitDirect" } as Overrides, justification: "frequent" as const };
+    expect(sources(lines({}, bought))).toMatchObject({ thermometers: "assets", camera: "kitDirect" });
+    expect(readinessOf({ ...main, ...bought })!.recommendations.source.warnings.map((w) => w.key)).toEqual(["specialistPurchase"]);
+  });
+
+  it("routes: often and affordable to KitDirect, portable specialist to KitShare, immovable to LocalConnect", () => {
+    expect(routeFor(PROFILES.thermometers)).toBe("kitDirect");
+    for (const i of INSTRUMENTS) expect(routeFor(PROFILES[i])).toBe("kitShare");
+    expect(routeFor(PROFILES.buildingSystem)).toBe("localConnect");
+  });
+
+  it("every choice of questions and equipment: borrowed only if wanted and known to be missing", () => {
+    let n = 0;
+    for (let q = 0; q < 32; q++) for (let own = 0; own < 243; own++) for (const thermometers of [8, 12]) for (const resources of [undefined, "essential", "enhanced", "advanced"]) {
+      const investigations = INSTRUMENTS.filter((_, i) => (q >> i) & 1);
+      const state = INSTRUMENTS.map((_, i) => ([undefined, "yes", "no"] as const)[Math.floor(own / 3 ** i) % 3]);
+      if (!state[2]) continue; // the sensors question is always answered
+      const [camera, loggers, sensors, anemometer, lightMeter] = state;
+      const answers: Answers = { ...main.answers, thermometers, investigations, sensors, instruments: { camera, loggers, anemometer, lightMeter } };
+      const r = readinessOf({ ...main, answers, overrides: { resources } as Overrides })!;
+      n++;
+      for (const l of allocate(r, answers)) {
+        const i = INSTRUMENTS.indexOf(l.item as Instrument);
+        if (i < 0) continue;
+        if (l.source === "kitShare" && (state[i] !== "no" || r.recommendations.resources.chosen === "essential")) throw new Error(`borrowed ${l.item} without cause`);
+        if (l.source === "kitDirect") throw new Error(`bought ${l.item}`);
+        for (const lang of LANGS) if (!MOBILISE_TEXT[lang].needs.reasons[l.reason]) throw new Error(`no wording ${l.reason}`);
+      }
+      for (const id of RECOMMENDATION_IDS) for (const lang of LANGS) {
+        const w = JOURNEY_TEXT[lang].recommendations[id];
+        for (const x of r.recommendations[id].reasons) if (!w.reasons[x.key]) throw new Error(`no reason ${x.key}`);
+        for (const x of r.recommendations[id].warnings) if (!w.warnings?.[x.key]) throw new Error(`no warning ${x.key}`);
+      }
+    }
+    expect(n).toBe(32 * 162 * 2 * 4);
+  }, 60000);
+
+  it("six proposed themes in both languages, with no price, stock or saving claimed", () => {
+    expect(THEMES).toHaveLength(6);
+    for (const lang of LANGS) {
+      expect(Object.keys(SPECIALIST_TEXT[lang].catalogue.themes)).toEqual([...THEMES]);
+      expect(JSON.stringify(SPECIALIST_TEXT[lang])).not.toMatch(/RM ?\d|in stock|tersedia di hab|saves? money|menjimatkan|(?<!not |tidak semestinya )(always cheaper|lebih murah)/i);
+    }
+  });
+});
+
 describe("Hab STEM workflow", () => {
   it("has the seven stages in order, and teachers only state the need and teach", () => {
     expect(WORKFLOW.map((w) => w.id)).toEqual(["identified", "matching", "request", "preparation", "delivery", "use", "return"]);
@@ -70,7 +156,7 @@ describe("Hab STEM workflow", () => {
   });
 
   it("the screens make no request, store nothing and ask for no location", () => {
-    for (const f of ["Mobilise", "LocalConnect", "EquipmentGuide", "GapList"])
+    for (const f of ["Mobilise", "LocalConnect", "EquipmentGuide", "GapList", "SpecialistKit", "Catalogue", "KitArt"])
       expect(readFileSync(`components/${f}.tsx`, "utf8")).not.toMatch(/fetch\(|localStorage|sessionStorage|indexedDB|geolocation|mailto:|<form|sendBeacon/);
   });
 });
@@ -102,7 +188,9 @@ describe("F17: LocalConnect", () => {
   });
 
   it("real organisations are references with a source and a date, never partners", () => {
-    expect(REFERENCES.filter((r) => r.role === "benchmark").map((r) => r.name)).toEqual([expect.stringContaining("Coal Loader")]);
+    const names = REFERENCES.filter((r) => r.role === "benchmark").map((r) => r.name).join(" | ");
+    for (const n of ["House of Science", "STELR", "InspireSTEM", "KIOSC", "Coal Loader"]) expect(names).toContain(n);
+    for (const r of REFERENCES) if (r.role === "benchmark") expect(r.lesson?.ms && r.lesson.en).toBeTruthy();
     for (const r of REFERENCES) {
       expect(r.partner).toBe(false);
       for (const p of PARTNERS) expect(p.name.en).not.toContain(r.name);

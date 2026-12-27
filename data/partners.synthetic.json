@@ -44,7 +44,11 @@
     ],
     "stepFree": true,
     "capacity": 40,
-    "verification": "synthetic"
+    "verification": "synthetic",
+    "kitLink": {
+      "ms": "Pegawai tenaga membantu murid membandingkan imej terma model dengan bumbung dan dinding bangunan sebenar.",
+      "en": "The energy officer helps students compare thermal images of their models with a real roof and wall."
+    }
   },
   {
     "id": "SYN-02",
@@ -136,7 +140,11 @@
     ],
     "stepFree": null,
     "capacity": 35,
-    "verification": "synthetic"
+    "verification": "synthetic",
+    "kitLink": {
+      "ms": "Jurutera membantu murid membaca data pencatat dan aliran udara, dan bertanya sama ada data itu menyokong reka bentuk.",
+      "en": "The engineer helps students read the logger and airflow data, and asks whether it supports the design."
+    }
   },
   {
     "id": "SYN-04",
@@ -180,7 +188,11 @@
     ],
     "stepFree": null,
     "capacity": null,
-    "verification": "synthetic"
+    "verification": "synthetic",
+    "kitLink": {
+      "ms": "Penyelidik menunjukkan data pemantauan bangunan yang tidak boleh dipinjamkan, untuk dibandingkan dengan data murid.",
+      "en": "The researcher shows building monitoring data that cannot be lent, to compare with the students' data."
+    }
   },
   {
     "id": "SYN-05",

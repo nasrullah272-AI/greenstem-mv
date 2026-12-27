@@ -42,6 +42,86 @@
     },
     "source": "https://northsydney.nsw.gov.au/coal-loader-1/coal-loader-school-excursions/print",
     "checked": "2026-12-27",
+    "partner": false,
+    "lesson": {
+      "ms": "Kemudahan komuniti boleh menyokong kurikulum, bukan sekadar menjadi tempat lawatan.",
+      "en": "A community facility can serve the curriculum, not just host visits."
+    }
+  },
+  {
+    "name": "House of Science, New Zealand",
+    "role": "benchmark",
+    "what": {
+      "ms": "Kit sains dwibahasa dihantar ke sekolah ahli, kemudian dikutip semula. Bahan habis guna, arahan dan latihan guru disertakan.",
+      "en": "Bilingual science kits are delivered to member schools and later collected. Consumables, instructions and teacher training are part of the service."
+    },
+    "caution": {
+      "ms": "Untuk Tahun 0–8 dan sains umum, bukan alat khusus sekolah menengah.",
+      "en": "For Years 0–8 and general science, not specialist secondary instruments."
+    },
+    "lesson": {
+      "ms": "Perkhidmatan penuh lebih penting daripada kotak: hantar, kutip, isi semula dan latih guru.",
+      "en": "The service matters more than the box: deliver, collect, refill and train teachers."
+    },
+    "source": "https://houseofscience.nz/?p=4222",
+    "checked": "2026-12-27",
+    "partner": false
+  },
+  {
+    "name": "STELR Sustainable Housing, Australia (ATSE)",
+    "role": "benchmark",
+    "what": {
+      "ms": "Modul 6–8 minggu tentang rumah cekap tenaga, dengan bingkai rumah, panel pemanas, sensor suhu dan pencatat data.",
+      "en": "A 6–8 week module on energy-efficient homes, with house frames, heating panels, temperature sensors and a data logger."
+    },
+    "caution": {
+      "ms": "Halamannya menawarkan kit untuk dibeli dan tidak menyebut pinjaman. Ia contoh pembelajaran bersepadu, bukan perkongsian.",
+      "en": "Its page offers the kit for purchase and does not mention lending. It is an example of integrated learning, not of sharing."
+    },
+    "lesson": {
+      "ms": "Alat khusus mesti datang bersama urutan pembelajaran.",
+      "en": "Specialist equipment must come with a learning sequence."
+    },
+    "source": "https://atse.org.au/what-we-do/pathways-into-through-stem/stelr/stelr-education-areas/sustainable-housing-module/",
+    "checked": "2026-12-27",
+    "partner": false
+  },
+  {
+    "name": "InspireSTEM, Australian National University",
+    "role": "benchmark",
+    "what": {
+      "ms": "Mikroskop elektron meja dihantar ke sekolah sehingga dua minggu, dengan latihan guru dan bantuan teknikal. Percuma untuk sekolah awam.",
+      "en": "A desktop electron microscope goes to schools for up to two weeks, with teacher training and technical support. Free for public schools."
+    },
+    "caution": {
+      "ms": "Mikroskopi, bukan haba bangunan. Bergantung pada kepakaran sebuah universiti.",
+      "en": "Microscopy, not building heat. It depends on one university's expertise."
+    },
+    "lesson": {
+      "ms": "Alat canggih boleh dipinjamkan jika kepakaran turut disertakan.",
+      "en": "Sophisticated instruments can be lent if expertise travels with them."
+    },
+    "source": "https://microscopy.anu.edu.au/study/outreach-programs",
+    "checked": "2026-12-27",
+    "partner": false
+  },
+  {
+    "name": "KIOSC, Victoria, Australia",
+    "role": "benchmark",
+    "what": {
+      "ms": "Pustaka alatan STEM dan sumber guru, dipinjamkan untuk tempoh singkat supaya sekolah boleh menyiasat dengan lebih lama.",
+      "en": "A library of STEM equipment and teacher resources, lent for short periods so that schools can investigate for longer."
+    },
+    "caution": {
+      "ms": "Terbuka kepada sekolah rakan KIOSC sahaja. Kos tidak dinyatakan pada halaman itu.",
+      "en": "Open only to KIOSC partner schools. The page does not state the cost."
+    },
+    "lesson": {
+      "ms": "Tempahan melalui seorang ketua yang dinamakan, bukan setiap guru.",
+      "en": "Bookings go through one named leader, not every teacher."
+    },
+    "source": "https://kiosc.vic.edu.au/program-type/loan-programs/",
+    "checked": "2026-12-27",
     "partner": false
   }
 ]

@@ -287,3 +287,33 @@ Checked in this workspace in Chrome, with synthetic data. "Pass" means that the 
 - No organisation has been contacted. Reference pages were read as search extracts on 27 December 2026, not confirmed with the organisations.
 - The shared control model, the physical trial, real Gemini, Microsoft PowerPoint and the presentation laptop remain pending.
 - The standalone copy does not include readiness or this screen yet (T19).
+
+**Owner decision, 27 Dec 2026:** T17 conditionally accepted at `8f702f2`, with a targeted refinement (T17r) before T18.
+
+---
+
+# T17r: shared access to specialist equipment, 27 Dec 2026
+
+Checked in this workspace in Chrome, with synthetic data.
+
+| Test | Result |
+|---|---|
+| Default class | **Pass.** No essential gap. Thermal camera, data logger and anemometer proposed through KitShare; the school's own light meter is used |
+| Check before borrowing | **Pass.** 41,472 combinations of questions, equipment and level: an instrument is borrowed only if a question needs it and the school says it has none. The T17 data logger fault is corrected |
+| Basic pathway | **Pass.** With no question chosen, nothing specialist is proposed or requested |
+| Buying instead of sharing | **Pass.** Waits for a reason and carries a warning |
+| Original shortage example | **Pass.** Kept as a second example, with the same results as in T17 |
+| Catalogue and influences | **Pass.** Six proposed themes; five programmes, each with a source, a date and a stated difference. None shown as a partner |
+| Browser checks | 98 of 98 new, 122 of 122 for T17 and 78 of 78 for readiness: online and offline, both languages |
+| Regression | **Pass.** 357 of 357 automated tests; website journeys 24 of 24 and offline 41 of 41 in each language; Cool School 21 of 21; each standalone copy 34 of 34 with the network removed |
+| Production build | Lists no lesson and no topic; no SAMPLE curriculum record in browser code |
+
+**Reading the programme pages:** the STELR page offers its kit for purchase and does not mention lending. KIOSC lends to its partner schools only. The House of Science homepage does not describe collection or training; its membership page does, so that page is cited.
+
+**Not tested or not done**
+
+- No Science teacher, building specialist or equipment supplier has reviewed the instruments, their stated limits, the kit guide or the six catalogue themes.
+- The extra time for specialist investigations has not been tested.
+- Instrument profiles (use, cost, portability, care, safety) are the builder's judgement.
+- The Cool School lesson itself does not yet include worksheets for the specialist questions.
+- The standalone copy does not include these screens yet (T19). Earlier pending actions remain pending.

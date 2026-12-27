@@ -8,7 +8,7 @@ type Words = {
   intro: string;
   demoLabel: string;
   demo: string;
-  jump: { needs: string; workflow: string; guide: string; connect: string };
+  jump: { kit: string; needs: string; workflow: string; guide: string; connect: string; catalogue: string };
   start: { title: string; text: string; example: string; readiness: string };
   needs: {
     title: string;
@@ -21,7 +21,6 @@ type Words = {
     needOnly: string;
     open: string;
     general: string;
-    services: { title: string; rows: [string, string, string][]; note: string };
   };
   prep: { title: string; intro: string; moved: string; movedItems: string[]; stays: string; staysItems: string[]; note: string };
   flow: {
@@ -31,6 +30,7 @@ type Words = {
     who: string;
     support: Record<Support, string>;
     supportNote: Record<Support, string>;
+    instrumentCheck: string;
     list: string;
     nothing: string;
     steps: Record<(typeof WORKFLOW)[number]["id"], { name: string; text: string }>;
@@ -63,6 +63,7 @@ type Words = {
     filter: string;
     synthetic: string;
     details: string;
+    kitLink: string;
     fields: { relevance: string; expertise: string; location: string; theme: string; fee: string; transport: string; forms: string; access: string; capacity: string; verification: string };
     themes: Record<"energy" | "water" | "waste" | "biodiversity", string>;
     distance: string;
@@ -91,7 +92,6 @@ type Words = {
     guard: string[];
     refTitle: string;
     refIntro: string;
-    refRole: { candidate: string; benchmark: string };
     refSource: string;
     refOthers: string;
   };
@@ -102,7 +102,7 @@ const ms: Words = {
   intro: "Apa yang kelas ini perlukan, dari mana ia datang, dan siapa di luar sekolah boleh membantu murid belajar.",
   demoLabel: "SIMULASI",
   demo: "Hab STEM, KitShare, KitDirect dan LocalConnect ialah cadangan. Tiada inventori, pembelian, tempahan atau mesej yang sebenar. Rakan yang dipadankan ialah rekaan.",
-  jump: { needs: "Keperluan", workflow: "Aliran Hab STEM", guide: "Panduan alatan", connect: "LocalConnect" },
+  jump: { kit: "Kit khusus", needs: "Keperluan", workflow: "Aliran Hab STEM", guide: "Panduan alatan", connect: "LocalConnect", catalogue: "Katalog" },
   start: {
     title: "Mulakan dengan keadaan kelas",
     text: "Halaman ini menggunakan jawapan Kesediaan Bilik Darjah, supaya anda tidak ditanya dua kali. Lengkapkannya, atau muat contoh rekaan.",
@@ -112,9 +112,9 @@ const ms: Words = {
   needs: {
     title: "Aset dahulu, beli kemudian",
     intro: "Setiap barang mempunyai punca yang dicadangkan dan sebabnya. Kekurangan asas dan pilihan tambahan dipisahkan.",
-    items: { thermometers: "Termometer", boxes: "Kotak seragam untuk model", basics: "Alatan asas untuk topik ini", materials: "Plastik, kerajang, kad, surat khabar, pita", models: "Set model bilik darjah siap", sensors: "Sensor suhu digital", loggers: "Pencatat data untuk kajian lebih panjang" },
+    items: { thermometers: "Termometer", boxes: "Kotak seragam untuk model", basics: "Alatan asas untuk topik ini", materials: "Plastik, kerajang, kad, surat khabar, pita", models: "Set model bilik darjah siap", camera: "Kamera pengimejan terma", loggers: "Pencatat data suhu berbilang saluran", sensors: "Sensor digital suhu dan kelembapan", anemometer: "Anemometer", lightMeter: "Meter keamatan cahaya", buildingSystem: "Sistem pemantauan tenaga bangunan" },
     tiers: { essential: "Asas · wajib", preparation: "Pilihan · kurangkan persediaan", enhanced: "Dipertingkat · pilihan", advanced: "Lanjutan · pilihan" },
-    sources: { assets: "Aset sekolah", substitute: "Pengganti atau bahan terpakai", kitDirect: "KitDirect (cadangan)", kitShare: "KitShare (cadangan)", unresolved: "Belum diselesaikan", check: "Semak di sekolah", notChosen: "Tidak diperlukan" },
+    sources: { assets: "Aset sekolah", substitute: "Pengganti atau bahan terpakai", kitDirect: "KitDirect (cadangan)", kitShare: "KitShare (cadangan)", localConnect: "LocalConnect (cadangan)", unresolved: "Belum diselesaikan", check: "Semak di sekolah", notChosen: "Tidak diperlukan" },
     reasons: {
       enough: "Sekolah sudah ada secukupnya untuk susunan ini.",
       basic_kitDirect: "Alatan asas yang kerap digunakan. Sesuai disimpan di sekolah.",
@@ -126,24 +126,21 @@ const ms: Words = {
       notCounted: "Tidak dikira oleh Kesediaan Bilik Darjah. Biasanya ada di sekolah atau boleh diguna semula.",
       models: "Besar, dan digunakan beberapa kali setahun sahaja, jadi perkongsian wajar dipertimbangkan. Ia menggantikan kerja memotong kotak, bukan keperluan untuk mengajar.",
       notChosen: "Pembelajaran teras tidak memerlukannya.",
-      sensorsOwned: "Gunakan sensor sekolah.",
-      specialist: "Alatan khusus yang jarang digunakan, jadi perkongsian wajar dipertimbangkan.",
-      loggers: "Untuk kajian di bilik darjah sebenar selama beberapa hari. Khusus dan jarang digunakan.",
+      owned: "Sekolah sudah mempunyainya. Semak keadaannya dan gunakan dahulu.",
+      askFirst: "Belum disemak. Tiada pinjaman dicadangkan sehingga sekolah mengesahkan ia tiada.",
+      declined: "Anda memilih untuk tidak meminjam. Laluan asas diteruskan.",
+      bought: "Anda memilih pembelian, dengan sebab yang direkodkan. Nilai kos penuh dan kekerapan guna.",
+      camera: "Membolehkan murid melihat corak suhu permukaan. Mahal dan jarang digunakan oleh satu sekolah.",
+      loggers: "Mengukur beberapa titik serentak. Perlu ditentukur dan digunakan untuk beberapa topik sahaja.",
+      sensors: "Mengaitkan kelembapan dengan keselesaan. Sekali-sekala digunakan dan perlu ditentukur.",
+      anemometer: "Mengukur aliran udara di bukaan. Kecil, mudah alih dan sekali-sekala digunakan.",
+      lightMeter: "Mengukur cahaya yang hilang akibat teduhan. Kecil, mudah alih dan sekali-sekala digunakan.",
+      buildingSystem: "Dipasang pada bangunan, jadi tidak boleh dipinjamkan. Murid boleh melihat datanya bersama pakar.",
     },
     counts: "Ada {have} · Perlu {need} · Kurang {short}",
     needOnly: "{need} model",
     open: "Kekurangan yang tinggal",
     general: "Kiraan terperinci hanya ada untuk cabaran haba Cool School. Untuk topik ini, keperluan asas tidak dikira satu demi satu.",
-    services: {
-      title: "KitDirect dan KitShare tidak sama",
-      rows: [
-        ["Untuk", "Alatan asas, mampu milik, kerap digunakan", "Alatan khusus, lebih mahal atau sekali-sekala digunakan"],
-        ["Contoh", "Termometer, jam randik", "Set model siap, sensor, pencatat data"],
-        ["Tinggal di", "Sekolah", "Hab, kemudian dipulangkan"],
-        ["Penyelenggaraan", "Rutin makmal sekolah", "Penyelaras atau pengendali"],
-      ],
-      note: "Perkongsian tidak semestinya lebih murah: penghantaran, penyimpanan dan penyelenggaraan juga berkos. Kedua-duanya belum wujud.",
-    },
   },
   prep: {
     title: "Model siap yang boleh diguna semula",
@@ -164,6 +161,7 @@ const ms: Words = {
       coordinator: "Kakitangan sokongan yang diberi masa dan peranan untuk tugas ini. Jika ia hanya ditambah pada beban guru, tujuannya gagal.",
       operator: "Pihak yang dilantik melalui proses perolehan biasa. Tiada kontrak atau pelantikan wujud.",
     },
+    instrumentCheck: "Contoh rekaan: bateri pencatat data lemah. Ia dicas, dan semua saluran dibandingkan sebelum dihantar.",
     list: "Dalam permintaan ini:",
     nothing: "Tiada apa perlu diminta. Aset sekolah dan bahan terpakai sudah memadai, jadi tiada permintaan dibuat.",
     steps: {
@@ -173,7 +171,7 @@ const ms: Words = {
       preparation: { name: "Penyediaan dan pemeriksaan", text: "Contoh rekaan: satu model mempunyai tingkap longgar. Ia dibaiki sebelum dihantar." },
       delivery: { name: "Hantar atau ambil", text: "Set dibawa ke makmal bersama senarai kandungan dan label QR." },
       use: { name: "Guna di bilik darjah", text: "Guru mengajar cabaran Cool School. Kerosakan dicatat pada label, tanpa borang tambahan." },
-      return: { name: "Pulang dan selenggara", text: "Set KitShare dikira, dibersihkan dan dibaiki. Barang KitDirect kekal di sekolah dalam rutin pemeriksaan biasa." },
+      return: { name: "Pulang dan selenggara", text: "Set KitShare dikira, dibersihkan, ditentukur dan dibaiki. Barang KitDirect kekal di sekolah dalam rutin pemeriksaan biasa." },
     },
     roles: { teacher: "Guru", app: "GreenSTEM" },
     next: "Langkah seterusnya (simulasi)",
@@ -184,7 +182,7 @@ const ms: Words = {
   },
   guide: {
     title: "Panduan Alatan Pintar",
-    intro: "Panduan ringkas untuk set Cool School. Ia berfungsi di luar talian selepas kandungan dimuat turun.",
+    intro: "Panduan ringkas untuk set Cool School dan kit khusus. Ia berfungsi di luar talian selepas kandungan dimuat turun.",
     unverified: "Draf, belum disahkan oleh pakar. Ikut manual pengeluar dan peraturan keselamatan makmal sekolah jika berbeza.",
     parts: { setup: "Pasang", safety: "Guna dengan selamat", condition: "Semak keadaan", trouble: "Jika ada masalah", care: "Jaga dan simpan" },
     items: {
@@ -220,6 +218,14 @@ const ms: Words = {
         trouble: ["Tiada bacaan: semak sambungan dan bateri, kemudian gunakan termometer biasa.", "Bacaan melompat: ganti sensor dan catat masalahnya."],
         care: ["Padam data sebelum dipulangkan.", "Simpan dengan pengecas dan senarai kandungan."],
       },
+      thermalKit: {
+        name: "Kit Siasatan Bangunan Pintar & Terma", what: "Kamera terma, pencatat data, sensor, anemometer dan meter cahaya. Mulakan dengan satu soalan, bukan semua alat.",
+        setup: ["Kira barang dengan senarai kandungan.", "Bandingkan semua saluran suhu dengan termometer rujukan pada tempat yang sama.", "Tetapkan masa pencatat data dan selang bacaan.", "Tandakan tempat mengukur supaya ujian boleh diulang."],
+        safety: ["Jangan rakam muka atau badan orang dengan kamera terma.", "Jangan halakan kamera kepada matahari.", "Jangan panjat atau bersandar pada tingkap untuk mengukur.", "Jauhkan kabel daripada laluan."],
+        condition: ["Bateri, kabel, kanta dan kuar baik", "Bacaan semua saluran hampir sama pada suhu yang sama", "Tarikh tentukuran tercatat, jika alat memerlukannya"],
+        trouble: ["Kerajang kelihatan sejuk dalam imej terma: permukaan berkilat lebih banyak menunjukkan pantulan, bukan suhunya sendiri. Tampal pita matt dan ukur di situ.", "Imej tidak menembusi kaca: kamera membaca permukaan kaca.", "Anemometer membaca sifar: udara mungkin terlalu perlahan untuk alat itu."],
+        care: ["Padam imej dan data sebelum dipulangkan.", "Simpan kanta bertutup, dalam bekas yang kering.", "Laporkan alat yang terjatuh, walaupun ia masih hidup."],
+      },
     },
     qrButton: "Tunjuk label QR",
     qrAlt: "Kod QR yang membuka panduan ini",
@@ -241,6 +247,7 @@ const ms: Words = {
     filter: "Cara penyampaian",
     synthetic: "Rekaan",
     details: "Butiran: yuran, pengangkutan, akses dan status",
+    kitLink: "Dengan kit khusus",
     fields: { relevance: "Kaitan dengan pelajaran", expertise: "Kepakaran", location: "Lokasi", theme: "Tema", fee: "Yuran", transport: "Pengangkutan", forms: "Tingkatan", access: "Akses", capacity: "Kapasiti", verification: "Status" },
     themes: { energy: "Tenaga", water: "Air", waste: "Sisa", biodiversity: "Biodiversiti" },
     distance: "lebih kurang {km} km",
@@ -291,7 +298,6 @@ const ms: Words = {
     guard: ["LocalConnect tidak menggantikan prosedur KPM bagi kelulusan lawatan, keselamatan dan tadbir urus. Kelulusan datang dahulu.", "Komunikasi hanya antara guru dan wakil organisasi yang diberi kuasa.", "Pakar tidak menghubungi murid secara terus, dan tidak bersendirian dengan murid.", "Guru hadir dan bertanggungjawab sepanjang sesi, termasuk sesi maya.", "Tiada nama atau butiran murid diberikan kepada rakan melalui GreenSTEM."],
     refTitle: "Rujukan sebenar, bukan rakan",
     refIntro: "Organisasi ini belum dihubungi. Kemudahan, kos dan kesediaan mereka belum disahkan.",
-    refRole: { candidate: "Calon rujukan", benchmark: "Penanda aras antarabangsa" },
     refSource: "Sumber, disemak",
     refOthers: "Kategori lain untuk diterokai: pusat pendidikan alam sekitar, pihak berkuasa tempatan dan program jangkauan industri.",
   },
@@ -302,7 +308,7 @@ const en: Words = {
   intro: "What this class needs, where it comes from, and who outside the school can help students learn.",
   demoLabel: "SIMULATION",
   demo: "Hab STEM, KitShare, KitDirect and LocalConnect are proposals. No inventory, purchase, booking or message is real. The matched partners are invented.",
-  jump: { needs: "What is needed", workflow: "Hab STEM workflow", guide: "Equipment guide", connect: "LocalConnect" },
+  jump: { kit: "Specialist kit", needs: "What is needed", workflow: "Hab STEM workflow", guide: "Equipment guide", connect: "LocalConnect", catalogue: "Catalogue" },
   start: {
     title: "Start with the class",
     text: "This page uses the answers from Classroom Readiness, so you are not asked twice. Complete it, or load the invented example.",
@@ -312,9 +318,9 @@ const en: Words = {
   needs: {
     title: "Asset First, Purchase Last",
     intro: "Every item has a recommended source and a reason. Essential gaps are kept apart from optional extras.",
-    items: { thermometers: "Thermometers", boxes: "Matching boxes for the models", basics: "Basic equipment for this topic", materials: "Clear plastic, foil, card, newspaper, tape", models: "Set of ready-made model classrooms", sensors: "Digital temperature sensors", loggers: "Data loggers for a longer study" },
+    items: { thermometers: "Thermometers", boxes: "Matching boxes for the models", basics: "Basic equipment for this topic", materials: "Clear plastic, foil, card, newspaper, tape", models: "Set of ready-made model classrooms", camera: "Thermal imaging camera", loggers: "Multichannel temperature data logger", sensors: "Digital temperature and humidity sensors", anemometer: "Anemometer", lightMeter: "Light intensity meter", buildingSystem: "Building energy-monitoring system" },
     tiers: { essential: "Essential · required", preparation: "Optional · less preparation", enhanced: "Enhanced · optional", advanced: "Advanced · optional" },
-    sources: { assets: "School assets", substitute: "Substitute or reused items", kitDirect: "KitDirect (proposed)", kitShare: "KitShare (proposed)", unresolved: "Not resolved", check: "Check at school", notChosen: "Not needed" },
+    sources: { assets: "School assets", substitute: "Substitute or reused items", kitDirect: "KitDirect (proposed)", kitShare: "KitShare (proposed)", localConnect: "LocalConnect (proposed)", unresolved: "Not resolved", check: "Check at school", notChosen: "Not needed" },
     reasons: {
       enough: "The school already has enough for this arrangement.",
       basic_kitDirect: "Basic and often used, so it suits being kept at the school.",
@@ -326,24 +332,21 @@ const en: Words = {
       notCounted: "Classroom Readiness does not count these. Schools usually have them, or they can be reused.",
       models: "Bulky and used only a few times a year, so sharing is worth considering. It replaces cutting boxes; it is not required for teaching.",
       notChosen: "The core learning does not need it.",
-      sensorsOwned: "Use the school's own sensors.",
-      specialist: "Specialist items used now and then, so sharing is worth considering.",
-      loggers: "For studying a real classroom over several days. Specialist and rarely used.",
+      owned: "The school already has it. Check its condition and use it first.",
+      askFirst: "Not checked. No loan is suggested until the school confirms it has none.",
+      declined: "You chose not to borrow. The basic pathway goes ahead.",
+      bought: "You chose to buy, with a recorded reason. Weigh the full cost and how often it will be used.",
+      camera: "Lets students see surface-temperature patterns. Costly, and rarely used by one school alone.",
+      loggers: "Measures several points at once. Needs calibration and serves only a few topics.",
+      sensors: "Links humidity to comfort. Used now and then, and needs calibration.",
+      anemometer: "Measures airflow at openings. Small, portable and used now and then.",
+      lightMeter: "Measures the light lost to shading. Small, portable and used now and then.",
+      buildingSystem: "Fixed to a building, so it cannot be lent. Students can study its data with an expert.",
     },
     counts: "Have {have} · Need {need} · Short {short}",
     needOnly: "{need} models",
     open: "Gaps still open",
     general: "Detailed counts exist only for the Cool School heat challenge. For this topic, basic items are not counted one by one.",
-    services: {
-      title: "KitDirect and KitShare are different",
-      rows: [
-        ["For", "Basic, affordable items used often", "Specialist, costlier or occasionally used items"],
-        ["Examples", "Thermometers, stopwatches", "Ready-made model sets, sensors, data loggers"],
-        ["Stays at", "The school", "The hub, after return"],
-        ["Maintenance", "The school laboratory's routine", "Coordinator or operator"],
-      ],
-      note: "Sharing is not always cheaper: delivery, storage and maintenance cost money too. Neither service exists yet.",
-    },
   },
   prep: {
     title: "Ready-made models that can be reused",
@@ -364,6 +367,7 @@ const en: Words = {
       coordinator: "Support staff given the time and role for this work. If it is only added to a teacher's load, the purpose is lost.",
       operator: "A party appointed through normal procurement. No contract or appointment exists.",
     },
+    instrumentCheck: "Invented example: the data logger's battery is low. It is charged, and all channels are compared before it leaves.",
     list: "In this request:",
     nothing: "Nothing needs requesting. School assets and reused items are enough, so no request is made.",
     steps: {
@@ -373,7 +377,7 @@ const en: Words = {
       preparation: { name: "Preparation and condition check", text: "Invented example: one model has a loose window. It is repaired before it leaves." },
       delivery: { name: "Delivery or collection", text: "The set reaches the laboratory with a contents list and QR labels." },
       use: { name: "Classroom use", text: "The teacher teaches the Cool School challenge. Damage is noted on the label, with no extra form." },
-      return: { name: "Return and maintenance", text: "KitShare sets are counted, cleaned and repaired. KitDirect items stay at the school in its normal checks." },
+      return: { name: "Return and maintenance", text: "KitShare sets are counted, cleaned, calibrated and repaired. KitDirect items stay at the school in its normal checks." },
     },
     roles: { teacher: "Teacher", app: "GreenSTEM" },
     next: "Next step (simulated)",
@@ -384,7 +388,7 @@ const en: Words = {
   },
   guide: {
     title: "Smart Equipment Guide",
-    intro: "A short guide for the Cool School set. It works offline once the offline content is downloaded.",
+    intro: "A short guide for the Cool School set and the specialist kit. It works offline once the offline content is downloaded.",
     unverified: "Draft, not verified by an expert. Where they differ, follow the maker's manual and the school's laboratory safety rules.",
     parts: { setup: "Set up", safety: "Use safely", condition: "Check condition", trouble: "If something goes wrong", care: "Care and storage" },
     items: {
@@ -420,6 +424,14 @@ const en: Words = {
         trouble: ["No reading: check the connection and battery, then use an ordinary thermometer.", "The reading jumps: replace the sensor and note the problem."],
         care: ["Delete the data before returning it.", "Store it with its charger and contents list."],
       },
+      thermalKit: {
+        name: "Smart Building & Thermal Investigation Kit", what: "Thermal camera, data logger, sensors, anemometer and light meter. Start with one question, not every instrument.",
+        setup: ["Count the items against the contents list.", "Compare all temperature channels with a reference thermometer in the same place.", "Set the logger's clock and reading interval.", "Mark the measuring places so that the test can be repeated."],
+        safety: ["Do not record anyone's face or body with the thermal camera.", "Do not point the camera at the sun.", "Do not climb or lean on windows to measure.", "Keep cables off walkways."],
+        condition: ["Batteries, cables, lens and probes in good order", "All channels read almost the same at the same temperature", "Calibration date recorded, if the instrument needs one"],
+        trouble: ["Foil looks cool in a thermal image: a shiny surface mostly shows reflections, not its own temperature. Stick on matt tape and measure there.", "The image does not see through glass: the camera reads the glass surface.", "The anemometer reads zero: the air may be too slow for it."],
+        care: ["Delete images and data before returning it.", "Store with the lens covered, in a dry case.", "Report anything dropped, even if it still switches on."],
+      },
     },
     qrButton: "Show QR label",
     qrAlt: "QR code that opens this guide",
@@ -441,6 +453,7 @@ const en: Words = {
     filter: "Delivery arrangement",
     synthetic: "Invented",
     details: "Details: fee, transport, access and status",
+    kitLink: "With the specialist kit",
     fields: { relevance: "Link to the lesson", expertise: "Expertise", location: "Location", theme: "Theme", fee: "Fee", transport: "Transport", forms: "Forms", access: "Access", capacity: "Capacity", verification: "Status" },
     themes: { energy: "Energy", water: "Water", waste: "Waste", biodiversity: "Biodiversity" },
     distance: "about {km} km",
@@ -491,7 +504,6 @@ const en: Words = {
     guard: ["LocalConnect does not replace KPM procedures for visit approval, safety and governance. Approval comes first.", "Communication is only between teachers and authorised representatives of the organisation.", "Experts do not contact students directly and are never alone with them.", "The teacher is present and responsible throughout, including in remote sessions.", "No student name or detail is given to a partner through GreenSTEM."],
     refTitle: "Real references, not partners",
     refIntro: "These organisations have not been contacted. Their facilities, costs and availability are not confirmed.",
-    refRole: { candidate: "Candidate reference", benchmark: "International benchmark" },
     refSource: "Source, checked",
     refOthers: "Other categories to explore: environmental education centres, local authorities and industry outreach programmes.",
   },

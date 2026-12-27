@@ -39,8 +39,11 @@ export const EMPTY_JOURNEY: Journey = { classInfo: null, answers: {}, overrides:
 /** The readiness result for a journey: the one place every screen gets it from. */
 export const readinessOf = (j: Journey) => assess(j.classInfo, j.answers, j.overrides, j.justification);
 
-/** The prepared demonstration class. Synthetic: it describes no real school. */
-export const COOL_SCHOOL_JOURNEY: Journey = {
+/**
+ * The secondary example (T15b): thermometers are short, so regrouping and reuse are shown.
+ * An edge case, not a picture of Malaysian schools. Synthetic.
+ */
+export const SHORTAGE_JOURNEY: Journey = {
   classInfo: {
     form: 2,
     topicId: "f2-haba-suhu",
@@ -61,4 +64,20 @@ export const COOL_SCHOOL_JOURNEY: Journey = {
   arrangement: null,
   partnerId: null,
   example: true,
+};
+
+/**
+ * The default demonstration class (T17r). Synthetic: it describes no real school. Basic equipment
+ * is enough. The class's own questions need instruments that the school has only in part.
+ */
+export const COOL_SCHOOL_JOURNEY: Journey = {
+  ...SHORTAGE_JOURNEY,
+  answers: {
+    ...SHORTAGE_JOURNEY.answers,
+    thermometers: 12,
+    boxes: 12,
+    basics: "enough",
+    investigations: ["camera", "loggers", "anemometer", "lightMeter"],
+    instruments: { camera: "no", loggers: "no", anemometer: "no", lightMeter: "yes" },
+  },
 };

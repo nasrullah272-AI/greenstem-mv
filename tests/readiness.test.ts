@@ -6,7 +6,7 @@ import { allLists } from "../lib/curriculum";
 import type { FormValues } from "../lib/form";
 import { format, type Lang } from "../lib/i18n";
 import { JOURNEY_TEXT } from "../lib/i18n/journey";
-import { COOL_SCHOOL_JOURNEY, EMPTY_JOURNEY, STAGES } from "../lib/journey";
+import { SHORTAGE_JOURNEY, EMPTY_JOURNEY, STAGES } from "../lib/journey";
 import { OFFLINE_PAGES } from "../lib/offline/config";
 import { exemplarInput } from "../lib/offline/lessons";
 import { loadStandards, loadTopics } from "../lib/offline/lists";
@@ -15,8 +15,8 @@ import { assess, missingAnswers, OPTIONS, QUESTIONS, RECOMMENDATION_IDS, RULES, 
 import { exemplarsFileSchema } from "../lib/schema";
 
 const LANGS: Lang[] = ["ms", "en"];
-const heat = COOL_SCHOOL_JOURNEY.classInfo!;
-const demo = COOL_SCHOOL_JOURNEY.answers;
+const heat = SHORTAGE_JOURNEY.classInfo!;
+const demo = SHORTAGE_JOURNEY.answers;
 const other: FormValues = { ...heat, topicId: "f2-ekosistem", learningStandardId: "f2-ekosistem-1" };
 const run = (info: FormValues, a: Answers, o: Overrides = {}) => assess(info, a, o)!;
 const chosen = (r: Readiness) => Object.fromEntries(RECOMMENDATION_IDS.map((id) => [id, r.recommendations[id].chosen]));
@@ -55,7 +55,7 @@ describe("F14, F31: Classroom Readiness", () => {
           }
         }
       }
-      if (Object.keys(r).sort().join() !== "arrangement,gaps,justification,recommendations") problems.add("something other than recommendations");
+      if (Object.keys(r).sort().join() !== "arrangement,gaps,justification,recommendations,specialist") problems.add("something other than recommendations");
 
       // Numbers: enough thermometers for the arrangement, unless the reason says they must be obtained first.
       const n = r.arrangement;

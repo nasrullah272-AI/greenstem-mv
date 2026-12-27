@@ -11,6 +11,7 @@
  */
 import rules from "../data/readiness-rules.json";
 import type { FormValues } from "./form";
+import { INSTRUMENTS, LEVEL, type Instrument } from "./specialist";
 
 export const RULES = rules;
 
@@ -33,7 +34,13 @@ export type Answers = { [K in QuestionId]?: Choice<K> } & {
   /** Working thermometers and matching boxes in the school. Asked only for a topic with a prepared challenge. */
   thermometers?: number;
   boxes?: number;
+  /** Optional extra questions, each needing one instrument. Asked only for the prepared challenge. */
+  investigations?: Instrument[];
+  /** Does the school have a working one? Not answered means not checked, never "no". (sensors has its own question.) */
+  instruments?: Partial<Record<Exclude<Instrument, "sensors">, "yes" | "no">>;
 };
+export type Owned = "yes" | "no" | "unknown";
+export const ownedOf = (a: Answers, i: Instrument): Owned => (i === "sensors" ? a.sensors : a.instruments?.[i]) ?? "unknown";
 
 export const OPTIONS = {
   pathway: ["explore", "engineerShort", "engineerFull", "transform"],
@@ -71,7 +78,7 @@ export type Recommendation = {
   pending?: string;
 };
 /** One missing item. Essential gaps stop the lesson; optional ones do not. */
-export type ItemGap = { item: "thermometers" | "boxes" | "basics" | "sensors"; tier: "essential" | "optional"; short: number | null };
+export type ItemGap = { item: "thermometers" | "boxes" | "basics" | Instrument; tier: "essential" | "optional"; short: number | null };
 export type Gap = { have: number; need: number; short: number };
 export type Arrangement = { groups: number; size: number; controls: number; thermometers: Gap; boxes: Gap; /** Thermometers needed if every group had its own control. */ ideal: number };
 export type Readiness = {
@@ -79,6 +86,8 @@ export type Readiness = {
   /** Counts exist only for a topic with a prepared challenge; null for every other topic. */
   arrangement: Arrangement | null;
   gaps: ItemGap[];
+  /** Instruments wanted at the chosen level, and whether the school already has each one. */
+  specialist: { item: Instrument; owned: Owned }[];
   /** The reason for going beyond the asset-first advice, if one was needed and given. */
   justification: Justification | null;
 };
@@ -191,15 +200,22 @@ export function assess(info: FormValues | null, a: Answers, overrides: Overrides
   }
 
   // 3. Resource level: sensors help, but the core learning does not need them.
-  const resources = decide(
-    "resources",
-    a.sensors === "yes" && a.experience !== "new" ? "enhanced" : "essential",
-    { key: a.sensors === "no" ? "noSensors" : a.experience === "new" ? "sensorsNew" : "sensorsWork" },
-  );
+  const asked = topic ? INSTRUMENTS.filter((i) => a.investigations?.includes(i)) : [];
+  const resources = asked.length
+    ? decide("resources", asked.some((i) => LEVEL[i] === "advanced") ? "advanced" : "enhanced", { key: "investigations" }, { key: "extraTime" })
+    : decide(
+        "resources",
+        a.sensors === "yes" && a.experience !== "new" ? "enhanced" : "essential",
+        { key: a.sensors === "no" ? "noSensors" : a.experience === "new" ? "sensorsNew" : "sensorsWork" },
+      );
+  const usual: Instrument[] = resources === "advanced" ? ["loggers", "sensors"] : ["sensors"];
+  const specialist = (resources === "essential" ? [] : asked.length ? asked.filter((i) => resources === "advanced" || LEVEL[i] === "enhanced") : usual).map((item) => ({ item, owned: ownedOf(a, item) }));
 
-  // 4. Where missing items come from. Essential gaps first; a missing sensor is a separate, optional gap.
-  const sensorGap = resources !== "essential" && a.sensors === "no";
-  if (sensorGap) warn("resources", "optionalGap");
+  // 4. Where missing items come from. Essential gaps first; a missing instrument is a separate, optional gap.
+  // Nothing is borrowed on a guess: an instrument nobody has looked for is not a gap yet.
+  const missing = specialist.filter((s) => s.owned === "no");
+  const specialistGap = missing.length > 0;
+  if (specialist.some((s) => s.owned === "unknown")) warn("resources", "checkFirst");
   const thermometersShort = arrangement ? arrangement.thermometers.short : a.basics === "none" ? 1 : 0;
   const boxesShort = arrangement ? arrangement.boxes.short : a.basics === "some" ? 1 : 0;
   const gaps: ItemGap[] = [];
@@ -207,14 +223,16 @@ export function assess(info: FormValues | null, a: Answers, overrides: Overrides
     if (thermometersShort > 0) gaps.push({ item: "thermometers", tier: "essential", short: thermometersShort });
     if (boxesShort > 0) gaps.push({ item: "boxes", tier: "essential", short: boxesShort });
   } else if (a.basics !== "enough") gaps.push({ item: "basics", tier: "essential", short: null });
-  if (sensorGap) gaps.push({ item: "sensors", tier: "optional", short: null });
+  for (const s of missing) gaps.push({ item: s.item, tier: "optional", short: null });
+  if (specialistGap && gaps.some((g) => g.tier === "essential")) warn("resources", "optionalGap");
 
-  const alsoSensors: Note[] = sensorGap ? [{ key: "sensorsLater" }] : [];
+  const alsoSensors: Note[] = specialistGap ? [{ key: "sensorsLater" }] : [];
   const late: Note[] = a.when === "thisWeek" ? [{ key: "tooLate" }] : [];
   // A loan or purchase when assets or a substitute would do waits for the teacher's reason.
+  // So does buying a specialist item that could be shared: purchase comes last.
   const beyond = (recommended: Option<"source">) => {
     const wanted = overrides.source;
-    return (wanted === "kitDirect" || wanted === "kitShare") && (recommended === "assets" || recommended === "substitute");
+    return (wanted === "kitDirect" || wanted === "kitShare") && (recommended === "assets" || recommended === "substitute" || (recommended === "kitShare" && wanted === "kitDirect"));
   };
   const source = (recommended: Option<"source">, ...reasons: Note[]) => {
     const wanted = overrides.source;
@@ -228,11 +246,11 @@ export function assess(info: FormValues | null, a: Answers, overrides: Overrides
     const essentialShort = thermometersShort + boxesShort > 0;
     if (chosen === "assets" && essentialShort) warn("source", "stillShort");
     if (chosen === "substitute" && arrangement && thermometersShort > 0) warn("source", "noSubstitute");
-    if (beyond(recommended) && justification) warn("source", essentialShort ? "substituteFirst" : "assetsEnough");
+    if (beyond(recommended) && justification) warn("source", recommended === "kitShare" ? "specialistPurchase" : essentialShort ? "substituteFirst" : "assetsEnough");
   };
   if (thermometersShort > 0) source("kitDirect", { key: arrangement ? "basicShort" : "basicNone", values: { short: thermometersShort } }, ...late, ...alsoSensors);
   else if (boxesShort > 0) source("substitute", { key: arrangement ? "boxesShort" : "someShort", values: { short: boxesShort } }, ...alsoSensors);
-  else if (sensorGap) source("kitShare", { key: "specialist" }, ...late);
+  else if (specialistGap) source("kitShare", { key: "specialist" }, ...late);
   else source("assets", { key: "assets" });
 
   // 5. Preparation. Models kept from last time remove the cutting; the short version moves work to the teacher.
@@ -266,7 +284,7 @@ export function assess(info: FormValues | null, a: Answers, overrides: Overrides
 
   if (out.delivery.chosen === "online" && a.internet !== "good") warn("delivery", "weakInternet");
 
-  return { recommendations: out, arrangement, gaps, justification: out.source.overridden && beyond(out.source.recommended as Option<"source">) ? justification : null };
+  return { recommendations: out, arrangement, gaps, specialist, justification: out.source.overridden && beyond(out.source.recommended as Option<"source">) ? justification : null };
 }
 
 /** The lesson input's own names for what readiness decided. */

@@ -6,7 +6,10 @@ import { Badge, Card } from "@/components/results/ui";
 import { initialValues, type FormLimits } from "@/lib/form";
 import { dictionary, format, type Lang } from "@/lib/i18n";
 import { JOURNEY_TEXT } from "@/lib/i18n/journey";
-import { COOL_SCHOOL_JOURNEY, EMPTY_JOURNEY } from "@/lib/journey";
+import { SPECIALIST_TEXT } from "@/lib/i18n/specialist";
+import { COOL_SCHOOL_JOURNEY, EMPTY_JOURNEY, SHORTAGE_JOURNEY, type Journey } from "@/lib/journey";
+import { INSTRUMENTS } from "@/lib/specialist";
+import { OwnedQuestion } from "./SpecialistKit";
 import GapList from "./GapList";
 import { assess, JUSTIFICATIONS, lessonPathway, missingAnswers, QUESTIONS, RECOMMENDATION_IDS, topicRule, type Answers, type Justification, type QuestionId, type Recommendation, type RecommendationId } from "@/lib/readiness";
 import ClassFields, { CurriculumPicker } from "./ClassFields";
@@ -28,11 +31,12 @@ export default function ReadinessForm({ lang, limits, curriculumAvailable }: { l
   const lists = useCurriculumLists(values.form, values.topicId, lang);
   const { answers, overrides } = journey;
   const topic = topicRule(values.topicId);
+  const asked = answers.investigations ?? [];
   const missing = missingAnswers(values, answers);
   const result = assess(values, answers, overrides, journey.justification);
   const badTime = values.durationMinutes !== "" && !(Number(values.durationMinutes) >= limits.min && Number(values.durationMinutes) <= limits.max);
-  const loadExample = () => {
-    start(COOL_SCHOOL_JOURNEY);
+  const loadExample = (which: Journey) => {
+    start(which);
     // The recommendations are far down the page: bring them into view once they are drawn.
     setTimeout(() => document.getElementById("result-title")?.scrollIntoView({ block: "start" }), 50);
   };
@@ -43,7 +47,7 @@ export default function ReadinessForm({ lang, limits, curriculumAvailable }: { l
     const q = t.questions[id];
     return (
       <fieldset key={id} data-question={id}>
-        <legend className="mb-2 font-semibold">{q.label}</legend>
+        <legend className="mb-2 font-semibold">{id === "basics" && topic ? t.basicsCounted : q.label}</legend>
         {q.hint && <p className="mb-2 text-sm text-muted">{q.hint}</p>}
         <div className="flex flex-wrap gap-2">
           {QUESTIONS[id].map((o) => (
@@ -86,15 +90,20 @@ export default function ReadinessForm({ lang, limits, curriculumAvailable }: { l
 
       {curriculumAvailable ? (
         <div className="flex flex-wrap items-center gap-3">
-          <button type="button" data-example onClick={loadExample} className={secondary}>
+          <button type="button" data-example onClick={() => loadExample(COOL_SCHOOL_JOURNEY)} className={secondary}>
             {t.exampleButton}
+          </button>
+          <button type="button" data-example-shortage onClick={() => loadExample(SHORTAGE_JOURNEY)} className="min-h-12 px-2 font-semibold text-leaf underline">
+            {SPECIALIST_TEXT[lang].shortage.button}
           </button>
           {(journey.example || journey.classInfo !== null || Object.keys(answers).length > 0) && (
             <button type="button" data-clear onClick={() => start(EMPTY_JOURNEY)} className="min-h-12 px-2 font-semibold text-leaf underline">
               {t.clear}
             </button>
           )}
-          <p className="text-sm text-muted">{t.exampleNote}</p>
+          <p className="text-sm text-muted">
+            {t.exampleNote} {SPECIALIST_TEXT[lang].shortage.note}
+          </p>
         </div>
       ) : (
         <p className="rounded-xl border border-line bg-paper p-4 text-sm">{create.noCurriculum}</p>
@@ -126,9 +135,33 @@ export default function ReadinessForm({ lang, limits, curriculumAvailable }: { l
           {topic && number("boxes")}
         </div>
         <div className="grid gap-6 lg:grid-cols-2">
-          {!topic && choice("basics")}
+          {choice("basics")}
           {(["sensors", "preparation", "when", "internet", "experience", "helper", "needs"] as const).map(choice)}
         </div>
+        {topic && (
+          <fieldset data-investigations>
+            <legend className="mb-1 font-semibold">{t.investigations.label}</legend>
+            <p className="mb-2 text-sm text-muted">{t.investigations.hint}</p>
+            {INSTRUMENTS.map((i) => (
+              <label key={i} className="flex min-h-11 cursor-pointer items-center gap-2">
+                <input type="checkbox" checked={asked.includes(i)} onChange={() => answer({ investigations: INSTRUMENTS.filter((x) => (x === i ? !asked.includes(x) : asked.includes(x))) })} className="h-5 w-5 shrink-0 accent-brand" />
+                <span>
+                  {SPECIALIST_TEXT[lang].kit.instruments[i].question} <span className="text-sm text-muted">({SPECIALIST_TEXT[lang].kit.instruments[i].name})</span>
+                </span>
+              </label>
+            ))}
+            {asked.some((i) => i !== "sensors") && (
+              <div className="mt-4 rounded-lg border border-line p-4">
+                <p className="mb-2 font-semibold">{t.instruments}</p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {asked.filter((i) => i !== "sensors").map((i) => (
+                    <OwnedQuestion key={i} lang={lang} item={i} />
+                  ))}
+                </div>
+              </div>
+            )}
+          </fieldset>
+        )}
       </section>
 
       <section aria-labelledby="result-title" aria-live="polite" className="flex flex-col gap-4">

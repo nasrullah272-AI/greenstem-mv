@@ -5,9 +5,12 @@ import Link from "next/link";
 import { format, type Lang } from "@/lib/i18n";
 import { JOURNEY_TEXT } from "@/lib/i18n/journey";
 import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
-import { COOL_SCHOOL_JOURNEY, readinessOf } from "@/lib/journey";
-import { allocate, requested, SUPPORT, WORKFLOW, type Line } from "@/lib/mobilise";
+import { SPECIALIST_TEXT } from "@/lib/i18n/specialist";
+import { COOL_SCHOOL_JOURNEY, readinessOf, SHORTAGE_JOURNEY } from "@/lib/journey";
+import { allocate, PARTNERS, requested, STORY, SUPPORT, WORKFLOW, type Line } from "@/lib/mobilise";
 import { topicRule, type Readiness } from "@/lib/readiness";
+import { INSTRUMENTS, PROFILES, type Instrument } from "@/lib/specialist";
+import Catalogue from "./Catalogue";
 import EquipmentGuide from "./EquipmentGuide";
 import { chipClass } from "./fields";
 import GapList from "./GapList";
@@ -15,6 +18,7 @@ import { useJourney } from "./JourneyState";
 import { useLessonState } from "./LessonState";
 import LocalConnect from "./LocalConnect";
 import { Card, List } from "./results/ui";
+import SpecialistKit, { Factors, OwnedQuestion } from "./SpecialistKit";
 
 const primary = "inline-flex min-h-12 items-center rounded-lg bg-brand px-5 py-2.5 font-bold text-white hover:bg-[#0b3a22]";
 const secondary = "inline-flex min-h-12 items-center rounded-lg border-[1.5px] border-brand bg-white px-5 py-2.5 font-semibold text-brand hover:bg-brand-soft";
@@ -43,7 +47,7 @@ export default function Mobilise({ lang }: { lang: Lang }) {
         <span>{t.demo}</span>
       </p>
       <nav aria-label={t.title} className="flex flex-wrap gap-2 print:hidden">
-        {([["needs", t.jump.needs], ["workflow", t.jump.workflow], ["guide", t.jump.guide], ["connect", t.jump.connect]] as const).map(([id, label]) => (
+        {([...(result?.arrangement ? [["kit", t.jump.kit] as const] : []), ["needs", t.jump.needs], ["workflow", t.jump.workflow], ["guide", t.jump.guide], ["connect", t.jump.connect], ["catalogue", t.jump.catalogue]] as const).map(([id, label]) => (
           <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 font-semibold text-leaf hover:bg-brand-soft">
             {label}
           </a>
@@ -51,7 +55,11 @@ export default function Mobilise({ lang }: { lang: Lang }) {
       </nav>
 
       {result ? (
-        <Needs lang={lang} r={result} readinessHref={readinessHref} />
+        <>
+          <Story lang={lang} r={result} />
+          {result.arrangement && <SpecialistKit lang={lang} />}
+          <Needs lang={lang} r={result} readinessHref={readinessHref} />
+        </>
       ) : (
         <section id="needs" className="rounded-lg border-[1.5px] border-[#8fd19b] bg-white p-6 print:hidden" data-start>
           <h2 className="text-2xl font-bold">{t.start.title}</h2>
@@ -60,16 +68,68 @@ export default function Mobilise({ lang }: { lang: Lang }) {
             <button type="button" onClick={() => start(COOL_SCHOOL_JOURNEY)} className={primary} data-example>
               {t.start.example}
             </button>
+            <button type="button" onClick={() => start(SHORTAGE_JOURNEY)} className={secondary} data-example-shortage>
+              {SPECIALIST_TEXT[lang].shortage.button}
+            </button>
             <Link href={readinessHref} className={secondary}>
               {t.start.readiness}
             </Link>
           </div>
-          <p className="mt-3 text-sm text-muted">{j.exampleNote}</p>
+          <p className="mt-3 text-sm text-muted">{j.exampleNote} {SPECIALIST_TEXT[lang].shortage.note}</p>
         </section>
       )}
       <EquipmentGuide lang={lang} />
       <LocalConnect lang={lang} topicId={topicId} />
+      <Catalogue lang={lang} />
     </div>
+  );
+}
+
+/** Six steps from need to assessment, filled in from what this class chose. */
+function Story({ lang, r }: { lang: Lang; r: Readiness }) {
+  const t = SPECIALIST_TEXT[lang];
+  const names = MOBILISE_TEXT[lang].needs.items;
+  const { journey } = useJourney();
+  const list = (xs: Line[]) => xs.map((l) => names[l.item]).join(", ");
+  const lines = allocate(r, journey.answers).filter((l) => (INSTRUMENTS as readonly string[]).includes(l.item) || l.source === "kitDirect" || l.source === "kitShare");
+  const borrowed = requested(lines);
+  const own = lines.filter((l) => l.source === "assets");
+  const check = lines.filter((l) => l.source === "check");
+  const partner = PARTNERS.find((p) => p.id === journey.partnerId && p.topics.includes(journey.classInfo!.topicId));
+  const text: Record<(typeof STORY)[number], string> = {
+    need: r.arrangement && journey.answers.investigations?.length ? journey.answers.investigations.map((i) => t.kit.instruments[i].question).join(" ") : t.story.needNone,
+    equipment:
+      [
+        borrowed.length ? borrowed.map((l) => `${names[l.item]} (${l.source === "kitDirect" ? "KitDirect" : "KitShare"})`).join(", ") + "." : "",
+        own.length ? format(t.story.owned, { items: list(own) }) + "." : "",
+        check.length ? format(t.story.equipmentCheck, { items: list(check) }) + "." : "",
+      ]
+        .filter(Boolean)
+        .join(" ") || t.story.equipmentNone,
+    expert: partner ? partner.name[lang] : t.story.expertNone,
+    investigate: t.story.investigate,
+    design: t.story.design,
+    assess: t.story.assess,
+  };
+  return (
+    <section aria-labelledby="story-title" className="rounded-lg border-[1.5px] border-[#8fd19b] bg-white p-5 print:hidden" data-story>
+      <h2 id="story-title" className="font-sans text-sm font-bold uppercase tracking-wide text-leaf">
+        {t.story.title}
+      </h2>
+      <ol className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {STORY.map((id, i) => (
+          <li key={id} className="flex gap-3 text-sm" data-story-step={id}>
+            <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sun font-bold text-ink">
+              {i + 1}
+            </span>
+            <div>
+              <p className="font-bold">{t.story.steps[id]}</p>
+              <p>{text[id]}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -79,6 +139,10 @@ function Needs({ lang, r, readinessHref }: { lang: Lang; r: Readiness; readiness
   const j = JOURNEY_TEXT[lang];
   const { journey } = useJourney();
   const lines = allocate(r, journey.answers);
+  const s = SPECIALIST_TEXT[lang];
+  // The kit cards already show every instrument, so ones nobody chose are left out here.
+  const shown = lines.filter((l) => l.source !== "notChosen" || l.reason === "declined" || !r.arrangement);
+  const isInstrument = (x: string): x is Instrument => (INSTRUMENTS as readonly string[]).includes(x);
   const topic = topicRule(journey.classInfo!.topicId);
   const count = (l: Line) =>
     l.short !== null && l.have !== null && l.need !== null ? format(n.counts, { have: l.have, need: l.need, short: l.short }) : l.need !== null ? format(n.needOnly, { need: l.need }) : "–";
@@ -107,7 +171,7 @@ function Needs({ lang, r, readinessHref }: { lang: Lang; r: Readiness; readiness
         )}
 
         <ul className="grid gap-3 lg:grid-cols-2" data-lines>
-          {lines.map((l) => (
+          {shown.map((l) => (
             <li key={l.item} className={`flex flex-col gap-1 rounded-lg border border-line bg-white p-4 ${l.source === "notChosen" ? "opacity-80" : ""}`} data-line={l.item} data-source={l.source} data-tier={l.tier}>
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <h3 className="font-sans text-base font-bold">{n.items[l.item]}</h3>
@@ -116,6 +180,8 @@ function Needs({ lang, r, readinessHref }: { lang: Lang; r: Readiness; readiness
               <p className="text-xs font-semibold text-muted">{n.tiers[l.tier]}</p>
               {count(l) !== "–" && <p className="text-sm font-semibold tabular-nums">{count(l)}</p>}
               <p className="text-sm">{n.reasons[l.reason]}</p>
+              {l.item in PROFILES && (l.source === "kitShare" || l.source === "kitDirect" || l.source === "localConnect") && <Factors lang={lang} item={l.item as keyof typeof PROFILES} />}
+              {l.reason === "askFirst" && isInstrument(l.item) && <OwnedQuestion lang={lang} item={l.item} />}
             </li>
           ))}
         </ul>
@@ -129,32 +195,27 @@ function Needs({ lang, r, readinessHref }: { lang: Lang; r: Readiness; readiness
           <Card title={n.open}>
             <GapList lang={lang} gaps={r.gaps} />
           </Card>
-          <Card title={n.services.title} className="min-w-0">
-            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={n.services.title}>
-              <table className="w-full min-w-[26rem] border-collapse text-sm">
-                <thead>
-                  <tr className="text-left">
-                    <td className="border-b border-line p-2" />
-                    <th scope="col" className="border-b border-line p-2">KitDirect</th>
-                    <th scope="col" className="border-b border-line p-2">KitShare</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {n.services.rows.map(([h, a, b]) => (
-                    <tr key={h}>
-                      <th scope="row" className="border-b border-line p-2 text-left align-top">{h}</th>
-                      <td className="border-b border-line p-2 align-top">{a}</td>
-                      <td className="border-b border-line p-2 align-top">{b}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-3 text-sm text-muted">{n.services.note}</p>
+          <Card title={s.routes.title} className="min-w-0">
+            <p className="text-sm">{s.routes.intro}</p>
+            <dl className="mt-3 flex flex-col gap-3 text-sm" data-routes>
+              {s.routes.rows.map(([name, use, example], i) => (
+                <div key={name}>
+                  <dt className="font-bold">
+                    {i + 1}. {name}
+                  </dt>
+                  <dd>
+                    {use}. <span className="text-muted">{example}.</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-sm text-muted">
+              {s.routes.note} {s.factors.note}
+            </p>
           </Card>
         </div>
 
-        {topic && (
+        {topic && r.recommendations.preparation.chosen === "premade" && (
           <Card title={t.prep.title}>
             <p className="text-sm">{format(t.prep.intro, { base: topic.preparationMinutes })}</p>
             <div className="mt-3 grid gap-4 sm:grid-cols-2">
@@ -224,7 +285,7 @@ function Workflow({ lang, items }: { lang: Lang; items: Line[] }) {
                   {i < step ? "✓" : `${i + 1}.`} {f.steps[w.id].name}
                 </p>
                 <p className={`text-xs font-semibold ${i === step ? "text-leaf" : "text-sun"}`}>{who(w.who)}</p>
-                <p className="mt-1">{f.steps[w.id].text}</p>
+                <p className="mt-1">{w.id === "preparation" && items.some((l) => l.item === "loggers") ? f.instrumentCheck : f.steps[w.id].text}</p>
               </li>
             ))}
           </ol>

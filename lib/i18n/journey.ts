@@ -39,6 +39,9 @@ type Words = {
   ladderTitle: string;
   ladder: string[];
   services: string;
+  basicsCounted: string;
+  investigations: { label: string; hint: string };
+  instruments: string;
   judgeTitle: string;
   judge: string[];
   next: { openLesson: string; form: string; mobilise: string; unavailable: string };
@@ -73,7 +76,7 @@ const ms: Words = {
   questions: {
     pathway: { label: "Laluan yang anda suka", options: { recommend: "Cadangkan untuk saya", explore: "Siasat (Explore)", engineer: "Reka bentuk (Engineer)", transform: "Transformasi (Transform)" } },
     basics: { label: "Alatan asas yang berfungsi untuk topik ini", options: { none: "Tiada", some: "Sebahagian", enough: "Cukup untuk semua kumpulan" } },
-    sensors: { label: "Sensor digital yang berfungsi", options: { no: "Tiada", yes: "Ada" } },
+    sensors: { label: "Sensor digital suhu atau kelembapan yang berfungsi", options: { no: "Tiada", yes: "Ada" } },
     preparation: { label: "Masa persediaan yang anda ada", options: { under30: "Kurang 30 minit", "30to60": "30 hingga 59 minit", over60: "60 minit atau lebih" } },
     when: { label: "Bila pelajaran ini diajar", options: { thisWeek: "Minggu ini", later: "Kemudian" } },
     internet: { label: "Internet di bilik darjah", options: { none: "Tiada", weak: "Lemah", good: "Baik" } },
@@ -131,12 +134,15 @@ const ms: Words = {
       title: "Tahap sumber",
       options: { essential: "Asas (Essential)", enhanced: "Dipertingkat (Enhanced)", advanced: "Lanjutan (Advanced)" },
       reasons: {
+        investigations: "Soalan tambahan yang dipilih memerlukan alat khusus. Pelajaran teras tetap lengkap tanpanya.",
+        extraTime: "Sediakan masa tambahan di luar pelajaran ini.",
         noSensors: "Pembelajaran teras tidak memerlukan sensor digital.",
         sensorsNew: "Sensor ada, tetapi anda baharu dengan pendekatan ini. Mulakan dengan alatan biasa.",
         sensorsWork: "Sensor sekolah boleh memberi bacaan yang lebih kerap. Pembelajaran teras tetap sama.",
       },
       warnings: {
-        optionalGap: "Sekolah tiada sensor. Ini kekurangan pilihan sahaja: selesaikan alatan asas dahulu.",
+        optionalGap: "Alat khusus ini ialah pilihan sahaja: selesaikan alatan asas dahulu.",
+        checkFirst: "Semak dahulu sama ada sekolah sudah mempunyai alat ini. Tiada pinjaman dicadangkan sebelum itu.",
       },
       whatChanges: "Sensor yang berfungsi atau pengalaman anda.",
     },
@@ -149,14 +155,14 @@ const ms: Words = {
         someShort: "Semak makmal lain dan gunakan pengganti yang selamat sebelum membeli.",
         basicShort: "{short} termometer lagi diperlukan selepas alatan sekolah dan susunan kumpulan dipertimbangkan. Termometer ialah alatan asas yang kerap digunakan, jadi ia sesuai disimpan di sekolah.",
         basicNone: "Tiada alatan asas yang berfungsi. Senaraikan keperluan dahulu. Alatan yang kerap digunakan sesuai disimpan di sekolah; alatan khusus sesuai dikongsi.",
-        sensorsLater: "Sensor ialah kekurangan pilihan yang berasingan. KitShare (cadangan) boleh dipertimbangkan selepas alatan asas selesai.",
-        specialist: "Sensor ialah alatan khusus yang jarang digunakan, jadi perkongsian wajar dipertimbangkan. Perkongsian tidak semestinya lebih murah.",
+        sensorsLater: "Alat khusus ialah kekurangan pilihan yang berasingan. KitShare (cadangan) boleh dipertimbangkan selepas alatan asas selesai.",
+        specialist: "Alatan asas mencukupi. Alat yang masih tiada ialah alat khusus mudah alih yang sekali-sekala digunakan, jadi akses bersama wajar dipertimbangkan. Perkongsian tidak semestinya lebih murah.",
         tooLate: "Ia mungkin tidak tiba minggu ini. Pertimbangkan susunan lain atau ubah tarikh.",
       },
       warnings: {
         stillShort: "Aset sekolah tidak mencukupi. Kekurangan asas masih belum selesai.",
         noSubstitute: "Tiada pengganti biasa untuk termometer yang boleh memberi ukuran sah. Kekurangan itu masih belum selesai.",
-        assetsEnough: "Aset sedia ada mencukupi. Pilihan ini melebihi keperluan pelajaran.",
+        specialistPurchase: "Membeli alat khusus yang jarang digunakan melangkau pilihan akses bersama. Kos penuh, tentukuran dan kekerapan guna perlu dinilai.", assetsEnough: "Aset sedia ada mencukupi. Pilihan ini melebihi keperluan pelajaran.",
         substituteFirst: "Pengganti atau bahan terpakai sudah memadai untuk pelajaran ini.",
       },
       whatChanges: "Susunan kumpulan, tahap sumber atau bilangan alatan yang berfungsi.",
@@ -188,7 +194,7 @@ const ms: Words = {
         some: "Baca panduan bergambar dan cuba kedua-dua ujian sekali sebelum kelas.",
         confident: "Anda yakin dengan pendekatan ini. Ujian percubaan sebelum kelas masih diperlukan.",
         gapAlone: "Alatan tidak cukup dan tiada pembantu. Minta bantuan panitia Sains atau makmal untuk mendapatkannya.",
-        sensorsAlone: "Sensor memerlukan persediaan teknikal dan tiada pembantu.",
+        sensorsAlone: "Alat digital memerlukan persediaan teknikal dan tiada pembantu.",
       },
       whatChanges: "Pengalaman, bantuan atau alatan yang kurang.",
     },
@@ -233,7 +239,7 @@ const ms: Words = {
   },
   gaps: {
     title: "Kekurangan yang belum selesai", none: "Tiada kekurangan yang dikira.", essential: "Asas", optional: "Pilihan",
-    items: { thermometers: "{short} termometer", boxes: "{short} kotak seragam", basics: "alatan asas untuk topik ini", sensors: "sensor digital" },
+    items: { thermometers: "{short} termometer", boxes: "{short} kotak seragam", basics: "alatan asas untuk topik ini", camera: "kamera terma", loggers: "pencatat data suhu", sensors: "sensor digital suhu atau kelembapan", anemometer: "anemometer", lightMeter: "meter cahaya" },
     notCounted: "Kiraan terperinci hanya ada untuk cabaran haba Cool School. Untuk topik lain, senaraikan sendiri setiap alatan.",
   },
   shared: {
@@ -244,6 +250,9 @@ const ms: Words = {
   ladderTitle: "Aset dahulu, beli kemudian",
   ladder: ["Guna alatan sekolah yang berfungsi", "Ubah susunan kumpulan", "Guna pengganti yang selamat", "Kongsi alatan khusus (KitShare)", "Beli alatan asas yang kerap digunakan (KitDirect)"],
   services: "KitShare dan KitDirect ialah perkhidmatan yang dicadangkan. Ia belum wujud, dan perkongsian tidak semestinya lebih murah.",
+  basicsCounted: "Radas makmal biasa dan bahan binaan lain",
+  investigations: { label: "Soalan tambahan untuk disiasat (pilihan)", hint: "Setiap soalan memerlukan satu alat khusus. Biarkan kosong untuk laluan asas." },
+  instruments: "Alat khusus yang sudah ada dan berfungsi di sekolah",
   judgeTitle: "Hanya anda boleh memutuskan",
   judge: ["Sama ada bilik, sumber haba dan aktiviti ini selamat untuk kelas anda", "Penyesuaian bagi setiap murid", "Sama ada pelajaran ini sepadan dengan DSKP yang rasmi", "Sama ada alatan yang dikira benar-benar berfungsi"],
   next: { openLesson: "Buka pelajaran Cool School", form: "Teruskan ke Pembina Pelajaran", mobilise: "Gerakkan sumber", unavailable: "Pelajaran sedia tidak dapat dibuka sekarang. Muat turun kandungan luar talian semasa dalam talian, atau guna salinan kendiri." },
@@ -287,7 +296,7 @@ const en: Words = {
   questions: {
     pathway: { label: "Pathway you prefer", options: { recommend: "Recommend for me", explore: "Explore", engineer: "Engineer", transform: "Transform" } },
     basics: { label: "Working basic equipment for this topic", options: { none: "None", some: "Some", enough: "Enough for every group" } },
-    sensors: { label: "Working digital sensors", options: { no: "None", yes: "Yes" } },
+    sensors: { label: "Working digital temperature or humidity sensors", options: { no: "None", yes: "Yes" } },
     preparation: { label: "Preparation time you have", options: { under30: "Under 30 minutes", "30to60": "30 to 59 minutes", over60: "60 minutes or more" } },
     when: { label: "When you will teach this", options: { thisWeek: "This week", later: "Later" } },
     internet: { label: "Internet in the classroom", options: { none: "None", weak: "Weak", good: "Good" } },
@@ -345,12 +354,15 @@ const en: Words = {
       title: "Resource level",
       options: { essential: "Essential", enhanced: "Enhanced", advanced: "Advanced" },
       reasons: {
+        investigations: "The extra questions you chose need specialist instruments. The core lesson is still complete without them.",
+        extraTime: "Allow extra time beyond this lesson.",
         noSensors: "The core learning does not need digital sensors.",
         sensorsNew: "Sensors are available, but this approach is new to you. Start with ordinary equipment.",
         sensorsWork: "The school's sensors can give more frequent readings. The core learning stays the same.",
       },
       warnings: {
-        optionalGap: "The school has no sensors. This is an optional gap only: resolve the basic equipment first.",
+        optionalGap: "The specialist instruments are optional: resolve the basic equipment first.",
+        checkFirst: "First check whether the school already has these instruments. No loan is suggested before that.",
       },
       whatChanges: "Working sensors or your experience.",
     },
@@ -363,14 +375,14 @@ const en: Words = {
         someShort: "Check other laboratories and use a safe substitute before buying.",
         basicShort: "{short} more thermometers are needed after school equipment and grouping are considered. Thermometers are basic and often used, so they suit being kept at the school.",
         basicNone: "No basic equipment works. List what is needed first. Items used often suit the school; specialist items suit sharing.",
-        sensorsLater: "Sensors are a separate, optional gap. KitShare (proposed) can be considered once the basic equipment is settled.",
-        specialist: "Sensors are specialist items used now and then, so sharing is worth considering. Sharing is not always cheaper.",
+        sensorsLater: "Specialist instruments are a separate, optional gap. KitShare (proposed) can be considered once the basic equipment is settled.",
+        specialist: "Basic equipment is enough. What is still missing is portable specialist equipment used now and then, so shared access is worth considering. Sharing is not always cheaper.",
         tooLate: "They may not arrive this week. Consider another arrangement or move the date.",
       },
       warnings: {
         stillShort: "School assets are not enough. The essential gap is still open.",
         noSubstitute: "No ordinary substitute for a thermometer gives a valid measurement. That gap is still open.",
-        assetsEnough: "Existing assets are enough. This choice goes beyond what the lesson needs.",
+        specialistPurchase: "Buying rarely used specialist equipment skips shared access. Weigh the full cost, calibration and how often it will be used.", assetsEnough: "Existing assets are enough. This choice goes beyond what the lesson needs.",
         substituteFirst: "A substitute or reused items are enough for this lesson.",
       },
       whatChanges: "The group arrangement, resource level or number of working items.",
@@ -402,7 +414,7 @@ const en: Words = {
         some: "Read the picture guide and try both tests once before class.",
         confident: "You are confident with this approach. A trial before class is still needed.",
         gapAlone: "Equipment is short and there is no helper. Ask the Science panel or laboratory for help to obtain it.",
-        sensorsAlone: "Sensors need technical setting up and there is no helper.",
+        sensorsAlone: "Digital instruments need technical setting up and there is no helper.",
       },
       whatChanges: "Your experience, help, or missing equipment.",
     },
@@ -447,7 +459,7 @@ const en: Words = {
   },
   gaps: {
     title: "Gaps still open", none: "No counted gap.", essential: "Essential", optional: "Optional",
-    items: { thermometers: "{short} thermometers", boxes: "{short} matching boxes", basics: "basic equipment for this topic", sensors: "digital sensors" },
+    items: { thermometers: "{short} thermometers", boxes: "{short} matching boxes", basics: "basic equipment for this topic", camera: "thermal camera", loggers: "temperature data logger", sensors: "digital temperature or humidity sensors", anemometer: "anemometer", lightMeter: "light meter" },
     notCounted: "Detailed counts exist only for the Cool School heat challenge. For other topics, list each item yourself.",
   },
   shared: {
@@ -458,6 +470,9 @@ const en: Words = {
   ladderTitle: "Asset First, Purchase Last",
   ladder: ["Use school equipment that works", "Change the grouping", "Use a safe substitute", "Share specialist equipment (KitShare)", "Buy basic items used often (KitDirect)"],
   services: "KitShare and KitDirect are proposed services. They do not exist yet, and sharing is not always cheaper.",
+  basicsCounted: "Other standard apparatus and construction materials",
+  investigations: { label: "Extra questions to investigate (optional)", hint: "Each question needs one specialist instrument. Leave blank for the basic pathway." },
+  instruments: "Specialist instruments the school already has, in working order",
   judgeTitle: "Only you can judge",
   judge: ["Whether the room, heat source and activity are safe for your class", "Adjustments for each student", "Whether the lesson matches the official DSKP", "Whether the equipment you counted really works"],
   next: { openLesson: "Open the Cool School lesson", form: "Continue to the Lesson Builder", mobilise: "Mobilise resources", unavailable: "The ready-made lesson cannot be opened now. Download the offline content while online, or use the standalone copy." },
