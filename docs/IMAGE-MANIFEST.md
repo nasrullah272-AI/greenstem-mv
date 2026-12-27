@@ -2,11 +2,11 @@
 
 Version 2, 27 December 2026. For the product owner, who arranges the images. The product already runs without them.
 
-**Needed by 30 December** to leave time for the full regression test before the freeze. If only some arrive, use this order: hero, connect-1 to connect-3, create-1 to create-3, fairness-1 to fairness-3, access-1 to access-3, measure-1 to measure-3, instruments.
+**Needed by 30 December** to leave time for the full regression test before the freeze. If only some arrive, use this order: hero, connect-1 to connect-3, measure-3, create-1 to create-4, measure-1 and measure-2, fairness-1 to fairness-3, access-1 to access-3, instruments.
 
 ## What changed in version 2
 
-The showcase now follows one class through a proposed four-week project. **Only four prompts changed. The other 18 are the same.**
+The showcase now follows one class through a proposed four-week project. **Only four scenes changed.** In `hero` and `connect-3` the scene is the same, but the four students are now named, so that one group appears throughout. The other 16 prompts are the same.
 
 | Image | Was | Now shows |
 |---|---|---|
@@ -27,8 +27,17 @@ The showcase now follows one class through a proposed four-week project. **Only 
 ## Make these two first, then stop for review
 
 1. **`master-reference.png`**, 3:2, 1800 × 1200 pixels. A reference for you and the image tool only. It is not used in the product and is not one of the 22.
-   > Style block + "Character reference sheet for a photo series, plain pale grey studio background, even soft light, six people standing in one row, full length, facing the camera with calm natural expressions, evenly spaced and not overlapping, all shoes visible. From left to right: Cikgu, Aiman, Mei Ling, Kavin, Nurul, the Engineer." Then paste the six descriptions and the uniform wording below.
 2. **`hero.jpg`**, made with the approved reference attached.
+
+**Paste for the master reference:**
+
+> Photorealistic editorial photograph for a national science education campaign. Even soft light, realistic skin and fabric, true human proportions. Restrained colour grading: deep forest green, muted teal, warm wood, pale grey. Calm, premium, institutional. No readable text, no logos, no brand names, no flags, no watermark. Character reference sheet for a photo series, plain pale grey studio background, even soft light, six people standing in one row, full length, facing the camera with calm natural expressions, evenly spaced and not overlapping, all shoes visible. From left to right: Cikgu, Aiman, Mei Ling, Kavin, Nurul, the Engineer. Cikgu: Malay woman, mid-thirties, dusty-rose headscarf, thin round glasses, mauve floral baju kurung. Warm and attentive. Aiman: Malay boy, 14, short black hair, slim. Mei Ling: Chinese Malaysian girl, 14, straight black ponytail. Kavin: Indian Malaysian boy, 14, short wavy black hair, glasses. Nurul: Malay girl, 14, white headscarf. Engineer: Man, forties, short greying hair, pale blue shirt, dark trousers, plain lanyard. Uniform: boys wear a white short-sleeved school shirt and dark olive-green trousers. Girls wear a white baju kurung top with a turquoise-blue long skirt, or a turquoise-blue pinafore over a white shirt. Black shoes. All people are fictional. Avoid: illustration, cartoon, 3D render, plastic skin, extra fingers, distorted hands, futuristic holograms, glowing interfaces, lens flare, oversaturated colour, broad smiles, readable words.
+
+**Paste for the hero, with the approved master reference attached:**
+
+> Use the attached reference: same people, same uniforms. Photorealistic editorial photograph for a national science education campaign. Malaysian national secondary school. Natural cinematic daylight, soft shadows, 35 mm lens, shallow depth of field, realistic skin and fabric, true human proportions, candid expressions. Restrained colour grading: deep forest green, muted teal, warm wood, pale grey. Calm, premium, institutional. No readable text, no logos, no brand names, no flags, no watermark. Cikgu and the four students test two cardboard model classrooms on a table in a shaded school courtyard. One model has a dark roof, one a pale roof. A student reads a thermometer fixed inside a model; another writes on a clipboard. Two-storey Malaysian school block with louvre windows and a covered walkway behind. All faces and the models stand in the right-hand two thirds; the left third is soft greenery. Cikgu: Malay woman, mid-thirties, dusty-rose headscarf, thin round glasses, mauve floral baju kurung. Warm and attentive. Aiman: Malay boy, 14, short black hair, slim. Mei Ling: Chinese Malaysian girl, 14, straight black ponytail. Kavin: Indian Malaysian boy, 14, short wavy black hair, glasses. Nurul: Malay girl, 14, white headscarf. Uniform: boys wear a white short-sleeved school shirt and dark olive-green trousers. Girls wear a white baju kurung top with a turquoise-blue long skirt, or a turquoise-blue pinafore over a white shirt. Black shoes. Wide 2:1 picture. All people are fictional. Avoid: illustration, cartoon, 3D render, plastic skin, extra fingers, distorted hands, futuristic holograms, glowing interfaces, lens flare, oversaturated colour, staged smiling at the camera, laboratory hazards, mercury thermometers, students looking at the sun.
+
+If the tool cannot make the size asked for, take its largest wide picture and keep faces and models away from the top and bottom edges, so that it can be cropped. Tell us, because a smaller picture may look soft on the projector.
 
 Check on both: the same faces as each other; dark olive-green trousers on the boys; turquoise-blue skirts or pinafores on the girls; no badge, name tag, flag or readable word; natural hands; believable ages. When both are approved, attach **both** to every later request and say "same people, same uniforms, same school".
 
@@ -36,7 +45,7 @@ Check on both: the same faces as each other; dark olive-green trousers on the bo
 
 ## How to use this file
 
-1. Make the character sheet first (below). Give it, and `hero.jpg`, as reference images for every later prompt.
+1. Make the master reference first (above). Give it, and `hero.jpg`, as reference images for every later prompt.
 2. For each image, paste the **style block**, then the characters it names, then the scene.
 3. Send JPG or PNG files with the exact names below, at the sizes below or larger. They will be cropped, compressed to under 400 KB each and stored inside the product, so they work offline.
 4. Tell us which tool made them and when. That goes in the register at the end.
@@ -68,7 +77,7 @@ The characters are invented. Do not use a real student's or teacher's photograph
 
 ### `hero.jpg`
 
-- **Prompt:** style block + characters (Cikgu) + "Cikgu and four students test two cardboard model classrooms on a table in a shaded school courtyard. One model has a dark roof, one a pale roof. A student reads a thermometer fixed inside a model; another writes on a clipboard. Two-storey Malaysian school block with louvre windows and a covered walkway behind. All faces and the models stand in the right-hand two thirds; the left third is soft greenery."
+- **Prompt:** style block + characters (Cikgu, Aiman, Mei Ling, Kavin, Nurul) + "Cikgu and the four students test two cardboard model classrooms on a table in a shaded school courtyard. One model has a dark roof, one a pale roof. A student reads a thermometer fixed inside a model; another writes on a clipboard. Two-storey Malaysian school block with louvre windows and a covered walkway behind. All faces and the models stand in the right-hand two thirds; the left third is soft greenery."
 - **Aspect ratio and size:** 2:1, 2400 × 1200 pixels
 - **Continuity:** Sets the look for every other image. Uniforms must be right first here.
 - **Used in:** Homepage and showcase opening and closing
@@ -148,7 +157,7 @@ The characters are invented. Do not use a real student's or teacher's photograph
 
 ### `connect-3.jpg`
 
-- **Prompt:** style block + characters (Cikgu, Nurul, Engineer) + "The engineer leans over a cardboard model classroom with four students around a laboratory bench. He points at the roof with an open, questioning look while Nurul explains a hand-drawn temperature graph. Cikgu watches from the side. The students are doing the talking."
+- **Prompt:** style block + characters (Cikgu, Aiman, Mei Ling, Kavin, Nurul, Engineer) + "The engineer leans over a cardboard model classroom with the four students around a laboratory bench. He points at the roof with an open, questioning look while Nurul explains a hand-drawn temperature graph. Cikgu watches from the side. The students are doing the talking."
 - **Aspect ratio and size:** 3:2, 1800 × 1200 pixels
 - **Continuity:** Same engineer and clothes as connect-2.
 - **Used in:** Showcase, Connect; homepage, Connect
