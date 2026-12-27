@@ -1,0 +1,265 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { BEFORE, DIMENSIONS, indicators, RISKS, type Indicator } from "@/lib/command";
+import { format, type Lang } from "@/lib/i18n";
+import { JOURNEY_TEXT } from "@/lib/i18n/journey";
+import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
+import { VALUE_TEXT } from "@/lib/i18n/value";
+import { COOL_SCHOOL_JOURNEY, type Journey } from "@/lib/journey";
+import { impactInputs, type ImpactInputs } from "@/lib/measures";
+import { PARTNERS } from "@/lib/mobilise";
+import { DECISIONS, KINDS, rm } from "@/lib/value";
+import { signed } from "./DotRow";
+import { useJourney } from "./JourneyState";
+import KindBadge from "./KindBadge";
+import PilotView from "./PilotView";
+import { Card, List } from "./results/ui";
+import Simulator from "./Simulator";
+
+const TABS = ["centre", "pilot", "simulator"] as const;
+type Tab = (typeof TABS)[number];
+
+/** Stages 1 and 8 (T16): the need, what is known, and the decision. Nothing is sent, stored or approved here. */
+export default function Decide({ lang }: { lang: Lang }) {
+  const t = VALUE_TEXT[lang];
+  const { journey, start } = useJourney();
+  const [tab, setTab] = useState<Tab>("centre");
+  const buttons = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({});
+  const go = (next: Tab) => {
+    setTab(next);
+    buttons.current[next]?.focus();
+  };
+  // The Identify and Improve links in the journey bar lead to the first tab, also from another tab.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const link = e.target instanceof Element ? e.target.closest('nav[data-journey] a[href^="/decide"]') : null;
+      if (link) setTab("centre");
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+  return (
+    <div className="flex flex-col gap-6">
+      <div>
+        <h1 className="text-4xl font-bold">{t.title}</h1>
+        <p className="mt-2 max-w-3xl text-lg text-muted">{t.intro}</p>
+      </div>
+      <p role="note" className="flex items-start gap-3 rounded-lg border border-[#f1d79a] bg-sun-soft p-4 text-sun-ink">
+        <span className="shrink-0 rounded bg-sun px-2 py-0.5 text-xs font-bold text-ink">{t.label}</span>
+        <span className="font-semibold">{t.note}</span>
+      </p>
+      <div role="tablist" aria-label={t.title} className="flex flex-wrap gap-2 border-b border-line print:hidden">
+        {TABS.map((id, i) => (
+          <button
+            key={id}
+            ref={(el) => {
+              buttons.current[id] = el;
+            }}
+            type="button"
+            role="tab"
+            id={`tab-${id}`}
+            aria-selected={tab === id}
+            aria-controls="decide-panel"
+            tabIndex={tab === id ? 0 : -1}
+            onClick={() => setTab(id)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight") go(TABS[(i + 1) % TABS.length]!);
+              if (e.key === "ArrowLeft") go(TABS[(i + TABS.length - 1) % TABS.length]!);
+            }}
+            className={`min-h-12 rounded-t-lg px-5 py-2 font-bold ${tab === id ? "bg-brand text-white" : "bg-white text-brand hover:bg-brand-soft"}`}
+          >
+            {t.tabs[id]}
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" id="decide-panel" aria-labelledby={`tab-${tab}`} data-tab={tab}>
+        {tab === "centre" ? <Centre lang={lang} journey={journey} onLoad={() => start(COOL_SCHOOL_JOURNEY)} /> : tab === "pilot" ? <PilotView lang={lang} /> : <Simulator lang={lang} />}
+      </div>
+    </div>
+  );
+}
+
+function Centre({ lang, journey, onLoad }: { lang: Lang; journey: Journey; onLoad: () => void }) {
+  const t = VALUE_TEXT[lang];
+  const x = impactInputs(journey);
+  const rows = indicators(journey);
+  return (
+    <div className="flex flex-col gap-6">
+      <Decision lang={lang} />
+      <section id="need" className="scroll-mt-4">
+        <Card title={t.need.title}>
+          <p className="max-w-4xl font-semibold">{t.need.text}</p>
+          <List items={t.need.items} className="mt-2 text-sm" />
+          <p className="mt-3 text-sm text-muted">{t.need.evidence}</p>
+        </Card>
+      </section>
+      <Card title={t.kindsTitle}>
+        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5" data-legend>
+          {KINDS.map((k) => (
+            <div key={k}>
+              <dt>
+                <KindBadge lang={lang} kind={k} />
+              </dt>
+              <dd className="mt-1 text-sm">{t.kinds[k].text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Card>
+      <Context lang={lang} x={x} onLoad={onLoad} />
+      <section aria-labelledby="dimensions-title" className="flex flex-col gap-3">
+        <h2 id="dimensions-title" className="text-2xl font-bold">
+          {t.dimensionsTitle}
+        </h2>
+        <p>{t.noScore}</p>
+        <div className="grid items-start gap-4 lg:grid-cols-2">
+          {DIMENSIONS.map((d, i) => (
+            <section key={d} className={`rounded-lg border border-line bg-white p-5 ${i === 0 ? "lg:col-span-2" : ""}`} data-dimension={d}>
+              <h3 className="text-lg font-bold">
+                {i + 1}. {t.dimensions[d].name}
+              </h3>
+              <p className="mb-2 text-sm text-muted">{t.dimensions[d].question}</p>
+              <ul className={i === 0 ? "grid gap-x-8 lg:grid-cols-2" : ""}>
+                {rows.filter((r) => r.dimension === d).map((r) => (
+                  <Row key={r.id} lang={lang} r={r} />
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        {x.gsca && x.students !== null && <Groups lang={lang} x={x} />}
+        <Card title={t.risksTitle}>
+          {(["pilot", "scale"] as const).map((b) => (
+            <div key={b} className="mb-3" data-risks={b}>
+              <h3 className="mb-1 font-sans text-sm font-bold">{t.risksBefore[b]}</h3>
+              <List items={RISKS.filter((r) => BEFORE[r] === b).map((r) => t.risks[r])} className="text-sm" />
+            </div>
+          ))}
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+function Decision({ lang }: { lang: Lang }) {
+  const t = VALUE_TEXT[lang].decision;
+  return (
+    <section aria-labelledby="decision-title" className="on-dark rounded-lg bg-brand p-6 text-white" data-decision>
+      <h2 id="decision-title" className="font-sans text-sm font-bold uppercase tracking-wide text-sun">
+        {t.title}
+      </h2>
+      <p className="mt-1 text-3xl font-bold leading-tight">{t.recommendation}</p>
+      <p className="mt-2 max-w-4xl text-[#e3f1e6]">{t.because}</p>
+      <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        {DECISIONS.map((d) => (
+          <li key={d} className={`rounded-md p-3 text-sm ${d === "continue" ? "bg-white text-ink" : "bg-white/10"}`} data-option={d}>
+            <p className="text-base font-bold">{t.options[d].name}</p>
+            {d === "continue" && <p className="text-xs font-bold text-leaf">✓ {t.now}</p>}
+            {d === "scale" && <p className="text-xs font-bold text-sun">✕ {t.notYet}</p>}
+            <p className="mt-1">{t.options[d].when}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-sm text-[#cfe6d4]">{t.human}</p>
+    </section>
+  );
+}
+
+function Context({ lang, x, onLoad }: { lang: Lang; x: ImpactInputs; onLoad: () => void }) {
+  const t = VALUE_TEXT[lang].context;
+  const partner = PARTNERS.find((p) => p.id === x.partnerId);
+  const names = MOBILISE_TEXT[lang].needs.items;
+  if (x.students === null)
+    return (
+      <Card title={t.title}>
+        <p>{t.none}</p>
+        <button type="button" onClick={onLoad} className="mt-3 min-h-12 rounded-lg bg-brand px-5 py-2.5 font-bold text-white hover:bg-[#0b3a22]" data-example>
+          {t.load}
+        </button>
+      </Card>
+    );
+  const items: [string, string][] = [
+    [t.students, String(x.students)],
+    [t.pathway, JOURNEY_TEXT[lang].recommendations.pathway.options[x.pathway!]!],
+    [t.equipment, x.specialistWanted.map((i) => names[i]).join(", ") || t.notChosen],
+    [t.partner, partner?.name[lang] ?? t.notChosen],
+  ];
+  return (
+    <Card
+      title={
+        <>
+          {t.title} <KindBadge lang={lang} kind="synthetic" />
+        </>
+      }
+    >
+      <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-4" data-context>
+        {items.map(([k, v]) => (
+          <div key={k}>
+            <dt className="text-xs font-semibold text-muted">{k}</dt>
+            <dd className="font-semibold">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </Card>
+  );
+}
+
+/** Numbers become text here, once, so the same value always reads the same. */
+function valueText(lang: Lang, r: Indicator): string {
+  const w = VALUE_TEXT[lang].indicators[r.id].value;
+  if (!r.value || !w) return VALUE_TEXT[lang].none;
+  const v: Record<string, string | number> = { ...r.value };
+  if (r.id === "gscaChange") v.change = signed(v.change as number);
+  if (r.id === "pilotCost") v.total = rm(v.total as number);
+  if (r.id === "costPerPupil") v.cost = rm(v.cost as number, true);
+  if (r.id === "costPerAccess") Object.assign(v, { own: rm(v.own as number), pool: rm(v.pool as number), percent: signed(v.percent as number) });
+  if (r.id === "partner") v.partner = PARTNERS.find((p) => p.id === v.partner)!.name[lang];
+  return format(w, v);
+}
+
+function Row({ lang, r }: { lang: Lang; r: Indicator }) {
+  const w = VALUE_TEXT[lang].indicators[r.id];
+  return (
+    <li className="border-t border-line py-2.5 text-sm" data-indicator={r.id} data-kind-of={r.kind}>
+      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+        <span className="font-semibold">{w.name}</span>
+        <KindBadge lang={lang} kind={r.kind} />
+      </div>
+      {r.value && <p className="font-bold">{valueText(lang, r)}</p>}
+      {r.target !== null && w.target && (
+        <p className="mt-1 flex flex-wrap items-center gap-2 text-muted">
+          <KindBadge lang={lang} kind="target" /> {format(w.target, { target: r.target })}
+        </p>
+      )}
+    </li>
+  );
+}
+
+function Groups({ lang, x }: { lang: Lang; x: ImpactInputs }) {
+  const t = VALUE_TEXT[lang].groups;
+  const { summary, criterion } = x.gsca!;
+  const rows: [string, number][] = [
+    [t.rows.classroom, x.students!],
+    [t.rows.sampled, summary.students],
+    [t.rows.matched, summary.matched],
+    [format(t.rows.competent, { assessed: criterion.assessed }), criterion.reached],
+  ];
+  return (
+    <Card title={t.title}>
+      <p className="mb-3 text-sm">
+        {t.intro} <KindBadge lang={lang} kind="synthetic" />
+      </p>
+      <ul className="flex flex-col gap-2" data-groups>
+        {rows.map(([name, n]) => (
+          <li key={name} className="flex items-center justify-between gap-4 border-b border-line pb-2 text-sm last:border-0">
+            <span>{name}</span>
+            <strong className="text-xl tabular-nums">{n}</strong>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 rounded-lg bg-sun-soft p-3 text-sm text-sun-ink">{t.rule}</p>
+    </Card>
+  );
+}

@@ -200,11 +200,10 @@ describe("the Cool School scenario: Asset First, Purchase Last", () => {
 describe("F33: one journey, online and offline", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("has the eight stages in order; unbuilt ones have no link", () => {
+  it("has the eight stages in order, all of them offline", () => {
     expect(STAGES.map((s) => s.id)).toEqual(["identify", "assess", "plan", "mobilise", "connect", "deliver", "measure", "improve"]);
     for (const s of STAGES) {
-      expect(s.path === null).toBe(s.status === "notBuilt");
-      if (s.path) expect(OFFLINE_PAGES).toContain(s.path.split("#")[0]);
+      expect(OFFLINE_PAGES).toContain(s.path.split("#")[0]);
     }
     expect(EMPTY_JOURNEY).toMatchObject({ classInfo: null, answers: {}, overrides: {}, justification: null, step: 0, partnerId: null, example: false });
   });

@@ -17,6 +17,7 @@ type JourneyState = {
   setOverrides: (value: Overrides) => void;
   /** The simulated kit and partner choices. */
   setMobilise: (value: Partial<Pick<Journey, "support" | "step" | "arrangement" | "partnerId" | "justification">>) => void;
+  setValue: (value: Partial<Pick<Journey, "value" | "pilot">>) => void;
   setGsca: (value: StudentRecord[]) => void;
   start: (value: Journey) => void;
 };
@@ -31,6 +32,7 @@ export function JourneyStateProvider({ children }: { children: ReactNode }) {
       setAnswers: (answers) => setJourney((j) => ({ ...j, answers, step: 0 })),
       setOverrides: (overrides) => setJourney((j) => ({ ...j, overrides, step: 0 })),
       setMobilise: (value) => setJourney((j) => ({ ...j, ...value })),
+      setValue: (value) => setJourney((j) => ({ ...j, ...value })),
       setGsca: (gsca) => setJourney((j) => ({ ...j, gsca })),
       start: setJourney,
     }),

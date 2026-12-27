@@ -159,7 +159,8 @@ it("Thermal Detectives: the same card in both languages, linked to every domain,
     expect(c.gsca.map((x) => x.domain)).toEqual(DOMAINS);
     expect(c.columns).toHaveLength(6);
   }
-  expect(DETECTIVES.en.parts[0]!.items[1]).toMatch(/^No camera\?/);
+  expect(DETECTIVES.en.parts[0]!.items[1]).toMatch(/^No camera\?.*not which surface is hot/);
+  for (const lang of LANGS) expect(DETECTIVES[lang].picture.stamp).toMatch(/bukan imej terma sebenar|not a real thermal image/);
   expect(DETECTIVES.en.title).toBe("Thermal Detectives: Investigating Heat Patterns in Our School");
   expect(INSTRUMENTS).toContain("camera");
 });

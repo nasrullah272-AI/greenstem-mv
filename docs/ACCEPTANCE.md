@@ -352,3 +352,45 @@ Checked in this workspace in Chrome, with ten invented students. "Pass" means th
 - The Thermal Detectives card has not been reviewed or tried.
 - The rubric is written for Cool School only.
 - The standalone copy does not include this screen yet (T19). Earlier pending actions remain pending.
+
+**Owner decision, 27 Dec 2026:** T18 conditionally accepted at `bbf98aa`. The reviewer recalculated the class figures independently and confirmed them. The 376 tests were not run again by the reviewer.
+
+---
+
+# T16: Strategic Command Centre and Public Value Simulator, 27 Dec 2026
+
+Checked in this workspace in Chrome. All figures are illustrative or synthetic. "Pass" means that the sums and screens behave as written, not that the assumptions are right.
+
+**Financial tests**
+
+| Test | Expected by the owner | App |
+|---|---|---|
+| A over 1, 5, 10 years | RM74,400; RM108,000; RM210,000 | Same |
+| B over 1, 5, 10 years | RM42,900; RM130,500; RM255,000 | Same |
+| C over 1, 5, 10 years | RM32,400; RM138,000; RM270,000 | Same |
+| Five-year break-even | B RM13,500 a year; C RM1,500 per school | Same; at those prices the totals are equal |
+| Pilot | RM50,000; RM138.89 per planned pupil | Same |
+| Separate check | A year-by-year ledger written independently of the app's formula | Agrees for 5,000 random sets of assumptions, four periods each |
+
+| Test | Result |
+|---|---|
+| F13 Labels | **Pass.** 21 indicators, one label each. None is an actual measurement. What is not measured has no value, never zero |
+| F18 Simulator | **Pass.** No model favoured, no saving claimed, no cost-effectiveness ratio. Cost per use only when every request is met |
+| Four groups kept apart | **Pass.** 30, 10, 7 and 5 of 8; the pilot cost is never divided by them |
+| Decision | **Pass.** Conditional pilot; scaling is not available |
+| Bad input | **Pass.** Blank, zero or part numbers hide results and never reach the Command Centre |
+| F27, F33 Offline and one journey | **Pass.** All eight stages work online and offline, in both languages. A refresh clears everything |
+| Browser checks | 178 of 178 new; GSCA 91, specialist 98, kits 122, readiness 78, all passed |
+| Regression | **Pass.** 394 of 394 automated tests; website journeys 24 of 24 and offline 41 of 41 in each language; Cool School 21 of 21; each standalone copy 34 of 34 with the network removed |
+| Thermal Detectives | Camera-free limits stated; one original illustration added. Now three A4 pages, the third a student sheet |
+| Production build | Lists no lesson and no topic; no SAMPLE curriculum record in browser code |
+
+**What the figures show.** On the baseline, sharing costs more than owning over five and ten years, and cost per comparable use is 20.8% higher, not 40% lower.
+
+**Not tested or not done**
+
+- No finance officer has reviewed the model. No price was checked against a quotation.
+- The capacity assumptions (20 weeks, two-week loans, 10% downtime, one loan a year) are the builder's.
+- Staff time, storage, financing, residual value and major repairs are left out, and this is stated on the screen.
+- The sample size of ten and the two moderated students are examples, not a sampling design.
+- The standalone copy does not include the journey screens yet (T19). Earlier pending actions remain pending.

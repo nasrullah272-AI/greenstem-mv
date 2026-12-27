@@ -4,7 +4,7 @@ import type { Lang } from "./index";
 
 /** Wording for the journey bar and Classroom Readiness (T15b), kept in one place for proofreading. */
 type Words = {
-  bar: { label: string; stages: Record<StageId, string>; notBuilt: string; demo: string; done: string };
+  bar: { label: string; stages: Record<StageId, string>; demo: string; done: string };
   title: string;
   intro: string;
   draftTitle: string;
@@ -52,7 +52,6 @@ const ms: Words = {
   bar: {
     label: "Perjalanan GreenSTEM",
     stages: { identify: "Kenal pasti", assess: "Nilai kesediaan", plan: "Rancang", mobilise: "Gerakkan sumber", connect: "Hubungkan", deliver: "Laksana", measure: "Ukur", improve: "Tambah baik" },
-    notBuilt: "Belum dibina",
     demo: "Demonstrasi",
     done: "selesai",
   },
@@ -272,7 +271,6 @@ const en: Words = {
   bar: {
     label: "The GreenSTEM journey",
     stages: { identify: "Identify", assess: "Assess", plan: "Plan", mobilise: "Mobilise", connect: "Connect", deliver: "Deliver", measure: "Measure", improve: "Improve" },
-    notBuilt: "Not built yet",
     demo: "Demonstration",
     done: "done",
   },

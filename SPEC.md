@@ -785,7 +785,7 @@ Questions and counts for a prepared challenge (thermometers, boxes) appear only 
 
 **Prepared examples.** The default class is in 18.15. The original one is kept as a secondary edge case: 30 students, 8 working thermometers, no boxes. Sharing two control models lets six groups work with 8 thermometers instead of 12.
 
-**Journey bar.** Eight stages on every screen; Assess, Plan and Deliver work, Mobilise, Connect (18.14) and Measure (18.16) are simulations, and Identify and Improve say "Not built yet". Decisions appear on the lesson form, the lesson and the kit screen. The record is held in memory and cleared by a refresh.
+**Journey bar.** Eight stages on every screen; Assess, Plan and Deliver work, Mobilise, Connect (18.14), Measure (18.16), Identify and Improve (18.17) are simulations. Decisions appear on the lesson form, the lesson and the kit screen. The record is held in memory and cleared by a refresh.
 
 **Needs a Science teacher's judgement:** sharing one control among three groups; the group sizes; whether 60 minutes is realistic.
 
@@ -828,7 +828,7 @@ GreenSTEM does not claim that Malaysian schools lack basic laboratory equipment.
 
 **For T16:** compare owning, pooled sharing and a managed service for specialist equipment, with labelled illustrative assumptions. Thermometers are not the main example. No saving is claimed.
 
-### 18.16 Measure: GSCA **[Decided — owner, 27 Dec 2026; built in T18, awaiting review]**
+### 18.16 Measure: GSCA **[Decided — owner, 27 Dec 2026; built in T18, conditionally accepted 27 Dec 2026]**
 
 One screen, `/measure`, for stage 7. Proposed and unvalidated. Not a KPM instrument, a national standard or a replacement for PBD.
 
@@ -847,12 +847,42 @@ One screen, `/measure`, for stage 7. Proposed and unvalidated. Not a KPM instrum
 
 **Thermal Detectives.** One optional activity card on the kit screen: question, investigation, limits, safety, recording table, individual writing and GSCA links. It works without a camera and prints on its own. A draft, subject to expert review and extra time.
 
+### 18.17 Decide: Strategic Command Centre and Public Value Simulator **[Decided — owner, 27 Dec 2026; built in T16, awaiting review]**
+
+One screen, `/decide`, for stages 1 and 8, in three tabs. Simulation only.
+
+| Part | Rule |
+|---|---|
+| Labels | Every figure carries one of five: actual measurement (none exists), synthetic value, proposed target, illustrative assumption, not yet measured. Not measured has no value, never zero |
+| Five dimensions | Policy and education; economy; environment; equity; institution. 21 indicators in `lib/command.ts`. No overall score |
+| Decision | Continue (to a conditional pilot only), adapt, pause, stop, consider scaling (not available without an evaluation). Fixed wording; people decide |
+| Four groups | Class 30, records 10, matched 7, criterion 5 of 8 assessed. Never extrapolated, and never used to divide the pilot cost |
+| Need | Stated as the proposal's argument. Survey findings are not published |
+| Pilot scenario | 12 schools, 360 pupils, 12 months, RM50,000 in nine lines; RM138.89 per planned pupil. Not approved. Participation and cost can be varied |
+| Capacity | Whole loan periods after downtime. The capacity figures (20 weeks, 2-week loans, 10% downtime, one loan a year) are the **builder's**, not the owner's |
+| Assessment load | 300 scoring decisions for a class of 30; 120 for a preselected sample of 10 with two moderated. Everyone still takes part in the lesson |
+
+**Life-cycle model (`lib/value.ts`), separate from the pilot.** Undiscounted. Sets are bought at the start and again when their life ends inside the period.
+
+| Baseline | 1 year | 5 years | 10 years |
+|---|---|---|---|
+| A. School-owned | RM74,400 | RM108,000 | RM210,000 |
+| B. Shared, KPM-owned | RM42,900 | RM130,500 | RM255,000 |
+| C. Provider-owned | RM32,400 | RM138,000 | RM270,000 |
+
+Five-year break-even: B at RM13,500 a year for the service; C at RM1,500 a year for each school.
+
+**What this shows.** On the baseline, sharing costs more than owning after the first year, and cost per comparable use is 20.8% higher over five years, not 40% lower. The case for sharing must therefore rest on dearer equipment, wider reach, or proven gains in maintenance, calibration and access. A cost for each use appears only when every request is met; the provider's capacity is unknown, so it has none.
+
+**Not calculated:** any saving, any cost-effectiveness ratio, cost per competent student.
+
 ---
 
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.11 | 27 Dec 2026 | T18 conditionally accepted. T16 built (18.17): all eight stages now work. Thermal Detectives: camera-free limits and an illustration. Aligned with BRIEF 2.11, ARCHITECTURE 1.11, TICKETS 3.11 |
 | 2.10 | 27 Dec 2026 | T17r conditionally accepted. T18 built: GSCA (18.16), Thermal Detectives card, override fix. Aligned with BRIEF 2.10, ARCHITECTURE 1.10, TICKETS 3.10 |
 | 2.9 | 27 Dec 2026 | T17r: specialist equipment as the default story; check before borrowing; four routes; catalogue; international influences (18.15). Aligned with BRIEF 2.9, ARCHITECTURE 1.9, TICKETS 3.9 |
 | 2.8 | 27 Dec 2026 | T15b conditionally accepted; its four review findings addressed (18.13). T17 built: Mobilise and Connect (18.14). Aligned with BRIEF 2.8, ARCHITECTURE 1.8, TICKETS 3.8 |

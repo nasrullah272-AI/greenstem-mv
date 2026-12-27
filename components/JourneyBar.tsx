@@ -21,10 +21,10 @@ export default function JourneyBar({ lang, path }: { lang: Lang; path: string })
     <nav aria-label={t.label} className="border-b border-line bg-white" data-journey>
       <ol className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-6 py-2 text-sm">
         {STAGES.map((s, i) => {
-          // Mobilise and Connect share one screen, so both light up there.
-          const [page, part] = (s.path ?? "").split("#");
+          // Mobilise and Connect share one screen, so both light up there. So do Identify and Improve.
+          const [page, part] = s.path.split("#");
           const here = page === path;
-          const note = s.status === "notBuilt" ? t.notBuilt : s.status === "demo" ? t.demo : null;
+          const note = s.status === "demo" ? t.demo : null;
           const inside = (
             <>
               <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${here ? "bg-sun text-ink" : done[s.id] ? "bg-leaf text-white" : "border border-[#b9d3bd]"}`}>
@@ -42,13 +42,9 @@ export default function JourneyBar({ lang, path }: { lang: Lang; path: string })
           const box = "relative flex min-h-11 items-center gap-2 rounded-lg px-2.5 py-1";
           return (
             <li key={s.id} data-stage={s.id} data-status={s.status}>
-              {s.path ? (
                 <Link href={`${page}${lang === "en" ? "?lang=en" : ""}${part ? `#${part}` : ""}`} aria-current={here ? "step" : undefined} className={`${box} ${here ? "bg-brand text-white" : "text-ink hover:bg-brand-soft"}`}>
                   {inside}
                 </Link>
-              ) : (
-                <span className={`${box} text-muted`}>{inside}</span>
-              )}
             </li>
           );
         })}

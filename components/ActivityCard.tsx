@@ -2,6 +2,7 @@ import type { Lang } from "@/lib/i18n";
 import { DETECTIVES } from "@/lib/i18n/detectives";
 import { GSCA_TEXT } from "@/lib/i18n/gsca";
 import KitArt from "./KitArt";
+import ThermalPicture from "./ThermalPicture";
 
 /** Thermal Detectives: one optional card that ties the specialist kit to the lesson and to GSCA. Prints on its own when open. */
 export default function ActivityCard({ lang }: { lang: Lang }) {
@@ -49,7 +50,8 @@ export default function ActivityCard({ lang }: { lang: Lang }) {
             </ul>
           </div>
         </div>
-        <div className="print:break-inside-avoid">
+        <ThermalPicture p={c.picture} />
+        <div className="print:break-before-page">
           <h3 className="mb-2 font-sans text-sm font-bold text-leaf">{c.recordTitle}</h3>
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={c.recordTitle}>
             <table className="w-full min-w-[40rem] border-collapse print:min-w-0">
