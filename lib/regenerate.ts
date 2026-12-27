@@ -25,7 +25,7 @@ import { resolveStandard } from "./curriculum";
 import { errorResponse, logEvent, newReferenceCode } from "./errors";
 import { readJsonBody, withServerFields } from "./generate";
 import { lessonInputSchema, lessonSchema, REGENERABLE_SECTIONS, type Lesson } from "./schema";
-import { INSTRUCTION_MAX, mergeSection, sectionSchema, SECTION_KEYS, type SectionId, type SectionValue } from "./sections";
+import { INSTRUCTION_MAX, keepVisuals, mergeSection, sectionSchema, SECTION_KEYS, type SectionId, type SectionValue } from "./sections";
 
 const ROUTE = "/api/regenerate";
 
@@ -106,8 +106,9 @@ export async function handleRegenerate(request: Request, provider: RegeneratePro
     if (!section.success) {
       return { ok: false, cause: "schema", problems: schemaProblems(section.error.issues), tokens: draft.tokens };
     }
+    const kept = keepVisuals(lesson, sectionId, section.data as SectionValue);
     const merged = lessonSchema.safeParse(
-      withServerFields(mergeSection(lesson, sectionId, section.data as SectionValue), record, input, exemplarId),
+      withServerFields(mergeSection(lesson, sectionId, kept), record, input, exemplarId),
     );
     if (!merged.success) {
       return { ok: false, cause: "schema", problems: schemaProblems(merged.error.issues), tokens: draft.tokens };
@@ -125,7 +126,7 @@ export async function handleRegenerate(request: Request, provider: RegeneratePro
     const conflicts: ConflictCode[] = [...failures.map((f) => f.code), ...(STALE_AFTER[sectionId] ?? [])];
     return {
       ok: true,
-      value: { section: section.data as SectionValue, sources: merged.data.sources, conflicts },
+      value: { section: kept, sources: merged.data.sources, conflicts },
       tokens: draft.tokens,
     };
   });

@@ -8,12 +8,15 @@
  *   Sandaran - Fallback/    the same files for the original heat lesson
  *   BACA DAHULU - READ FIRST.txt
  *
+ * A lesson with drawings needs CHROME_PATH: Chrome turns them into the PowerPoint's pictures.
+ *
  * The folder is never committed or deployed: the lesson uses SAMPLE curriculum,
  * which must not reach the production site (SPEC 8.3).
  */
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createElement } from "react";
@@ -29,6 +32,8 @@ const { dictionary } = await import("../lib/i18n/index.ts");
 const { exemplarLabel, labelLine } = await import("../lib/labels.ts");
 const { PRINT_PARTS } = await import("../lib/export.ts");
 const { fillDeck, pptxFileName } = await import("../lib/pptx.ts");
+const { drawVisual } = await import("../lib/visuals/index.ts");
+const { svgToPng } = await import("../lib/visuals/png.ts");
 const { buildSlides } = await import("../lib/slides.ts");
 const { IDENTITY } = await import("../lib/identity.ts");
 const { default: Pptx } = await import("pptxgenjs");
@@ -56,13 +61,31 @@ const extraCss = `
 const DeckMaker = Pptx.default ?? Pptx;
 const client = readFileSync(new URL("./client.js", import.meta.url), "utf8");
 
+/** The same conversion the website does in the teacher's browser (lib/visuals/png.ts), run in Chrome here. */
+function picturesFor(slides) {
+  const wanted = new Map(slides.filter((s) => s.visual).map((s) => [s.visual.name, drawVisual(s.visual.name, s.visual.lang, "slide")]));
+  if (wanted.size === 0) return {};
+  if (!process.env.CHROME_PATH) throw new Error("This lesson has drawings. Set CHROME_PATH to Chrome or Edge to make the PowerPoint pictures.");
+  const folder = mkdtempSync(join(tmpdir(), "greenstem-"));
+  const page = join(folder, "pictures.html");
+  const list = JSON.stringify([...wanted].map(([name, d]) => [name, d.svg, d.width, d.height])).replaceAll("<", "\\u003c");
+  writeFileSync(page, `<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>const __name=(f)=>f;const make=${svgToPng.toString()};(async()=>{const o={};for(const [n,s,w,h] of ${list})o[n]=await make(s,w,h);document.getElementById("out").textContent="PICTURES"+JSON.stringify(o)+"END"})()</script>`);
+  const dom = execFileSync(process.env.CHROME_PATH, ["--headless", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=10000", "--dump-dom", pathToFileURL(page).href], { maxBuffer: 1 << 27, stdio: ["ignore", "pipe", "ignore"] }).toString();
+  rmSync(folder, { recursive: true, force: true });
+  const found = /PICTURES(\{.*?\})END/s.exec(dom.replace(/<script[\s\S]*$/, ""));
+  if (!found) throw new Error("Chrome did not return the pictures.");
+  return JSON.parse(found[1]);
+}
+
 async function build(id, out) {
   const exemplar = exemplarsFileSchema.parse(exemplarsJson).find((e) => e.id === id);
   if (!exemplar) throw new Error(`No lesson ${id} in data/exemplars.json`);
   const { lesson } = exemplar;
   const input = standaloneInput(exemplar);
   const label = exemplarLabel(exemplar);
-  const deck = await fillDeck(new DeckMaker(), buildSlides(lesson, input, dictionary(lesson.language), label)).write({ outputType: "nodebuffer" });
+  const t = dictionary(lesson.language);
+  const slides = buildSlides(lesson, input, t, label);
+  const deck = await fillDeck(new DeckMaker(), slides, t.results.visuals, picturesFor(slides)).write({ outputType: "nodebuffer" });
   const deckName = pptxFileName(lesson.title);
 
   const body = renderToStaticMarkup(createElement(StandaloneLesson, { lesson, input, label, version }));

@@ -99,6 +99,11 @@ function withoutServerFields(lesson: Lesson): Partial<Lesson> {
   const copy: Partial<Lesson> = structuredClone(lesson);
   delete copy.curriculum;
   delete copy.sources;
+  delete copy.visuals; // drawings belong to the app, not the AI
+  for (const s of copy.worksheet?.sections ?? []) {
+    delete s.picture;
+    delete s.space;
+  }
   return copy;
 }
 

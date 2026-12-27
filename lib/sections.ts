@@ -71,3 +71,18 @@ export function mergeSection(lesson: Lesson, id: SectionId, value: SectionValue)
   }
   return next;
 }
+
+/**
+ * The AI rewrites a worksheet's words, never its drawings and answer spaces (SPEC 18.11). They are
+ * put back on the same heading, or on the same position when the number of parts is unchanged.
+ */
+export function keepVisuals(lesson: Lesson, id: SectionId, value: SectionValue): SectionValue {
+  if (id !== "worksheet" || !value.worksheet) return value;
+  const old = lesson.worksheet.sections;
+  const same = old.length === value.worksheet.sections.length;
+  const sections = value.worksheet.sections.map((s, i) => {
+    const from = old.find((o) => o.heading === s.heading) ?? (same ? old[i] : undefined);
+    return { ...s, ...(from?.picture ? { picture: from.picture } : {}), ...(from?.space ? { space: from.space } : {}) };
+  });
+  return { ...value, worksheet: { ...value.worksheet, sections } };
+}

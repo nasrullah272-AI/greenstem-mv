@@ -190,3 +190,29 @@ Checked in this workspace in Chrome, with the mock provider. "Pass" means the so
 - PowerPoint was opened in LibreOffice, not Microsoft PowerPoint.
 - The worksheet still asks for data on ruled lines; its table, graph and sketch space are T15v.
 - The owner actions listed under T14b remain pending.
+
+**Owner acceptance, 27 Dec 2026:** T15a accepted on the reported results, subject to curriculum validation, expert review and a physical trial.
+
+---
+
+# T15v: visual resources, 27 Dec 2026
+
+Checked in this workspace in Chrome. "Pass" means the drawings appear, are separated and are labelled as intended. It does not mean that the science in them is right: that needs a teacher.
+
+| Test | Result |
+|---|---|
+| F34 Same visuals everywhere | **Pass** in the web lesson, slides, PDF, teacher guide and standalone copy, in both languages. The PowerPoint has 9 real pictures with descriptions and one editable table |
+| F35 No answers for students | **Pass.** A deliberate attempt to place a teacher drawing on a slide or worksheet, or a value in an answer space, makes the lesson invalid |
+| F36 Honest data | **Pass.** The label is inside each illustrative graph, and none has a temperature value |
+| F37 Usable by all | **Pass** for descriptions in both languages, text size, black and white, and phone width. Not tested with a screen reader, a real printer or a projector |
+| F38 Offline | **Pass.** All visuals and the first PowerPoint with pictures were made with the network off, in both languages |
+| Regression | **Pass.** 316 of 316 automated tests (33 new); website journeys 24 of 24 and offline tests 41 of 41 in each language; each standalone copy 34 of 34 with the network removed. An ordinary AI request is still identical to before |
+
+**Found and fixed while checking the real output:** a graph that teachers may copy for students was printed on the same page as the answer diagram; two worksheet headings were separated from their graph and table; the title slide's drawing ran off the slide.
+
+**Not tested or not done**
+
+- No Science teacher has checked any drawing.
+- PowerPoint was opened in LibreOffice, not Microsoft PowerPoint.
+- The Cool School worksheet is four A4 pages and the full teaching guide is eleven.
+- The owner actions listed under T14b, and the physical trial, remain pending.

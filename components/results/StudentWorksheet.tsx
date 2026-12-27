@@ -1,5 +1,7 @@
 import type { Dictionary } from "@/lib/i18n";
 import type { StudentWorksheet as Sheet } from "@/lib/results";
+import AnswerSpace from "./AnswerSpace";
+import Visual from "./Visual";
 
 /**
  * The student worksheet. It receives only studentWorksheet(lesson), which is
@@ -34,18 +36,22 @@ export default function StudentWorksheet({
         ))}
       </ul>
       {sheet.sections.map((s, sIndex) => (
-        <section key={sIndex} className="mt-5">
-          <h4 className="font-semibold">{s.heading}</h4>
+        <section key={sIndex} className={`mt-5 ${s.space ? "print:break-inside-avoid" : ""}`}>
+          <h4 className="font-semibold print:break-after-avoid">{s.heading}</h4>
+          {s.picture && <Visual name={s.picture} t={t} look="print" className="mt-2 max-w-md" />}
           {s.prompts.map((p, pIndex) => (
             <div key={pIndex} className="mt-2">
               <p className="text-sm">{p}</p>
-              <div aria-hidden="true" className="mt-1 flex flex-col">
-                {Array.from({ length: Math.min(s.responseLines, 8) }, (_, i) => (
-                  <span key={i} className="h-7 border-b border-line" />
-                ))}
-              </div>
+              {!s.space && (
+                <div aria-hidden="true" className="mt-1 flex flex-col">
+                  {Array.from({ length: Math.min(s.responseLines, 8) }, (_, i) => (
+                    <span key={i} className="h-7 border-b border-line" />
+                  ))}
+                </div>
+              )}
             </div>
           ))}
+          {s.space && <AnswerSpace space={s.space} t={t} />}
         </section>
       ))}
     </article>

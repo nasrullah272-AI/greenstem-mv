@@ -6,10 +6,11 @@
  * descriptors, the challenge's teacher guidance or the option-by-option analysis
  * (weighing the options is the students' task). Teacher actions go in the notes, which students do not see.
  */
-import type { Dictionary } from "./i18n";
+import type { Dictionary, Lang } from "./i18n";
 import { labelLine, lessonLabelText, type LessonLabel } from "./labels";
 import { optionStatus, studentWorksheet } from "./results";
-import type { Lesson, LessonInput } from "./schema";
+import type { AnswerSpace, Lesson, LessonInput } from "./schema";
+import { drawVisual, type StudentVisual } from "./visuals";
 
 export type Slide = {
   id: string;
@@ -17,6 +18,10 @@ export type Slide = {
   subtitle?: string;
   bullets: string[];
   notes: string[];
+  /** A drawing, by name. Only student visuals have a type that fits here. */
+  visual?: { name: StudentVisual; lang: Lang };
+  /** An empty table students copy or complete. */
+  table?: Extract<AnswerSpace, { kind: "table" }>;
   /** What the lesson and its curriculum record are; shown on every slide. */
   label: string;
 };
@@ -29,6 +34,20 @@ export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary, l
   const sheet = studentWorksheet(lesson);
   const ch = lesson.challenge;
   const x = r.challenge;
+  const lang = r.lang;
+  const at = (place: string) => lesson.visuals?.slides.find((v) => v.at === place)?.name;
+  const visual = (place: string) => {
+    const name = at(place);
+    return name ? { visual: { name, lang } } : {};
+  };
+  /** A slide that is only a drawing. */
+  const drawn = (id: string): Omit<Slide, "label">[] => {
+    const name = at(id);
+    return name ? [{ id, title: drawVisual(name, lang, "slide").title, bullets: [], notes: [], visual: { name, lang } }] : [];
+  };
+  /** Steps as pictures when there is a drawing, with the full words in the teacher's notes; as text when there is not. */
+  const words = (place: string, bullets: string[]) => (at(place) ? { bullets: [], notes: bullets, ...visual(place) } : { bullets, notes: [] });
+  const table = sheet.sections.map((sec) => sec.space).find((sp) => sp?.kind === "table");
 
   // A lesson with a challenge shows how to do it, in the order of the lesson: students set up safely and
   // run the matched test first, then design and write a hypothesis before testing their change.
@@ -45,11 +64,14 @@ export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary, l
           ],
           notes: [],
         },
+        ...drawn("setup"),
         { id: "safety", title: r.safety, bullets: lesson.materialsPreparation.safety, notes: [] },
-        ...(ch.buildSteps ? [{ id: "build", title: x.build, bullets: ch.buildSteps, notes: [] }] : []),
-        { id: "test", title: x.test, bullets: ch.testSteps, notes: [] },
+        ...(ch.buildSteps ? [{ id: "build", title: x.build, ...words("build", ch.buildSteps) }] : []),
+        ...drawn("thermometer"),
+        { id: "test", title: x.test, ...words("test", ch.testSteps) },
+        ...(table ? [{ id: "record", title: r.visuals.record, bullets: [], notes: [], table }] : []),
         ...(ch.designOptions
-          ? [{ id: "design", title: x.designOptions, subtitle: x.notAnswers, bullets: ch.designOptions.map((o) => `${o.name}: ${o.description}`), notes: [] }]
+          ? [{ id: "design", title: x.designOptions, subtitle: x.notAnswers, ...words("design", ch.designOptions.map((o) => `${o.name}: ${o.description}`)) }]
           : []),
         { id: "hypothesis", title: x.hypothesis, bullets: [ch.hypothesis], notes: [] },
       ]
@@ -66,6 +88,7 @@ export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary, l
         `${c.learningStandardCode} ${c.learningStandardText}`,
         ...(c.validationStatus === "sample" ? [t.create.sampleLabel] : []),
       ],
+      ...visual("title"),
     },
     { id: "objectives", title: s.objectives, bullets: lesson.objectives, notes: [] },
     { id: "success", title: s.success, bullets: lesson.successCriteria, notes: [] },
@@ -76,7 +99,8 @@ export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary, l
       subtitle: `${stage.minutes} ${r.minutes}`,
       bullets: stage.studentActions,
       notes: stage.teacherActions,
-    }, ...(stage.id === "explore" ? howTo : [])]),
+      ...visual(`stage-${stage.id}`),
+    }, ...(stage.id === "explore" ? howTo : stage.id === "explain" ? drawn("concept") : [])]),
     ...(ch ? [{ id: "limits", title: x.limits, bullets: ch.limits, notes: [] }] : []),
     {
       id: "decision",

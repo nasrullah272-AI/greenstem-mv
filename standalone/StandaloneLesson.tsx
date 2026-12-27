@@ -191,7 +191,7 @@ function Screen({ lang, lesson, input, label, version }: StandaloneProps & { lan
           </div>
           {slides.map((slide, i) => (
             <div key={slide.id} data-slide hidden={i !== 0}>
-              <SlideFrame slide={slide} index={i} total={slides.length} />
+              <SlideFrame slide={slide} index={i} total={slides.length} t={r} />
               {slide.notes.length > 0 && (
                 <section className="mt-3 rounded-lg bg-white/10 p-4 text-sm text-white">
                   <h3 className="font-semibold">{r.slides.notes}</h3>

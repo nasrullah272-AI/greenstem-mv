@@ -126,6 +126,17 @@ const ms = {
     retry: "Cuba lagi",
   },
   results: {
+    lang: "ms" as "ms" | "en",
+    visuals: {
+      credit: "Lukisan asal GreenSTEM · belum disemak pakar",
+      source: "Sumber",
+      licence: "Lesen",
+      guideTitle: "Panduan aktiviti bergambar",
+      teacherTitle: "Rajah dan graf untuk guru",
+      teacherNote: "Jangan paparkan atau cetak untuk murid.",
+      record: "Rekod data kumpulan",
+      sketch: "Lakar di sini",
+    },
     kitBanner: "Tiada alatan? Semua bahan ini ada dalam {kit} urusetia.",
     kitButton: "Mohon pinjaman kit",
     title: "Rancangan pengajaran anda",

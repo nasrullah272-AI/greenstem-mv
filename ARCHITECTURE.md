@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.5, 26 December 2026. Reads with BRIEF.md v2.5 (what and why), SPEC.md v2.5 (full detail), TICKETS.md v3.5 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.6, 27 December 2026. Reads with BRIEF.md v2.6 (what and why), SPEC.md v2.6 (full detail), TICKETS.md v3.6 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -205,11 +205,13 @@ Why not a Vercel environment variable or a private server file: both would place
 - **Journey:** one record in memory, shared by all stages and cleared on refresh. It is never saved automatically.
 - **Offline pack:** gains the new screens and a topic list. The list is optional in the pack schema, so content already downloaded stays usable. Production still lists validated records only.
 
-### 5.6 Visual resources **[Approved for T15v; not built]**
+### 5.6 Visual resources **[Built in T15v]**
 
-- **Where they live:** `lib/visuals/`, as code. They join the app's own files, so the offline pack needs no change for them.
-- **PowerPoint:** the browser draws the SVG onto a canvas and adds the PNG. Tried on 26 December in Chrome, from a file, under the image and script rules of both the website and the standalone copy: it worked with no network request. The standalone build makes its pictures in Chrome.
-- **Safety:** a lesson refers to a template by name and passes only short, checked values, which are escaped. No SVG from the AI or a teacher is ever inserted into a page.
+- **Where they live:** `lib/visuals/`, as code. They join the app's own files, so the offline pack needed no change. `draw.ts` holds the drawing tools, `index.ts` the catalogue in both languages, `png.ts` the picture conversion.
+- **Two looks, one geometry:** "slide" is coloured; "print" is white with light lines.
+- **PowerPoint:** the browser draws the SVG onto a canvas and adds the PNG, offline. The standalone build runs the same function inside Chrome, so it needs `CHROME_PATH`. A missing picture stops the export instead of leaving a gap.
+- **Safety:** drawings contain only fixed text from this repository, never lesson, teacher or AI text, so nothing needs escaping.
+- **Outside resources later (SPEC 18.12):** a catalogue entry may carry a source (title, author, address, licence), which every output already prints. Photographs would need one more kind of entry.
 - **No new library or service.**
 
 ---
@@ -314,6 +316,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.6 | 27 Dec 2026 | Visual resources as built (5.6). Aligned with BRIEF 2.6, SPEC 2.6, TICKETS 3.6 |
 | 1.5 | 26 Dec 2026 | T15a as built (5.5); the standalone folder carries Cool School and the heat lesson as fallback. Aligned with BRIEF 2.5, SPEC 2.5, TICKETS 3.5 |
 | 1.4 | 26 Dec 2026 | Proposed design for visual resources (5.6). Aligned with BRIEF 2.4, SPEC 2.4, TICKETS 3.4 |
 | 1.3 | 26 Dec 2026 | Proposed design for lesson quality, readiness and the shared journey (5.5). Aligned with BRIEF 2.3, SPEC 2.3, TICKETS 3.3 |

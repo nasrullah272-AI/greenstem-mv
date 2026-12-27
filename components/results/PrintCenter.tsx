@@ -177,7 +177,7 @@ export function PrintArea({ lesson, input, lang, t, label, part }: Props & { par
       <section data-part="slides" className={show("slides")}>
         {slides.map((s, i) => (
           <div key={s.id} className="slide-page">
-            <SlideFrame slide={s} index={i} total={slides.length} />
+            <SlideFrame slide={s} index={i} total={slides.length} t={r} />
           </div>
         ))}
       </section>

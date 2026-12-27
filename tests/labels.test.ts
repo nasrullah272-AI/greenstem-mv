@@ -77,7 +77,7 @@ describe("F13 for lessons: what the curriculum record is", () => {
     const slides = buildSlides(lesson, input, t, { origin: "mock" });
     for (const s of slides) expect(s.label).toBe(line);
     for (const p of PRINT_PARTS.filter((x) => x !== "worksheet")) expect(partText(lesson, p, t.results, "ms", { origin: "mock" })).toContain(line);
-    expect(((await fillDeck(new PptxGenJS(), slides).write({ outputType: "nodebuffer" })) as Buffer).length).toBeGreaterThan(10_000);
+    expect(((await fillDeck(new PptxGenJS(), slides, dictionary("ms").results.visuals).write({ outputType: "nodebuffer" })) as Buffer).length).toBeGreaterThan(10_000);
   });
 });
 

@@ -127,6 +127,17 @@ const en: Dictionary = {
     retry: "Try again",
   },
   results: {
+    lang: "en",
+    visuals: {
+      credit: "Original GreenSTEM drawing · not expert-reviewed",
+      source: "Source",
+      licence: "Licence",
+      guideTitle: "Activity guide in pictures",
+      teacherTitle: "Diagrams and graphs for the teacher",
+      teacherNote: "Do not show or print these for students.",
+      record: "Record your group's data",
+      sketch: "Sketch here",
+    },
     kitBanner: "No equipment? Everything here is in the secretariat's {kit}.",
     kitButton: "Request a kit loan",
     title: "Your lesson plan",

@@ -11,7 +11,7 @@ import { challengeSchema, lessonSchema } from "../schema";
 import { sectionSchema, type SectionId } from "../sections";
 
 /** What the AI writes: the lesson minus the fields the server attaches. */
-export const lessonDraftSchema = lessonSchema.omit({ curriculum: true, sources: true });
+export const lessonDraftSchema = lessonSchema.omit({ curriculum: true, sources: true, visuals: true });
 
 // The shape sent to Gemini is deliberately simpler than the Zod schema: fields,
 // types, required fields, enums and the five fixed 5E stages. Length, pattern,
@@ -49,11 +49,14 @@ export function toGeminiSchema(node: unknown): unknown {
   return out;
 }
 
-/** Leaves the test mark out of an ordinary request, so that request stays exactly as it was before T15a. */
-function withoutTestStatus(node: unknown): unknown {
-  if (Array.isArray(node)) return node.map(withoutTestStatus);
+/** The AI never chooses or draws a visual (SPEC 18.11), so it is never asked for one. */
+const APP_ONLY = ["picture", "space"];
+/** The test mark is left out of an ordinary request, so that request stays exactly as it was before T15a. */
+const ORDINARY = [...APP_ONLY, "testStatus"];
+function without(names: string[], node: unknown): unknown {
+  if (Array.isArray(node)) return node.map((n) => without(names, n));
   if (!node || typeof node !== "object") return node;
-  return Object.fromEntries(Object.entries(node).filter(([k]) => k !== "testStatus").map(([k, v]) => [k, withoutTestStatus(v)]));
+  return Object.fromEntries(Object.entries(node).filter(([k]) => !names.includes(k)).map(([k, v]) => [k, without(names, v)]));
 }
 
 let cached: unknown;
@@ -62,8 +65,8 @@ let cachedWithChallenge: unknown;
 /** The schema sent with every lesson request, built once per server instance. The challenge is asked for only with a pathway. */
 export function lessonDraftJsonSchema(withChallenge = false): unknown {
   const make = (schema: z.ZodType) => toGeminiSchema(z.toJSONSchema(schema, { unrepresentable: "any" }));
-  if (withChallenge) return (cachedWithChallenge ??= make(lessonDraftSchema.extend({ challenge: challengeSchema })));
-  return (cached ??= withoutTestStatus(make(lessonDraftSchema.omit({ challenge: true }))));
+  if (withChallenge) return (cachedWithChallenge ??= without(APP_ONLY, make(lessonDraftSchema.extend({ challenge: challengeSchema }))));
+  return (cached ??= without(ORDINARY, make(lessonDraftSchema.omit({ challenge: true }))));
 }
 
 const sectionCache = new Map<string, unknown>();
@@ -74,7 +77,7 @@ export function sectionJsonSchema(id: SectionId, withChallenge = false): unknown
   let schema = sectionCache.get(key);
   if (!schema) {
     schema = toGeminiSchema(z.toJSONSchema(sectionSchema(id), { unrepresentable: "any" }));
-    if (!withChallenge) schema = withoutTestStatus(schema);
+    schema = without(withChallenge ? APP_ONLY : ORDINARY, schema);
     sectionCache.set(key, schema);
   }
   return schema;

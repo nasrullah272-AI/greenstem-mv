@@ -8,6 +8,7 @@ import type { Dictionary, Lang } from "./i18n";
 import { optionStatus, stageName, studentWorksheet, totalMinutes } from "./results";
 import { lessonLabelText, labelLine, type LessonLabel } from "./labels";
 import type { Lesson } from "./schema";
+import { drawVisual } from "./visuals";
 
 export const PRINT_PARTS = ["summary", "guide", "worksheet", "rubric", "answers"] as const;
 export type PrintPart = (typeof PRINT_PARTS)[number];
@@ -25,7 +26,11 @@ export function partText(lesson: Lesson, part: PrintPart, t: Dictionary["results
     push(...bullets(sheet.instructions));
     for (const s of sheet.sections) {
       push("", s.heading);
-      s.prompts.forEach((p, i) => push(`${i + 1}. ${p}`, ...Array(Math.min(s.responseLines, 4)).fill("____________________________________________")));
+      const lines = s.space ? 0 : Math.min(s.responseLines, 4);
+      s.prompts.forEach((p, i) => push(`${i + 1}. ${p}`, ...Array(lines).fill("____________________________________________")));
+      if (s.space?.kind === "table") push(s.space.columns.join(" | "), ...s.space.rows.map((r) => `${r} |${" ______ |".repeat((s.space as { columns: string[] }).columns.length - 1)}`));
+      if (s.space?.kind === "graph") push(`[${drawVisual("graph-blank", lang, "print").title}]`);
+      if (s.space?.kind === "sketch") push(`[${t.visuals.sketch}: ${s.space.labels.join(", ")}]`);
     }
     return lines.join("\n");
   }
@@ -61,6 +66,8 @@ export function partText(lesson: Lesson, part: PrintPart, t: Dictionary["results
       push(`${s.test}:`, ...bullets(c.testSteps));
       if (c.improve) push(`${s.improve}: ${c.improve}`);
       push(`${s.limits}:`, ...bullets(c.limits), `${s.guidance} (${s.teacherOnly}):`, ...bullets(c.teacherGuidance), "");
+      const drawings = lesson.visuals?.guide ?? [];
+      if (drawings.length > 0) push(`${t.visuals.guideTitle}:`, ...bullets(drawings.map((n) => drawVisual(n, lang, "print")).map((d) => `${d.title}: ${d.alt}`)), "");
     }
     push(`${t.sequence.toUpperCase()} · ${totalMinutes(lesson)} ${t.minutes}`);
     for (const s of lesson.teachingSequence) {

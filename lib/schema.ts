@@ -11,6 +11,7 @@
  * lib/checks.ts (T09).
  */
 import { z } from "zod";
+import { STUDENT_VISUALS, TEACHER_VISUALS } from "./visuals";
 import { CONFIG } from "./curriculum";
 import {
   competencyIdSchema,
@@ -141,6 +142,32 @@ export const challengeSchema = z
   .strict();
 export type Challenge = z.infer<typeof challengeSchema>;
 
+/**
+ * Space for students to answer in, instead of ruled lines (SPEC 18.11). A table names its
+ * columns and rows only: its cells are always printed empty. A graph takes no data at all.
+ */
+export const answerSpaceSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("table"), columns: z.array(text(60)).min(2).max(6), rows: z.array(text(80)).min(1).max(12), tall: z.boolean().optional() }).strict(),
+  z.object({ kind: z.literal("graph") }).strict(),
+  z.object({ kind: z.literal("sketch"), labels: z.array(text(60)).max(4) }).strict(),
+]);
+export type AnswerSpace = z.infer<typeof answerSpaceSchema>;
+
+const studentVisualSchema = z.enum(STUDENT_VISUALS);
+/** Which drawings a lesson uses, by name. Slides accept student visuals only, so an answer cannot be projected. */
+export const lessonVisualsSchema = z
+  .object({
+    slides: z
+      .array(
+        z
+          .object({ at: z.enum(["title", "stage-engage", "stage-explain", "concept", "setup", "thermometer", "build", "test", "design"]), name: studentVisualSchema })
+          .strict(),
+      )
+      .max(12),
+    guide: z.array(z.enum([...STUDENT_VISUALS, ...TEACHER_VISUALS])).max(12),
+  })
+  .strict();
+
 /** Student worksheet. Deliberately has no field that could hold an answer. */
 export const worksheetSchema = z
   .object({
@@ -153,6 +180,8 @@ export const worksheetSchema = z
             heading: text(120),
             prompts: z.array(text(300)).min(1).max(10),
             responseLines: z.number().int().min(1).max(20),
+            picture: studentVisualSchema.optional(),
+            space: answerSpaceSchema.optional(),
           })
           .strict(),
       )
@@ -214,6 +243,8 @@ export const lessonSchema = z
       .strict(),
     // Authentic STEM challenge, where the lesson has one (SPEC 18.10)
     challenge: challengeSchema.optional(),
+    // Drawings made by the app (SPEC 18.11). The AI never writes this field.
+    visuals: lessonVisualsSchema.optional(),
     // 7. Formative assessment tied to the objectives
     formativeAssessment: z
       .array(z.object({ stageId: stageIdSchema, method: text(300), lookFor: text(300) }).strict())

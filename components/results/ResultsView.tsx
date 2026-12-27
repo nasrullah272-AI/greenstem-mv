@@ -219,7 +219,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
     {slidesOpen && (
       <SlideMode
         slides={buildSlides(lesson, input, t, label)}
-        t={r.slides}
+        results={r}
         onClose={() => setSlidesOpen(false)}
         onPrint={() => print("slides")}
       />

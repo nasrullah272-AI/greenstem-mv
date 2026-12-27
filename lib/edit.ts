@@ -15,7 +15,7 @@ export type Field = { path: Path; key: string; kind: "text" | "number"; value: s
 export type EditStrings = Dictionary["results"]["edit"];
 
 /** Fields that identify things rather than describe them. */
-const LOCKED = new Set(["id", "stageId", "stageIds", "target", "level", "pathway", "testStatus"]);
+const LOCKED = new Set(["id", "stageId", "stageIds", "target", "level", "pathway", "testStatus", "picture", "space"]);
 /** The only numbers a teacher edits. */
 const NUMBER_FIELDS = new Set(["minutes", "responseLines"]);
 

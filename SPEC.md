@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.5, 26 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.6, 27 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -715,26 +715,52 @@ All three resource pathways aim at comparable core learning. Not every lesson ne
 
 **Teaching quality is judged by people.** A Science teacher scores twelve items from 1 to 4, including correct diagrams and visuals that help students do the work: accuracy and limits; evidence collected before recommending; a fair and feasible test; real design choices; realistic timing; equal challenge on the Essential pathway; safety; trade-offs from students' own data; an observable rubric; usable by a teacher new to the approach. A score of 1 on accuracy, evidence, fair test, safety or diagram correctness blocks use as the flagship.
 
-### 18.11 Visual resources **[Decided — owner, 26 Dec 2026; T15v, not built]**
+### 18.11 Visual resources **[Decided — owner, 26 Dec 2026; built in T15v, awaiting review]**
 
 **Inspection.** E-03 has about 600 words and no diagram, photograph or chart. A slide holds only a title, subtitle and bullets. The worksheet offers ruled lines only, although the lesson asks for a table and a graph.
 
-**Proposed framework (T15v): seven templates drawn as SVG by the app.** Concept diagram, model set-up, step strip, data table, graph, sketch space and decision grid. A lesson names the templates it uses in an optional field; it never carries drawings of its own.
+**Built in T15v: seven templates.** Concept diagram, model set-up, step strip and graph are drawn as SVG by the app (`lib/visuals/`). Data table, decision grid and sketch space are plain page elements, so a table stays editable in PowerPoint. A lesson names the drawings it uses in an optional `visuals` field, and a worksheet part may name a picture and an answer space; it never carries drawings of its own.
 
 | Rule | Detail |
 |---|---|
 | One source | Web, slide mode, PDF, teacher guide and standalone copy use the same drawing. PowerPoint uses a PNG made from it on the device, offline. The library's own SVG fallback is not a real picture, so SVG is not placed in PowerPoint directly |
-| Audience | Every visual is "student" or "teacher only". Worksheets, slides and PowerPoint accept student visuals only, and a test fails the build otherwise |
+| Audience | Student and teacher drawings have separate name lists. The lesson schema accepts only student names on slides and worksheets, so a teacher drawing there makes the lesson invalid and fails the build. An answer space has no field for a value. In print, teacher drawings have a page of their own, so a page copied for students cannot carry an answer |
 | Illustrative data | Labelled inside the drawing. No numbers: "Illustrative trend — not experimental results". Numbers: labelled as synthetic. The Cool School graph shows a possible shape with no temperature values |
 | Science | Arrows show direction, never amount. Each kind of heat transfer has its own line style |
 | Look by purpose | Slides: colourful and made for projection. Worksheets: clean, ink-efficient, interactive. Activity guides: illustrated set-up, build and test steps. Teacher guides: annotated diagrams and data interpretation. All from the same drawings |
 | Accessibility | Description in both languages; never colour alone; legible in black and white, on A4 and when projected |
 | Languages | Labels in BM and English, chosen with the interface or lesson language |
 | Photographs | Used only with a recorded source, licence and permission, and no identifiable students |
-| AI | The AI service never draws. For AI-written lessons the app may add a blank table, graph and sketch space from the lesson's own test |
+| AI | The AI service never draws, and is never asked for or sent a drawing. Rewriting a worksheet with AI keeps its table, graph and sketch space. **Not built:** adding blank templates to AI-written lessons, because no screen offers a pathway lesson yet |
+| Attribution | Every drawing shows its origin: "Original GreenSTEM drawing · not expert-reviewed". An outside drawing must carry title, author, address and licence, and shows them on screen, in print and in PowerPoint |
 | Printing | Light grids, no dark fills, at most four A4 pages for each group |
 
-**Cool School visuals:** how heat enters the model; control and test models; thermometer position; build and test steps; data table; blank graph in two versions; design sketch space; decision grid; and, for teachers only, an illustrative temperature-time graph and an annotated answer diagram. Each is marked "not expert-reviewed" until a teacher has checked it.
+**Cool School visuals:** the model in the sun (for predictions); heat paths, numbered and labelled; control and test models; thermometer position; build and test steps; design options at equal size; data table; blank graph and a scaled version for support; sketch space; comparison table. For teachers only: an annotated answer diagram, and three illustrative trends side by side (B warms less; no clear difference; B warms more), so that none looks like the expected result. Each is marked "not expert-reviewed" until a teacher has checked it.
+
+### 18.12 Existing knowledge first **[Strategy decided — owner, 27 Dec 2026; design proposed, not built]**
+
+**Three modes.** A Lesson Bank: use an authorised, reviewed module. B AI Adapt: change an authorised module to fit the class. C AI Create: today's builder. This builds on section 16, item 16.
+
+**Published terms of three candidate sources, read on 27 December 2026.** This is a reading by the builder, not legal advice.
+
+| Source | What its terms say | What it means here |
+|---|---|---|
+| TeachEngineering | Educators and government agencies may copy, edit and translate for non-commercial use inside their own organisation. Passing it on needs prior authorisation. Scraping is not allowed. AI is not mentioned | Showing it in a public app needs permission |
+| NZ Science Learning Hub | Free for non-commercial education, with acknowledgement. Adaptation, translation and AI are not mentioned | Link and credit now. Ask before adapting |
+| ATSE STELR Sustainable Housing | The teacher resource says education institutions may copy parts for education. Full terms not checked | Reference only. The course runs 6–8 weeks with a purchased kit, unlike Cool School's two lessons with reused boxes |
+
+CETREE (USM) teacher modules found in the search are marked "all rights reserved". The terms of KPM HEBAT Sains, KPM PBL STEM Bersepadu, Suruhanjaya Tenaga, SDSN Mission 4.7 Malaysia and Eco-Schools Malaysia are **not checked**.
+
+**Consequence.** Permission to teach with a resource is not permission to put it in an app, and neither is permission to send it to an AI service. None of the terms read mentions AI, so **Mode B needs written permission for each module**.
+
+**Smallest change [Proposed].** The lesson schema does not change. The record around a lesson (`data/exemplars.json`) gains one optional `source` block. Of the 14 governance fields, 7 exist today (curriculum mapping, provenance, review status, reviewer and date, equipment, duration, offline availability); 7 are new (original title, author or institution, address, publication date, licence, permitted uses, adaptation history).
+
+- **Permitted uses** are separate yes/no answers, all "no" until shown otherwise: link, show in the app, share onward, adapt, translate, send to AI. Code, not the teacher, refuses a use that is not permitted.
+- **Two kinds of entry:** a *reference* (details and a link, no content) and a *module* (content, with permission recorded).
+- **Restricted modules never enter this public repository.** Where they would live is an open decision for after the defence.
+- Lesson labels gain "authorised module" and "adapted by AI from an authorised module" only when the first one exists.
+
+**For the defence [Proposed]:** one panel with Cool School, the heat lesson and a few references, each headed "Candidate source: no agreement exists". No imported content and no retrieval system.
 
 ---
 
@@ -742,6 +768,7 @@ All three resource pathways aim at comparable core learning. Not every lesson ne
 
 | Version | Date | Change |
 |---|---|---|
+| 2.6 | 27 Dec 2026 | T15a accepted. T15v built (18.11). Owner's strategy "existing knowledge first" and the proposed smallest design for it (18.12). Aligned with BRIEF 2.6, ARCHITECTURE 1.6, TICKETS 3.6 |
 | 2.5 | 26 Dec 2026 | T15 approved by the owner. T15a built: challenge block, evidence marks, four checks, Cool School (18.10). Rule for a lesson's true origin; look by purpose and graph labels (18.11). Aligned with BRIEF 2.5, ARCHITECTURE 1.5, TICKETS 3.5 |
 | 2.4 | 26 Dec 2026 | Owner decision: visual learning materials are mandatory. Proposed template framework (18.11) and tests F34–F38. Aligned with BRIEF 2.4, ARCHITECTURE 1.4, TICKETS 3.4 |
 | 2.3 | 26 Dec 2026 | Owner decision: authentic STEM principle, learning and resource pathways, eight-stage journey (18.1, 18.10). Inspection findings and proposed design for T15a and T15b; tests F28–F33. Aligned with BRIEF 2.3, ARCHITECTURE 1.3, TICKETS 3.3 |

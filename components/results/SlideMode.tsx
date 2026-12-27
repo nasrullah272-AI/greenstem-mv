@@ -4,25 +4,64 @@ import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/lib/i18n";
 import { downloadPptx } from "@/lib/pptx";
 import type { Slide } from "@/lib/slides";
+import { drawVisual } from "@/lib/visuals";
+import Visual, { creditLine } from "./Visual";
 
-/** One slide, sized 16:9 (on a phone it grows with its text). Used on screen and in the landscape PDF. */
-export function SlideFrame({ slide, index, total }: { slide: Slide; index: number; total: number }) {
+/**
+ * One slide, sized 16:9 (on a phone it grows with its text). Used on screen and in the landscape PDF.
+ * Coloured for projection; in print the band turns white to save ink.
+ */
+export function SlideFrame({ slide, index, total, t }: { slide: Slide; index: number; total: number; t: Dictionary["results"] }) {
+  const { visual, table, bullets } = slide;
+  const picture = visual && <Visual name={visual.name} t={t} look="slide" credit={false} className="w-full" />;
   return (
-    <div className="flex min-h-56 w-full flex-col sm:aspect-video print:aspect-video overflow-hidden rounded-xl border border-line bg-white p-[4%] text-ink print:rounded-none print:border-0">
-      <div className="mb-[2%] h-1.5 w-16 rounded bg-sun print:bg-brand" aria-hidden="true" />
-      <h2 className="font-display text-[clamp(1.2rem,3.4vw,2.6rem)] font-bold leading-tight text-brand print:text-[26pt]">{slide.title}</h2>
-      {slide.subtitle && (
-        <p className="mt-2 text-[clamp(0.9rem,2vw,1.5rem)] text-muted print:text-[15pt]">{slide.subtitle}</p>
-      )}
-      {slide.bullets.length > 0 && (
-        <ul className="mt-[3%] flex list-disc flex-col gap-[1.5%] pl-[4%] text-[clamp(0.85rem,1.9vw,1.45rem)] leading-snug print:text-[14pt]">
-          {slide.bullets.map((b, i) => (
-            <li key={i}>{b}</li>
-          ))}
-        </ul>
-      )}
-      <p className="mt-auto text-right text-[clamp(0.6rem,1vw,0.8rem)] text-muted print:text-[8pt]">
-        GreenSTEM · {slide.label} · {index + 1}/{total}
+    <div className="flex min-h-56 w-full flex-col overflow-hidden rounded-xl border border-line bg-white text-ink sm:aspect-video print:aspect-video print:rounded-none print:border-0">
+      <div className="border-b-[6px] border-sun bg-brand px-[4%] py-[1.6%] text-white print:border-b-2 print:border-brand print:bg-white print:text-brand">
+        <h2 className="font-display text-[clamp(1.15rem,2.9vw,2.2rem)] font-bold leading-tight print:text-[24pt]">{slide.title}</h2>
+        {slide.subtitle && <p className="mt-1 text-[clamp(0.85rem,1.7vw,1.3rem)] text-[#cfe6d4] print:text-[14pt] print:text-muted">{slide.subtitle}</p>}
+      </div>
+      <div className={`flex min-h-0 flex-1 flex-col px-[4%] py-[1.6%] ${picture && bullets.length > 0 ? "gap-[3%] sm:flex-row sm:items-center print:flex-row print:items-center" : ""}`}>
+        {bullets.length > 0 && (
+          <ul className="flex flex-1 list-disc flex-col gap-[0.5em] pl-[1.4em] text-[clamp(0.85rem,1.8vw,1.4rem)] leading-snug marker:text-leaf print:text-[14pt]">
+            {bullets.map((b, i) => (
+              <li key={i}>{b}</li>
+            ))}
+          </ul>
+        )}
+        {picture && (bullets.length > 0 ? <div className="mt-3 w-full sm:mt-0 sm:w-[54%] print:mt-0 print:w-[54%]">{picture}</div> : (
+          // A squarer drawing on its own is held to half the width, so that it fits the height.
+          <div className={drawVisual(visual.name, visual.lang, "slide").width < 700 ? "mx-auto w-full sm:w-1/2 print:w-1/2" : "w-full"}>{picture}</div>
+        ))}
+        {table && (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[30rem] border-collapse text-[clamp(0.8rem,1.5vw,1.15rem)] print:text-[12pt]">
+              <thead>
+                <tr className="bg-brand-soft">
+                  {table.columns.map((c) => (
+                    <th key={c} scope="col" className="border border-muted px-3 py-[0.45em] text-left">
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {table.rows.map((r) => (
+                  <tr key={r}>
+                    <th scope="row" className="border border-muted px-3 py-[0.45em] text-left font-normal">
+                      {r}
+                    </th>
+                    {table.columns.slice(1).map((c) => (
+                      <td key={c} className="border border-muted" />
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+      <p className="px-[4%] pb-[1.2%] text-right text-[clamp(0.6rem,1vw,0.8rem)] text-muted print:text-[8pt]">
+        {visual && `${creditLine(drawVisual(visual.name, visual.lang, "slide"), t.visuals)} · `}GreenSTEM · {slide.label} · {index + 1}/{total}
       </p>
     </div>
   );
@@ -31,15 +70,16 @@ export function SlideFrame({ slide, index, total }: { slide: Slide; index: numbe
 /** Full-screen slide mode (T06a): arrow keys and buttons, Esc to leave, teacher notes below. */
 export default function SlideMode({
   slides,
-  t,
+  results,
   onClose,
   onPrint,
 }: {
   slides: Slide[];
-  t: Dictionary["results"]["slides"];
+  results: Dictionary["results"];
   onClose: () => void;
   onPrint: () => void;
 }) {
+  const t = results.slides;
   const [i, setI] = useState(0);
   const [pptx, setPptx] = useState<"idle" | "busy" | "failed">("idle");
   const dialog = useRef<HTMLDivElement>(null);
@@ -81,7 +121,7 @@ export default function SlideMode({
             onClick={async () => {
               setPptx("busy");
               try {
-                await downloadPptx(slides);
+                await downloadPptx(slides, results.visuals);
                 setPptx("idle");
               } catch {
                 setPptx("failed");
@@ -107,7 +147,7 @@ export default function SlideMode({
       )}
 
       <div className="mx-auto w-full max-w-6xl">
-        <SlideFrame slide={slide} index={i} total={slides.length} />
+        <SlideFrame slide={slide} index={i} total={slides.length} t={results} />
       </div>
 
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2">

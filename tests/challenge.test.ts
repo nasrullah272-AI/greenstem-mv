@@ -144,8 +144,8 @@ describe("Cool School content safeguards", () => {
     const ids = buildSlides(cool.lesson, coolInput, t, exemplarLabel(cool)).map((s) => s.id);
     expect(ids).toEqual([
       "title", "objectives", "success", "challenge", "stage-engage", "stage-explore",
-      "fair-test", "safety", "build", "test", "design", "hypothesis",
-      "stage-explain", "stage-elaborate", "stage-evaluate", "limits", "decision", "weigh", "think", "worksheet", "homework",
+      "fair-test", "setup", "safety", "build", "thermometer", "test", "record", "design", "hypothesis",
+      "stage-explain", "concept", "stage-elaborate", "stage-evaluate", "limits", "decision", "weigh", "think", "worksheet", "homework",
     ]);
   });
 

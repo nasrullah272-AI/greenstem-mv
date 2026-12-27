@@ -636,7 +636,7 @@
       "differentiation": {
         "support": [
           "Beri rangka ayat hipotesis dan senarai semak ujian adil.",
-          "Beri jadual dan paksi graf yang sudah berskala.",
+          "Beri graf yang sudah berskala (dalam panduan aktiviti bergambar).",
           "Tetapkan peranan: penjaga masa, pembaca A, pembaca B, perekod dan pemeriksa keselamatan."
         ],
         "extension": [
@@ -654,59 +654,162 @@
         ],
         "sections": [
           {
-            "heading": "A. Masalah dan ramalan",
+            "heading": "A. Ramalan awal",
             "prompts": [
-              "Senaraikan laluan haba masuk ke dalam kelas."
+              "Lukis anak panah pada gambar untuk menunjukkan dari mana haba masuk. Tulis satu sebab."
             ],
-            "responseLines": 2
+            "responseLines": 2,
+            "picture": "heat-scene"
           },
           {
-            "heading": "B. Reka bentuk kami",
+            "heading": "B. Lakaran reka bentuk kami",
             "prompts": [
-              "Perubahan yang dipilih, bahan yang digunakan dan sebab memilihnya.",
-              "Lengkapkan hipotesis: Jika kami … pada model B, maka … berbanding A, kerana … . Hipotesis kami tidak disokong jika … ."
+              "Lakar model B dan satu perubahan anda. Namakan setiap bahan."
+            ],
+            "responseLines": 1,
+            "space": {
+              "kind": "sketch",
+              "labels": [
+                "Bahan",
+                "Laluan haba yang dikurangkan"
+              ]
+            }
+          },
+          {
+            "heading": "C. Hipotesis dan ujian adil",
+            "prompts": [
+              "Lengkapkan: Jika kami … pada model B, maka … berbanding A, kerana … . Hipotesis kami tidak disokong jika … .",
+              "Apakah yang diubah dan diukur? Senaraikan sekurang-kurangnya tiga perkara yang ditetapkan."
             ],
             "responseLines": 3
           },
           {
-            "heading": "C. Ujian adil",
+            "heading": "D. Data suhu udara (°C)",
             "prompts": [
-              "Apakah yang diubah? Apakah yang diukur? Senaraikan sekurang-kurangnya tiga perkara yang ditetapkan."
+              "Ujian 1: A dan B belum diubah. Ujian 2: B diubah. Tulis bacaan sebenar."
             ],
-            "responseLines": 3
+            "responseLines": 1,
+            "space": {
+              "kind": "table",
+              "columns": [
+                "Masa (minit)",
+                "Ujian 1: A",
+                "Ujian 1: B",
+                "Ujian 2: A",
+                "Ujian 2: B"
+              ],
+              "rows": [
+                "0",
+                "2",
+                "4",
+                "6",
+                "8",
+                "10",
+                "12",
+                "Kenaikan (minit 12 − minit 0)"
+              ]
+            }
           },
           {
-            "heading": "D. Data",
+            "heading": "E. Graf Ujian 2",
             "prompts": [
-              "Ujian 1 (A dan B belum diubah): rekod suhu udara pada minit 0, 2, 4, 6, 8, 10 dan 12.",
-              "Ujian 2 (B diubah): rekod suhu udara pada minit 0, 2, 4, 6, 8, 10 dan 12.",
-              "Kenaikan suhu bagi setiap ujian: A = …, B = …, beza = … ."
+              "Pilih skala. Plot A dengan ● dan B dengan □. Labelkan kedua-dua garis."
             ],
-            "responseLines": 4
+            "responseLines": 1,
+            "space": {
+              "kind": "graph"
+            }
           },
           {
-            "heading": "E. Maksud data",
+            "heading": "F. Maksud data dan penambahbaikan",
             "prompts": [
-              "Adakah beza dalam Ujian 2 jelas lebih besar daripada Ujian 1? Adakah hipotesis anda disokong, tidak disokong atau tidak jelas?",
-              "Terangkan keputusan menggunakan sinaran, konduksi atau perolakan."
-            ],
-            "responseLines": 4
-          },
-          {
-            "heading": "F. Penambahbaikan",
-            "prompts": [
+              "Adakah beza A dan B dalam Ujian 2 jelas lebih besar daripada Ujian 1? Adakah hipotesis anda disokong, tidak disokong atau tidak jelas?",
+              "Terangkan keputusan menggunakan sinaran, konduksi atau perolakan.",
               "Apakah satu ciri yang akan anda ubah, dan mengapa? Tandakan: sudah diuji semula / belum diuji."
             ],
-            "responseLines": 2
+            "responseLines": 3
           },
           {
-            "heading": "G. Cadangan kepada pihak sekolah",
+            "heading": "G. Bandingkan pilihan",
             "prompts": [
-              "Cadangan kami, bukti daripada data kelas, kos bahan dan kesan alam sekitar.",
-              "Apakah yang belum dibuktikan oleh ujian model ini?"
+              "Gunakan data semua kumpulan dan senarai harga guru. Tulis “tiada bukti” jika pilihan itu tidak diuji."
+            ],
+            "responseLines": 1,
+            "space": {
+              "kind": "table",
+              "tall": true,
+              "columns": [
+                "Pilihan",
+                "Bukti daripada data kelas",
+                "Kos bahan (RM)",
+                "Kesan alam sekitar"
+              ],
+              "rows": [
+                "Bumbung pemantul",
+                "Teduhan luar",
+                "Penebat bumbung",
+                "Kipas tambahan (tidak diuji)"
+              ]
+            }
+          },
+          {
+            "heading": "H. Cadangan kepada pihak sekolah",
+            "prompts": [
+              "Cadangan kami dan buktinya. Apakah yang belum dibuktikan oleh ujian model ini?"
             ],
             "responseLines": 4
           }
+        ]
+      },
+      "visuals": {
+        "slides": [
+          {
+            "at": "title",
+            "name": "heat-scene"
+          },
+          {
+            "at": "stage-engage",
+            "name": "heat-scene"
+          },
+          {
+            "at": "setup",
+            "name": "fair-test-models"
+          },
+          {
+            "at": "build",
+            "name": "build-steps"
+          },
+          {
+            "at": "thermometer",
+            "name": "thermometer-position"
+          },
+          {
+            "at": "test",
+            "name": "test-steps"
+          },
+          {
+            "at": "design",
+            "name": "design-options"
+          },
+          {
+            "at": "stage-explain",
+            "name": "heat-question"
+          },
+          {
+            "at": "concept",
+            "name": "heat-paths"
+          }
+        ],
+        "guide": [
+          "fair-test-models",
+          "build-steps",
+          "thermometer-position",
+          "test-steps",
+          "design-options",
+          "heat-paths",
+          "graph-scaled",
+          "heat-paths-annotated",
+          "graph-trends"
         ]
       },
       "rubric": {
@@ -799,7 +902,7 @@
       },
       "teacherAnswers": [
         {
-          "prompt": "Senaraikan laluan haba masuk ke dalam kelas.",
+          "prompt": "Dari mana haba masuk? (Bahagian A)",
           "answer": "Cahaya matahari melalui tingkap, haba melalui bumbung dan dinding, serta udara panas dari luar melalui bukaan.",
           "reasoning": "Sinaran sampai ke permukaan dan diserap; konduksi memindahkan haba melalui bahan; perolakan dan aliran udara memindahkan haba bersama udara."
         },

@@ -3,6 +3,7 @@ import { totalMinutes } from "@/lib/results";
 import type { Lesson } from "@/lib/schema";
 import { youtubeSearchUrl } from "@/lib/video";
 import ChallengeCard from "./ChallengeCard";
+import VisualGuide from "./VisualGuide";
 import { Card, List } from "./ui";
 
 // Follows mockups/guide.html (editing and regenerating arrive in T10).
@@ -24,6 +25,7 @@ export default function GuideTab({
       </p>
 
       <ChallengeCard lesson={lesson} t={t} />
+      <VisualGuide lesson={lesson} t={t} />
 
       <ol className="flex flex-col gap-3">
         {lesson.teachingSequence.map((s) => (
