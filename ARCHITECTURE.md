@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.13, 27 December 2026. Reads with BRIEF.md v2.13 (what and why), SPEC.md v2.13 (full detail), TICKETS.md v3.13 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.14, 27 December 2026. Reads with BRIEF.md v2.14 (what and why), SPEC.md v2.14 (full detail), TICKETS.md v3.14 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -75,8 +75,9 @@ Each page follows its Round 1 mockup, building only the MVP parts; items marked 
 | Results | `/results` | `summary.html`, `guide.html`, `decision-worksheet.html`, `assessment.html` | Tabs: **Ringkasan · Panduan Mengajar · Aktiviti Keputusan & Lembaran Kerja · Pentaksiran**. Edit in place; copy. Persistent "AI draft: check before use" notice |
 | Review and teach | `/results` (review panel) | `review-teach.html` | Regenerate one section with an optional instruction, and a plain warning if it clashes; print/save/copy for each part; "lesson is not saved" warning. *After MVP:* the three conflict choices and the teacher checklist |
 | Offline and saved lessons | `/offline` | Round 2 design | Status, download or update, ready-made lesson, saved lessons: open, delete, clear (T14b) |
+| Guided project | `/project` | V3.1 | Proposed four-week plan that links existing screens; nothing saved (SPEC 18.20) |
 | LocalConnect | `/connect` | V3.1 | Need, organisation, opportunity, public contact, copied enquiry (SPEC 18.19) |
-| Product Showcase | `/showcase` | V3.1 | One teacher's day, 12 steps, three minutes (SPEC 18.19) |
+| Product Showcase | `/showcase` | V3.1 | One class across four weeks, 12 steps, three minutes (SPEC 18.19) |
 | Kit loan demonstration | `/kit` | Round 2 design | T12 demo: locked sample values, no request, nothing stored |
 | Not found / error | (framework pages) | — | Friendly message in BM/English, with a reference code for errors |
 
@@ -210,6 +211,7 @@ Why not a Vercel environment variable or a private server file: both would place
 - **GSCA (T18):** `lib/gsca.ts` is pure arithmetic with a schema that accepts only invented identifiers. Records live in the journey (`gsca`), so they reach `impactInputs()` in `lib/measures.ts`, the single source for T16. `/measure` is in the offline pages.
 - **Decide (T16):** `lib/value.ts` holds the life-cycle and pilot sums, `lib/command.ts` the indicators. Assumptions live in the journey (`value`, `pilot`), in memory only. An invalid number hides the results and is never passed on.
 - **V3.1 (T19v):** `components/teacher/` is the Teacher Workspace, `components/showcase/` the three-minute showcase, `Decide` and `ContractView` the Government Workspace. `lib/showcase.ts` holds the steps; the state is `journey.demo`. `setAddress()` changes the address without a page move, so a refresh offline is reliable. `lib/scenes.ts` lists every photograph and which have been supplied. `data/opportunities.json` holds LocalConnect opportunities with their origin; `lib/opportunities.ts` checks and matches them. `/api/regenerate` also returns `origin` (`mock` or `new_ai_draft`). `lib/runtime.ts` is replaced in the standalone build.
+- **Guided project (T19w):** `lib/project.ts` holds the weeks, minutes and links; wording is in `lib/i18n/project.ts`. `/project` joins the offline pages. No new state, storage, request or AI call.
 - **Standalone journey (T19):** `standalone/build.mjs` bundles `standalone/app/main.tsx` with Vite and fails if a website-only part was not replaced.
 - **Offline pack:** gained the readiness screen and the topic lists, so the form's lists also work offline. The lists are optional in the pack schema, so content already downloaded stays usable. Production lists validated records only.
 - **Browser code carries no curriculum records.** Settings moved to `lib/config.ts`, because importing them from `lib/curriculum.ts` had put the SAMPLE records inside the browser code of every deployment (hidden by the screens, not secret).
@@ -325,6 +327,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.14 | 27 Dec 2026 | `/project` (5.5). Aligned with BRIEF 2.14, SPEC 2.14, TICKETS 3.14 |
 | 1.13 | 27 Dec 2026 | V3.1 pages and parts (5.5): `/connect`, `/showcase`, photographs, address without a page move. Aligned with BRIEF 2.13, SPEC 2.13, TICKETS 3.13 |
 | 1.12 | 27 Dec 2026 | Guided demonstration and one-file journey (5.5). Aligned with BRIEF 2.12, SPEC 2.12, TICKETS 3.12 |
 | 1.11 | 27 Dec 2026 | Command Centre and simulator as built (5.5). Aligned with BRIEF 2.11, SPEC 2.11, TICKETS 3.11 |

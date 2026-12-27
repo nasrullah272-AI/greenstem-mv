@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM
 
-Version 3.13, 27 December 2026. Aligned with BRIEF.md v2.13, SPEC.md v2.13, ARCHITECTURE.md v1.13 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
+Version 3.14, 27 December 2026. Aligned with BRIEF.md v2.14, SPEC.md v2.14, ARCHITECTURE.md v1.14 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -235,6 +235,7 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 | 8 | **T16 Identify and Improve, one screen, with the basic Public Value Simulator** *(built, conditionally accepted)* | A leader sees need, trade-offs and the decision to make | F13, F18, F27. Synthetic figures; owning, pooled sharing and a managed service compared for **specialist equipment**, with editable, labelled assumptions; no model favoured; no saving claimed | 31 Dec |
 | 9 | **T19 Rehearsal and final offline build** *(built, awaiting review; laptop rehearsal is the owner's)* | The presenter can show the journey with or without a network | F19, F25, F26 on the presentation laptop; standalone folder rebuilt with the whole journey; recording made; copies on two USB drives | 1 Jan |
 | 10 | **T19v Teacher-first V3.1** *(built; photographs, laptop test and review pending)* | A teacher meets four simple actions; the presenter tells one teacher's day in three minutes | SPEC 18.19. V3.0 kept unchanged as the fallback. Photographs integrated by 30 Dec; laptop, projector and remote on 1 Jan; V3.1 or V3.0 chosen on 2 Jan | 1 Jan |
+| 11 | **T19w Guided ESD Project-Based Learning** *(built, awaiting review)* | A teacher sees how one lesson becomes a proposed four-week project | SPEC 18.20. Existing lesson, rules and figures unchanged; unwritten materials labelled. Last change before the freeze | 28 Dec |
 | — | **Freeze** | Only blocking fixes after this | Full regression (F20), Wi-Fi off | 2 Jan |
 | — | T20 LocalConnect module; T21 full Public Value Simulator; T22 Kit operations and Hab STEM workflow | *Stretch* | F17; F18; F15 | — |
 
@@ -269,6 +270,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 3.14 | 27 Dec 2026 | V3.1 foundation provisionally accepted; T19w built. No further feature is authorised |
 | 3.13 | 27 Dec 2026 | T19 conditionally accepted; T19v approved and built on `feature/greenstem-v3.1-visual` |
 | 3.12 | 27 Dec 2026 | T16 conditionally accepted; T19 built; T15c deferred; scope frozen |
 | 3.11 | 27 Dec 2026 | T18 conditionally accepted; T16 built. Only T19 and the optional T15c remain |

@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.13, 27 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.14, 27 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -894,7 +894,7 @@ Five-year break-even: B at RM13,500 a year for the service; C at RM1,500 a year 
 |---|---|---|
 | Teacher Workspace | `/` and four actions: Create, Access, Connect, Measure | Everything a teacher uses, in any order. Rules, method and options open on request |
 | Government Workspace | `/decide`, linked in the footer | Eight indicator areas, pilot, simulator, five-year contract. Full evidence opens on request. The eight-stage bar appears only here. No sign-in and no new database |
-| Product Showcase | `/showcase`, linked in the footer | One teacher's day: 12 steps, 180 seconds. No management figures |
+| Product Showcase | `/showcase`, linked in the footer | One teacher and one class: 12 steps, 180 seconds (story in 18.20). No management figures |
 
 **Showcase.** Each step sets the synthetic class again (`lib/showcase.ts`). The step is in the address. Next, Back, Restart, Exit; Page Down and Page Up. It asks before replacing an unsaved lesson. The internet step follows the real connection and never imitates a loss. The standalone copy says that it never had a connection. The one live AI button is separate from the prepared lesson. Text is called live AI only when the server says that a real model wrote it.
 
@@ -906,12 +906,34 @@ Five-year break-even: B at RM13,500 a year for the service; C at RM1,500 a year 
 
 **Photographs.** People, places and events are shown only by photorealistic images, never by simple drawn shapes. Images are AI-generated, supplied by the owner from `docs/IMAGE-MANIFEST.md`, stored in the app and labelled "AI-generated illustration. Not a real event." A missing picture shows a plain card with its caption. Movement is short, can be skipped, and stops when the device asks for reduced motion. Scientific diagrams (18.11) stay drawings, because accuracy matters more there.
 
+### 18.20 Guided ESD Project-Based Learning **[Decided — owner, 27 Dec 2026; built in T19w, teacher and curriculum validation pending]**
+
+**What it is.** The pedagogy that connects the four pillars, not a fifth pillar. `/project` shows one proposed project around existing screens. The Create action opens it. `/create` stays the Focused STEM Lesson. Neither is required before the other.
+
+| Week | Proposed time | Pillars used | Materials that exist | Proposed, not written |
+|---|---|---|---|---|
+| 1 Discover | 60 min | Create, Measure | Situation and driving question; GSCA descriptors | Observation sheet, question sorting, individual starting task |
+| 2 Investigate | 120 min | Create, Access | The complete Cool School lesson; equipment list | None |
+| 3 Innovate | 120 min | Create, Connect | Improvement and test steps in the lesson; LocalConnect enquiry | Feedback record, second-test data sheet |
+| 4 Communicate and Act | 60 min | Create, Measure | Rubric; GSCA screen with invented students | Presentation guide, individual final task, reflection sheet |
+
+**The split of six hours is the builder's proposal.** The owner set the total and the four weeks.
+
+**The lesson is not changed.** It already ends with a recommendation. In the project, that is a first conclusion which may change in Week 3.
+
+**Each week shows** three points for the teacher, three student activities, the students' choice, what can be opened now, what is not written, equipment, experts and evidence. Nothing is tracked, saved or scored. If a teacher has not entered a class, the linked screens open with the invented example class, and the page says so. A teacher's own class is never replaced.
+
+**Assessment.** GSCA keeps its two occasions, before and after, and its rules. No record is added for the weeks between, and none is invented.
+
+**Showcase.** Still 12 steps and 180 seconds. The second step is the four-week plan; the next steps name their week. The internet step lists live AI, external websites, updated information and online communication as needing a connection.
+
 ---
 
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.14 | 27 Dec 2026 | T19w: Guided ESD Project-Based Learning (18.20); showcase retold across four weeks. Aligned with BRIEF 2.14, ARCHITECTURE 1.14, TICKETS 3.14 |
 | 2.13 | 27 Dec 2026 | T19v: teacher-first V3.1 (18.19). Aligned with BRIEF 2.13, ARCHITECTURE 1.13, TICKETS 3.13 |
 | 2.12 | 27 Dec 2026 | T16 conditionally accepted. T19: financial refinements (18.17), guided demonstration and standalone copy of the whole journey (18.18). Aligned with BRIEF 2.12, ARCHITECTURE 1.12, TICKETS 3.12 |
 | 2.11 | 27 Dec 2026 | T18 conditionally accepted. T16 built (18.17): all eight stages now work. Thermal Detectives: camera-free limits and an illustration. Aligned with BRIEF 2.11, ARCHITECTURE 1.11, TICKETS 3.11 |
