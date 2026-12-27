@@ -401,4 +401,10 @@ Checked in this workspace in Chrome. All figures are illustrative or synthetic. 
 
 # T19: guided demonstration and final standalone copy, 27 Dec 2026
 
-The full test report, known limitations, outstanding validation and release checklist are in [RELEASE.md](RELEASE.md). F19, F25 and F26 pass in this workspace only: the presentation laptop is still to be tested by the owner.
+The full test report, known limitations, outstanding validation and release checklist are in [RELEASE-V3.0.md](RELEASE-V3.0.md). F19, F25 and F26 pass in this workspace only: the presentation laptop is still to be tested by the owner.
+
+---
+
+# T19v: teacher-first V3.1, 27 Dec 2026
+
+The test report, limits and owner checklist are in [RELEASE.md](RELEASE.md). Awaiting photographs, a test on the presentation laptop and an independent review. V3.0 remains the accepted release candidate and the fallback.

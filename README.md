@@ -6,7 +6,7 @@ PRESTIJ CPS-SC capstone · Pusat Pendidikan STEM (PPSTEM), KPM.
 
 **Status (26 Dec 2026):** the Lesson Builder is built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13; results in [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)). `main` is still at T07. Real Gemini lessons were tested on a Preview on 4 Dec (8/8, median 33 s); without a key, the free **mock** is used. **All curriculum content is SAMPLE, not official DSKP.** Not yet for use by teachers.
 
-V3.0 adds a labelled demonstration of the proposed delivery model around the Lesson Builder (SPEC 18). GreenSTEM is a proposal, not an approved KPM programme.
+V3.0 adds a labelled demonstration of the proposed delivery model around the Lesson Builder (SPEC 18). V3.1 (branch `feature/greenstem-v3.1-visual`) puts the teacher first: a Teacher Workspace, a separate Government Workspace and a three-minute showcase (SPEC 18.19). GreenSTEM is a proposal, not an approved KPM programme.
 
 **This repository is public.** Never commit API keys, `.env` files, personal data, unpublished KPM documents, or DSKP text before reproduction permission is confirmed.
 
@@ -20,6 +20,8 @@ V3.0 adds a labelled demonstration of the proposed delivery model around the Les
 | `TICKETS.md` | Build order: Lesson Builder tickets, then the V3.0 demonstration (T13–T22) |
 | `AGENTS.md` / `CLAUDE.md` | House rules for the AI coding agent |
 | `docs/ACCEPTANCE.md` | F01–F12 acceptance record and the real-AI smoke test |
+| `docs/IMAGE-MANIFEST.md` | The photographs V3.1 needs: prompts, sizes, placement and movement |
+| `docs/DEMO-GUIDE.md`, `docs/RELEASE.md` | What to say in three minutes; test report, limits and checklist. V3.0 versions are kept beside them |
 | `mockups/` | Round 1 screen mockups (open `mockups/index.html`): layout and wording. The Round 2 design sets the visual style |
 | `docs/` | Also the archived original brief (v1.0) and the master-context summary |
 
@@ -50,11 +52,11 @@ Open **Luar talian & pelajaran tersimpan** while online and press **Muat turun u
 
 ## Standalone offline lesson
 
-`npm run standalone` builds `dist-standalone/GreenSTEM-standalone/`: `index.html` holds the whole journey with a guided 3-minute demonstration, and two folders hold the Cool School and heat lessons alone as fallbacks. It needs `CHROME_PATH` for the pictures and PDFs. The folder is never committed or deployed, because it carries SAMPLE curriculum. See `docs/DEMO-GUIDE.md` and `docs/RELEASE.md`.
+`npm run standalone` builds `dist-standalone/GreenSTEM-standalone/`: `index.html` holds every screen with the 3-minute showcase, and two folders hold the Cool School and heat lessons alone as fallbacks. It needs `CHROME_PATH` for the pictures and PDFs. The folder is never committed or deployed, because it carries SAMPLE curriculum. See `docs/DEMO-GUIDE.md` and `docs/RELEASE.md`.
 
 ## Tests
 
-`npm test` runs Vitest: 249 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
+`npm test` runs Vitest: 420 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
 
 `scripts/smoke.mjs` is the **real-AI smoke test**: 8 lessons (BM and English × 4 themes), reporting median and range of seconds against the 60-second target, failures, and whether each lesson has all 14 parts, the official code and correct minutes. Usage is in the file and in `docs/ACCEPTANCE.md`.
 

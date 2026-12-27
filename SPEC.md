@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.7, 27 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.13, 27 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -884,12 +884,35 @@ Five-year break-even: B at RM13,500 a year for the service; C at RM1,500 a year 
 
 **Standalone copy.** `index.html` holds the website's own screens in one file. Replaced for this copy: navigation, pictures, the offline store, the topic lists, saving and the AI notice (`standalone/app/`). A page policy blocks every request. It is built with Vite, which the test tool already installs; nothing of it is in the website. SAMPLE curriculum is allowed only because the folder is never committed or deployed. The simple lesson copy and the heat lesson stay as fallbacks.
 
+### 18.19 Teacher-first experience (V3.1) **[Decided — owner, 27 Dec 2026; built in T19v, photographs and review pending]**
+
+**Replaces** the guided demonstration in 18.18 and the use of the eight-stage bar on teacher pages. The rules in 18.5 to 18.17 do not change. V3.0 stays the fallback.
+
+**Three experiences, one application.**
+
+| Experience | Where | Holds |
+|---|---|---|
+| Teacher Workspace | `/` and four actions: Create, Access, Connect, Measure | Everything a teacher uses, in any order. Rules, method and options open on request |
+| Government Workspace | `/decide`, linked in the footer | Eight indicator areas, pilot, simulator, five-year contract. Full evidence opens on request. The eight-stage bar appears only here. No sign-in and no new database |
+| Product Showcase | `/showcase`, linked in the footer | One teacher's day: 12 steps, 180 seconds. No management figures |
+
+**Showcase.** Each step sets the synthetic class again (`lib/showcase.ts`). The step is in the address. Next, Back, Restart, Exit; Page Down and Page Up. It asks before replacing an unsaved lesson. The internet step follows the real connection and never imitates a loss. The standalone copy says that it never had a connection. The one live AI button is separate from the prepared lesson. Text is called live AI only when the server says that a real model wrote it.
+
+**LocalConnect.** From a need to an organisation, an opportunity, a public contact and an enquiry the teacher copies. Every item states its origin: **published** (on the organisation's own page, with address and date read), **proposed** (our idea) or **invented** (demonstration). Two real public organisations are listed: Suruhanjaya Tenaga and UTM Campus Sustainability. Neither is a partner. What a page does not state is shown as not stated. Nothing is sent. Only official office contacts are stored, never a person's.
+
+**Five-year contract.** Uses the unchanged Model C assumptions: RM120,000 committed over 60 months for 12 schools. No contract is sought. Five years is not a universal limit.
+
+**Appearance.** Premium institutional: Forest, Teal, Gold, Ink, Paper; Source Serif 4 for headings and Inter for text; one main action on a screen; square edges.
+
+**Photographs.** People, places and events are shown only by photorealistic images, never by simple drawn shapes. Images are AI-generated, supplied by the owner from `docs/IMAGE-MANIFEST.md`, stored in the app and labelled "AI-generated illustration. Not a real event." A missing picture shows a plain card with its caption. Movement is short, can be skipped, and stops when the device asks for reduced motion. Scientific diagrams (18.11) stay drawings, because accuracy matters more there.
+
 ---
 
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.13 | 27 Dec 2026 | T19v: teacher-first V3.1 (18.19). Aligned with BRIEF 2.13, ARCHITECTURE 1.13, TICKETS 3.13 |
 | 2.12 | 27 Dec 2026 | T16 conditionally accepted. T19: financial refinements (18.17), guided demonstration and standalone copy of the whole journey (18.18). Aligned with BRIEF 2.12, ARCHITECTURE 1.12, TICKETS 3.12 |
 | 2.11 | 27 Dec 2026 | T18 conditionally accepted. T16 built (18.17): all eight stages now work. Thermal Detectives: camera-free limits and an illustration. Aligned with BRIEF 2.11, ARCHITECTURE 1.11, TICKETS 3.11 |
 | 2.10 | 27 Dec 2026 | T17r conditionally accepted. T18 built: GSCA (18.16), Thermal Detectives card, override fix. Aligned with BRIEF 2.10, ARCHITECTURE 1.10, TICKETS 3.10 |
