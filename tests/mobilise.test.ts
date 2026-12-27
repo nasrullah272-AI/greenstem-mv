@@ -39,6 +39,17 @@ describe("F15: Asset First, Purchase Last", () => {
     expect(requested(plan({ answers: { ...cool.answers, thermometers: 12, boxes: 12 } }))).toEqual([]);
   });
 
+  it("wanting more than enough is a separate request: thermometers and boxes stay with the school", () => {
+    const enough = { ...cool.answers, thermometers: 12, boxes: 12 };
+    for (const source of ["kitDirect", "kitShare"] as const) {
+      const lines = plan({ answers: enough, overrides: { source }, justification: "unreliable" });
+      expect(sources(lines)).toMatchObject({ thermometers: "assets", boxes: "assets", additional: source });
+      expect(requested(lines).map((l) => l.item)).toEqual(["additional"]);
+    }
+    // Short of boxes only: the choice reaches the boxes, not the thermometers.
+    expect(sources(plan({ answers: { ...enough, boxes: 0 }, overrides: { source: "kitDirect" }, justification: "frequent" }))).toMatchObject({ thermometers: "assets", boxes: "kitDirect" });
+  });
+
   it("a choice that leaves a gap is shown as not resolved", () => {
     expect(plan({ overrides: { grouping: "own", source: "assets" } })[0]).toMatchObject({ source: "unresolved" });
   });
@@ -56,7 +67,10 @@ describe("F15: Asset First, Purchase Last", () => {
           for (const l of allocate(r, answers)) {
             for (const lang of LANGS) if (!MOBILISE_TEXT[lang].needs.reasons[l.reason]) throw new Error(`no ${lang} wording: ${l.reason}`);
             // A proposed service never supplies an essential item the school has enough of, unless a reason was given.
-            if (l.tier === "essential" && l.short === 0 && (l.source === "kitDirect" || l.source === "kitShare")) expect(r.justification).toBe("frequent");
+            // T17r review: not even a justified choice may move an item the school already has.
+            if (l.tier === "essential" && l.short === 0) expect(l.source).toBe("assets");
+            if (l.tier === "essential" && l.short === null && l.item === "basics" && basics === "enough") expect(l.source).toBe("assets");
+            if (l.item === "additional") expect(r.justification).toBe("frequent");
             // A gap is never reported as met by school assets.
             if (l.short) expect(l.source).not.toBe("assets");
           }

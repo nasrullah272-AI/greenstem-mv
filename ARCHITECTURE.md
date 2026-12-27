@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.9, 27 December 2026. Reads with BRIEF.md v2.9 (what and why), SPEC.md v2.9 (full detail), TICKETS.md v3.9 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.10, 27 December 2026. Reads with BRIEF.md v2.10 (what and why), SPEC.md v2.10 (full detail), TICKETS.md v3.10 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -205,6 +205,7 @@ Why not a Vercel environment variable or a private server file: both would place
 - **Journey:** `components/JourneyState.tsx` holds one record in memory for all screens; it is cleared on refresh and never saved or sent. The lesson form reads and writes the same record, so class questions exist once (`components/ClassFields.tsx`).
 - **Mobilise and Connect (T17):** `lib/mobilise.ts` holds pure rules (`allocate()`, `matchPartners()`) and the checked partner and reference records; wording is in `lib/i18n/mobilise.ts`. The screens (`Mobilise`, `EquipmentGuide`, `LocalConnect`) make no request and read `readinessOf(journey)`, the one place a readiness result comes from. `lib/qr.ts` draws one QR size without a library. It replaces the T12 kit form.
 - **Specialist equipment (T17r):** `lib/specialist.ts` holds instruments, profiles and `routeFor()`; wording is in `lib/i18n/specialist.ts`. Chosen questions and known equipment are optional answers in the same journey record, so readiness, allocation, request and LocalConnect all follow from one change.
+- **GSCA (T18):** `lib/gsca.ts` is pure arithmetic with a schema that accepts only invented identifiers. Records live in the journey (`gsca`), so they reach `impactInputs()` in `lib/measures.ts`, the single source for T16. `/measure` is in the offline pages.
 - **Offline pack:** gained the readiness screen and the topic lists, so the form's lists also work offline. The lists are optional in the pack schema, so content already downloaded stays usable. Production lists validated records only.
 - **Browser code carries no curriculum records.** Settings moved to `lib/config.ts`, because importing them from `lib/curriculum.ts` had put the SAMPLE records inside the browser code of every deployment (hidden by the screens, not secret).
 
@@ -319,6 +320,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.10 | 27 Dec 2026 | GSCA and the T16 hand-over as built (5.5). Aligned with BRIEF 2.10, SPEC 2.10, TICKETS 3.10 |
 | 1.9 | 27 Dec 2026 | Specialist equipment rules as built (5.5). Aligned with BRIEF 2.9, SPEC 2.9, TICKETS 3.9 |
 | 1.8 | 27 Dec 2026 | Mobilise and Connect as built (5.5). Aligned with BRIEF 2.8, SPEC 2.8, TICKETS 3.8 |
 | 1.7 | 27 Dec 2026 | Readiness and journey as built (5.5); curriculum records removed from browser code. Aligned with BRIEF 2.7, SPEC 2.7, TICKETS 3.7 |

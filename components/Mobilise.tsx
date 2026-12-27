@@ -5,10 +5,12 @@ import Link from "next/link";
 import { format, type Lang } from "@/lib/i18n";
 import { JOURNEY_TEXT } from "@/lib/i18n/journey";
 import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
+import { GSCA_TEXT } from "@/lib/i18n/gsca";
 import { SPECIALIST_TEXT } from "@/lib/i18n/specialist";
 import { COOL_SCHOOL_JOURNEY, readinessOf, SHORTAGE_JOURNEY } from "@/lib/journey";
 import { allocate, PARTNERS, requested, STORY, SUPPORT, WORKFLOW, type Line } from "@/lib/mobilise";
 import { topicRule, type Readiness } from "@/lib/readiness";
+import ActivityCard from "./ActivityCard";
 import { INSTRUMENTS, PROFILES, type Instrument } from "@/lib/specialist";
 import Catalogue from "./Catalogue";
 import EquipmentGuide from "./EquipmentGuide";
@@ -58,6 +60,7 @@ export default function Mobilise({ lang }: { lang: Lang }) {
         <>
           <Story lang={lang} r={result} />
           {result.arrangement && <SpecialistKit lang={lang} />}
+          {result.arrangement && <ActivityCard lang={lang} />}
           <Needs lang={lang} r={result} readinessHref={readinessHref} />
         </>
       ) : (
@@ -80,6 +83,11 @@ export default function Mobilise({ lang }: { lang: Lang }) {
       )}
       <EquipmentGuide lang={lang} />
       <LocalConnect lang={lang} topicId={topicId} />
+      {result && (
+        <Link href={lang === "en" ? "/measure?lang=en" : "/measure"} className={`${primary} w-fit print:hidden`} data-to-measure>
+          {GSCA_TEXT[lang].title}
+        </Link>
+      )}
       <Catalogue lang={lang} />
     </div>
   );

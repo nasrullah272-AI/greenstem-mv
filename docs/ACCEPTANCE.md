@@ -317,3 +317,38 @@ Checked in this workspace in Chrome, with synthetic data.
 - Instrument profiles (use, cost, portability, care, safety) are the builder's judgement.
 - The Cool School lesson itself does not yet include worksheets for the specialist questions.
 - The standalone copy does not include these screens yet (T19). Earlier pending actions remain pending.
+
+**Owner decision, 27 Dec 2026:** T17r conditionally accepted at `9ef3d87`. The independent review was static; the 357 tests were not run again by the reviewer.
+
+| Finding from that review | What was done in T18 | What remains |
+|---|---|---|
+| A justified override could move a basic item the school already had to KitDirect or KitShare | An extra request is now a line of its own. Tests check more than 50,000 combinations: an item the school has enough of always stays a school asset | The teacher names the extra item to a coordinator; the app does not ask which |
+
+---
+
+# T18: Measure (GSCA), 27 Dec 2026
+
+Checked in this workspace in Chrome, with ten invented students. "Pass" means that the sums and screens behave as written, not that GSCA is a valid assessment.
+
+| Test | Result |
+|---|---|
+| F16 Arithmetic | **Pass.** Matches cases worked by hand: 9/20 = 45% and 13/20 = 65% is +20 percentage points. Class: totals of 64 and 73 over seven matched students give 45.7%, 52.1% and +6.4. Also agrees with a separate recount of 400 random classes |
+| Missing is not zero | **Pass.** One missing domain, or a score without evidence, gives no total and no change. An observed zero counts |
+| Outcomes not always positive | **Pass.** Four improve, one stays the same, two decline, three are incomplete |
+| Individual assessment | **Pass.** Members of a group have their own scores; identical groups are flagged |
+| Equipment earns nothing | **Pass.** No level description mentions an instrument, and scores do not depend on the equipment chosen |
+| F33 One journey | **Pass.** Pathway, instruments and partner arrive without being asked again |
+| F27 Offline, and privacy | **Pass.** Same results offline. No text box, request or storage; a refresh clears everything |
+| Hand-over to T16 | **Pass.** Anything nobody measured is empty, never an estimate |
+| Thermal Detectives card | **Pass.** Both languages; two A4 pages in a Chrome PDF. No real printer used |
+| Browser checks | 91 of 91 new; 98 specialist, 122 kits and 78 readiness, all passed |
+| Regression | **Pass.** 376 of 376 automated tests; website journeys 24 of 24 and offline 41 of 41 in each language; Cool School 21 of 21; each standalone copy 34 of 34 with the network removed |
+| Production build | Lists no lesson and no topic; no SAMPLE curriculum record in browser code |
+
+**Not tested or not done**
+
+- GSCA is unvalidated. No teacher or assessment specialist has reviewed the descriptors, no two assessors have compared scores, and the two tasks have not been tried or shown to be equally difficult.
+- The full task sheets with their data tables are not written; the screen shows the settings and prompts only.
+- The Thermal Detectives card has not been reviewed or tried.
+- The rubric is written for Cool School only.
+- The standalone copy does not include this screen yet (T19). Earlier pending actions remain pending.

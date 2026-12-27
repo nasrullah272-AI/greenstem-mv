@@ -15,7 +15,7 @@ export type Tier = "essential" | "preparation" | "enhanced" | "advanced";
 /** "unresolved": the teacher's choice leaves a gap. "check": not counted by any question. "notChosen": optional and left out. */
 export type Source = "assets" | "substitute" | "kitDirect" | "kitShare" | "localConnect" | "unresolved" | "check" | "notChosen";
 export type Line = {
-  item: "thermometers" | "boxes" | "basics" | "materials" | "models" | "buildingSystem" | Instrument;
+  item: "thermometers" | "boxes" | "basics" | "materials" | "models" | "additional" | "buildingSystem" | Instrument;
   tier: Tier;
   have: number | null;
   need: number | null;
@@ -49,11 +49,9 @@ export function allocate(r: Readiness, a: Answers): Line[] {
     const from: Source = !gap ? "assets" : chosen === "assets" ? "unresolved" : chosen;
     out.push({ item: "basics", tier: "essential", have: null, need: null, short: null, source: from, reason: !gap ? "enough" : from === "substitute" ? "substituteGeneral" : from === "unresolved" ? "unresolved" : `basic_${from}` });
   }
-  // Goes beyond the advice although nothing essential is missing: allowed, because a reason was given.
-  if (r.justification && source.recommended !== "kitShare" && kit && !out.some((l) => l.source === kit && l.tier === "essential")) {
-    const first = out[0]!;
-    out[0] = { ...first, source: kit, reason: "byChoice" };
-  }
+  // Everything the lesson needs is there, yet the teacher wants more and gave a reason. That is a new
+  // request of its own: it never changes where an item the school already has comes from.
+  if (r.justification && source.recommended === "assets" && kit) out.push({ item: "additional", tier: "preparation", have: null, need: null, short: null, source: kit, reason: "additional" });
 
   // Specialist items: first what the school has, and no loan until someone has looked.
   const essentialGap = r.gaps.some((g) => g.tier === "essential");

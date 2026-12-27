@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import type { FormValues } from "@/lib/form";
+import type { StudentRecord } from "@/lib/gsca";
 import { EMPTY_JOURNEY, type Journey } from "@/lib/journey";
 import type { Answers, Overrides } from "@/lib/readiness";
 
@@ -16,6 +17,7 @@ type JourneyState = {
   setOverrides: (value: Overrides) => void;
   /** The simulated kit and partner choices. */
   setMobilise: (value: Partial<Pick<Journey, "support" | "step" | "arrangement" | "partnerId" | "justification">>) => void;
+  setGsca: (value: StudentRecord[]) => void;
   start: (value: Journey) => void;
 };
 const Context = createContext<JourneyState | null>(null);
@@ -29,6 +31,7 @@ export function JourneyStateProvider({ children }: { children: ReactNode }) {
       setAnswers: (answers) => setJourney((j) => ({ ...j, answers, step: 0 })),
       setOverrides: (overrides) => setJourney((j) => ({ ...j, overrides, step: 0 })),
       setMobilise: (value) => setJourney((j) => ({ ...j, ...value })),
+      setGsca: (gsca) => setJourney((j) => ({ ...j, gsca })),
       start: setJourney,
     }),
     [journey],

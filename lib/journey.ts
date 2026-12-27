@@ -3,6 +3,7 @@
  * in this browser's memory and passed from stage to stage; a refresh clears it.
  */
 import type { FormValues } from "./form";
+import { SYNTHETIC_RECORDS, type StudentRecord } from "./gsca";
 import type { ArrangementId, Support } from "./mobilise";
 import { assess, type Answers, type Justification, type Overrides } from "./readiness";
 
@@ -13,7 +14,7 @@ export const STAGES = [
   { id: "mobilise", path: "/kit", status: "demo" },
   { id: "connect", path: "/kit#connect", status: "demo" },
   { id: "deliver", path: "/results", status: "working" },
-  { id: "measure", path: null, status: "notBuilt" },
+  { id: "measure", path: "/measure", status: "demo" },
   { id: "improve", path: null, status: "notBuilt" },
 ] as const;
 export type StageId = (typeof STAGES)[number]["id"];
@@ -31,10 +32,12 @@ export type Journey = {
   /** Simulated LocalConnect choice. */
   arrangement: ArrangementId | null;
   partnerId: string | null;
+  /** GSCA records. Only the invented ones can be loaded; there is no way to add a student. */
+  gsca: StudentRecord[];
   /** True while the prepared, synthetic Cool School class is in use. */
   example: boolean;
 };
-export const EMPTY_JOURNEY: Journey = { classInfo: null, answers: {}, overrides: {}, justification: null, support: "coordinator", step: 0, arrangement: null, partnerId: null, example: false };
+export const EMPTY_JOURNEY: Journey = { classInfo: null, answers: {}, overrides: {}, justification: null, support: "coordinator", step: 0, arrangement: null, partnerId: null, gsca: [], example: false };
 
 /** The readiness result for a journey: the one place every screen gets it from. */
 export const readinessOf = (j: Journey) => assess(j.classInfo, j.answers, j.overrides, j.justification);
@@ -63,6 +66,7 @@ export const SHORTAGE_JOURNEY: Journey = {
   step: 0,
   arrangement: null,
   partnerId: null,
+  gsca: SYNTHETIC_RECORDS,
   example: true,
 };
 

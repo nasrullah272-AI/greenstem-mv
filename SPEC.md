@@ -565,6 +565,7 @@ Five domains, each scored 0 to 4 (maximum 20): scientific knowledge and understa
 - A missing score is missing, never zero. **[Proposed]** If any domain is missing, show the total as incomplete rather than rescaling it.
 - **[Proposed]** Class averages of change use only students with complete scores at both points, and state how many were left out.
 - Only synthetic scores appear in the app. No student record is entered, stored or sent.
+- **[Decided — owner, 27 Dec 2026]** Zero is an observed performance that fits the level 0 description. A total needs all five domains, each with a score and at least one piece of evidence. Class averages use complete matched records only.
 
 ### 18.4 Data labels
 
@@ -784,7 +785,7 @@ Questions and counts for a prepared challenge (thermometers, boxes) appear only 
 
 **Prepared examples.** The default class is in 18.15. The original one is kept as a secondary edge case: 30 students, 8 working thermometers, no boxes. Sharing two control models lets six groups work with 8 thermometers instead of 12.
 
-**Journey bar.** Eight stages on every screen; Assess, Plan and Deliver work, Mobilise and Connect are one simulated screen (18.14), and Identify, Measure and Improve say "Not built yet". Decisions appear on the lesson form, the lesson and the kit screen. The record is held in memory and cleared by a refresh.
+**Journey bar.** Eight stages on every screen; Assess, Plan and Deliver work, Mobilise, Connect (18.14) and Measure (18.16) are simulations, and Identify and Improve say "Not built yet". Decisions appear on the lesson form, the lesson and the kit screen. The record is held in memory and cleared by a refresh.
 
 **Needs a Science teacher's judgement:** sharing one control among three groups; the group sizes; whether 60 minutes is realistic.
 
@@ -808,7 +809,7 @@ One screen, `/kit`, for stages 4 and 5. It reads the shared journey record, so n
 
 **Not built:** inventory, procurement, contracts, booking, live location, messages, real partner records.
 
-### 18.15 Shared access to specialist equipment **[Decided — owner, 27 Dec 2026; built in T17r, awaiting review]**
+### 18.15 Shared access to specialist equipment **[Decided — owner, 27 Dec 2026; built in T17r, conditionally accepted 27 Dec 2026]**
 
 GreenSTEM does not claim that Malaysian schools lack basic laboratory equipment. KitShare is about portable specialist instruments that one school may not justify buying.
 
@@ -823,7 +824,28 @@ GreenSTEM does not claim that Malaysian schools lack basic laboratory equipment.
 | Catalogue | Six proposed themes. Only the first has an interactive request. Original drawings |
 | International influences | House of Science, STELR, InspireSTEM (ANU), KIOSC, Coal Loader. Each has a source, a date, the idea taken and an important difference. None is a partner |
 
+**Extra requests (T18 fix).** A justified loan or purchase beyond what the lesson needs is a line of its own. It never changes where an item the school already has comes from.
+
 **For T16:** compare owning, pooled sharing and a managed service for specialist equipment, with labelled illustrative assumptions. Thermometers are not the main example. No saving is claimed.
+
+### 18.16 Measure: GSCA **[Decided — owner, 27 Dec 2026; built in T18, awaiting review]**
+
+One screen, `/measure`, for stage 7. Proposed and unvalidated. Not a KPM instrument, a national standard or a replacement for PBD.
+
+| Part | Rule |
+|---|---|
+| Rubric | Five domains, five levels each, described as things a teacher can see in the Cool School task. No level mentions equipment |
+| Evidence | Ten kinds, each tied to one domain, ticked by the teacher. No free text, so no personal data |
+| Assessed, or not | A score with evidence is assessed. A score without evidence does not count. "Not assessed" is never zero |
+| Before and after | The same five prompts in two settings (library, canteen). Whether they are equally difficult is untested |
+| Individuals | Each student has an own record. If all fully assessed members of a group have the same five scores, the screen asks the teacher to look again |
+| Synthetic class | Ten invented students, two groups. Seven matched: four improve, one stays the same, two decline. Three incomplete for different reasons. No way to add a student |
+| Class summary | Averages, change in percentage points, counts of each direction, completeness. States that it shows the sums, not an effect |
+| From the journey | Pathway, instruments and partner arrive without being asked again |
+| For T16 | `impactInputs()` in `lib/measures.ts` gives one synthetic record for the Command Centre and simulator. Anything nobody measured is `null`, never an estimate |
+| Proposed criterion | At least 2 in every domain after the lesson, for the future cost per competent student. Not a standard |
+
+**Thermal Detectives.** One optional activity card on the kit screen: question, investigation, limits, safety, recording table, individual writing and GSCA links. It works without a camera and prints on its own. A draft, subject to expert review and extra time.
 
 ---
 
@@ -831,6 +853,7 @@ GreenSTEM does not claim that Malaysian schools lack basic laboratory equipment.
 
 | Version | Date | Change |
 |---|---|---|
+| 2.10 | 27 Dec 2026 | T17r conditionally accepted. T18 built: GSCA (18.16), Thermal Detectives card, override fix. Aligned with BRIEF 2.10, ARCHITECTURE 1.10, TICKETS 3.10 |
 | 2.9 | 27 Dec 2026 | T17r: specialist equipment as the default story; check before borrowing; four routes; catalogue; international influences (18.15). Aligned with BRIEF 2.9, ARCHITECTURE 1.9, TICKETS 3.9 |
 | 2.8 | 27 Dec 2026 | T15b conditionally accepted; its four review findings addressed (18.13). T17 built: Mobilise and Connect (18.14). Aligned with BRIEF 2.8, ARCHITECTURE 1.8, TICKETS 3.8 |
 | 2.7 | 27 Dec 2026 | T15v accepted. T15b built (18.13). Worksheet drawings kept only under an unchanged heading. Aligned with BRIEF 2.7, ARCHITECTURE 1.7, TICKETS 3.7 |

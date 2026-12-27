@@ -36,7 +36,7 @@ export default function EquipmentGuide({ lang }: { lang: Lang }) {
   };
 
   return (
-    <section id="guide" aria-labelledby="guide-title" className="flex scroll-mt-4 flex-col gap-3" data-guide>
+    <section id="guide" aria-labelledby="guide-title" className="flex scroll-mt-4 flex-col gap-3 print:hidden print:has-[details[open]]:flex" data-guide>
       <div>
         <h2 id="guide-title" className="text-2xl font-bold">
           {t.title}

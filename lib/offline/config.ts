@@ -10,7 +10,7 @@ export const MANIFEST_KEY = "/__offline/manifest";
 export const PACK_URL = "/offline-pack.json";
 
 /** The screens that work offline. Anything else needs the internet. */
-export const OFFLINE_PAGES = ["/", "/readiness", "/create", "/results", "/kit", "/offline"] as const;
+export const OFFLINE_PAGES = ["/", "/readiness", "/create", "/results", "/kit", "/measure", "/offline"] as const;
 
 export type StoredKind = "page" | "rsc";
 

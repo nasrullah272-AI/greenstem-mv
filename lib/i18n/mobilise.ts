@@ -112,7 +112,7 @@ const ms: Words = {
   needs: {
     title: "Aset dahulu, beli kemudian",
     intro: "Setiap barang mempunyai punca yang dicadangkan dan sebabnya. Kekurangan asas dan pilihan tambahan dipisahkan.",
-    items: { thermometers: "Termometer", boxes: "Kotak seragam untuk model", basics: "Alatan asas untuk topik ini", materials: "Plastik, kerajang, kad, surat khabar, pita", models: "Set model bilik darjah siap", camera: "Kamera pengimejan terma", loggers: "Pencatat data suhu berbilang saluran", sensors: "Sensor digital suhu dan kelembapan", anemometer: "Anemometer", lightMeter: "Meter keamatan cahaya", buildingSystem: "Sistem pemantauan tenaga bangunan" },
+    items: { thermometers: "Termometer", boxes: "Kotak seragam untuk model", basics: "Alatan asas untuk topik ini", materials: "Plastik, kerajang, kad, surat khabar, pita", models: "Set model bilik darjah siap", additional: "Alatan tambahan yang diminta oleh guru", camera: "Kamera pengimejan terma", loggers: "Pencatat data suhu berbilang saluran", sensors: "Sensor digital suhu dan kelembapan", anemometer: "Anemometer", lightMeter: "Meter keamatan cahaya", buildingSystem: "Sistem pemantauan tenaga bangunan" },
     tiers: { essential: "Asas · wajib", preparation: "Pilihan · kurangkan persediaan", enhanced: "Dipertingkat · pilihan", advanced: "Lanjutan · pilihan" },
     sources: { assets: "Aset sekolah", substitute: "Pengganti atau bahan terpakai", kitDirect: "KitDirect (cadangan)", kitShare: "KitShare (cadangan)", localConnect: "LocalConnect (cadangan)", unresolved: "Belum diselesaikan", check: "Semak di sekolah", notChosen: "Tidak diperlukan" },
     reasons: {
@@ -121,6 +121,7 @@ const ms: Words = {
       basic_kitShare: "Anda memilih perkongsian. Ia mungkin tidak tiba tepat pada masanya untuk alatan yang kerap digunakan.",
       reuse: "Kumpulkan kotak terpakai yang sama saiz dan warna. Simpan untuk kelas seterusnya.",
       substituteGeneral: "Semak makmal lain dan gunakan pengganti yang selamat sebelum membeli.",
+      additional: "Alatan sedia ada sudah mencukupi untuk pelajaran ini. Permintaan tambahan ini berasaskan sebab anda; nyatakan barangnya kepada penyelaras.",
       byChoice: "Pilihan anda, dengan sebab yang direkodkan. Aset atau pengganti masih tersedia.",
       unresolved: "Punca yang dipilih tidak menutup kekurangan ini. Ubah susunan atau punca sebelum mengajar.",
       notCounted: "Tidak dikira oleh Kesediaan Bilik Darjah. Biasanya ada di sekolah atau boleh diguna semula.",
@@ -289,7 +290,7 @@ const ms: Words = {
       },
       design: { name: "Reka bentuk dan uji", text: "Murid memilih satu perubahan, membina model dan membandingkannya dengan kawalan." },
       recommend: { name: "Cadangan berasaskan bukti", text: "Murid mencadangkan hanya apa yang disokong oleh data mereka, dan membezakannya daripada apa yang mereka lihat atau dengar." },
-      assess: { name: "Taksir dengan GSCA", text: "Rangka cadangan yang belum disahkan. Skrin pengukuran belum dibina (T18)." },
+      assess: { name: "Taksir dengan GSCA", text: "Setiap murid ditaksir secara individu dengan rubrik cadangan yang belum disahkan." },
     },
     journeyRule: "Jika lawatan tidak memberi pemerhatian yang digunakan dalam reka bentuk atau cadangan, jangan adakannya.",
     costTitle: "Percuma tidak bermaksud tanpa kos",
@@ -318,7 +319,7 @@ const en: Words = {
   needs: {
     title: "Asset First, Purchase Last",
     intro: "Every item has a recommended source and a reason. Essential gaps are kept apart from optional extras.",
-    items: { thermometers: "Thermometers", boxes: "Matching boxes for the models", basics: "Basic equipment for this topic", materials: "Clear plastic, foil, card, newspaper, tape", models: "Set of ready-made model classrooms", camera: "Thermal imaging camera", loggers: "Multichannel temperature data logger", sensors: "Digital temperature and humidity sensors", anemometer: "Anemometer", lightMeter: "Light intensity meter", buildingSystem: "Building energy-monitoring system" },
+    items: { thermometers: "Thermometers", boxes: "Matching boxes for the models", basics: "Basic equipment for this topic", materials: "Clear plastic, foil, card, newspaper, tape", models: "Set of ready-made model classrooms", additional: "Extra equipment the teacher asked for", camera: "Thermal imaging camera", loggers: "Multichannel temperature data logger", sensors: "Digital temperature and humidity sensors", anemometer: "Anemometer", lightMeter: "Light intensity meter", buildingSystem: "Building energy-monitoring system" },
     tiers: { essential: "Essential · required", preparation: "Optional · less preparation", enhanced: "Enhanced · optional", advanced: "Advanced · optional" },
     sources: { assets: "School assets", substitute: "Substitute or reused items", kitDirect: "KitDirect (proposed)", kitShare: "KitShare (proposed)", localConnect: "LocalConnect (proposed)", unresolved: "Not resolved", check: "Check at school", notChosen: "Not needed" },
     reasons: {
@@ -327,6 +328,7 @@ const en: Words = {
       basic_kitShare: "You chose sharing. For items used often, they may not arrive when needed.",
       reuse: "Collect used boxes of the same size and colour. Keep them for the next class.",
       substituteGeneral: "Check other laboratories and use a safe substitute before buying.",
+      additional: "The equipment at school is already enough for this lesson. This extra request rests on your reason; tell the coordinator which item it is.",
       byChoice: "Your choice, with a recorded reason. Assets or substitutes are still available.",
       unresolved: "The chosen source does not close this gap. Change the arrangement or the source before teaching.",
       notCounted: "Classroom Readiness does not count these. Schools usually have them, or they can be reused.",
@@ -495,7 +497,7 @@ const en: Words = {
       },
       design: { name: "Design and test", text: "Students choose one change, build the model and compare it with the control." },
       recommend: { name: "Evidence-based recommendation", text: "Students recommend only what their data supports, and keep it separate from what they saw or heard." },
-      assess: { name: "Assess with GSCA", text: "A proposed framework that has not been validated. The measuring screen is not built yet (T18)." },
+      assess: { name: "Assess with GSCA", text: "Each student is assessed individually with a proposed rubric that has not been validated." },
     },
     journeyRule: "If a visit gives no observation that students use in their design or recommendation, do not hold it.",
     costTitle: "Free does not mean without cost",
