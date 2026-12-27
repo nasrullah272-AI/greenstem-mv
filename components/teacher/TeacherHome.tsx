@@ -63,7 +63,10 @@ export default function TeacherHome({ lang }: { lang: Lang }) {
             </p>
             {prepared.failed && <p role="alert" className="mt-2 font-semibold text-red-800">{t.unavailable}</p>}
           </div>
-          <button type="button" onClick={() => void prepared.open(DEMO_LESSON)} className="min-h-12 bg-teal px-6 text-lg font-bold text-white hover:bg-teal-deep" data-home-lesson>
+          <Link href={to("/project")} className="inline-flex min-h-12 items-center bg-teal px-6 text-lg font-bold text-white no-underline hover:bg-teal-deep" data-home-project>
+            {t.openProject}
+          </Link>
+          <button type="button" onClick={() => void prepared.open(DEMO_LESSON)} className="min-h-12 border border-brand px-5 text-lg font-bold text-brand hover:bg-brand-soft" data-home-lesson>
             {t.open}
           </button>
           <Link href={to("/offline")} className="inline-flex min-h-11 items-center font-semibold text-leaf underline">

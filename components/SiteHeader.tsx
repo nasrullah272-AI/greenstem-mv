@@ -19,7 +19,7 @@ export function LeafMark() {
 }
 
 /** Pages that belong to a step of a teacher's work, so that the menu shows where they are. */
-const UNDER: Record<string, string> = { "/readiness": "/create", "/results": "/create" };
+const UNDER: Record<string, string> = { "/create": "/project", "/readiness": "/project", "/results": "/project" };
 
 /**
  * One header for both workspaces (V3.1). A teacher sees four actions. The eight-stage journey is

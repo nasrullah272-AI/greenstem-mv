@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LessonForm from "@/components/LessonForm";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
+import ModeChoice from "@/components/teacher/ModeChoice";
 import PlanSteps from "@/components/teacher/PlanSteps";
 import { CONFIG, hasCurriculum } from "@/lib/curriculum";
 import { dictionary, parseLang } from "@/lib/i18n";
@@ -26,6 +27,7 @@ export default async function CreatePage({ searchParams }: Props) {
 
       <main id="main" tabIndex={-1} className="page-bg flex-1">
         <div className="mx-auto w-full max-w-6xl px-6 py-8">
+        <ModeChoice lang={lang} current="lesson" />
         <PlanSteps lang={lang} current={1} />
         <h1 className="mt-6 text-4xl font-bold">{c.title}</h1>
 

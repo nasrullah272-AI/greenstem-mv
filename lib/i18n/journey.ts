@@ -64,7 +64,7 @@ const ms: Words = {
   exampleOn: "Contoh rekaan: data kelas ini SINTETIK dan tidak mewakili mana-mana sekolah.",
   clear: "Kosongkan semua",
   classTitle: "1 · Pelajaran anda",
-  classNote: "Ditanya sekali sahaja. Pilihan ini terus digunakan dalam Pembina Pelajaran.",
+  classNote: "Ditanya sekali sahaja. Pilihan ini terus digunakan dalam Pembina Projek & Pelajaran.",
   realityTitle: "2 · Keadaan sebenar kelas",
   privacy: "Jangan masukkan nama murid atau sekolah. Jawapan kekal dalam ingatan pelayar ini dan hilang apabila halaman dimuat semula.",
   numbers: {
@@ -254,7 +254,7 @@ const ms: Words = {
   instruments: "Alat khusus yang sudah ada dan berfungsi di sekolah",
   judgeTitle: "Hanya anda boleh memutuskan",
   judge: ["Sama ada bilik, sumber haba dan aktiviti ini selamat untuk kelas anda", "Penyesuaian bagi setiap murid", "Sama ada pelajaran ini sepadan dengan DSKP yang rasmi", "Sama ada alatan yang dikira benar-benar berfungsi"],
-  next: { openLesson: "Buka pelajaran Cool School", form: "Teruskan ke Pembina Pelajaran", mobilise: "Gerakkan sumber", unavailable: "Pelajaran sedia tidak dapat dibuka sekarang. Muat turun kandungan luar talian semasa dalam talian, atau guna salinan kendiri." },
+  next: { openLesson: "Buka pelajaran Cool School", form: "Teruskan ke borang pelajaran", mobilise: "Gerakkan sumber", unavailable: "Pelajaran sedia tidak dapat dibuka sekarang. Muat turun kandungan luar talian semasa dalam talian, atau guna salinan kendiri." },
   carry: {
     title: "Daripada Kesediaan Bilik Darjah",
     edit: "Ubah",
@@ -283,7 +283,7 @@ const en: Words = {
   exampleOn: "Invented example: this class data is SYNTHETIC and describes no real school.",
   clear: "Clear everything",
   classTitle: "1 · Your lesson",
-  classNote: "Asked once only. These choices carry on into the Lesson Builder.",
+  classNote: "Asked once only. These choices carry on into the Project & Lesson Builder.",
   realityTitle: "2 · What the class really has",
   privacy: "Do not enter student or school names. Answers stay in this browser's memory and disappear when the page is reloaded.",
   numbers: {
@@ -473,7 +473,7 @@ const en: Words = {
   instruments: "Specialist instruments the school already has, in working order",
   judgeTitle: "Only you can judge",
   judge: ["Whether the room, heat source and activity are safe for your class", "Adjustments for each student", "Whether the lesson matches the official DSKP", "Whether the equipment you counted really works"],
-  next: { openLesson: "Open the Cool School lesson", form: "Continue to the Lesson Builder", mobilise: "Mobilise resources", unavailable: "The ready-made lesson cannot be opened now. Download the offline content while online, or use the standalone copy." },
+  next: { openLesson: "Open the Cool School lesson", form: "Continue to the lesson form", mobilise: "Mobilise resources", unavailable: "The ready-made lesson cannot be opened now. Download the offline content while online, or use the standalone copy." },
   carry: {
     title: "From Classroom Readiness",
     edit: "Change",

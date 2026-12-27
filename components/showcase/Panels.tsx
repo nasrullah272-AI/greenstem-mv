@@ -5,14 +5,15 @@ import { friendlyError } from "@/lib/client-errors";
 import { changeOf, DOMAINS, nextFocus, resultOf, stateOf } from "@/lib/gsca";
 import { dictionary, format, type Lang } from "@/lib/i18n";
 import { GSCA_TEXT } from "@/lib/i18n/gsca";
-import { JOURNEY_TEXT } from "@/lib/i18n/journey";
 import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
+import { PROJECT_TEXT } from "@/lib/i18n/project";
 import { SHOWCASE_TEXT } from "@/lib/i18n/showcase";
 import { SPECIALIST_TEXT } from "@/lib/i18n/specialist";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { readinessOf } from "@/lib/journey";
 import { allocate, type Line } from "@/lib/mobilise";
 import { checkConnection, reportAi } from "@/lib/offline/store";
+import { READY_WEEK, WEEKS } from "@/lib/project";
 import { studentWorksheet } from "@/lib/results";
 import { STANDALONE } from "@/lib/runtime";
 import type { Lesson } from "@/lib/schema";
@@ -45,26 +46,22 @@ export function SlidePreview({ current, index, zoom }: { current: CurrentLesson;
 const MATERIALS = ["plan", "slides", "worksheet", "guide", "challenge", "rubric"] as const;
 type Material = (typeof MATERIALS)[number];
 
-/** Create: what the class needs, then the real lesson and its real materials. */
+/** Create: the proposed project, then the real lesson and its real materials for Week 2. */
 export function CreatePanel({ lang, ready, onPrepare }: { lang: Lang; ready: boolean; onPrepare: () => void }) {
   const t = SHOWCASE_TEXT[lang].create;
-  const a = SHOWCASE_TEXT[lang].access;
-  const j = JOURNEY_TEXT[lang];
+  const p = PROJECT_TEXT[lang];
   const { journey } = useJourney();
   const { current } = useLessonState();
   const [open, setOpen] = useState<Material>("slides");
   const r = readinessOf(journey);
   const info = journey.classInfo;
-  if (!r?.arrangement || !info || !current) return null;
+  if (!r || !info || !current) return null;
   const facts: [string, string][] = [
     [t.topic, t.topicText],
     [t.className, format(t.classText, { form: info.form!, n: journey.answers.students! })],
-    [t.minutes, format(t.minutesText, { n: info.durationMinutes })],
+    [t.minutes, ready ? format(t.minutesText, { n: info.durationMinutes }) : t.projectTime],
     [t.internet, t.internetText],
   ];
-  const option = (id: "pathway" | "grouping" | "delivery") => j.recommendations[id].options[r.recommendations[id].chosen]!;
-  const title = (id: "pathway" | "grouping" | "delivery") => j.recommendations[id].title;
-  const n = r.arrangement;
   return (
     <div className="flex flex-col gap-4" data-panel="create" data-ready-lesson={ready}>
       <dl className="grid grid-cols-2 gap-x-5 gap-y-2 md:grid-cols-[1.5fr_1.4fr_1fr_1fr]">
@@ -77,25 +74,22 @@ export function CreatePanel({ lang, ready, onPrepare }: { lang: Lang; ready: boo
       </dl>
       {!ready ? (
         <>
-          <div>
-            <h2 className="mb-1 font-sans text-xl font-bold">{t.recommended}</h2>
-            <ul className="text-lg" data-recommended>
-              {[
-                [title("pathway"), option("pathway"), ""],
-                [title("grouping"), option("grouping"), format(j.countText, { groups: n.groups, size: n.size, controls: n.controls })],
-                [MOBILISE_TEXT[lang].needs.items.thermometers, format(a.count, { have: n.thermometers.have, need: n.thermometers.need }), ""],
-                [title("delivery"), option("delivery"), ""],
-              ].map(([k, v, more]) => (
-                <li key={k} className="grid gap-x-4 border-b border-line py-2.5 sm:grid-cols-[13rem_1fr]">
-                  <span className="text-base text-muted">{k}</span>
-                  <span>
-                    <strong>{v}</strong>
-                    {more && <span className="block text-base text-muted">{more}</span>}
-                  </span>
-                </li>
-              ))}
-            </ul>
+          <div className="bg-brand px-5 py-3.5 text-white">
+            <p className="font-bold text-sun">{p.questionTitle}</p>
+            <p className="font-display text-2xl font-semibold leading-snug">{p.question}</p>
           </div>
+          <ol className="grid gap-x-4 gap-y-3 sm:grid-cols-2" data-roadmap>
+            {WEEKS.map((w, i) => (
+              <li key={w.id} className={`border-l-[6px] px-4 py-2.5 ${w.id === READY_WEEK ? "border-teal bg-brand-soft" : "border-edge bg-paper"}`}>
+                <p className="text-sm font-bold text-leaf">
+                  {format(p.week, { n: i + 1 })} · {format(p.minutes, { n: w.minutes })}
+                </p>
+                <p className="text-xl font-bold">{p.weeks[w.id].name}</p>
+                <p className="text-lg leading-snug">{p.weeks[w.id].line}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="font-semibold text-ochre">{t.proposal}</p>
           <button type="button" onClick={onPrepare} className={`${primary} w-fit`} data-prepare>
             {t.prepare}
           </button>

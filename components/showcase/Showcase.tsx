@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { format, type Lang } from "@/lib/i18n";
+import { PROJECT_TEXT } from "@/lib/i18n/project";
 import { SHOWCASE_TEXT } from "@/lib/i18n/showcase";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { IDENTITY } from "@/lib/identity";
+import { WEEKS } from "@/lib/project";
 import { setAddress } from "@/lib/runtime";
 import { pictureOf } from "@/lib/scenes";
-import { clock, DEMO_LESSON, FILMS, showcaseJourney, stepInAddress, stepIndex, STEPS, TOTAL_SECONDS } from "@/lib/showcase";
+import { clock, DEMO_LESSON, FILMS, showcaseJourney, stepInAddress, stepIndex, STEPS, TOTAL_SECONDS, WEEK_OF } from "@/lib/showcase";
 import { ACTIONS } from "@/lib/teacher";
 import { useJourney } from "../JourneyState";
 import LanguageSwitch from "../LanguageSwitch";
@@ -138,6 +140,7 @@ export default function Showcase({ lang }: { lang: Lang }) {
   const next = () => at < LAST && go(at + 1, demo.startedAt);
   const has = (id: Parameters<typeof stepIndex>[0]) => at >= stepIndex(id);
   const film = FILMS[step.id];
+  const week = WEEK_OF[step.id];
   const button = "min-h-11 px-5 font-bold disabled:opacity-40";
   return (
     <Frame lang={lang} path={`/showcase?step=${at + 1}`}>
@@ -149,7 +152,10 @@ export default function Showcase({ lang }: { lang: Lang }) {
             <div>
               {step.part !== "fairness" && (
                 <>
-                  <p className="font-bold text-leaf">{TEACHER_TEXT[lang].actions[step.part].word}</p>
+                  <p className="font-bold text-leaf" data-now-week={week}>
+                    {TEACHER_TEXT[lang].actions[step.part].word}
+                    {week && ` · ${format(PROJECT_TEXT[lang].week, { n: WEEKS.findIndex((w) => w.id === week) + 1 })}: ${PROJECT_TEXT[lang].weeks[week].name}`}
+                  </p>
                   <h1 className="mt-1 text-[2.5rem] leading-[1.08]">{t.parts[step.part].headline}</h1>
                   <p className="mb-4 mt-2 text-lg text-muted">{t.parts[step.part].benefit}</p>
                 </>
@@ -231,13 +237,13 @@ function Frame({ lang, path, children }: { lang: Lang; path: string; children: R
 }
 
 /** The opening and closing photograph, with words on solid Forest so that they are always readable. */
-function Cover({ lang, title, big = false, children }: { lang: Lang; title?: string; big?: boolean; children?: React.ReactNode }) {
+function Cover({ lang, title, children }: { lang: Lang; title?: string; children?: React.ReactNode }) {
   const t = SHOWCASE_TEXT[lang];
   const p = pictureOf("hero")!;
   return (
     <div className="on-dark grid flex-1 bg-brand text-white lg:grid-cols-[5fr_6fr]">
       <div className="flex flex-col justify-center gap-5 px-6 py-10 lg:px-12">
-        <h1 className={`${big ? "text-[2.75rem]" : "text-[3.5rem]"} leading-[1.08]`}>{title ?? t.title}</h1>
+        <h1 className="text-[2.75rem] leading-[1.08]">{title ?? t.title}</h1>
         {!title && <p className="text-2xl text-[#e4ece9]">{t.subtitle}</p>}
         <p className="text-xl font-bold text-sun">{IDENTITY.tagline}</p>
         {children}
@@ -268,7 +274,7 @@ function Opening({ lang }: { lang: Lang }) {
     </>
   );
 }
-const Closing = ({ lang }: { lang: Lang }) => <Cover lang={lang} title={SHOWCASE_TEXT[lang].close} big />;
+const Closing = ({ lang }: { lang: Lang }) => <Cover lang={lang} title={SHOWCASE_TEXT[lang].close} />;
 
 /** The same panel as the workspace. The story opens one proposal; a viewer can choose any other. */
 function Connect({ lang, told, onTold }: { lang: Lang; told: boolean; onTold: () => void }) {

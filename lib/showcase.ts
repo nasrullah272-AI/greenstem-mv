@@ -1,11 +1,12 @@
 /**
- * Product Showcase (V3.1, SPEC 18.19): one teacher's day in three minutes. A step says only which
+ * Product Showcase (SPEC 18.19, 18.20): one teacher and one class through a proposed four-week project, in three minutes. A step says only which
  * part of the story is on screen. What appears is worked out by the same rules as the Teacher
  * Workspace, from the same synthetic class, and each step rebuilds that class, so a wrong click
  * never spoils the next one. No management view appears here.
  */
 import { SYNTHETIC_RECORDS, withMark, type StudentRecord } from "./gsca";
 import { COOL_SCHOOL_JOURNEY, type Journey } from "./journey";
+import type { WeekId } from "./project";
 import type { SceneId } from "./scenes";
 
 export const DEMO_LESSON = "E-04";
@@ -14,8 +15,8 @@ export type Part = (typeof PARTS)[number];
 
 export const STEPS = [
   { id: "open", part: "open", seconds: 15 },
-  { id: "class", part: "create", seconds: 10 },
-  { id: "lesson", part: "create", seconds: 30 },
+  { id: "roadmap", part: "create", seconds: 22 },
+  { id: "lesson", part: "create", seconds: 18 },
   { id: "assets", part: "access", seconds: 12 },
   { id: "request", part: "access", seconds: 18 },
   { id: "matches", part: "connect", seconds: 12 },
@@ -32,16 +33,23 @@ export const stepIndex = (id: StepId) => STEPS.findIndex((s) => s.id === id);
 /** When a step should begin, in seconds. */
 export const startOf = (index: number) => STEPS.slice(0, index).reduce((n, s) => n + s.seconds, 0);
 
+/** The project week each step belongs to. The others are about the whole project. */
+export const WEEK_OF: Partial<Record<StepId, WeekId>> = {
+  lesson: "investigate", assets: "investigate", request: "investigate",
+  matches: "innovate", together: "innovate",
+  evidence: "communicate", profile: "communicate",
+};
+
 /** The photographs that play once after a step's action. The other steps show the first one, still. */
 export const FILMS: Partial<Record<StepId, readonly SceneId[]>> = {
-  class: ["create-1"],
-  lesson: ["create-2", "create-3", "create-4"],
+  roadmap: ["create-1", "create-2"],
+  lesson: ["create-3", "create-4"],
   assets: ["access-1"],
   request: ["access-1", "access-2", "access-3"],
   matches: ["connect-1"],
-  together: ["connect-1", "connect-2", "connect-3"],
+  together: ["connect-2", "connect-3", "measure-3"],
   evidence: ["measure-1"],
-  profile: ["measure-1", "measure-2", "measure-3"],
+  profile: ["measure-1", "measure-2"],
   connection: ["fairness-1", "fairness-2"],
   offline: ["fairness-3"],
 };

@@ -22,7 +22,7 @@ describe("Product Showcase (V3.1)", () => {
     expect([...new Set(STEPS.map((s) => s.part))]).toEqual([...PARTS]);
     expect(TOTAL_SECONDS).toBe(180);
     const begins = (id: Parameters<typeof stepIndex>[0]) => startOf(stepIndex(id));
-    expect([begins("class"), begins("assets"), begins("matches"), begins("evidence"), begins("connection"), begins("close")]).toEqual([15, 55, 85, 115, 135, 170]);
+    expect([begins("roadmap"), begins("assets"), begins("matches"), begins("evidence"), begins("connection"), begins("close")]).toEqual([15, 55, 85, 115, 135, 170]);
     expect(OFFLINE_PAGES).toContain("/showcase");
     const code = ["Showcase", "Panels", "Film"].map((f) => readFileSync(`components/showcase/${f}.tsx`, "utf8")).join("\n");
     expect(code).not.toMatch(/Simulator|ContractView|PilotView|lib\/value|lib\/command|\/decide/);
@@ -71,7 +71,7 @@ describe("Product Showcase (V3.1)", () => {
     expect(en.measure.invented).toMatch(/not a real student/);
     expect(en.measure.unvalidated).toMatch(/not been validated/);
     expect(en.live.mock).toMatch(/not AI/);
-    expect(en.fairness.needsList[0]).toMatch(/Live AI/);
+    expect(en.fairness.needsList.join(" ")).toMatch(/Live AI.*External websites.*Updated information.*Email and online calls/);
     for (const lang of LANGS) for (const s of STEPS) expect(SHOWCASE_TEXT[lang].now[s.id]).toBeTruthy();
     expect(SHOWCASE_TEXT.ms.create.origin).toMatch(/bukan langsung.*Belum disemak pakar/);
     expect(TEACHER_TEXT.ms.illustration).toMatch(/Bukan peristiwa sebenar/);

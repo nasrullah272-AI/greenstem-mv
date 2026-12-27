@@ -16,7 +16,9 @@ import ResultsView from "@/components/results/ResultsView";
 import Showcase from "@/components/showcase/Showcase";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
 import ConnectWorkspace from "@/components/teacher/ConnectWorkspace";
+import ModeChoice from "@/components/teacher/ModeChoice";
 import PlanSteps from "@/components/teacher/PlanSteps";
+import ProjectRoadmap from "@/components/teacher/ProjectRoadmap";
 import TeacherHome from "@/components/teacher/TeacherHome";
 import { CONFIG } from "@/lib/config";
 import { dictionary, parseLang, type Lang } from "@/lib/i18n";
@@ -65,9 +67,17 @@ function Page({ path, lang }: { path: string; lang: Lang }): ReactNode {
         <ReadinessForm lang={lang} limits={limits} curriculumAvailable />
       </>
     );
+  if (path === "/project")
+    return (
+      <>
+        <ModeChoice lang={lang} current="project" />
+        <ProjectRoadmap lang={lang} />
+      </>
+    );
   if (path === "/create")
     return (
       <>
+        <ModeChoice lang={lang} current="lesson" />
         <PlanSteps lang={lang} current={1} />
         <h1 className="mt-6 text-4xl font-bold">{dictionary(lang).create.title}</h1>
         <div className="mt-6">
