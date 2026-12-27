@@ -1,0 +1,428 @@
+[
+  {
+    "id": "st",
+    "kind": "real",
+    "name": {
+      "ms": "Suruhanjaya Tenaga, Bangunan Diamond",
+      "en": "Suruhanjaya Tenaga (Energy Commission), Diamond Building"
+    },
+    "needs": [
+      "cooling",
+      "energy"
+    ],
+    "why": {
+      "ms": "Bangunan pejabat cekap tenaga di Putrajaya",
+      "en": "An energy-efficient office building in Putrajaya"
+    },
+    "contact": {
+      "phone": "03-8870 8500",
+      "email": null,
+      "url": "https://www.st.gov.my/about-us/diamond-building",
+      "checked": "2026-12-27",
+      "label": {
+        "ms": "Talian umum rasmi",
+        "en": "Official general line"
+      }
+    },
+    "note": {
+      "ms": "Laman rasminya tidak menyatakan kos, saiz kumpulan atau kesesuaian untuk murid.",
+      "en": "Its official page does not state cost, group size or suitability for students."
+    },
+    "partnerId": null,
+    "opportunities": [
+      {
+        "id": "st-visit",
+        "category": "visit",
+        "provenance": "published",
+        "mode": "schoolToExpert",
+        "needs": [
+          "cooling",
+          "energy"
+        ],
+        "what": {
+          "ms": "Lihat teduhan, cahaya siang dan penyejukan pada bangunan sebenar.",
+          "en": "See shade, daylight and cooling in a real building."
+        },
+        "purpose": {
+          "ms": "Bandingkan pilihan reka bentuk sebenar dengan model murid.",
+          "en": "Compare real design choices with the students' models."
+        },
+        "outcomes": [
+          {
+            "ms": "Menerangkan dua cara bangunan mengurangkan haba",
+            "en": "Explain two ways a building keeps heat out"
+          },
+          {
+            "ms": "Menilai semula reka bentuk sendiri dengan bukti",
+            "en": "Re-evaluate their own design with evidence"
+          }
+        ],
+        "duration": {
+          "text": {
+            "ms": "Selasa, 10 pagi hingga 12 tengah hari",
+            "en": "Tuesdays, 10 am to 12 noon"
+          },
+          "basis": "published"
+        },
+        "evidence": "decision",
+        "contact": {
+          "phone": "03-8870 8500",
+          "email": "visit@st.gov.my",
+          "label": {
+            "ms": "Pertanyaan lawatan rasmi",
+            "en": "Official visit enquiries"
+          }
+        }
+      },
+      {
+        "id": "st-expert",
+        "category": "expert",
+        "provenance": "proposed",
+        "mode": "expertToSchool",
+        "needs": [
+          "cooling"
+        ],
+        "what": {
+          "ms": "Seorang jurutera bangunan menyoal reka bentuk murid dan data mereka.",
+          "en": "A building engineer questions the students' designs and data."
+        },
+        "purpose": {
+          "ms": "Murid mempertahankan keputusan mereka kepada pakar sebenar.",
+          "en": "Students defend a decision to a real expert."
+        },
+        "outcomes": [
+          {
+            "ms": "Menyokong cadangan dengan data sendiri",
+            "en": "Support a recommendation with their own data"
+          },
+          {
+            "ms": "Menambah baik reka bentuk selepas maklum balas",
+            "en": "Improve the design after feedback"
+          }
+        ],
+        "duration": {
+          "text": {
+            "ms": "Satu waktu, anggaran kami",
+            "en": "One lesson, our estimate"
+          },
+          "basis": "estimated"
+        },
+        "evidence": "decision",
+        "contact": null
+      },
+      {
+        "id": "st-online",
+        "category": "online",
+        "provenance": "proposed",
+        "mode": "remote",
+        "needs": [
+          "cooling",
+          "energy"
+        ],
+        "what": {
+          "ms": "Sesi soal jawab dalam talian tentang data ujian murid.",
+          "en": "An online question session about the students' test data."
+        },
+        "purpose": {
+          "ms": "Pakar boleh dihubungi tanpa perjalanan.",
+          "en": "Reach an expert without travel."
+        },
+        "outcomes": [
+          {
+            "ms": "Menulis soalan saintifik yang jelas",
+            "en": "Write clear scientific questions"
+          },
+          {
+            "ms": "Mentafsir pola suhu",
+            "en": "Interpret temperature patterns"
+          }
+        ],
+        "duration": {
+          "text": {
+            "ms": "30 minit, anggaran kami",
+            "en": "30 minutes, our estimate"
+          },
+          "basis": "estimated"
+        },
+        "evidence": "reasoning",
+        "contact": null
+      }
+    ]
+  },
+  {
+    "id": "utm",
+    "kind": "real",
+    "name": {
+      "ms": "Universiti Teknologi Malaysia, Kelestarian Kampus",
+      "en": "Universiti Teknologi Malaysia, Campus Sustainability"
+    },
+    "needs": [
+      "cooling",
+      "energy"
+    ],
+    "why": {
+      "ms": "Makmal hidup kampus tentang tenaga, dan satu bernama Green School",
+      "en": "Campus living labs on energy, and one named Green School"
+    },
+    "contact": {
+      "phone": "07-553 3152",
+      "email": "utmcs@utm.my",
+      "url": "https://sustainable.utm.my/living-lab/",
+      "checked": "2026-12-27",
+      "label": {
+        "ms": "Pejabat rasmi",
+        "en": "Official office"
+      }
+    },
+    "note": {
+      "ms": "Laman rasminya menerangkan matlamat, tetapi tidak menyatakan lawatan, kos atau tempoh.",
+      "en": "Its official page describes the aim, but does not state visits, cost or duration."
+    },
+    "partnerId": null,
+    "opportunities": [
+      {
+        "id": "utm-lab",
+        "category": "livingLab",
+        "provenance": "proposed",
+        "mode": "schoolToExpert",
+        "needs": [
+          "cooling",
+          "energy"
+        ],
+        "what": {
+          "ms": "Siasat penggunaan tenaga sekolah dengan kaedah makmal hidup kampus.",
+          "en": "Investigate the school's own energy use with a campus living-lab method."
+        },
+        "purpose": {
+          "ms": "Sekolah menjadi tempat menyiasat, bukan sekadar tempat belajar.",
+          "en": "The school becomes the place to investigate, not only to study."
+        },
+        "outcomes": [
+          {
+            "ms": "Merancang ukuran di beberapa tempat",
+            "en": "Plan measurements in several places"
+          },
+          {
+            "ms": "Mencadangkan satu perubahan yang disokong data",
+            "en": "Recommend one change that data supports"
+          }
+        ],
+        "duration": {
+          "text": {
+            "ms": "Beberapa minggu, anggaran kami",
+            "en": "Several weeks, our estimate"
+          },
+          "basis": "estimated"
+        },
+        "evidence": "reasoning",
+        "contact": null
+      },
+      {
+        "id": "utm-mentor",
+        "category": "mentor",
+        "provenance": "proposed",
+        "mode": "remote",
+        "needs": [
+          "cooling"
+        ],
+        "what": {
+          "ms": "Penyelidik memberi maklum balas bertulis kepada reka bentuk murid.",
+          "en": "A researcher gives written feedback on the students' designs."
+        },
+        "purpose": {
+          "ms": "Murid melihat bagaimana saintis mempersoalkan bukti.",
+          "en": "Students see how scientists question evidence."
+        },
+        "outcomes": [
+          {
+            "ms": "Menyemak semula kesimpulan",
+            "en": "Revise a conclusion"
+          },
+          {
+            "ms": "Menyatakan had model",
+            "en": "State the limits of a model"
+          }
+        ],
+        "duration": {
+          "text": {
+            "ms": "Dua pusingan, anggaran kami",
+            "en": "Two rounds, our estimate"
+          },
+          "basis": "estimated"
+        },
+        "evidence": "knowledge",
+        "contact": null
+      }
+    ]
+  },
+  {
+    "id": "engineers",
+    "kind": "invented",
+    "name": {
+      "ms": "Kelab Jurutera Contoh",
+      "en": "Example Engineers' Club"
+    },
+    "needs": [
+      "cooling"
+    ],
+    "why": {
+      "ms": "Seorang jurutera penyejukan bangunan yang datang ke sekolah",
+      "en": "A building cooling engineer who comes to schools"
+    },
+    "contact": null,
+    "note": null,
+    "partnerId": "SYN-03",
+    "opportunities": [
+      {
+        "id": "eng-expert",
+        "category": "expert",
+        "provenance": "invented",
+        "mode": "expertToSchool",
+        "needs": [
+          "cooling"
+        ],
+        "what": {
+          "ms": "Jurutera membantu murid membaca data pencatat dan aliran udara.",
+          "en": "An engineer helps students read logger and airflow data."
+        },
+        "purpose": {
+          "ms": "Murid menyemak sama ada data menyokong reka bentuk.",
+          "en": "Students check whether the data supports the design."
+        },
+        "outcomes": [
+          {
+            "ms": "Mentafsir graf suhu",
+            "en": "Interpret a temperature graph"
+          },
+          {
+            "ms": "Menambah baik reka bentuk",
+            "en": "Improve a design"
+          }
+        ],
+        "duration": {
+          "text": {
+            "ms": "Satu waktu, contoh rekaan",
+            "en": "One lesson, invented example"
+          },
+          "basis": "estimated"
+        },
+        "evidence": "reasoning",
+        "contact": null
+      }
+    ]
+  },
+  {
+    "id": "university",
+    "kind": "invented",
+    "name": {
+      "ms": "Makmal Hidup Universiti Contoh",
+      "en": "Example University Living Laboratory"
+    },
+    "needs": [
+      "cooling",
+      "energy"
+    ],
+    "why": {
+      "ms": "Lawatan video ke bangunan kampus yang dipantau",
+      "en": "A video tour of a monitored campus building"
+    },
+    "contact": null,
+    "note": null,
+    "partnerId": "SYN-04",
+    "opportunities": [
+      {
+        "id": "uni-online",
+        "category": "online",
+        "provenance": "invented",
+        "mode": "remote",
+        "needs": [
+          "cooling",
+          "energy"
+        ],
+        "what": {
+          "ms": "Bandingkan data murid dengan data bangunan yang dipantau.",
+          "en": "Compare the students' data with a monitored building."
+        },
+        "purpose": {
+          "ms": "Data sebenar yang tidak boleh diukur di sekolah.",
+          "en": "Data that cannot be measured at school."
+        },
+        "outcomes": [
+          {
+            "ms": "Membandingkan dua set data",
+            "en": "Compare two sets of data"
+          },
+          {
+            "ms": "Menerangkan perbezaan",
+            "en": "Explain a difference"
+          }
+        ],
+        "duration": {
+          "text": {
+            "ms": "Satu waktu, contoh rekaan",
+            "en": "One lesson, invented example"
+          },
+          "basis": "estimated"
+        },
+        "evidence": "reasoning",
+        "contact": null
+      }
+    ]
+  },
+  {
+    "id": "water",
+    "kind": "invented",
+    "name": {
+      "ms": "Loji Air Contoh",
+      "en": "Example Water Plant"
+    },
+    "needs": [
+      "water"
+    ],
+    "why": {
+      "ms": "Jurutera air dan proses rawatan",
+      "en": "A water engineer and the treatment process"
+    },
+    "contact": null,
+    "note": null,
+    "partnerId": "SYN-05",
+    "opportunities": [
+      {
+        "id": "water-visit",
+        "category": "visit",
+        "provenance": "invented",
+        "mode": "schoolToExpert",
+        "needs": [
+          "water"
+        ],
+        "what": {
+          "ms": "Lihat bagaimana air mentah dirawat dan diuji.",
+          "en": "See how raw water is treated and tested."
+        },
+        "purpose": {
+          "ms": "Kaitkan kualiti air dengan ujian makmal sekolah.",
+          "en": "Connect water quality with school laboratory tests."
+        },
+        "outcomes": [
+          {
+            "ms": "Menerangkan satu langkah rawatan",
+            "en": "Explain one treatment step"
+          },
+          {
+            "ms": "Membandingkan sampel air",
+            "en": "Compare water samples"
+          }
+        ],
+        "duration": {
+          "text": {
+            "ms": "Setengah hari, contoh rekaan",
+            "en": "Half a day, invented example"
+          },
+          "basis": "estimated"
+        },
+        "evidence": "knowledge",
+        "contact": null
+      }
+    ]
+  }
+]
