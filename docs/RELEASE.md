@@ -8,21 +8,24 @@ Date: 27 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from th
 
 | Area | Result |
 |---|---|
-| Automated tests | 420 of 420 |
+| Automated tests | 426 of 426 |
+| Four-week project page, both languages, online and offline | 70 of 70: every week, links to the existing screens, a teacher's own class kept, keyboard, nothing sent or stored |
 | Showcase on the website, both languages | 30 of 30: online, offline, connection lost at the reveal, immediate refresh, restart, remote keys, language change, nothing sent |
 | Standalone copy, all networking removed | 51 of 51: showcase, refresh, browser restart, teacher pages, Government Workspace, first PowerPoint export, folder name with spaces |
 | Government Workspace and simulator | 190 of 190 |
 | GSCA | 91 of 91 |
-| Specialist kit; kits and LocalConnect; readiness | 98, 131 and 78, all passed |
+| Specialist kit; kits and LocalConnect; readiness | 98, 130 and 78, all passed |
 | Website journeys | 24 of 24 in each language |
 | Website offline | 41 of 41 in each language |
 | Cool School offline | 21 of 21 |
 | Lesson-only standalone copies | 34 of 34 each |
-| Screen fit | 12 showcase steps fit 1366 × 768 with no scrolling; 10 pages have no sideways scroll at 1366 and 390 pixels |
+| Screen fit | 12 showcase steps fit 1366 × 768 with no scrolling; 11 pages have no sideways scroll at 1366 and 390 pixels |
 
 The browser tests were changed to follow the new navigation. Their checks of rules, figures and privacy are the same. The eleven-step V3.0 demo tests were replaced by the showcase tests. Unit tests rewritten: the demo test, two homepage wording tests and one list of labels.
 
 **Unchanged from V3.0:** financial calculations, GSCA scoring, readiness and allocation rules, curriculum safeguards, service worker, limits and privacy controls.
+
+**Guided project (T19w):** a new page and new wording only. The 120-minute lesson and its materials are unchanged.
 
 **Found and fixed**
 
@@ -30,6 +33,12 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 - An answer from the test AI could have been labelled as live AI. The server now says where the text came from, and anything else is called sample text.
 
 ## 2. Known limitations
+
+- **Only Week 2 of the four-week project has complete teaching materials.** Weeks 1, 3 and 4 have guidance. Eight materials are named as not written: observation sheet, question sorting, starting task, feedback record, second-test sheet, presentation guide, final task and reflection sheet.
+- **The six hours are not validated.** The split of 60, 120, 120 and 60 minutes is the builder's proposal. Two hours are the existing lesson; four hours are extra teaching time that nobody has checked against a school timetable.
+- **Weeks 1 and 4 use GSCA's before and after records, but the matching tasks are not written.** GSCA has no record for the weeks between. The invented records do not show development over a project.
+- The week-by-week guidance was written during development and has not been reviewed by a teacher.
+- The page has one project. It does not create others, track progress or save anything.
 
 - **Most photographs are not made yet.** Four earlier AI-generated photographs stand in for `hero`, `create-4`, `access-1` and `measure-1`. The other places show a plain green card. The short photo sequences start only when their pictures exist, so they have not been seen with real pictures ([IMAGE-MANIFEST.md](IMAGE-MANIFEST.md)).
 - Real Gemini has not been tested on this version. No answer time has been recorded.
@@ -45,7 +54,9 @@ The presentation laptop, projector and remote with V3.1; Microsoft Edge and Safa
 
 None of these has been reported as done:
 
-- [ ] Photographs supplied (by 30 December), with the school uniform confirmed
+- [ ] Master character reference and `hero` reviewed, then the other photographs (by 30 December)
+- [ ] Teacher review of the four-week plan: hours, order and guidance (by 30 December)
+- [ ] Curriculum check of the project against the official DSKP
 - [ ] Teacher review of the lesson, shared control, GSCA rubric and activity card (by 30 December)
 - [ ] V3.1 on the presentation laptop with projector and remote (1 January)
 - [ ] PowerPoint file opened in Microsoft PowerPoint

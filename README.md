@@ -6,7 +6,7 @@ PRESTIJ CPS-SC capstone · Pusat Pendidikan STEM (PPSTEM), KPM.
 
 **Status (26 Dec 2026):** the Lesson Builder is built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13; results in [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)). `main` is still at T07. Real Gemini lessons were tested on a Preview on 4 Dec (8/8, median 33 s); without a key, the free **mock** is used. **All curriculum content is SAMPLE, not official DSKP.** Not yet for use by teachers.
 
-V3.0 adds a labelled demonstration of the proposed delivery model around the Lesson Builder (SPEC 18). V3.1 (branch `feature/greenstem-v3.1-visual`) puts the teacher first: a Teacher Workspace, a separate Government Workspace and a three-minute showcase (SPEC 18.19). GreenSTEM is a proposal, not an approved KPM programme.
+V3.0 adds a labelled demonstration of the proposed delivery model around the Lesson Builder (SPEC 18). V3.1 (branch `feature/greenstem-v3.1-visual`) puts the teacher first: a Teacher Workspace, a separate Government Workspace and a three-minute showcase (SPEC 18.19), with one proposed four-week guided project around the Cool School lesson (SPEC 18.20). GreenSTEM is a proposal, not an approved KPM programme.
 
 **This repository is public.** Never commit API keys, `.env` files, personal data, unpublished KPM documents, or DSKP text before reproduction permission is confirmed.
 
@@ -56,7 +56,7 @@ Open **Luar talian & pelajaran tersimpan** while online and press **Muat turun u
 
 ## Tests
 
-`npm test` runs Vitest: 420 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
+`npm test` runs Vitest: 426 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
 
 `scripts/smoke.mjs` is the **real-AI smoke test**: 8 lessons (BM and English × 4 themes), reporting median and range of seconds against the 60-second target, failures, and whether each lesson has all 14 parts, the official code and correct minutes. Usage is in the file and in `docs/ACCEPTANCE.md`.
 

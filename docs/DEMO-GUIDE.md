@@ -1,6 +1,6 @@
 # GreenSTEM V3.1: three-minute showcase guide
 
-For the defence on 7 January 2027, 2:32 PM (Malaysia time). The story is one teacher's day. Management figures are for the question period, in the Government Workspace.
+For the defence on 7 January 2027, 2:32 PM (Malaysia time). The story is **From one curriculum topic to four weeks of meaningful learning**: one teacher and one class. Management figures are for the question period, in the Government Workspace.
 
 **If V3.0 is chosen on 2 January,** use `DEMO-GUIDE-V3.0.md` with the V3.0 ZIP. Do not mix the two.
 
@@ -28,17 +28,17 @@ Use B only after five clean rehearsals on the presentation laptop. Before B: ope
 
 | Step | Start | Say (English) | Sebut (BM) |
 |---|---|---|---|
-| 1 Opening | 0:00 | This is one day in the life of a Science teacher. Four actions: create, access, connect, measure. | Ini satu hari dalam hidup seorang guru Sains. Empat tindakan: cipta, akses, hubung, ukur. |
-| 2 Class | 0:15 | She starts with her real class: thirty students, two hours, weak internet. GreenSTEM recommends how to run it. | Beliau bermula dengan kelasnya: tiga puluh murid, dua jam, internet lemah. GreenSTEM mencadangkan caranya. |
-| 3 Lesson | 0:25 | Slides, worksheet, experiment and rubric, ready to teach. This draft was prepared earlier with AI. The teacher reviews it and decides. | Slaid, lembaran kerja, eksperimen dan rubrik sedia digunakan. Draf ini disediakan lebih awal dengan AI. Guru menyemak dan memutuskan. |
-| 4 Equipment | 0:55 | She checks what the school already has. The question comes first, the instrument second. | Beliau menyemak alat yang sudah ada di sekolah. Soalan dahulu, alat kemudian. |
-| 5 Request | 1:07 | Only what is missing would be borrowed. This request is simulated. The lesson also works without it. | Hanya yang tiada akan dipinjam. Permintaan ini simulasi. Pelajaran boleh dibuat tanpanya. |
-| 6 Who can help | 1:25 | The community becomes part of the classroom. Two of these are real public organisations, not partners. One is invented. | Komuniti menjadi sebahagian bilik darjah. Dua ialah organisasi awam sebenar, bukan rakan kongsi. Satu ialah rekaan. |
-| 7 How to ask | 1:37 | She sees what they publish, what we only propose, and the public contact. GreenSTEM drafts the question. She sends it. | Beliau melihat apa yang mereka terbitkan, apa yang kami cadangkan, dan talian umum. GreenSTEM menyediakan soalan. Beliau yang menghantar. |
-| 8 A score without evidence | 1:55 | Here is a good score with no evidence. So there is no total. | Ini skor yang baik tanpa bukti. Jadi tiada jumlah. |
-| 9 Evidence | 2:03 | She records what she saw. Now the picture is complete, and it shows what to teach next. | Beliau merekod apa yang dilihat. Kini gambarannya lengkap, dan menunjukkan apa yang perlu diajar seterusnya. |
+| 1 Opening | 0:00 | One curriculum topic can become four weeks of meaningful learning. We follow one teacher, one class and one real problem at school. | Satu topik kurikulum boleh menjadi empat minggu pembelajaran bermakna. Kita ikuti seorang guru, satu kelas dan satu masalah sebenar di sekolah. |
+| 2 Four weeks | 0:15 | Their classroom is hot. How can they cool it without more electricity? They discover, investigate, innovate, then communicate and act. This is a proposed plan: six teaching hours. The guidance appears week by week, when the teacher needs it. | Kelas mereka panas. Bagaimana menyejukkannya tanpa tambahan elektrik? Mereka meneroka, menyiasat, berinovasi, kemudian berkongsi dan bertindak. Ini pelan cadangan: enam jam mengajar. Panduan muncul minggu demi minggu, apabila guru memerlukannya. |
+| 3 Week 2 lesson | 0:37 | Week 2 is ready to open: lesson, slides, worksheet and rubric. It was drafted earlier with AI. The teacher reviews it and decides. | Minggu 2 sedia dibuka: pelajaran, slaid, lembaran kerja dan rubrik. Ia didraf lebih awal dengan AI. Guru menyemak dan memutuskan. |
+| 4 Equipment | 0:55 | Students ask where the heat enters. The teacher first checks what the school already has. | Murid bertanya di mana haba masuk. Guru menyemak dahulu alat yang ada di sekolah. |
+| 5 Request | 1:07 | Only what is missing would be borrowed. This request is simulated, and the lesson also works without it. | Hanya yang tiada akan dipinjam. Permintaan ini simulasi, dan pelajaran boleh dibuat tanpanya. |
+| 6 Who can help | 1:25 | In Week 3, students need feedback from someone who knows buildings. Two of these are real public organisations, not partners. One is invented. | Pada Minggu 3, murid perlukan maklum balas daripada orang yang tahu tentang bangunan. Dua ialah organisasi awam sebenar, bukan rakan kongsi. Satu rekaan. |
+| 7 Feedback | 1:37 | GreenSTEM prepares an enquiry for the teacher to copy. Nothing has been sent. The expert would question the design. The students would revise it and test again. | GreenSTEM menyediakan pertanyaan untuk disalin oleh guru. Tiada apa-apa dihantar. Pakar akan menyoal reka bentuk. Murid akan menambah baik dan menguji semula. |
+| 8 A score without evidence | 1:55 | In Week 4, each student is assessed individually. A good score, but no evidence. So, no total. | Pada Minggu 4, setiap murid ditaksir. Skor baik, tetapi tiada bukti. Jadi tiada jumlah. |
+| 9 Evidence | 2:03 | The teacher records what she saw. The picture is complete, and it shows what to teach next. This student is invented. | Guru merekod apa yang dilihat. Gambarannya lengkap, dan menunjukkan apa yang perlu diajar seterusnya. Murid ini rekaan. |
 | 10 Internet | 2:15 | Every school is different. What happens when the internet is weak or unavailable? **(B: turn Wi-Fi off now)** | Setiap sekolah berbeza. Apa berlaku apabila internet lemah atau tiada? **(B: matikan Wi-Fi sekarang)** |
-| 11 Still here | 2:30 | Intelligent when connected. Useful even when disconnected. The same lesson, the same class. Only live AI needs a connection. | Pintar apabila bersambung. Berguna walaupun terputus. Pelajaran yang sama, kelas yang sama. Hanya AI langsung perlukan sambungan. |
+| 11 Still here | 2:30 | Intelligent when connected. Useful even when disconnected. The project and the lesson are still here. Live AI, external websites, updated information and online messages still need a connection. | Pintar apabila bersambung. Berguna walaupun terputus. Projek dan pelajaran masih di sini. AI langsung, laman web luar, maklumat terkini dan mesej dalam talian masih perlu sambungan. |
 | 12 Close | 2:50 | A child's opportunity to learn should not depend on the strength of their school's internet connection. | Peluang seorang murid untuk belajar tidak sepatutnya bergantung pada kekuatan internet sekolahnya. |
 
 ## Do not say
@@ -49,6 +49,10 @@ Use B only after five clean rehearsals on the presentation laptop. Before B: ope
 - That the prepared lesson is being generated now, or that AI generation works offline.
 - That a school was connected and then lost its connection, when you are using copy A.
 - That GSCA replaces PBD.
+- That all four weeks are ready. Only Week 2 has complete materials.
+- That a project is a KPM requirement, or that every Science topic needs one.
+- That an enquiry was sent. The product only prepares and copies it.
+- That the before and after scores show growth over four weeks. The records are invented.
 
 ## If something goes wrong
 
@@ -69,6 +73,8 @@ Open **Government Workspace** at the bottom of any page.
 | Question | Short answer | Where |
 |---|---|---|
 | Why share if it costs more? | The case is reach, dearer instruments, maintenance and calibration, not cost at 12 schools. On these assumptions sharing costs RM22,500 more over five years at 12 schools, and equals ownership at 15 | Public Value Simulator |
+| Can teachers find six hours? | We do not know yet. Two hours are the existing lesson and four are proposed. Teachers and curriculum officers must confirm the time. The pilot starts with one project | Create |
+| Is this a fifth pillar? | No. Project-Based Learning is how the four pillars work together | |
 | Do you want a five-year contract? | No. We ask for a decision on a conditional 12-month pilot, with a RM50,000 ceiling. Five years at 12 schools would commit RM120,000, so it needs evidence first | Five-year contract |
 | Are two kits enough? | On paper: 12 requests in 18 loan slots a year, 66.7% used, below the 70% target. If every school teaches heat in the same four weeks, there are only 2 slots | Pilot scenario |
 | How do you know GSCA works? | We do not yet. It needs expert review, two assessors comparing scores, and proof that the tasks are equally hard | Command centre |

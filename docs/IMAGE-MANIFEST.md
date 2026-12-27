@@ -1,8 +1,38 @@
 # Image manifest: GreenSTEM V3.1
 
-Version 1, 27 December 2026. For the product owner, who arranges the images. The product already runs without them.
+Version 2, 27 December 2026. For the product owner, who arranges the images. The product already runs without them.
 
 **Needed by 30 December** to leave time for the full regression test before the freeze. If only some arrive, use this order: hero, connect-1 to connect-3, create-1 to create-3, fairness-1 to fairness-3, access-1 to access-3, measure-1 to measure-3, instruments.
+
+## What changed in version 2
+
+The showcase now follows one class through a proposed four-week project. **Only four prompts changed. The other 18 are the same.**
+
+| Image | Was | Now shows |
+|---|---|---|
+| `create-1` | Planning one lesson | Planning four weeks |
+| `create-2` | Checking printed worksheets | Week 1: students find a real problem and write questions |
+| `measure-1` | Presenting findings to the class | Week 4: an evidence-based recommendation to a school leader, with both model versions |
+| `measure-2` | Teacher marks alone | Week 4: a student and the teacher reflect over the project folder |
+
+**Moved, with the same prompt:** `measure-3` (design revision) now plays in Week 3, after the engineer's feedback. **Uniform confirmed by the owner:** the wording in Characters is final and applies to every image with students.
+
+| Week | Scenes in the story |
+|---|---|
+| 1 Discover | `create-1`, `create-2` |
+| 2 Investigate | `create-3`, `create-4`, `access-1`, `access-2`, `access-3` |
+| 3 Innovate: mentorship, then revision | `connect-1`, `connect-2`, `connect-3`, `measure-3` |
+| 4 Communicate and act | `measure-1`, `measure-2` |
+
+## Make these two first, then stop for review
+
+1. **`master-reference.png`**, 3:2, 1800 × 1200 pixels. A reference for you and the image tool only. It is not used in the product and is not one of the 22.
+   > Style block + "Character reference sheet for a photo series, plain pale grey studio background, even soft light, six people standing in one row, full length, facing the camera with calm natural expressions, evenly spaced and not overlapping, all shoes visible. From left to right: Cikgu, Aiman, Mei Ling, Kavin, Nurul, the Engineer." Then paste the six descriptions and the uniform wording below.
+2. **`hero.jpg`**, made with the approved reference attached.
+
+Check on both: the same faces as each other; dark olive-green trousers on the boys; turquoise-blue skirts or pinafores on the girls; no badge, name tag, flag or readable word; natural hands; believable ages. When both are approved, attach **both** to every later request and say "same people, same uniforms, same school".
+
+**Keep the clothes the same in all four weeks.** Real people would change clothes, but a new outfit makes the tool change the face too, and the audience must recognise the same teacher.
 
 ## How to use this file
 
@@ -28,7 +58,7 @@ Version 1, 27 December 2026. For the product owner, who arranges the images. The
 | Nurul | Malay girl, 14, white headscarf |
 | Engineer | Man, forties, short greying hair, pale blue shirt, dark trousers, plain lanyard |
 
-**Uniform:** boys wear a white short-sleeved shirt and **olive-green** trousers; girls wear a white baju kurung top with a **light turquoise-blue** long skirt, or a turquoise pinafore over a white shirt. Black shoes. *Please confirm this. The present homepage photograph shows navy trousers and all-white baju kurung, which a school audience may notice, so a new `hero.jpg` is recommended.*
+**Uniform (confirmed by the owner):** boys wear a white short-sleeved shirt and **dark olive-green** trousers; girls wear a white baju kurung top with a **turquoise-blue** long skirt, or a turquoise-blue pinafore over a white shirt. Black shoes. The present homepage photograph shows navy trousers and all-white baju kurung, so it must be replaced.
 
 **Setting:** cream walls with green trim, louvre windows, wooden laboratory benches, covered walkways, tropical garden. **Model classroom:** brown cardboard, shoebox size, one window, removable roof.
 
@@ -46,18 +76,18 @@ The characters are invented. Do not use a real student's or teacher's photograph
 
 ### `create-1.jpg`
 
-- **Prompt:** style block + characters (Cikgu) + "Cikgu sits at a tidy staff-room desk in the early morning, planning on an open laptop, pen in hand, a printed curriculum folder and a small cardboard model classroom beside her. The laptop is seen from behind, so its screen is not visible. Window light from the left."
+- **Prompt (changed in version 2):** style block + characters (Cikgu) + "Cikgu sits at a tidy staff-room desk in the early morning, planning a four-week project. A large blank paper planner with four columns lies in front of her, with small plain coloured cards in each column and no readable words. Pen in hand, a small cardboard model classroom beside her, a closed laptop at the edge of the desk. Window light from the left."
 - **Aspect ratio and size:** 3:2, 1800 × 1200 pixels
-- **Continuity:** Same teacher, clothes and glasses as hero.
-- **Used in:** Showcase, Create
+- **Continuity:** Same teacher, clothes and glasses as hero. Exactly four columns.
+- **Used in:** Showcase, Create (whole project)
 - **Motion:** Drift in
 
 ### `create-2.jpg`
 
-- **Prompt:** style block + characters (Cikgu) + "Cikgu stands at the front of a Science classroom, checking a stack of printed worksheets in her hands. A projector screen behind her shows a simple soft-focus diagram of a house with arrows, with no readable words. Materials for a model classroom are set out in trays."
+- **Prompt (changed in version 2):** style block + characters (Cikgu, Aiman, Mei Ling, Kavin, Nurul) + "Inside a warm, sunlit upper-floor classroom, Nurul holds a red alcohol thermometer up at eye level in the middle of the room while Kavin writes on a clipboard. Aiman points at the sunny louvre windows. Mei Ling adds a blank coloured card to a small cluster of cards on the wall. Cikgu stands back, listening. Curious faces; the students lead."
 - **Aspect ratio and size:** 3:2, 1800 × 1200 pixels
-- **Continuity:** Same classroom as create-3 and measure-1.
-- **Used in:** Showcase, Create
+- **Continuity:** First time the four students work together. Cards have no readable words. The thermometer is out of direct sunlight.
+- **Used in:** Showcase, Create (Week 1)
 - **Motion:** Crossfade, drift out
 
 ### `create-3.jpg`
@@ -126,18 +156,18 @@ The characters are invented. Do not use a real student's or teacher's photograph
 
 ### `measure-1.jpg`
 
-- **Prompt:** style block + characters (Aiman, Nurul) + "Nurul and Aiman present to their class beside a projected line graph with two rising lines and no readable words. Aiman holds the cardboard model. Classmates listen, seen from behind."
+- **Prompt (changed in version 2):** style block + characters (Cikgu, Aiman, Nurul) + "Nurul and Aiman present a recommendation at the front of their classroom. Nurul points to a hand-drawn line graph with two rising lines and no readable words. On the table are two versions of the cardboard model classroom: the first plain, the second with a raised card shade above its roof. A school leader, a woman in her fifties in a plain dark blazer and light headscarf, listens from the front row beside Cikgu. Classmates are seen from behind."
 - **Aspect ratio and size:** 3:2, 1800 × 1200 pixels
-- **Continuity:** Same classroom as create-2.
-- **Used in:** Showcase, Measure; homepage, Measure
+- **Continuity:** Same classroom as create-3. The second model is the one from measure-3. The school leader wears no badge or insignia.
+- **Used in:** Showcase, Measure (Week 4); homepage, Measure
 - **Motion:** Crossfade, drift in
 
 ### `measure-2.jpg`
 
-- **Prompt:** style block + characters (Cikgu) + "Cikgu sits beside a bench reviewing a student's handwritten worksheet and graph, making a small note with a pen. Several worksheets are spread out, softly out of focus so that no name or mark can be read."
+- **Prompt (changed in version 2):** style block + characters (Cikgu, Mei Ling) + "Mei Ling and Cikgu sit side by side at a laboratory bench and look through Mei Ling's project folder, open at two hand-drawn graphs. Mei Ling is explaining and Cikgu is listening with a pen resting in her hand. The two model versions stand behind them. Writing is softly out of focus, so that no name or mark can be read."
 - **Aspect ratio and size:** 3:2, 1800 × 1200 pixels
-- **Continuity:** No readable student name or score.
-- **Used in:** Showcase, Measure
+- **Continuity:** No readable student name or score. The student is speaking, not being marked.
+- **Used in:** Showcase, Measure (Week 4)
 - **Motion:** Crossfade, drift out
 
 ### `measure-3.jpg`
@@ -145,7 +175,7 @@ The characters are invented. Do not use a real student's or teacher's photograph
 - **Prompt:** style block + characters (Cikgu, Aiman, Mei Ling) + "Aiman and Mei Ling improve their cardboard model: they raise a card shade above the roof with small spacers, leaving an air gap. The earlier version lies beside it. Cikgu smiles in the background."
 - **Aspect ratio and size:** 3:2, 1800 × 1200 pixels
 - **Continuity:** Same model as create-3, now with a second roof layer.
-- **Used in:** Showcase, Measure
+- **Used in:** Showcase, Connect (Week 3, after the feedback)
 - **Motion:** Crossfade, drift in
 
 ### `fairness-1.jpg`
