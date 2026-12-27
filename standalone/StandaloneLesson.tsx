@@ -40,7 +40,7 @@ function Screen({ lang, lesson, input, label, version }: StandaloneProps & { lan
         <a href={`#${id("main")}`} className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
           {t.common.skip}
         </a>
-        <div className="bg-brand-deep text-xs text-[#cfe6d4]">
+        <div className="bg-brand-deep text-xs text-[#c9d8d3]">
           <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-4 gap-y-1 px-6 py-1.5">
             <span>{IDENTITY.status}</span>
             <span>{IDENTITY.philosophy}</span>
@@ -101,10 +101,10 @@ function Screen({ lang, lesson, input, label, version }: StandaloneProps & { lan
               {r.slides.downloadPptx}
             </button>
           </div>
-          {lang !== lesson.language && <p className="text-sm text-[#cfe6d4]">{s.lessonLanguage}</p>}
+          {lang !== lesson.language && <p className="text-sm text-[#c9d8d3]">{s.lessonLanguage}</p>}
         </section>
 
-        <p role="note" className="rounded-lg border border-[#f1d79a] bg-sun-soft p-4 text-sun-ink">
+        <p role="note" className="rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sun-ink">
           {text.notice}
           {lesson.warnings.map((w) => (
             <span key={w} lang={lesson.language} className="mt-1 block text-sm">
@@ -124,7 +124,7 @@ function Screen({ lang, lesson, input, label, version }: StandaloneProps & { lan
               aria-selected={i === 0}
               aria-controls={id(`panel-${x}`)}
               tabIndex={i === 0 ? 0 : -1}
-              className="-mb-px min-h-12 shrink-0 border-b-[3px] border-transparent px-4 py-3 font-semibold text-muted aria-selected:border-leaf aria-selected:text-brand"
+              className="-mb-px min-h-12 shrink-0 border-b-[3px] border-transparent px-4 py-3 font-semibold text-muted aria-selected:border-teal aria-selected:text-brand"
             >
               {r.tabs[x]}
             </button>
