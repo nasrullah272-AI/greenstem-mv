@@ -847,7 +847,7 @@ One screen, `/measure`, for stage 7. Proposed and unvalidated. Not a KPM instrum
 
 **Thermal Detectives.** One optional activity card on the kit screen: question, investigation, limits, safety, recording table, individual writing and GSCA links. It works without a camera and prints on its own. A draft, subject to expert review and extra time.
 
-### 18.17 Decide: Strategic Command Centre and Public Value Simulator **[Decided — owner, 27 Dec 2026; built in T16, awaiting review]**
+### 18.17 Decide: Strategic Command Centre and Public Value Simulator **[Decided — owner, 27 Dec 2026; built in T16, conditionally accepted 27 Dec 2026, refined in T19]**
 
 One screen, `/decide`, for stages 1 and 8, in three tabs. Simulation only.
 
@@ -859,7 +859,7 @@ One screen, `/decide`, for stages 1 and 8, in three tabs. Simulation only.
 | Four groups | Class 30, records 10, matched 7, criterion 5 of 8 assessed. Never extrapolated, and never used to divide the pilot cost |
 | Need | Stated as the proposal's argument. Survey findings are not published |
 | Pilot scenario | 12 schools, 360 pupils, 12 months, RM50,000 in nine lines; RM138.89 per planned pupil. Not approved. Participation and cost can be varied |
-| Capacity | Whole loan periods after downtime. The capacity figures (20 weeks, 2-week loans, 10% downtime, one loan a year) are the **builder's**, not the owner's |
+| Capacity | Whole loan periods after downtime. 20 weeks, 2-week loans, 10% downtime and one loan a year are accepted as **provisional modelling assumptions**, not verified. Annual capacity is kept apart from scheduling. The pilot: 12 requests in 18 slots, 66.7%, below the 70% target; only 2 slots if every school teaches heat in the same four weeks. The two pilot kits and the three simulator sets are separate |
 | Assessment load | 300 scoring decisions for a class of 30; 120 for a preselected sample of 10 with two moderated. Everyone still takes part in the lesson |
 
 **Life-cycle model (`lib/value.ts`), separate from the pilot.** Undiscounted. Sets are bought at the start and again when their life ends inside the period.
@@ -872,9 +872,17 @@ One screen, `/decide`, for stages 1 and 8, in three tabs. Simulation only.
 
 Five-year break-even: B at RM13,500 a year for the service; C at RM1,500 a year for each school.
 
-**What this shows.** On the baseline, sharing costs more than owning after the first year, and cost per comparable use is 20.8% higher over five years, not 40% lower. The case for sharing must therefore rest on dearer equipment, wider reach, or proven gains in maintenance, calibration and access. A cost for each use appears only when every request is met; the provider's capacity is unknown, so it has none.
+**What this shows.** On the baseline, sharing costs more than owning after the first year, and the modelled cost per fulfilled use is 20.8% higher over five years, not 40% lower. The case for sharing must therefore rest on dearer equipment, wider reach, or proven gains in maintenance, calibration and access. A cost for each use appears only when every request is met; the provider's capacity is unknown, so it has none.
 
 **Not calculated:** any saving, any cost-effectiveness ratio, cost per competent student.
+
+**Refined in T19.** "Cost per comparable access" is now "modelled cost per fulfilled use", because comparable access has not been shown. One chart scale for all periods. An invalid assumption shows no figure anywhere, and the original is never used in its place. Nine gates before a pilot, four before any later decision.
+
+### 18.18 Guided demonstration and final standalone copy **[Decided — owner, 27 Dec 2026; built in T19, awaiting review]**
+
+**Demonstration.** Eleven steps, 3:00, on existing screens only (`lib/demo.ts`). Each step sets the whole synthetic scenario again, so a wrong click cannot spoil the next one. The step is in the address, so a refresh continues. Next, Back, Restart, Exit; Page Down and Page Up for a remote. Text is larger while it runs. It asks before replacing an unsaved lesson.
+
+**Standalone copy.** `index.html` holds the website's own screens in one file. Replaced for this copy: navigation, pictures, the offline store, the topic lists, saving and the AI notice (`standalone/app/`). A page policy blocks every request. It is built with Vite, which the test tool already installs; nothing of it is in the website. SAMPLE curriculum is allowed only because the folder is never committed or deployed. The simple lesson copy and the heat lesson stay as fallbacks.
 
 ---
 
@@ -882,6 +890,7 @@ Five-year break-even: B at RM13,500 a year for the service; C at RM1,500 a year 
 
 | Version | Date | Change |
 |---|---|---|
+| 2.12 | 27 Dec 2026 | T16 conditionally accepted. T19: financial refinements (18.17), guided demonstration and standalone copy of the whole journey (18.18). Aligned with BRIEF 2.12, ARCHITECTURE 1.12, TICKETS 3.12 |
 | 2.11 | 27 Dec 2026 | T18 conditionally accepted. T16 built (18.17): all eight stages now work. Thermal Detectives: camera-free limits and an illustration. Aligned with BRIEF 2.11, ARCHITECTURE 1.11, TICKETS 3.11 |
 | 2.10 | 27 Dec 2026 | T17r conditionally accepted. T18 built: GSCA (18.16), Thermal Detectives card, override fix. Aligned with BRIEF 2.10, ARCHITECTURE 1.10, TICKETS 3.10 |
 | 2.9 | 27 Dec 2026 | T17r: specialist equipment as the default story; check before borrowing; four routes; catalogue; international influences (18.15). Aligned with BRIEF 2.9, ARCHITECTURE 1.9, TICKETS 3.9 |

@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM
 
-Version 3.11, 27 December 2026. Aligned with BRIEF.md v2.11, SPEC.md v2.11, ARCHITECTURE.md v1.11 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
+Version 3.12, 27 December 2026. Aligned with BRIEF.md v2.12, SPEC.md v2.12, ARCHITECTURE.md v1.12 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -229,11 +229,11 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 | 3 | **T15a Lesson quality and Cool School** (accepted by the owner, 27 Dec 2026; curriculum validation, expert review and a physical trial pending) | Students investigate, design, test and recommend only what they tested | F28, F29, F30. Lesson and checks as SPEC 18.10; teacher review requested | 27 Dec |
 | 4 | **T15v Visual resources** (accepted by the owner, 27 Dec 2026; scientific validation, curriculum review and device tests pending) | Students and teachers get diagrams, illustrated steps, tables, blank graphs and sketch spaces in every output | F34–F38. Seven templates (SPEC 18.11); no answers on student materials; teacher checks every diagram | 28 Dec |
 | 5 | **T15b Classroom Readiness and journey bar** (built 27 Dec 2026, awaiting owner review) | A teacher learns a feasible way to teach the challenge, and sees one journey | F14, F27, F31, F32, F33. Overrides kept; works offline | 29 Dec |
-| 5a | **T15c Lesson Bank concept** (optional; deferred until the integrated journey is established) | A visitor sees that GreenSTEM uses existing knowledge first | One panel: the two lessons and labelled candidate references (SPEC 18.12). No content imported; no institution shown as a partner. Dropped first if anything slips | 29 Dec, only after T15b |
+| 5a | **T15c Lesson Bank concept** (deferred until after the defence; owner, 27 Dec 2026) | A visitor sees that GreenSTEM uses existing knowledge first | One panel: the two lessons and labelled candidate references (SPEC 18.12). No content imported; no institution shown as a partner. Dropped first if anything slips | 29 Dec, only after T15b |
 | 6 | **T17 Mobilise and Connect, one screen** *(built; conditionally accepted; refined as **T17r** for specialist equipment, conditionally accepted)* | A teacher sees what to use first and which local challenge fits | F15, F17. Asset First order; KitShare and KitDirect as proposed services; the kit banner no longer claims an unconfirmed kit has everything | 30 Dec |
 | 7 | **T18 Measure: GSCA** *(built, conditionally accepted)* | A leader sees what a pilot would measure | F16, F27. Percentage points; missing stays missing; targets never look like results | 30 Dec |
-| 8 | **T16 Identify and Improve, one screen, with the basic Public Value Simulator** *(built, awaiting review)* | A leader sees need, trade-offs and the decision to make | F13, F18, F27. Synthetic figures; owning, pooled sharing and a managed service compared for **specialist equipment**, with editable, labelled assumptions; no model favoured; no saving claimed | 31 Dec |
-| 9 | **T19 Rehearsal and final offline build** | The presenter can show the journey with or without a network | F19, F25, F26 on the presentation laptop; standalone folder rebuilt with the whole journey; recording made; copies on two USB drives | 1 Jan |
+| 8 | **T16 Identify and Improve, one screen, with the basic Public Value Simulator** *(built, conditionally accepted)* | A leader sees need, trade-offs and the decision to make | F13, F18, F27. Synthetic figures; owning, pooled sharing and a managed service compared for **specialist equipment**, with editable, labelled assumptions; no model favoured; no saving claimed | 31 Dec |
+| 9 | **T19 Rehearsal and final offline build** *(built, awaiting review; laptop rehearsal is the owner's)* | The presenter can show the journey with or without a network | F19, F25, F26 on the presentation laptop; standalone folder rebuilt with the whole journey; recording made; copies on two USB drives | 1 Jan |
 | — | **Freeze** | Only blocking fixes after this | Full regression (F20), Wi-Fi off | 2 Jan |
 | — | T20 LocalConnect module; T21 full Public Value Simulator; T22 Kit operations and Hab STEM workflow | *Stretch* | F17; F18; F15 | — |
 
@@ -268,6 +268,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 3.12 | 27 Dec 2026 | T16 conditionally accepted; T19 built; T15c deferred; scope frozen |
 | 3.11 | 27 Dec 2026 | T18 conditionally accepted; T16 built. Only T19 and the optional T15c remain |
 | 3.10 | 27 Dec 2026 | T17r conditionally accepted; T18 built with the Thermal Detectives card. T16 is mandatory next |
 | 3.9 | 27 Dec 2026 | T17 conditionally accepted; T17r added and built. T16 compares specialist equipment, not thermometers |

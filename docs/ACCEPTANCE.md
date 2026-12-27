@@ -394,3 +394,11 @@ Checked in this workspace in Chrome. All figures are illustrative or synthetic. 
 - Staff time, storage, financing, residual value and major repairs are left out, and this is stated on the screen.
 - The sample size of ten and the two moderated students are examples, not a sampling design.
 - The standalone copy does not include the journey screens yet (T19). Earlier pending actions remain pending.
+
+**Owner decision, 27 Dec 2026:** T16 conditionally accepted at `6250835`. The baseline and pilot calculations were confirmed by the reviewer; the 394 tests were not run again.
+
+---
+
+# T19: guided demonstration and final standalone copy, 27 Dec 2026
+
+The full test report, known limitations, outstanding validation and release checklist are in [RELEASE.md](RELEASE.md). F19, F25 and F26 pass in this workspace only: the presentation laptop is still to be tested by the owner.

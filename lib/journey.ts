@@ -38,10 +38,12 @@ export type Journey = {
   /** "What if" figures for the simulator and the pilot scenario. Never a record of real money. */
   value: Assumptions;
   pilot: PilotInput;
+  /** The guided demonstration, while it runs. */
+  demo: { step: number; startedAt: number } | null;
   /** True while the prepared, synthetic Cool School class is in use. */
   example: boolean;
 };
-export const EMPTY_JOURNEY: Journey = { classInfo: null, answers: {}, overrides: {}, justification: null, support: "coordinator", step: 0, arrangement: null, partnerId: null, gsca: [], value: BASELINE, pilot: PILOT_BASE, example: false };
+export const EMPTY_JOURNEY: Journey = { classInfo: null, answers: {}, overrides: {}, justification: null, support: "coordinator", step: 0, arrangement: null, partnerId: null, gsca: [], value: BASELINE, pilot: PILOT_BASE, demo: null, example: false };
 
 /** The readiness result for a journey: the one place every screen gets it from. */
 export const readinessOf = (j: Journey) => assess(j.classInfo, j.answers, j.overrides, j.justification);
@@ -73,6 +75,7 @@ export const SHORTAGE_JOURNEY: Journey = {
   gsca: SYNTHETIC_RECORDS,
   value: BASELINE,
   pilot: PILOT_BASE,
+  demo: null,
   example: true,
 };
 

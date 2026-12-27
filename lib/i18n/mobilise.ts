@@ -51,6 +51,7 @@ type Words = {
     qrAlt: string;
     qrNote: string;
     qrLong: string;
+    qrFile: string;
     print: string;
     code: string;
   };
@@ -231,6 +232,7 @@ const ms: Words = {
     qrButton: "Tunjuk label QR",
     qrAlt: "Kod QR yang membuka panduan ini",
     qrNote: "Label ini membuka panduan pada alamat laman ini. Telefon memerlukan internet, atau kandungan luar talian yang sudah dimuat turun. Pada pratonton, log masuk diperlukan.",
+    qrFile: "Salinan luar talian ini tidak mempunyai alamat web, jadi kod QR tidak dibuat. Gunakan kod bertulis.",
     qrLong: "Alamat laman ini terlalu panjang untuk label. Gunakan kod bertulis.",
     print: "Cetakan halaman ini hanya mengandungi panduan yang dibuka.",
     code: "Kod",
@@ -438,6 +440,7 @@ const en: Words = {
     qrButton: "Show QR label",
     qrAlt: "QR code that opens this guide",
     qrNote: "The label opens this guide at this website's address. The phone needs the internet, or the offline content already downloaded. On the preview, a login is needed.",
+    qrFile: "This offline copy has no web address, so no QR code is made. Use the written code.",
     qrLong: "This website's address is too long for the label. Use the written code.",
     print: "Printing this page prints only the guides you have opened.",
     code: "Code",

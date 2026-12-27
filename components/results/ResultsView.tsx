@@ -94,7 +94,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
     <>
     <div className="mt-6 flex flex-col gap-5 print:hidden">
       {/* Round 2 lesson banner: title, choices and the main actions. */}
-      <header className="on-dark flex flex-col gap-4 rounded-lg bg-brand p-6 text-white sm:p-8">
+      <header className="on-dark flex flex-col gap-4 rounded-lg bg-brand p-6 text-white sm:p-8" data-lesson-banner>
         <p className="flex flex-wrap gap-2">
           <Badge tone="onDark">
             {r.form} {input.form}
@@ -167,6 +167,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
 
       <div
         role="tablist"
+        data-lesson-tabs
         aria-label={r.tabsLabel}
         onKeyDown={onKeyDown}
         className="flex gap-1 overflow-x-auto border-b border-line [scrollbar-width:none]"

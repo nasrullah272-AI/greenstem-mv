@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.11, 27 December 2026. Reads with BRIEF.md v2.11 (what and why), SPEC.md v2.11 (full detail), TICKETS.md v3.11 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.12, 27 December 2026. Reads with BRIEF.md v2.12 (what and why), SPEC.md v2.12 (full detail), TICKETS.md v3.12 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -207,6 +207,7 @@ Why not a Vercel environment variable or a private server file: both would place
 - **Specialist equipment (T17r):** `lib/specialist.ts` holds instruments, profiles and `routeFor()`; wording is in `lib/i18n/specialist.ts`. Chosen questions and known equipment are optional answers in the same journey record, so readiness, allocation, request and LocalConnect all follow from one change.
 - **GSCA (T18):** `lib/gsca.ts` is pure arithmetic with a schema that accepts only invented identifiers. Records live in the journey (`gsca`), so they reach `impactInputs()` in `lib/measures.ts`, the single source for T16. `/measure` is in the offline pages.
 - **Decide (T16):** `lib/value.ts` holds the life-cycle and pilot sums, `lib/command.ts` the indicators. Assumptions live in the journey (`value`, `pilot`), in memory only. An invalid number hides the results and is never passed on.
+- **Demonstration and standalone journey (T19):** `components/DemoBar.tsx` moves through `lib/demo.ts`; the state is `journey.demo`. `standalone/build.mjs` bundles `standalone/app/main.tsx` with Vite and fails if a website-only part was not replaced.
 - **Offline pack:** gained the readiness screen and the topic lists, so the form's lists also work offline. The lists are optional in the pack schema, so content already downloaded stays usable. Production lists validated records only.
 - **Browser code carries no curriculum records.** Settings moved to `lib/config.ts`, because importing them from `lib/curriculum.ts` had put the SAMPLE records inside the browser code of every deployment (hidden by the screens, not secret).
 
@@ -321,6 +322,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.12 | 27 Dec 2026 | Guided demonstration and one-file journey (5.5). Aligned with BRIEF 2.12, SPEC 2.12, TICKETS 3.12 |
 | 1.11 | 27 Dec 2026 | Command Centre and simulator as built (5.5). Aligned with BRIEF 2.11, SPEC 2.11, TICKETS 3.11 |
 | 1.10 | 27 Dec 2026 | GSCA and the T16 hand-over as built (5.5). Aligned with BRIEF 2.10, SPEC 2.10, TICKETS 3.10 |
 | 1.9 | 27 Dec 2026 | Specialist equipment rules as built (5.5). Aligned with BRIEF 2.9, SPEC 2.9, TICKETS 3.9 |

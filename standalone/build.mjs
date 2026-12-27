@@ -1,12 +1,15 @@
 /**
- * Builds the standalone flagship lesson (TICKETS T14a, F26): npm run standalone
+ * Builds the standalone copy (TICKETS T14a and T19, F26): npm run standalone
  *
  * Output: dist-standalone/GreenSTEM-standalone/
- *   index.html              the flagship, everything in one file; opens by double-click, no server
- *   <lesson>.pptx           the same PowerPoint that is inside index.html
- *   PDF/*.pdf               handouts, only if CHROME_PATH points to Chrome or Edge
- *   Sandaran - Fallback/    the same files for the original heat lesson
+ *   index.html                     the whole journey in one file; opens by double-click, no server
+ *   1 Pelajaran - Lesson/          the Cool School lesson alone, with its PowerPoint and PDF handouts:
+ *                                  a second, simpler way in if index.html ever fails
+ *   2 Sandaran - Fallback/         the same files for the original heat lesson
  *   BACA DAHULU - READ FIRST.txt
+ *
+ * index.html is made from the website's own screens by Vite, which the test tool already
+ * installs. It is a build tool only: nothing of it is in the website or in the file.
  *
  * A lesson with drawings needs CHROME_PATH: Chrome turns them into the PowerPoint's pictures.
  *
@@ -34,6 +37,8 @@ const { PRINT_PARTS } = await import("../lib/export.ts");
 const { fillDeck, pptxFileName } = await import("../lib/pptx.ts");
 const { drawVisual } = await import("../lib/visuals/index.ts");
 const { svgToPng } = await import("../lib/visuals/png.ts");
+const { packLessons } = await import("../lib/offline/lessons.ts");
+const { allLists } = await import("../lib/curriculum.ts");
 const { buildSlides } = await import("../lib/slides.ts");
 const { IDENTITY } = await import("../lib/identity.ts");
 const { default: Pptx } = await import("pptxgenjs");
@@ -131,7 +136,93 @@ async function build(id, out) {
   console.log(`Built ${out} (${Math.round(html.length / 1024)} KB, ${version})`);
 }
 
+/** The whole journey: the website's screens, with navigation and the website-only parts replaced. */
+async function buildJourney() {
+  const { build: vite } = await import(pathToFileURL(createRequire(require.resolve("vitest")).resolve("vite")).href);
+  const app = (name) => join(ROOT, "standalone", "app", name);
+  const MODULES = { "next/link": app("router.tsx"), "next/navigation": app("router.tsx"), "next/image": app("image.ts") };
+  const FILES = {
+    [join(ROOT, "lib", "offline", "store.ts")]: app("store.ts"),
+    [join(ROOT, "lib", "offline", "lists.ts")]: app("lists.ts"),
+    [join(ROOT, "components", "offline", "StatusBar.tsx")]: app("StatusBar.ts"),
+    [join(ROOT, "components", "offline", "SavePanel.tsx")]: app("SavePanel.ts"),
+    [join(ROOT, "components", "offline", "AiOfflineNotice.tsx")]: app("AiOfflineNotice.ts"),
+  };
+  // SAMPLE curriculum is allowed here only because this folder is never deployed or committed.
+  const pack = { version, commit, builtAt: new Date().toISOString(), pages: [], files: [], lessons: packLessons(exemplarsJson, { production: false }), curriculum: allLists({ allowSample: true }) };
+  const pictures = { "/images/kit-urusetia.jpg": `data:image/jpeg;base64,${readFileSync(join(ROOT, "public", "images", "kit-urusetia.jpg")).toString("base64")}` };
+  const DATA = { "virtual:greenstem-pack": pack, "virtual:greenstem-images": pictures };
+  const swapped = new Set();
+  const result = await vite({
+    configFile: false,
+    root: ROOT,
+    logLevel: "warn",
+    publicDir: false,
+    define: { "process.env.NODE_ENV": '"production"' },
+    resolve: { alias: [{ find: /^@\//, replacement: ROOT }] },
+    plugins: [
+      {
+        name: "greenstem-standalone",
+        enforce: "pre",
+        async resolveId(id, from, options) {
+          if (MODULES[id]) return MODULES[id];
+          if (DATA[id]) return `\0${id}`;
+          const found = await this.resolve(id, from, { ...options, skipSelf: true });
+          const other = found && FILES[found.id];
+          if (other) swapped.add(found.id);
+          return other ?? found;
+        },
+        load: (id) => (id.startsWith("\0virtual:greenstem") ? `export default ${JSON.stringify(DATA[id.slice(1)])}` : null),
+      },
+    ],
+    build: { write: false, minify: true, target: "es2022", reportCompressedSize: false, chunkSizeWarningLimit: 5000, lib: { entry: app("main.tsx"), formats: ["iife"], name: "GreenSTEM" }, rolldownOptions: { output: { codeSplitting: false } } },
+  });
+  const files = [result].flat().flatMap((r) => r.output);
+  if (files.length !== 1) throw new Error(`Expected one script, got ${files.map((f) => f.fileName).join(", ")}`);
+  const missed = Object.keys(FILES).filter((f) => !swapped.has(f));
+  if (missed.length) throw new Error(`Not replaced: ${missed.join(", ")}`);
+  const script = files[0].code.replaceAll("</script", "<\\/script").replaceAll("<!--", "<\\!--");
+  const html = `<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:">
+<link rel="icon" href="data:image/svg+xml;base64,${readFileSync(join(ROOT, "app", "icon.svg")).toString("base64")}">
+<title>${IDENTITY.brand}: ${IDENTITY.strapline}</title><style>${css}</style></head>
+<body class="min-h-screen font-sans antialiased"><div id="root"></div>
+<noscript>GreenSTEM: JavaScript diperlukan. JavaScript is needed.</noscript>
+<script>${script}</script></body></html>
+`;
+  writeFileSync(join(OUT, "index.html"), html);
+  console.log(`Built ${join(OUT, "index.html")} (${Math.round(html.length / 1024)} KB, ${version})`);
+}
+
 rmSync(OUT, { recursive: true, force: true });
-await build(STANDALONE_ID, OUT);
-await build(FALLBACK_ID, join(OUT, "Sandaran - Fallback"));
+await build(STANDALONE_ID, join(OUT, "1 Pelajaran - Lesson"));
+await build(FALLBACK_ID, join(OUT, "2 Sandaran - Fallback"));
+await buildJourney();
+writeFileSync(
+  join(OUT, "BACA DAHULU - READ FIRST.txt"),
+  [
+    `${IDENTITY.brand}: ${IDENTITY.strapline}`,
+    IDENTITY.status,
+    `Versi / Version: ${version}`,
+    "",
+    "1. Nyahzip folder ini dahulu. / Unzip this folder first.",
+    "2. Buka index.html dengan Chrome atau Edge. / Open index.html in Chrome or Edge.",
+    "3. Tekan \"Mulakan demonstrasi 3 minit\". / Press \"Start the 3-minute demonstration\".",
+    "",
+    "Tidak perlu internet, log masuk atau pemasangan. Tiada apa-apa disimpan atau dihantar.",
+    "No internet, login or installation is needed. Nothing is saved or sent.",
+    "",
+    "Jika halaman dimuat semula semasa demo, ia bersambung pada langkah yang sama.",
+    "If the page is reloaded during the demo, it continues at the same step.",
+    "",
+    "Jika index.html gagal / If index.html fails:",
+    "  1 Pelajaran - Lesson\\index.html, PowerPoint, PDF",
+    "  2 Sandaran - Fallback\\index.html",
+    "",
+    "Penjanaan AI tidak berfungsi luar talian. / AI generation does not work offline.",
+    "Semua kelas, murid, rakan dan kos ialah rekaan atau andaian. / All classes, students, partners and costs are invented or assumed.",
+    "",
+  ].join("\r\n"),
+);
 if (!process.env.CHROME_PATH) console.log("PDFs skipped: set CHROME_PATH to Chrome or Edge to make them.");

@@ -36,6 +36,16 @@ h3 {
   background-size: 24px 24px;
 }
 
+/* Guided demonstration (T19): larger text for a projector, and room for the bar at the bottom. */
+@media screen and (min-width: 64rem) {
+  html[data-demo] {
+    font-size: 112.5%;
+  }
+}
+html[data-demo] body {
+  padding-bottom: 9rem;
+}
+
 :focus-visible {
   outline: 3px solid var(--color-leaf);
   outline-offset: 2px;

@@ -76,6 +76,8 @@ export default function Simulator({ lang }: { lang: Lang }) {
 
   function results() {
     const costs = HORIZONS.map((y) => ({ y, rows: MODELS.map((m) => ({ m, total: costOf(m, a, y).total })) }));
+    // One scale for all periods, so a long bar always means more money.
+    const max = Math.max(...costs.flatMap((c) => c.rows.map((r) => r.total)), 1);
     const [own, pool, provider] = costs.find((c) => c.y === years)!.rows.map((r) => r.total) as [number, number, number];
     const finding = pool > own && provider > own ? t.finding.higher : pool < own && provider < own ? t.finding.lower : t.finding.mixed;
     const difference = (n: number) => (n === 0 ? t.equal : format(n > 0 ? t.more : t.less, { amount: rm(Math.abs(n)) }));
@@ -93,7 +95,6 @@ export default function Simulator({ lang }: { lang: Lang }) {
         <Card title={t.chart}>
           <div className="grid gap-6 xl:grid-cols-3">
             {costs.map(({ y, rows }) => {
-              const max = Math.max(...rows.map((r) => r.total), 1);
               return (
                 <div key={y} data-horizon={y}>
                   <h3 className="mb-2 font-sans text-base font-bold">{span(t.years, y)}</h3>
@@ -171,7 +172,7 @@ export default function Simulator({ lang }: { lang: Lang }) {
                 [t.sets, String(a.schools), String(a.sharedSets), t.byContract],
                 [t.slots, t.ownSet, String(cap.slots), t.byContract],
                 [t.use, `${needed} / ${needed}`, `${cap.met} / ${needed}`, t.byContract],
-                [t.used, "–", `${Math.round(cap.utilisation)}%`, t.byContract],
+                [t.used, "–", `${cap.utilisation.toFixed(1)}%`, t.byContract],
                 [t.cost, rm(use.own!), use.pool === null ? t.notComparable : rm(use.pool), t.notComparable],
               ] as const
             ).map(([name, ...cells]) => (
@@ -188,6 +189,7 @@ export default function Simulator({ lang }: { lang: Lang }) {
             ))}
           </Grid>
           <p className="mt-3 text-sm">{t.accessText}</p>
+          <p className="mt-2 text-sm font-semibold">{VALUE_TEXT[lang].pilot.notTimetable}</p>
           {use.pool !== null && use.own! > 0 && (
             <p className="mt-2 rounded-lg bg-sun-soft p-3 text-sm font-semibold text-sun-ink" data-hypothesis>
               {format(t.hypothesis, { percent: signed(((use.pool - use.own!) / use.own!) * 100) })}

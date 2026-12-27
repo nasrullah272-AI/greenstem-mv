@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BEFORE, DIMENSIONS, indicators, RISKS, type Indicator } from "@/lib/command";
+import { beforeOf, DIMENSIONS, indicators, RISKS, type Indicator } from "@/lib/command";
 import { format, type Lang } from "@/lib/i18n";
 import { JOURNEY_TEXT } from "@/lib/i18n/journey";
 import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
@@ -33,7 +33,7 @@ export default function Decide({ lang }: { lang: Lang }) {
   // The Identify and Improve links in the journey bar lead to the first tab, also from another tab.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const link = e.target instanceof Element ? e.target.closest('nav[data-journey] a[href^="/decide"]') : null;
+      const link = e.target instanceof Element ? e.target.closest('nav[data-journey] a[href*="/decide"]') : null;
       if (link) setTab("centre");
     };
     document.addEventListener("click", onClick);
@@ -134,7 +134,7 @@ function Centre({ lang, journey, onLoad }: { lang: Lang; journey: Journey; onLoa
           {(["pilot", "scale"] as const).map((b) => (
             <div key={b} className="mb-3" data-risks={b}>
               <h3 className="mb-1 font-sans text-sm font-bold">{t.risksBefore[b]}</h3>
-              <List items={RISKS.filter((r) => BEFORE[r] === b).map((r) => t.risks[r])} className="text-sm" />
+              <List items={RISKS.filter((r) => beforeOf(r) === b).map((r) => t.risks[r])} className="text-sm" />
             </div>
           ))}
         </Card>
@@ -227,6 +227,11 @@ function Row({ lang, r }: { lang: Lang; r: Indicator }) {
         <span className="font-semibold">{w.name}</span>
         <KindBadge lang={lang} kind={r.kind} />
       </div>
+      {r.invalid && (
+        <p className="font-semibold text-red-800" data-invalid>
+          {VALUE_TEXT[lang].invalid}
+        </p>
+      )}
       {r.value && <p className="font-bold">{valueText(lang, r)}</p>}
       {r.target !== null && w.target && (
         <p className="mt-1 flex flex-wrap items-center gap-2 text-muted">

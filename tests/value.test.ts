@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Lang } from "../lib/i18n";
 import { VALUE_TEXT } from "../lib/i18n/value";
 import { COOL_SCHOOL_JOURNEY, EMPTY_JOURNEY, STAGES } from "../lib/journey";
-import { DIMENSIONS, indicators, RISKS } from "../lib/command";
+import { beforeOf, DIMENSIONS, indicators, RISKS } from "../lib/command";
 import { BASELINE, breakEven, BUDGET_LINES, capacityOf, costOf, costPerPupil, costPerUse, FIELD_IDS, HORIZONS, invalidFields, judgements, KINDS, MODELS, PILOT, PILOT_BASE, purchases, rm, SAMPLE, type Assumptions, type Model } from "../lib/value";
 
 const LANGS: Lang[] = ["ms", "en"];
@@ -81,6 +81,7 @@ describe("the arithmetic", () => {
   it("capacity: whole loan periods only, after downtime", () => {
     expect(capacityOf(3, 12, BASELINE)).toEqual({ slots: 27, needed: 12, met: 12, short: 0, utilisation: (12 / 27) * 100 });
     expect(capacityOf(2, 12, BASELINE)).toMatchObject({ slots: 18, met: 12, short: 0 });
+    expect(capacityOf(2, 12, BASELINE).utilisation.toFixed(1)).toBe("66.7"); // below the 70% target
     // If every school teaches the topic in the same four weeks, two kits cannot serve twelve schools.
     expect(capacityOf(2, 12, { ...BASELINE, weeks: 4 })).toMatchObject({ slots: 2, met: 2, short: 10, utilisation: 100 });
     expect(capacityOf(2, 12, { ...BASELINE, weeks: 1 })).toMatchObject({ slots: 0, utilisation: 0 });
@@ -116,6 +117,11 @@ describe("F13, F18: the Command Centre", () => {
     for (const r of RISKS) for (const lang of LANGS) expect(VALUE_TEXT[lang].risks[r]).toBeTruthy();
   });
 
+  it("nine gates before a pilot, four before any later decision", () => {
+    expect(RISKS.filter((r) => beforeOf(r) === "pilot")).toHaveLength(9);
+    expect(RISKS.filter((r) => beforeOf(r) === "scale")).toEqual(["validation", "cost", "effect", "scalability"]);
+  });
+
   it("nothing is an actual measurement yet, and what is not measured has no value rather than zero", () => {
     expect(all.filter((i) => i.kind === "actual")).toEqual([]);
     const open = all.filter((i) => i.kind === "notMeasured");
@@ -131,8 +137,9 @@ describe("F13, F18: the Command Centre", () => {
 
   it("a half-typed simulator number never reaches the Command Centre", () => {
     const x = indicators({ ...COOL_SCHOOL_JOURNEY, value: { ...BASELINE, setCost: NaN, schools: 0 } });
-    expect(x.find((i) => i.id === "costPerAccess")!.value).toMatchObject({ own: 1800, pool: 2175 });
-    expect(x.find((i) => i.id === "setsNeeded")!.value).toEqual({ own: 12, pool: 3 });
+    // Nothing is shown, and the original assumptions are not quietly put in its place.
+    for (const id of ["costPerAccess", "setsNeeded"]) expect(x.find((i) => i.id === id)).toMatchObject({ value: null, invalid: true });
+    expect(all.some((i) => i.invalid)).toBe(false);
   });
 
   it("no composite score, no claimed saving, no cost per competent student", () => {

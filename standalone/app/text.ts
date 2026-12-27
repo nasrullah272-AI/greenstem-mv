@@ -1,0 +1,46 @@
+import type { Lang } from "@/lib/i18n";
+
+/** Wording used only by the standalone copy of the whole journey. */
+type Words = { status: string; what: string; noSave: string; aiTitle: string; ai: string; title: string; intro: string; start: string; lesson: string; stagesTitle: string; whatTitle: string; works: string; worksList: string[]; needs: string; needsList: string[]; needsNote: string; version: string; missing: string };
+export const APP_TEXT: Record<Lang, Words> = {
+  ms: {
+    status: "Salinan kendiri. Berfungsi tanpa internet.",
+    what: "Apa yang berfungsi luar talian",
+    noSave: "Salinan ini tidak menyimpan apa-apa. Suntingan hilang apabila halaman dimuat semula. Untuk menyimpan, cetak atau muat turun PowerPoint.",
+    aiTitle: "AI tidak berfungsi dalam salinan ini",
+    ai: "Penjanaan AI memerlukan laman web GreenSTEM dan internet. Pelajaran sedia, slaid, lembaran kerja, rubrik dan semua peraturan pengiraan berfungsi di sini.",
+    title: "GreenSTEM, dari dasar ke bilik darjah",
+    intro: "Satu kelas rekaan melalui lapan peringkat, daripada keperluan hingga keputusan. Semua data ialah simulasi.",
+    start: "Mulakan demonstrasi 3 minit",
+    lesson: "Buka pelajaran Cool School",
+    stagesTitle: "Atau buka satu peringkat",
+    whatTitle: "Apa yang berfungsi luar talian",
+    works: "Berfungsi di sini, tanpa internet",
+    worksList: ["Perjalanan lapan peringkat dan demonstrasi berpandu", "Pelajaran sedia, slaid, lembaran kerja, rubrik dan panduan jawapan", "Eksport PowerPoint, cetak dan simpan sebagai PDF", "Kesediaan Bilik Darjah, kit, panduan alatan dan LocalConnect (peraturan tetap, bukan AI)", "GSCA dengan murid rekaan", "Pusat Arahan Strategik dan Simulator Nilai Awam"],
+    needs: "Perlu laman web dan internet",
+    needsList: ["Menjana atau menjana semula pelajaran dengan AI", "Pautan ke laman organisasi rujukan", "Carian video YouTube", "Label QR"],
+    needsNote: "Penjanaan AI tidak pernah berfungsi luar talian. Pelajaran sedia di sini telah dijana lebih awal dan perlu disemak oleh guru.",
+    version: "Versi",
+    missing: "Halaman ini tiada dalam salinan kendiri.",
+  },
+  en: {
+    status: "Standalone copy. Works without the internet.",
+    what: "What works offline",
+    noSave: "This copy saves nothing. Edits are lost when the page is reloaded. To keep them, print or download the PowerPoint.",
+    aiTitle: "AI does not work in this copy",
+    ai: "AI generation needs the GreenSTEM website and the internet. The ready-made lesson, slides, worksheet, rubric and all the calculation rules work here.",
+    title: "GreenSTEM, from policy to the classroom",
+    intro: "One invented class goes through eight stages, from the need to the decision. All data is simulated.",
+    start: "Start the 3-minute demonstration",
+    lesson: "Open the Cool School lesson",
+    stagesTitle: "Or open one stage",
+    whatTitle: "What works offline",
+    works: "Works here, without the internet",
+    worksList: ["The eight-stage journey and the guided demonstration", "The ready-made lesson, slides, worksheet, rubric and answer guide", "PowerPoint export, printing and saving as PDF", "Classroom Readiness, kits, equipment guides and LocalConnect (fixed rules, not AI)", "GSCA with invented students", "The Strategic Command Centre and Public Value Simulator"],
+    needs: "Needs the website and the internet",
+    needsList: ["Generating or regenerating a lesson with AI", "Links to the websites of reference organisations", "YouTube video search", "QR labels"],
+    needsNote: "AI generation never works offline. The ready-made lesson here was generated earlier and must be reviewed by a teacher.",
+    version: "Version",
+    missing: "This page is not in the standalone copy.",
+  },
+};

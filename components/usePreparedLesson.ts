@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import { exemplarLabel } from "@/lib/labels";
 import { PACK_URL } from "@/lib/offline/config";
@@ -19,7 +19,8 @@ export function usePreparedLesson(lang: Lang) {
   const router = useRouter();
   const [failed, setFailed] = useState(false);
 
-  async function open(id: string) {
+  /** Puts the lesson in memory without leaving the screen. False if it is not available. */
+  const load = useCallback(async (id: string) => {
     setFailed(false);
     const find = (p: OfflinePack | null) => p?.lessons.find((l) => l.exemplar.id === id);
     let found = find(pack.active);
@@ -30,10 +31,16 @@ export function usePreparedLesson(lang: Lang) {
         // unreachable: the message below explains what to do
       }
     }
-    if (!found) return setFailed(true);
+    if (!found) {
+      setFailed(true);
+      return false;
+    }
     const { exemplar, input } = found;
     setCurrent({ lesson: exemplar.lesson, input, reference: exemplar.id, label: exemplarLabel(exemplar), unsaved: false, fromPack: true });
-    router.push(lang === "en" ? "/results?lang=en" : "/results");
+    return true;
+  }, [pack.active, setCurrent]);
+  async function open(id: string) {
+    if (await load(id)) router.push(lang === "en" ? "/results?lang=en" : "/results");
   }
-  return { open, failed };
+  return { open, load, failed };
 }

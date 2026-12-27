@@ -50,7 +50,7 @@ Open **Luar talian & pelajaran tersimpan** while online and press **Muat turun u
 
 ## Standalone offline lesson
 
-`npm run standalone` builds `dist-standalone/GreenSTEM-standalone/`: one `index.html` holding the flagship lesson (Cool School; the original heat lesson is in `Sandaran - Fallback/`), slides, worksheet, rubric, answers and PowerPoint, plus the PowerPoint as a file. It opens by double-click in Chrome or Edge with no internet, server or installation. Set `CHROME_PATH` to Chrome or Edge to add the PDF handouts. The folder is ignored by git and never deployed, because the lesson uses SAMPLE curriculum.
+`npm run standalone` builds `dist-standalone/GreenSTEM-standalone/`: `index.html` holds the whole journey with a guided 3-minute demonstration, and two folders hold the Cool School and heat lessons alone as fallbacks. It needs `CHROME_PATH` for the pictures and PDFs. The folder is never committed or deployed, because it carries SAMPLE curriculum. See `docs/DEMO-GUIDE.md` and `docs/RELEASE.md`.
 
 ## Tests
 

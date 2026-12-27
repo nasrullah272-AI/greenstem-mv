@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dictionary, Lang } from "@/lib/i18n";
 import { IDENTITY } from "@/lib/identity";
+import DemoBar, { DemoStart } from "./DemoBar";
 import JourneyBar from "./JourneyBar";
 import LanguageSwitch from "./LanguageSwitch";
 import StatusBar from "./offline/StatusBar";
@@ -42,11 +43,15 @@ export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string
               {IDENTITY.system}
             </span>
           </Link>
-          <LanguageSwitch lang={lang} path={path} label={t.languageSwitch} />
+          <div className="flex items-center gap-3">
+            <DemoStart lang={lang} path={path} />
+            <LanguageSwitch lang={lang} path={path} label={t.languageSwitch} />
+          </div>
         </div>
       </div>
       <StatusBar lang={lang} />
       <JourneyBar lang={lang} path={path} />
+      <DemoBar lang={lang} path={path} />
     </header>
   );
 }

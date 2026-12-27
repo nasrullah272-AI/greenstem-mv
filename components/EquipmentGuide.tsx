@@ -31,7 +31,8 @@ export default function EquipmentGuide({ lang }: { lang: Lang }) {
   }, []);
 
   const showLabel = (id: string) => {
-    const code = qr(`${window.location.origin}/kit${lang === "en" ? "?lang=en" : ""}#guide-${id}`);
+    // A file on a laptop has no address that a phone could open, so there the written code is used.
+    const code = window.location.protocol === "file:" ? null : qr(`${window.location.origin}/kit${lang === "en" ? "?lang=en" : ""}#guide-${id}`);
     setLabels((l) => ({ ...l, [id]: code && qrPath(code) }));
   };
 
@@ -83,7 +84,7 @@ export default function EquipmentGuide({ lang }: { lang: Lang }) {
                       {t.code}: {g.id} · {w.name}
                     </p>
                     <p className="mt-1 text-sm text-muted print:hidden">
-                      {label ? `${t.qrNote} ${t.print}` : t.qrLong}
+                      {label ? `${t.qrNote} ${t.print}` : window.location.protocol === "file:" ? t.qrFile : t.qrLong}
                     </p>
                   </div>
                 )}

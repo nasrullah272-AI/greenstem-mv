@@ -2,7 +2,7 @@
 
 import { format, type Lang } from "@/lib/i18n";
 import { VALUE_TEXT } from "@/lib/i18n/value";
-import { BASELINE, BUDGET_LINES, capacityOf, costPerPupil, invalidFields, judgements, PILOT, PILOT_BASE, rm, SAMPLE } from "@/lib/value";
+import { BUDGET_LINES, capacityOf, costPerPupil, invalidFields, judgements, PILOT, PILOT_BASE, rm, SAMPLE, TARGETS } from "@/lib/value";
 import { useJourney } from "./JourneyState";
 import KindBadge from "./KindBadge";
 import NumberField from "./NumberField";
@@ -17,8 +17,9 @@ export default function PilotView({ lang }: { lang: Lang }) {
   const p = journey.pilot;
   const okay = Number.isInteger(p.participants) && p.participants >= 1 && p.participants <= PILOT.pupils && Number.isInteger(p.spend) && p.spend >= 0 && p.spend <= MAX_SPEND;
   const cost = okay ? costPerPupil(p) : null;
-  // Loan rules come from the simulator; while one is being corrected there, the original assumptions are used.
-  const rules = invalidFields(journey.value).length ? BASELINE : journey.value;
+  // Loan rules come from the simulator. If one is not valid there, no figure is shown here.
+  const rules = journey.value;
+  const known = !invalidFields(rules).some((f) => f === "weeks" || f === "cycle" || f === "downtime");
   const c = capacityOf(PILOT.kits, PILOT.schools, rules);
   const bunched = capacityOf(PILOT.kits, PILOT.schools, { ...rules, weeks: 4 });
   const facts: [string, string][] = [
@@ -90,11 +91,21 @@ export default function PilotView({ lang }: { lang: Lang }) {
           <p className="mt-3 text-sm">{t.exploreText}</p>
         </Card>
         <Card title={t.capacity}>
-          <p className="text-lg font-bold" data-capacity>
-            {format(c.short ? t.capacityShort : t.capacityOk, { slots: c.slots, needed: c.needed, short: c.short, percent: Math.round(c.utilisation) })}
-          </p>
-          <p className="mt-1 text-sm">{format(t.capacityText, { weeks: rules.weeks, cycle: rules.cycle, downtime: rules.downtime })}</p>
-          {bunched.short > 0 && <p className="mt-3 rounded-lg bg-sun-soft p-3 text-sm font-semibold text-sun-ink">{format(t.capacityWarn, { slots: bunched.slots })}</p>}
+          {!known ? (
+            <p className="font-semibold text-red-800" data-capacity-invalid>
+              {t.capacityInvalid}
+            </p>
+          ) : (
+            <>
+              <p className="text-lg font-bold" data-capacity>
+                {format(c.short ? t.capacityShort : t.capacityOk, { slots: c.slots, needed: c.needed, short: c.short, percent: c.utilisation.toFixed(1) })} {!c.short && (c.utilisation < TARGETS.utilisation ? t.belowTarget : t.onTarget)}
+              </p>
+              <p className="mt-1 text-sm">{format(t.capacityText, { weeks: rules.weeks, cycle: rules.cycle, downtime: rules.downtime })}</p>
+              {bunched.short > 0 && <p className="mt-3 rounded-lg bg-sun-soft p-3 text-sm font-semibold text-sun-ink">{format(t.capacityWarn, { slots: bunched.slots })}</p>}
+            </>
+          )}
+          <p className="mt-3 text-sm font-semibold">{t.notTimetable}</p>
+          <p className="mt-2 text-sm text-muted">{t.separate}</p>
         </Card>
         <Card title={t.sample} className="min-w-0">
           <p className="mb-3 text-sm">{t.sampleText}</p>
