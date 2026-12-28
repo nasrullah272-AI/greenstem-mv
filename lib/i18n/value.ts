@@ -1,27 +1,12 @@
-import type { Dimension, IndicatorId, Risk } from "../command";
+import type { Risk } from "../governance";
 import type { BudgetLine, Decision, Field, Kind, Model } from "../value";
 import type { Lang } from "./index";
 
-/** Wording for the Strategic Command Centre, pilot scenario and Public Value Simulator (T16). */
+/** Wording for the pilot budget, the full simulator and the decision conditions (T16). The four Government views are in workspace.ts. */
 type Words = {
-  title: string;
-  intro: string;
-  label: string;
-  note: string;
-  tabs: { centre: string; pilot: string; simulator: string };
   kinds: Record<Kind, { name: string; text: string }>;
-  kindsTitle: string;
   need: { title: string; text: string; items: string[]; evidence: string };
-  context: { title: string; none: string; load: string; students: string; pathway: string; equipment: string; partner: string; notChosen: string };
-  dimensions: Record<Dimension, { name: string; question: string }>;
-  dimensionsTitle: string;
-  noScore: string;
-  target: string;
-  indicators: Record<IndicatorId, { name: string; value?: string; target?: string }>;
-  none: string;
-  invalid: string;
-  decision: { title: string; recommendation: string; because: string; options: Record<Decision, { name: string; when: string }>; now: string; notYet: string; human: string };
-  risksTitle: string;
+  decision: { options: Record<Decision, { name: string; when: string }> };
   risksBefore: { pilot: string; scale: string };
   risks: Record<Risk, string>;
   pilot: {
@@ -96,12 +81,6 @@ type Words = {
 };
 
 const ms: Words = {
-  title: "Pusat Arahan Strategik",
-  intro: "Apakah yang diketahui, apakah yang belum, dan keputusan manakah yang wajar sekarang?",
-  label: "SIMULASI",
-  note: "Tiada angka di sini ialah hasil atau perbelanjaan sebenar. Pembiayaan belum diluluskan, dan ini bukan sistem KPM.",
-  tabs: { centre: "Pusat arahan", pilot: "Senario perintis", simulator: "Simulator Nilai Awam" },
-  kindsTitle: "Baca setiap angka mengikut labelnya",
   kinds: {
     actual: { name: "Ukuran sebenar", text: "Diukur di sekolah. Belum ada." },
     synthetic: { name: "Nilai rekaan", text: "Direka untuk demonstrasi." },
@@ -115,47 +94,7 @@ const ms: Words = {
     items: ["Guru memerlukan pelajaran yang boleh diajar dengan masa dan alatan yang ada.", "Sekolah memerlukan akses kepada alat khusus yang jarang digunakan.", "Pembuat keputusan memerlukan bukti pembelajaran, bukan bilangan aktiviti."],
     evidence: "Dapatan tinjauan guru tidak diterbitkan dalam versi ini. Pernyataan di atas ialah hujah cadangan, bukan statistik.",
   },
-  context: { title: "Pelaksanaan bilik darjah", none: "Tiada kelas dimuatkan. Nilai rekaan akan muncul selepas anda memuat contoh.", load: "Muat contoh Cool School", students: "Murid dalam kelas", pathway: "Laluan", equipment: "Alat khusus", partner: "LocalConnect", notChosen: "Tiada dipilih" },
-  dimensionsTitle: "Lima dimensi nilai awam",
-  noScore: "Tiada skor keseluruhan. Menggabungkan lima dimensi menjadi satu nombor akan menyembunyikan apa yang belum diketahui.",
-  target: "Sasaran",
-  dimensions: {
-    policy: { name: "Dasar dan keberkesanan pendidikan", question: "Adakah murid belajar apa yang dihasratkan?" },
-    economic: { name: "Kecekapan ekonomi", question: "Berapakah kos penuh, dan untuk apa?" },
-    environment: { name: "Penjagaan alam sekitar", question: "Adakah kesan alam sekitar benar-benar berkurang?" },
-    equity: { name: "Ekuiti sosial", question: "Siapa yang mendapat akses, dan siapa yang tertinggal?" },
-    institution: { name: "Kelestarian institusi", question: "Bolehkah ia berterusan tanpa membebankan guru?" },
-  },
-  none: "–",
-  invalid: "Andaian dalam simulator belum sah. Tiada angka ditunjukkan.",
-  indicators: {
-    competency: { name: "Perkembangan kompetensi kelestarian", target: "dipersetujui selepas pengesahan instrumen dan pentaksiran garis dasar" },
-    activities: { name: "Aktiviti dirancang dan dilaksanakan" },
-    pilotCost: { name: "Siling kos perintis", value: "{total}, belum diluluskan" },
-    costPerPupil: { name: "Kos bagi setiap murid yang dirancang", value: "{cost} ({pupils} murid)" },
-    costPerAccess: { name: "Kos model bagi setiap penggunaan yang dipenuhi, 5 tahun", value: "Dikongsi {pool}; dimiliki {own} ({percent}%)", target: "hipotesis: kurang {target}%" },
-    teacherTime: { name: "Masa bersih guru: merancang, menyedia, mentadbir", target: "kurang {target}%" },
-    setsNeeded: { name: "Set khusus yang perlu dibeli", value: "{own} jika dimiliki; {pool} jika dikongsi" },
-    energy: { name: "Perubahan tenaga atau suhu bilik darjah" },
-    reuse: { name: "Bahan diguna semula dan jangka hayat alat" },
-    travel: { name: "Perjalanan untuk penghantaran dan lawatan" },
-    schoolsReached: { name: "Sekolah dirancang yang mendapat akses", target: "{target}%" },
-    specialistAccess: { name: "Alat khusus yang diperlukan kelas", value: "{wanted} diperlukan, {requested} diminta melalui KitShare" },
-    location: { name: "Akses mengikut lokasi sekolah" },
-    support: { name: "Penyertaan murid yang memerlukan sokongan" },
-    utilisation: { name: "Slot pinjaman boleh guna yang digunakan", target: "sekurang-kurangnya {target}%" },
-    onTime: { name: "Penghantaran tepat pada masa", target: "sekurang-kurangnya {target}%" },
-    functional: { name: "Alat dihantar lengkap dan berfungsi", target: "sekurang-kurangnya {target}%" },
-    partner: { name: "Penyertaan LocalConnect", value: "{partner}" },
-    roles: { name: "Penyelaras dilantik, dengan masa yang diperuntukkan" },
-  },
   decision: {
-    title: "Keputusan yang wajar sekarang",
-    recommendation: "Bangunkan perintis bersyarat. Jangan laksana di seluruh negara.",
-    because: "Bukti setakat ini ialah rekaan dan pengesahan belum lengkap. Ia cukup untuk mereka bentuk perintis, bukan untuk menuntut kesan.",
-    now: "Cadangan sekarang",
-    notYet: "Belum boleh dipertimbangkan",
-    human: "Keputusan dibuat oleh manusia yang bertanggungjawab, bukan oleh sistem ini.",
     options: {
       continue: { name: "Teruskan", when: "Ke perintis bersyarat sahaja, selepas syarat sebelum perintis dipenuhi." },
       adapt: { name: "Ubah suai", when: "Jika semakan pakar atau ujian fizikal menunjukkan pelajaran, kit atau rubrik perlu diubah." },
@@ -164,7 +103,6 @@ const ms: Words = {
       scale: { name: "Pertimbangkan peluasan", when: "Hanya selepas penilaian yang sesuai, dengan kumpulan perbandingan dan kos sebenar." },
     },
   },
-  risksTitle: "Apa yang masih perlu dibuktikan",
   risksBefore: { pilot: "Sebelum perintis", scale: "Sebelum peluasan" },
   risks: {
     curriculum: "Pengesahan standard terhadap DSKP rasmi",
@@ -212,7 +150,7 @@ const ms: Words = {
     separate: "Model ini hanya mengira sumber. Ia berasingan daripada belanjawan perintis RM50,000. Jangan jumlahkan kedua-duanya.",
     models: {
       own: { name: "A. Milik sekolah", text: "Setiap sekolah membeli satu set." },
-      pool: { name: "B. Dikongsi, milik KPM", text: "Set KPM, dengan perkhidmatan logistik." },
+      pool: { name: "B. Dikongsi, milik kerajaan", text: "Set kerajaan, dengan perkhidmatan logistik." },
       provider: { name: "C. Milik penyedia", text: "Yuran merangkumi alat dan penyelenggaraan." },
     },
     horizon: "Tempoh",
@@ -265,12 +203,6 @@ const ms: Words = {
 };
 
 const en: Words = {
-  title: "Strategic Command Centre",
-  intro: "What is known, what is not, and which decision is defensible now?",
-  label: "SIMULATION",
-  note: "No figure here is a real result or real spending. Funding is not approved, and this is not a KPM system.",
-  tabs: { centre: "Command centre", pilot: "Pilot scenario", simulator: "Public Value Simulator" },
-  kindsTitle: "Read every figure by its label",
   kinds: {
     actual: { name: "Actual measurement", text: "Measured in schools. None yet." },
     synthetic: { name: "Synthetic value", text: "Invented for the demonstration." },
@@ -284,47 +216,7 @@ const en: Words = {
     items: ["Teachers need lessons they can teach with the time and equipment they have.", "Schools need access to specialist instruments that are rarely used.", "Decision-makers need evidence of learning, not a count of activities."],
     evidence: "Findings from the teacher survey are not published in this version. The statements above are the proposal's argument, not statistics.",
   },
-  context: { title: "Classroom implementation", none: "No class is loaded. Synthetic values appear once you load the example.", load: "Load the Cool School example", students: "Students in the class", pathway: "Pathway", equipment: "Specialist instruments", partner: "LocalConnect", notChosen: "None chosen" },
-  dimensionsTitle: "Five public value dimensions",
-  noScore: "There is no overall score. Turning five dimensions into one number would hide what is not yet known.",
-  target: "Target",
-  dimensions: {
-    policy: { name: "Policy and educational effectiveness", question: "Do students learn what was intended?" },
-    economic: { name: "Economic efficiency", question: "What is the full cost, and for what?" },
-    environment: { name: "Environmental stewardship", question: "Is environmental impact really lower?" },
-    equity: { name: "Social equity", question: "Who gets access, and who is left out?" },
-    institution: { name: "Institutional sustainability", question: "Can it last without burdening teachers?" },
-  },
-  none: "–",
-  invalid: "An assumption in the simulator is not valid. No figure is shown.",
-  indicators: {
-    competency: { name: "Sustainability competency development", target: "to be agreed following instrument validation and baseline assessment" },
-    activities: { name: "Activities planned and carried out" },
-    pilotCost: { name: "Pilot cost ceiling", value: "{total}, not approved" },
-    costPerPupil: { name: "Cost per planned pupil", value: "{cost} ({pupils} pupils)" },
-    costPerAccess: { name: "Modelled cost per fulfilled use, 5 years", value: "Shared {pool}; owned {own} ({percent}%)", target: "hypothesis: {target}% lower" },
-    teacherTime: { name: "Net teacher time: planning, preparing, administration", target: "{target}% lower" },
-    setsNeeded: { name: "Specialist sets to buy", value: "{own} if owned; {pool} if shared" },
-    energy: { name: "Change in classroom energy or temperature" },
-    reuse: { name: "Materials reused and equipment life" },
-    travel: { name: "Travel for deliveries and visits" },
-    schoolsReached: { name: "Planned schools given access", target: "{target}%" },
-    specialistAccess: { name: "Specialist instruments the class needs", value: "{wanted} needed, {requested} requested through KitShare" },
-    location: { name: "Access by school location" },
-    support: { name: "Participation of students who need support" },
-    utilisation: { name: "Usable loan slots that are used", target: "at least {target}%" },
-    onTime: { name: "Deliveries on time", target: "at least {target}%" },
-    functional: { name: "Equipment delivered complete and working", target: "at least {target}%" },
-    partner: { name: "LocalConnect participation", value: "{partner}" },
-    roles: { name: "Coordinator appointed, with time allotted" },
-  },
   decision: {
-    title: "The defensible decision now",
-    recommendation: "Develop a conditional pilot. Do not deploy nationwide.",
-    because: "The evidence so far is synthetic and validation is incomplete. It is enough to design a pilot, not to claim an effect.",
-    now: "Recommended now",
-    notYet: "Cannot be considered yet",
-    human: "The decision belongs to accountable people, not to this system.",
     options: {
       continue: { name: "Continue", when: "To a conditional pilot only, once the conditions before a pilot are met." },
       adapt: { name: "Adapt", when: "If expert review or a physical trial shows that the lesson, kit or rubric must change." },
@@ -333,7 +225,6 @@ const en: Words = {
       scale: { name: "Consider scaling", when: "Only after an appropriate evaluation, with a comparison group and actual costs." },
     },
   },
-  risksTitle: "What still has to be shown",
   risksBefore: { pilot: "Before a pilot", scale: "Before scaling" },
   risks: {
     curriculum: "Standards verified against the official DSKP",
@@ -381,7 +272,7 @@ const en: Words = {
     separate: "This model counts resources only. It is separate from the RM50,000 pilot budget. Do not add the two together.",
     models: {
       own: { name: "A. School-owned", text: "Each school buys one set." },
-      pool: { name: "B. Shared, KPM-owned", text: "KPM's sets, with a logistics service." },
+      pool: { name: "B. Shared, government-owned", text: "Government sets, with a logistics service." },
       provider: { name: "C. Provider-owned", text: "The fee covers equipment and maintenance." },
     },
     horizon: "Period",

@@ -102,10 +102,7 @@ export const PILOT_BASE: PilotInput = { participants: PILOT.pupils, spend: PILOT
 /** A question about "what if", never a record of money spent. */
 export const costPerPupil = ({ participants, spend }: PilotInput) => (participants > 0 && spend >= 0 ? spend / participants : null);
 
-// --- Targets, labels and decision --------------------------------------------------------------
-
-/** Provisional pilot targets from the owner. Not results. */
-export const TARGETS = { teacherTime: 30, costPerAccess: 40, utilisation: 70, access: 100, onTime: 95, functional: 98 } as const;
+// --- Labels and decision --------------------------------------------------------------
 
 /** Every figure on the management view carries exactly one of these. */
 export const KINDS = ["actual", "synthetic", "target", "assumption", "notMeasured"] as const;

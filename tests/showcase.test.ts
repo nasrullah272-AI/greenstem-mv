@@ -6,7 +6,6 @@ import { GOVERNMENT_TEXT } from "../lib/i18n/government";
 import { SHOWCASE_TEXT } from "../lib/i18n/showcase";
 import { TEACHER_TEXT } from "../lib/i18n/teacher";
 import { COOL_SCHOOL_JOURNEY, readinessOf } from "../lib/journey";
-import { impactInputs } from "../lib/measures";
 import { allocate, requested } from "../lib/mobilise";
 import { OFFLINE_PAGES } from "../lib/offline/config";
 import { noteOf } from "../components/Photo";
@@ -28,7 +27,7 @@ describe("Product Showcase (V3.1)", () => {
     expect([begins("roadmap"), begins("assets"), begins("matches"), begins("evidence"), begins("connection"), begins("close")]).toEqual([15, 55, 85, 115, 135, 170]);
     expect(OFFLINE_PAGES).toContain("/showcase");
     const code = ["Showcase", "Panels", "Film"].map((f) => readFileSync(`components/showcase/${f}.tsx`, "utf8")).join("\n");
-    expect(code).not.toMatch(/Simulator|ContractView|PilotView|lib\/value|lib\/command|\/decide/);
+    expect(code).not.toMatch(/Simulator|ContractView|PilotView|lib\/value|lib\/(performance|scenario|whatif|governance)|components\/government|\/decide/);
   });
 
   it("every step rebuilds the same class, so an earlier change cannot leak into it", () => {
@@ -37,7 +36,8 @@ describe("Product Showcase (V3.1)", () => {
       expect(j.answers).toBe(COOL_SCHOOL_JOURNEY.answers);
       expect(j.value).toBe(BASELINE);
       expect(j.partnerId).toBeNull();
-      expect(impactInputs(j)).toMatchObject({ students: 30, pathway: "engineerFull" });
+      expect(j.answers.students).toBe(30);
+      expect(readinessOf(j)?.recommendations.pathway.chosen).toBe("engineerFull");
     }
   });
 

@@ -2,7 +2,8 @@
 
 import { format, type Lang } from "@/lib/i18n";
 import { VALUE_TEXT } from "@/lib/i18n/value";
-import { BUDGET_LINES, capacityOf, costPerPupil, invalidFields, PILOT, PILOT_BASE, rm, TARGETS } from "@/lib/value";
+import { INDICATORS } from "@/lib/performance";
+import { BUDGET_LINES, capacityOf, costPerPupil, invalidFields, PILOT, PILOT_BASE, rm } from "@/lib/value";
 import { useJourney } from "./JourneyState";
 import KindBadge from "./KindBadge";
 import NumberField from "./NumberField";
@@ -98,7 +99,7 @@ export default function PilotView({ lang }: { lang: Lang }) {
           ) : (
             <>
               <p className="text-lg font-bold" data-capacity>
-                {format(c.short ? t.capacityShort : t.capacityOk, { slots: c.slots, needed: c.needed, short: c.short, percent: c.utilisation.toFixed(1) })} {!c.short && (c.utilisation < TARGETS.utilisation ? t.belowTarget : t.onTarget)}
+                {format(c.short ? t.capacityShort : t.capacityOk, { slots: c.slots, needed: c.needed, short: c.short, percent: c.utilisation.toFixed(1) })} {!c.short && (c.utilisation < INDICATORS.utilisation.target ? t.belowTarget : t.onTarget)}
               </p>
               <p className="mt-1 text-sm">{format(t.capacityText, { weeks: rules.weeks, cycle: rules.cycle, downtime: rules.downtime })}</p>
               {bunched.short > 0 && <p className="mt-3 rounded-lg bg-sun-soft p-3 text-sm font-semibold text-sun-ink">{format(t.capacityWarn, { slots: bunched.slots })}</p>}

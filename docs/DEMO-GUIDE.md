@@ -51,6 +51,7 @@ Use B only after five clean rehearsals on the presentation laptop. Before B: ope
 - That the prepared lesson is being generated now, or that AI generation works offline.
 - That a school was connected and then lost its connection, when you are using copy A.
 - That the ESD column is a KPM standard, or that a higher Science TP proves a higher sustainability competency.
+- That any figure in the 1,500-school simulation is real, or that it describes Program Duta Guru or any programme.
 - That the 33.3%, 80% or +46.7 figures are findings. They are an illustration.
 - That Eco-Schools, Sekolah Lestari or any programme named in the list is a partner, or that GreenSTEM collects their data.
 - That a suggested topic is DSKP-aligned. No link has been verified.
@@ -99,15 +100,15 @@ Open **Government Workspace** at the bottom of any page.
 
 | Question | Short answer | Where |
 |---|---|---|
-| Why share if it costs more? | The case is reach, dearer instruments, maintenance and calibration, not cost at 12 schools. On these assumptions sharing costs RM22,500 more over five years at 12 schools, and equals ownership at 15 | Public Value Simulator |
+| Why share if it costs more? | The case is reach, dearer instruments, maintenance and calibration, not cost at 12 schools. On these assumptions sharing costs RM22,500 more over five years at 12 schools, and equals ownership at 15 | What-if Simulator |
 | What if a school already has Eco-Schools or Sekolah Lestari? | Teachers start from that programme. Its audit, records and committee become part of the lesson, and students' recommendations go back to its action plan | Teacher homepage, second action; steps below |
 | What if a school has no programme? | Nothing is lost. The same plan opens, using the school's own context and materials | Teacher homepage, first action |
 | Can teachers find six hours? | We do not know yet. Two hours are the existing lesson and four are proposed. Teachers and curriculum officers must confirm the time. The pilot starts with one project | Plan, guided project |
 | Is this an AI product? | No. It is primarily Education for Sustainable Development. STEM is the learning approach, Project-Based Learning is the method, and AI is an enabling technology. The lesson can be taught without it | |
 | Is this a fifth pillar? | No. Project-Based Learning is how the four pillars work together | |
-| Do you want a five-year contract? | No. We ask for a decision on a conditional 12-month pilot, with a RM50,000 ceiling. Five years at 12 schools would commit RM120,000, so it needs evidence first | Five-year contract |
+| Do you want a five-year contract? | No. We ask for a decision on a conditional 12-month pilot, with a RM50,000 ceiling. Five years at 12 schools would commit RM120,000, so it needs evidence first | Decisions and Governance |
 | How would a teacher borrow a kit? | We propose five steps: check, ask, confirm, use, return. GreenSTEM prepares the list and a coordinator confirms the stock and dates. No loan system exists yet; the pilot should first confirm demand, stock and the coordinator's role | Equipment, How to borrow (link in step 5; it leaves the showcase) |
-| Are two kits enough? | On paper: 12 requests in 18 loan slots a year, 66.7% used, below the 70% target. If every school teaches heat in the same four weeks, there are only 2 slots | Pilot scenario |
+| Are two kits enough? | On paper: 12 requests in 18 loan slots a year, 66.7% used, below the 70% target. If every school teaches heat in the same four weeks, there are only 2 slots | Sustainability Performance |
 | Are you adding to teachers' assessment work? | No. Teachers do their usual PBD. There is no ESD score, form or report. Comparing evidence before and after is the job of an appointed evaluator, with its own budget | MEASURE, *Siapa buat apa* |
 | How will you know that ESD improved? | We do not know yet. An evaluator agrees a criterion for each competency, then compares the same students' work before and after. The guide needs expert and teacher validation first. The target is agreed after the baseline | MEASURE; Government Workspace |
 | Does the student's rise from 45% to 60% show impact? | No. The student is invented | |

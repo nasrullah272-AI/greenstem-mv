@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM
 
-Version 3.22, 28 December 2026. Aligned with BRIEF.md v2.22, SPEC.md v2.22, ARCHITECTURE.md v1.19 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
+Version 3.23, 28 December 2026. Aligned with BRIEF.md v2.23, SPEC.md v2.23, ARCHITECTURE.md v1.20 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -248,7 +248,7 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 
 **T24r · Checkpoint 1 revised: PBD with ESD evidence (owner approved, 28 Dec 2026).** Built; review pending. SPEC 18.26. Removes GSCA from every active screen, file and package. Original kept in the V3.0, Part 1 and first Checkpoint 1 packages and in Git history.
 
-**T25 · Checkpoint 2: Government Workspace (owner approved, 28 Dec 2026).** Starts only after T24 passes regression testing. Four views; at least one working what-if graph with a threshold and an interpretation; the 67% use finding stays; no invented thresholds; no advice to create demand to reach 70%. If time is short, fewer scenarios, never none.
+**T25 · Checkpoint 2: Government Workspace (owner approved, 28 Dec 2026).** Built after T24r passed regression testing; review pending. SPEC 18.27. Four views; at least one working what-if graph with a threshold and an interpretation; the 67% use finding stays; no invented thresholds; no advice to create demand to reach 70%. If time is short, fewer scenarios, never none.
 
 **Proposed for after the defence:** AI-generated illustrations; visual templates for other topics; Transform generation; Engineer exemplars for other themes; private loading of research figures in the app (F21; show them only in the private defence slides); a separate ecosystem home page (T14), because the journey bar does that job.
 
@@ -279,6 +279,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 3.23 | 28 Dec 2026 | T25 built |
 | 3.22 | 28 Dec 2026 | T24r built: PBD–ESD Toolkit replaces GSCA |
 | 3.21 | 28 Dec 2026 | T24 built; T25 approved and next |
 | 3.20 | 28 Dec 2026 | T19z Part 2 built and tested; awaiting owner and teacher review |

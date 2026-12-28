@@ -3,8 +3,8 @@ import Decide from "@/components/Decide";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
 import { dictionary, parseLang } from "@/lib/i18n";
 
-// Decide (T16): the Command Centre, pilot scenario and simulator. It sends and stores nothing.
-export const metadata: Metadata = { title: "Pusat Arahan Strategik · GreenSTEM" };
+// Government Workspace (SPEC 18.27): four views. It sends and stores nothing.
+export const metadata: Metadata = { title: "Ruang Kerja Kerajaan · GreenSTEM" };
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 

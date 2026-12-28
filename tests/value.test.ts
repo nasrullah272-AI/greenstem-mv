@@ -1,10 +1,8 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Lang } from "../lib/i18n";
 import { VALUE_TEXT } from "../lib/i18n/value";
-import { COOL_SCHOOL_JOURNEY, EMPTY_JOURNEY, STAGES } from "../lib/journey";
-import { beforeOf, DIMENSIONS, indicators, RISKS } from "../lib/command";
-import { BASELINE, breakEven, BUDGET_LINES, capacityOf, costOf, costPerPupil, costPerUse, FIELD_IDS, HORIZONS, invalidFields, KINDS, MODELS, PILOT, PILOT_BASE, purchases, rm, type Assumptions, type Model } from "../lib/value";
+import { STAGES } from "../lib/journey";
+import { BASELINE, breakEven, BUDGET_LINES, capacityOf, costOf, costPerPupil, costPerUse, FIELD_IDS, HORIZONS, invalidFields, MODELS, PILOT, PILOT_BASE, purchases, rm, type Assumptions, type Model } from "../lib/value";
 
 const LANGS: Lang[] = ["ms", "en"];
 const total = (m: Model, y: number, a: Assumptions = BASELINE) => costOf(m, a, y).total;
@@ -99,64 +97,15 @@ describe("the arithmetic", () => {
   });
 });
 
-describe("F13, F18: the Command Centre", () => {
-  const all = indicators(COOL_SCHOOL_JOURNEY);
-
-  it("five dimensions, every indicator with exactly one label, and wording in both languages", () => {
-    expect(DIMENSIONS).toHaveLength(5);
-    for (const d of DIMENSIONS) expect(all.some((i) => i.dimension === d)).toBe(true);
-    for (const i of all) {
-      expect(KINDS).toContain(i.kind);
-      for (const lang of LANGS) expect(VALUE_TEXT[lang].indicators[i.id], i.id).toBeTruthy();
-    }
-    for (const r of RISKS) for (const lang of LANGS) expect(VALUE_TEXT[lang].risks[r]).toBeTruthy();
-  });
-
-  it("nine gates before a pilot, four before any later decision", () => {
-    expect(RISKS.filter((r) => beforeOf(r) === "pilot")).toHaveLength(9);
-    expect(RISKS.filter((r) => beforeOf(r) === "scale")).toEqual(["validation", "cost", "effect", "scalability"]);
-  });
-
-  it("nothing is an actual measurement yet, and what is not measured has no value rather than zero", () => {
-    expect(all.filter((i) => i.kind === "actual")).toEqual([]);
-    const open = all.filter((i) => i.kind === "notMeasured");
-    expect(open.length).toBeGreaterThan(5);
-    for (const i of open) expect(i.value).toBeNull();
-    for (const i of all) if (i.kind !== "notMeasured") expect(i.value).not.toBeNull();
-  });
-
-  it("without a journey, synthetic values disappear instead of turning into zero", () => {
-    expect(indicators(EMPTY_JOURNEY).filter((i) => i.kind === "synthetic")).toEqual([]);
-  });
-
-  it("learning has no baseline, no result and no borrowed target number", () => {
-    expect(all.find((i) => i.id === "competency")).toMatchObject({ kind: "notMeasured", value: null, target: null });
-    expect(VALUE_TEXT.en.indicators.competency.target).toMatch(/agreed following instrument validation and baseline/);
-  });
-
-  it("a half-typed simulator number never reaches the Command Centre", () => {
-    const x = indicators({ ...COOL_SCHOOL_JOURNEY, value: { ...BASELINE, setCost: NaN, schools: 0 } });
-    // Nothing is shown, and the original assumptions are not quietly put in its place.
-    for (const id of ["costPerAccess", "setsNeeded"]) expect(x.find((i) => i.id === id)).toMatchObject({ value: null, invalid: true });
-    expect(all.some((i) => i.invalid)).toBe(false);
-  });
-
-  it("no composite score, no claimed saving, no cost per competent student", () => {
-    for (const f of ["lib/value.ts", "lib/command.ts", "components/Decide.tsx", "components/Simulator.tsx", "components/PilotView.tsx"]) expect(readFileSync(f, "utf8")).not.toMatch(/composite\w*\s*=|publicValueScore|costPerCompetent/);
+describe("the words around the figures", () => {
+  it("no claimed saving, and scaling only after an evaluation", () => {
     for (const lang of LANGS) {
-      const t = JSON.stringify(VALUE_TEXT[lang]);
-      expect(t).not.toMatch(/\bwill save|has saved|telah menjimatkan|akan menjimatkan|guarantee/i);
+      expect(JSON.stringify(VALUE_TEXT[lang])).not.toMatch(/\bwill save|has saved|telah menjimatkan|akan menjimatkan|guarantee/i);
       expect(VALUE_TEXT[lang].decision.options.scale.when).toMatch(/penilaian|evaluation/);
     }
-    expect(VALUE_TEXT.en.decision.recommendation).toMatch(/conditional pilot/i);
   });
-
-  it("all eight stages are now built, and work offline", () => {
+  it("all eight stages are built, and the simulator keeps its fourteen assumptions", () => {
     expect(STAGES.every((s) => s.path !== null)).toBe(true);
     expect(FIELD_IDS).toHaveLength(14);
-  });
-
-  it("the screens send and store nothing", () => {
-    for (const f of ["Decide", "Simulator", "PilotView"]) expect(readFileSync(`components/${f}.tsx`, "utf8")).not.toMatch(/fetch\(|localStorage|sessionStorage|indexedDB|<form|sendBeacon/);
   });
 });

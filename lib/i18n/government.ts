@@ -1,17 +1,7 @@
 import type { Lang } from "./index";
 
-export const AREAS = ["pilot", "outcomes", "resources", "partners", "equity", "finance", "value", "governance"] as const;
-export type Area = (typeof AREAS)[number];
-
-/** Government Workspace (V3.1): a short view for a programme owner, and the illustrative service contract. */
+/** Government Workspace (V3.1): the illustrative service contract. The four views are in workspace.ts. */
 type Words = {
-  title: string;
-  intro: string;
-  areasTitle: string;
-  areas: Record<Area, { name: string; now: string; open: string }>;
-  noOutcome: string;
-  allTitle: string;
-  tab: string;
   contract: {
     title: string;
     intro: string;
@@ -50,22 +40,6 @@ type Words = {
 
 export const GOVERNMENT_TEXT: Record<Lang, Words> = {
   ms: {
-    title: "Ruang Kerja Kerajaan",
-    intro: "Apa yang diketahui, apa yang belum, dan keputusan mana yang boleh dipertahankan sekarang.",
-    areasTitle: "Lapan bidang keputusan",
-    areas: {
-      pilot: { name: "Perancangan perintis", now: "{schools} sekolah, {pupils} murid dirancang. Belum diluluskan.", open: "Lihat senario perintis" },
-      outcomes: { name: "Hasil pembelajaran", now: "Belum diukur. Sasaran dipersetujui selepas pengesahan.", open: "Lihat petunjuk" },
-      resources: { name: "Penggunaan sumber", now: "{needed} permintaan dalam {slots} slot pinjaman setahun: {percent}%.", open: "Lihat kapasiti" },
-      partners: { name: "Peluang kerjasama", now: "{n} organisasi sebenar disenaraikan. Tiada satu pun rakan kongsi.", open: "Lihat LocalConnect" },
-      equity: { name: "Ekuiti", now: "Belum diukur. Sasaran: akses untuk {target}% sekolah yang dirancang.", open: "Lihat petunjuk" },
-      finance: { name: "Analisis kewangan", now: "Dalam lima tahun, berkongsi menelan {pool} lebih, dan perkhidmatan {provider} lebih, daripada memiliki.", open: "Buka simulator" },
-      value: { name: "Nilai awam lestari", now: "Lima dimensi. Tiada skor keseluruhan, kerana banyak yang belum diketahui.", open: "Lihat dimensi" },
-      governance: { name: "Tadbir urus dan keputusan", now: "{n} perkara mesti ditunjukkan sebelum perintis.", open: "Lihat syarat" },
-    },
-    noOutcome: "Tiada hasil program sebenar dipaparkan di sini, kerana belum ada program.",
-    allTitle: "Bukti penuh di sebalik paparan ini",
-    tab: "Kontrak lima tahun",
     contract: {
       title: "Model C: alatan sebagai perkhidmatan, selama lima tahun",
       intro: "Pembekal menyimpan dan menyelenggara alat khusus. Sekolah membayar untuk akses. Bil tahunan kelihatan kecil, tetapi tandatangan mengikat keseluruhan tempoh.",
@@ -82,22 +56,6 @@ export const GOVERNMENT_TEXT: Record<Lang, Words> = {
     },
   },
   en: {
-    title: "Government Workspace",
-    intro: "What is known, what is not, and which decision is defensible now.",
-    areasTitle: "Eight decision areas",
-    areas: {
-      pilot: { name: "Pilot planning", now: "{schools} schools, {pupils} planned pupils. Not approved.", open: "See the pilot scenario" },
-      outcomes: { name: "Educational outcomes", now: "Not measured. The target is agreed after validation.", open: "See the indicators" },
-      resources: { name: "Resource utilisation", now: "{needed} requests in {slots} loan slots a year: {percent}%.", open: "See capacity" },
-      partners: { name: "Partnership opportunities", now: "{n} real organisations are listed. None is a partner.", open: "See LocalConnect" },
-      equity: { name: "Equity", now: "Not measured. Target: access for {target}% of planned schools.", open: "See the indicators" },
-      finance: { name: "Financial analysis", now: "Over five years, sharing costs {pool} more, and a service {provider} more, than owning.", open: "Open the simulator" },
-      value: { name: "Sustainable public value", now: "Five dimensions. No overall score, because much is not yet known.", open: "See the dimensions" },
-      governance: { name: "Governance and decisions", now: "{n} things must be shown before a pilot.", open: "See the conditions" },
-    },
-    noOutcome: "No real programme outcome is shown here, because there is no programme yet.",
-    allTitle: "The full evidence behind this view",
-    tab: "Five-year contract",
     contract: {
       title: "Model C: equipment as a service, over five years",
       intro: "A provider keeps and maintains the specialist equipment. Schools pay for access. The yearly bill looks small, but signing would commit the full term.",

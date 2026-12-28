@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.22, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.23, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -1026,10 +1026,25 @@ Replaces 18.3, 18.16 and the MEASURE, toolkit and showcase 8–9 parts of 18.25.
 
 **Not reviewed:** no Science teacher, curriculum expert or assessment expert has checked the guide, the mapping, the tasks or the criteria.
 
+### 18.27 Government Workspace: four views **[Decided — owner, 28 Dec 2026; built as T25, review pending]**
+
+Replaces the screens of 18.17 (Command Centre) and the Government part of 18.19. The formulas, baseline figures and pilot budget of 18.17 and 18.18 do not change.
+
+- **Strategic Overview** opens on the real position. Below it: the defensible decision, three points for attention, and four horizons (0–3 months, 4–12 months, 1–5 years, 5–10 years).
+- **The 1,500-school scenario** opens with a button and carries a banner that stays in view: *Illustrative simulation — not actual programme performance.* / *Simulasi ilustrasi — bukan prestasi program sebenar.* `lib/scenario.ts` holds it: 45,000 students, 75 hubs, 225 kits, 2,025 slots, 1,440 of 1,500 requests met. Costs come from the unchanged simulator with the 12-school assumptions scaled up. It has one real problem to discuss: remote schools at 87.1%. It names no school, programme or organisation. The banner covers the two views that show results.
+- **Sustainability Performance.** Nine indicators first and five more for equipment, across five dimensions. Each has a baseline, proposed target, result, source, reporter and horizon. No overall score, no red or amber limit. The result column is called *Actual*, *Trial (invented)* or *Simulated (invented)*, never mixed.
+- **Competency:** baseline *Not yet established*, result *Not yet measured*, target *To be agreed following instrument validation and baseline assessment*, approach *Matched PBD learning evidence mapped to selected ESD competencies*.
+- **66.7% use** stands beside 100% of requests met, with four management responses. The workspace never advises creating demand.
+- **Update Pilot Data** is one form of whole-programme counts, tried out with invented figures. It has no field for a name, refuses impossible counts, hides competency figures for fewer than five matched students (a provisional safeguard, not a guarantee), and never touches the simulator. Memory only.
+- **What-if.** One question, one slider, one graph and one reading: what changed, consequence, threshold, action. Two questions: yearly service cost of Model B (equal at RM13,500) and extra comparable uses under B (more than 20.8%, not universal). The full simulator folds away below. An asset audit is stated as necessary, and no saving is projected.
+- **Decisions and Governance.** Eight readiness gates, none confirmed and no control to confirm one; five separate roles; three ownership models with their risks; location apart from ownership; fallback from B to C to existing equipment and LocalConnect. The RM9,000 operations line cannot fund a full-time operator. Decision options, conditions, pilot budget and the five-year contract fold away.
+- **Benchmarks** are in `docs/BENCHMARKS.md`, with what could not be verified.
+
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.23 | 28 Dec 2026 | T25: Government Workspace in four views (18.27); benchmark report. Aligned with BRIEF 2.23, ARCHITECTURE 1.20, TICKETS 3.23 |
 | 2.22 | 28 Dec 2026 | T24r: PBD with ESD evidence replaces GSCA everywhere in use (18.26). Aligned with BRIEF 2.22, ARCHITECTURE 1.19, TICKETS 3.22 |
 | 2.21 | 28 Dec 2026 | T24: four pillars, four stages, offline GSCA Toolkit; on-screen student scoring removed (18.25). Aligned with BRIEF 2.21, ARCHITECTURE 1.18, TICKETS 3.21 |
 | 2.20 | 28 Dec 2026 | T19z Part 2: two-way integration and the Eco-Schools Energy edition (18.24). Aligned with BRIEF 2.20, ARCHITECTURE 1.17, TICKETS 3.20 |
