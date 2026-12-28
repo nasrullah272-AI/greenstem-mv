@@ -27,7 +27,7 @@ type Words = {
 };
 
 const ms: Words = {
-  title: "GSCA: menaksir kecekapan setiap murid",
+  title: "Taksir Kompetensi Murid",
   intro: "Apakah yang boleh ditunjukkan oleh setiap murid sebelum dan selepas Cool School, dan apakah buktinya?",
   label: "SINTETIK",
   synthetic: "Semua murid dan skor di sini ialah rekaan. Jangan masukkan nama atau markah murid sebenar. Tiada apa-apa disimpan atau dihantar.",
@@ -115,7 +115,7 @@ const ms: Words = {
 };
 
 const en: Words = {
-  title: "GSCA: assessing each student's competency",
+  title: "Assess Student Competencies",
   intro: "What can each student show before and after Cool School, and what is the evidence?",
   label: "SYNTHETIC",
   synthetic: "Every student and score here is invented. Do not enter real students' names or marks. Nothing is saved or sent.",

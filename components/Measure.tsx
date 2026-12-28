@@ -38,7 +38,7 @@ export default function Measure({ lang }: { lang: Lang }) {
           <h1 className="text-4xl font-bold">{t.title}</h1>
           <p className="mt-2 max-w-3xl text-lg text-muted">{t.intro}</p>
         </div>
-        <Photo lang={lang} id="measure-2" className="max-w-md" />
+        <Photo lang={lang} id="measure-2" className="hidden max-w-md sm:block" />
       </div>
       <div role="note" className="flex flex-col gap-2 rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sun-ink">
         <p className="flex items-start gap-3">

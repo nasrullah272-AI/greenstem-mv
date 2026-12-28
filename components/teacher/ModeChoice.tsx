@@ -3,8 +3,8 @@ import type { Lang } from "@/lib/i18n";
 import { PROJECT_TEXT } from "@/lib/i18n/project";
 
 const MODES = [
-  { id: "project", path: "/project" },
   { id: "lesson", path: "/create" },
+  { id: "project", path: "/project" },
 ] as const;
 
 /** Project & Lesson Builder: two ways to plan. Neither is required before the other. */

@@ -39,6 +39,7 @@ type Words = {
   open: Record<OpenId, string>;
   example: string;
   unavailable: string;
+  moreWeek: string;
   aboutTitle: string;
   about: string[];
   weeks: Record<WeekId, WeekText>;
@@ -48,7 +49,7 @@ export const PROJECT_TEXT: Record<Lang, Words> = {
   ms: {
     builder: "Pembina Projek & Pelajaran",
     modes: {
-      lesson: ["Pelajaran STEM Berfokus", "Satu topik, satu atau dua sesi"],
+      lesson: ["Pelajaran ESD-STEM Berfokus", "Satu topik, satu atau dua sesi"],
       project: ["Pembelajaran Berasaskan Projek ESD Berpandu", "Satu masalah sebenar, empat minggu"],
     },
     approach: "Pendidikan Pembangunan Lestari (ESD) berpandu melalui Pembelajaran Berasaskan Projek",
@@ -77,11 +78,12 @@ export const PROJECT_TEXT: Record<Lang, Words> = {
     open: { lesson: "Buka pelajaran Cool School", kit: "Lihat alatan", connect: "Cari pakar", measure: "Lihat taksiran" },
     example: "Skrin alatan, pakar dan taksiran dibuka dengan kelas contoh rekaan jika anda belum memasukkan kelas anda.",
     unavailable: "Pelajaran ini tidak tersedia di sini sekarang.",
+    moreWeek: "Lagi tentang minggu ini",
     aboutTitle: "Tentang cadangan ini",
     about: [
       "Projek ini ialah cadangan. Masa dan kesesuaian kurikulum perlu disahkan oleh guru dan pegawai kurikulum.",
       "Satu projek dicadangkan semasa perintis, kemudian satu atau dua setahun. Ini bukan keperluan KPM.",
-      "Tidak semua topik Sains memerlukan projek. Gunakan Pelajaran STEM Berfokus apabila ia lebih sesuai.",
+      "Tidak semua topik Sains memerlukan projek. Gunakan Pelajaran ESD-STEM Berfokus apabila ia lebih sesuai.",
       "Hanya projek ini disediakan. AI tidak menjana projek empat minggu.",
     ],
     weeks: {
@@ -138,7 +140,7 @@ export const PROJECT_TEXT: Record<Lang, Words> = {
   en: {
     builder: "Project & Lesson Builder",
     modes: {
-      lesson: ["Focused STEM Lesson", "One topic, one or two sessions"],
+      lesson: ["Focused ESD-STEM Lesson", "One topic, one or two sessions"],
       project: ["Guided ESD Project-Based Learning", "One real problem, four weeks"],
     },
     approach: "Guided Education for Sustainable Development through Project-Based Learning",
@@ -167,11 +169,12 @@ export const PROJECT_TEXT: Record<Lang, Words> = {
     open: { lesson: "Open the Cool School lesson", kit: "See the equipment", connect: "Find an expert", measure: "See the assessment" },
     example: "The equipment, expert and assessment screens open with an invented example class if you have not entered your own.",
     unavailable: "This lesson is not available here at the moment.",
+    moreWeek: "More about this week",
     aboutTitle: "About this proposal",
     about: [
       "This project is a proposal. Teachers and curriculum officers must confirm the time and the curriculum fit.",
       "One project is proposed for the pilot, then one or two a year. This is not a KPM requirement.",
-      "Not every Science topic needs a project. Use a Focused STEM Lesson when that suits the topic better.",
+      "Not every Science topic needs a project. Use a Focused ESD-STEM Lesson when that suits the topic better.",
       "Only this project is prepared. The AI does not generate four-week projects.",
     ],
     weeks: {

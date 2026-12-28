@@ -6,9 +6,16 @@ type Shot = { caption: string; alt: string };
 /** Teacher Workspace: the homepage, the menu and the photographs (V3.1). */
 type Words = {
   nav: string;
-  actions: Record<ActionId, { word: string; name: string; text: string }>;
-  headline: string;
-  intro: string;
+  /** `tab` is the short name in the menu. The four pillar words stay on the homepage. */
+  actions: Record<ActionId, { word: string; tab: string; name: string; text: string }>;
+  programme: { name: string; text: string; which: string; next: string };
+  home: string;
+  hello: string;
+  ask: string;
+  together: string;
+  startWith: string;
+  support: string;
+  notReal: string;
   ready: string;
   readyText: string;
   openProject: string;
@@ -23,7 +30,6 @@ type Words = {
   illustration: string;
   illustrationExpert: string;
   devices: string;
-  devicesText: string;
   plan: { label: string; steps: [string, string, string]; optional: string };
   more: string;
   focus: string;
@@ -37,17 +43,23 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
   ms: {
     nav: "Ruang Kerja Guru",
     actions: {
-      create: { word: "CIPTA", name: "Rancang Projek atau Pelajaran", text: "Satu projek berpandu, atau satu pelajaran untuk kelas anda." },
-      access: { word: "AKSES", name: "Terokai Kit STEM", text: "Guna alat sekolah dahulu. Pinjam hanya yang tiada." },
-      connect: { word: "HUBUNG", name: "Cari Pakar dan Peluang", text: "Siapa boleh memberi maklum balas, dan cara bertanya." },
-      measure: { word: "UKUR", name: "Taksir Pembelajaran", text: "Rekod bukti dan lihat apa yang perlu diajar seterusnya." },
+      create: { word: "CIPTA", tab: "Rancang", name: "Rancang PdP", text: "Hubungkan topik kurikulum dengan pembelajaran kelestarian yang bermakna." },
+      access: { word: "AKSES", tab: "Peralatan", name: "Dapatkan Peralatan STEM", text: "Gunakan peralatan sedia ada, bahan pembelajaran dan sumber STEM yang dikongsi." },
+      connect: { word: "HUBUNG", tab: "Pakar", name: "Dapatkan Khidmat Pakar", text: "Terokai bimbingan profesional, lawatan pendidikan, bengkel dan pembelajaran bersama." },
+      measure: { word: "UKUR", tab: "Taksir", name: "Taksir Kompetensi Murid", text: "Taksir kompetensi kelestarian murid melalui bukti pembelajaran." },
     },
-    headline: "Daripada kurikulum kepada pembelajaran lestari",
-    intro: "Bimbing murid daripada satu topik Sains kepada penyelesaian untuk masalah sebenar di sekolah.",
-    ready: "Projek utama: Cool School, Zero Energy",
-    readyText: "Cadangan empat minggu. Pelajaran 120 minit untuk Minggu 2 sudah ada: draf AI terdahulu yang perlu disemak guru.",
-    openProject: "Buka projek",
-    open: "Buka pelajaran Minggu 2",
+    programme: { name: "Integrasikan Program Kelestarian", text: "Hubungkan program kelestarian sedia ada di sekolah dengan PdP.", which: "Apakah tema program itu?", next: "Borang pelajaran dibuka dengan tema ini. Cikgu kemudian memilih topik kurikulum." },
+    home: "Utama",
+    hello: "Hai, Cikgu!",
+    ask: "Apa yang cikgu ingin lakukan hari ini?",
+    together: "Bersama membina generasi yang celik kelestarian.",
+    startWith: "Mulakan di sini",
+    support: "Sokongan untuk cikgu",
+    notReal: "Prototaip: permohonan peralatan, tempahan dan penglibatan pakar belum beroperasi.",
+    ready: "Contoh sedia guna: Cool School, Zero Energy",
+    readyText: "Pelajaran Sains 120 minit tentang haba. Draf AI terdahulu, perlu disemak guru.",
+    openProject: "Lihat projek empat minggu",
+    open: "Buka pelajaran",
     unavailable: "Pelajaran ini tidak tersedia di sini sekarang.",
     saved: "Semua pelajaran luar talian",
     prepared: "Boleh digunakan tanpa internet",
@@ -57,8 +69,7 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
     back: "Kembali ke Ruang Kerja Guru",
     illustration: "Ilustrasi janaan AI. Bukan peristiwa sebenar.",
     illustrationExpert: "Ilustrasi janaan AI. Bukan peristiwa atau organisasi sebenar.",
-    devices: "Rancang dengan telefon, tablet atau komputer riba",
-    devicesText: "Halaman GreenSTEM yang sama menyesuaikan diri dengan saiz skrin. Tiada aplikasi mudah alih berasingan.",
+    devices: "Boleh dibuka dengan telefon, tablet atau komputer.",
     plan: { label: "Langkah merancang", steps: ["Kelas anda", "Pelajaran", "Bahan mengajar"], optional: "pilihan" },
     more: "Lagi pilihan dan butiran",
     focus: "Fokus pengajaran seterusnya",
@@ -96,17 +107,23 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
   en: {
     nav: "Teacher Workspace",
     actions: {
-      create: { word: "CREATE", name: "Plan a Project or Lesson", text: "One guided project, or one lesson that fits your class." },
-      access: { word: "ACCESS", name: "Explore STEM Kits", text: "Use school equipment first. Borrow only what is missing." },
-      connect: { word: "CONNECT", name: "Find Experts and Opportunities", text: "Who can give students feedback, and how to ask." },
-      measure: { word: "MEASURE", name: "Assess Student Learning", text: "Record evidence and see what to teach next." },
+      create: { word: "CREATE", tab: "Plan", name: "Plan Learning", text: "Connect curriculum topics with meaningful sustainability learning." },
+      access: { word: "ACCESS", tab: "Equipment", name: "Access STEM Equipment", text: "Use existing equipment, learning materials and shared STEM resources." },
+      connect: { word: "CONNECT", tab: "Experts", name: "Access Expertise", text: "Explore professional guidance, educational visits, workshops and learning together." },
+      measure: { word: "MEASURE", tab: "Assess", name: "Assess Student Competencies", text: "Assess students' sustainability competencies through learning evidence." },
     },
-    headline: "From curriculum to sustainable learning",
-    intro: "Guide students from one Science topic to a solution for a real problem at school.",
-    ready: "Flagship project: Cool School, Zero Energy",
-    readyText: "A proposed four weeks. The 120-minute lesson for Week 2 is ready to open: an earlier AI draft that a teacher must review.",
-    openProject: "Open the project",
-    open: "Open the Week 2 lesson",
+    programme: { name: "Integrate Sustainability Initiatives", text: "Connect existing school sustainability programmes with classroom learning.", which: "What is the theme of the programme?", next: "The lesson form opens with this theme. You then choose the curriculum topic." },
+    home: "Home",
+    hello: "Hello, Teacher!",
+    ask: "What would you like to do today?",
+    together: "Together, let's nurture a sustainability-literate generation.",
+    startWith: "Start here",
+    support: "Support for you",
+    notReal: "Prototype: equipment requests, bookings and expert engagements are not operating yet.",
+    ready: "Ready to use: Cool School, Zero Energy",
+    readyText: "A 120-minute Science lesson on heat. An earlier AI draft that a teacher must review.",
+    openProject: "See the four-week project",
+    open: "Open the lesson",
     unavailable: "This lesson is not available here at the moment.",
     saved: "All offline lessons",
     prepared: "Works without the internet",
@@ -116,8 +133,7 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
     back: "Back to the Teacher Workspace",
     illustration: "AI-generated illustration. Not a real event.",
     illustrationExpert: "AI-generated illustration. Not a real event or organisation.",
-    devices: "Plan on a phone, tablet or laptop",
-    devicesText: "The same GreenSTEM pages adjust to the size of the screen. There is no separate mobile app.",
+    devices: "Opens on a phone, tablet or computer.",
     plan: { label: "Planning steps", steps: ["Your class", "Your lesson", "Teaching materials"], optional: "optional" },
     more: "More options and details",
     focus: "Next focus for teaching",

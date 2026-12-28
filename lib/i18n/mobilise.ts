@@ -99,7 +99,7 @@ type Words = {
 };
 
 const ms: Words = {
-  title: "Terokai kit STEM",
+  title: "Dapatkan Peralatan STEM",
   intro: "Mulakan dengan soalan murid. Guna alat sekolah dahulu, dan pinjam hanya alat khusus yang tiada.",
   demoLabel: "SIMULASI",
   demo: "Hab STEM, KitShare dan KitDirect ialah cadangan. Tiada inventori, pembelian, tempahan atau penghantaran yang sebenar.",
@@ -307,7 +307,7 @@ const ms: Words = {
 };
 
 const en: Words = {
-  title: "Explore STEM kits",
+  title: "Access STEM Equipment",
   intro: "Start with the students' question. Use school equipment first, and borrow only the specialist instruments that are missing.",
   demoLabel: "SIMULATION",
   demo: "Hab STEM, KitShare and KitDirect are proposals. No inventory, purchase, booking or delivery is real.",

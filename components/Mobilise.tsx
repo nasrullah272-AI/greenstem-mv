@@ -45,19 +45,19 @@ export default function Mobilise({ lang }: { lang: Lang }) {
           <h1 className="text-4xl font-bold">{t.title}</h1>
           <p className="mt-2 max-w-3xl text-lg text-muted">{t.intro}</p>
         </div>
-        <Photo lang={lang} id="access-1" className="max-w-md" />
+        <Photo lang={lang} id="access-1" className="hidden max-w-md sm:block" />
       </div>
       <p role="note" className="flex items-start gap-3 rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sun-ink print:hidden">
         <span className="shrink-0 rounded bg-sun px-2 py-0.5 text-xs font-bold text-ink">{t.demoLabel}</span>
         <span>{t.demo}</span>
       </p>
-      <nav aria-label={t.title} className="flex flex-wrap gap-x-6 border-b border-line print:hidden">
+      {result && <nav aria-label={t.title} className="flex flex-wrap gap-x-6 border-b border-line print:hidden">
         {([...(result?.arrangement ? [["kit", t.jump.kit] as const] : []), ["needs", t.jump.needs], ...(result ? [["borrow", BORROW_TEXT[lang].jump] as const] : []), ["workflow", t.jump.workflow], ["guide", t.jump.guide], ["catalogue", t.jump.catalogue]] as const).map(([id, label]) => (
           <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center font-semibold text-leaf underline">
             {label}
           </a>
         ))}
-      </nav>
+      </nav>}
 
       {result ? (
         <>

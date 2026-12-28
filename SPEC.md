@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.18, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.19, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -961,10 +961,21 @@ On the Access page, before the Hab STEM workflow, and linked from step 5 of the 
 
 ---
 
+### 18.24 A friendly start **[Decided — owner, 28 Dec 2026; Part 1 built]**
+
+The owner used the Teacher Workspace and found it overwhelming. Part 1 changes presentation only: no rule, figure, score or stored value changes.
+
+- **Homepage.** Greeting, one question, one sentence, then five actions in two groups. *Start here*: Rancang PdP / Plan Learning, and Integrasikan Program Kelestarian / Integrate Sustainability Initiatives; both carry the word CREATE. *Support for you*: Dapatkan Peralatan STEM / Access STEM Equipment (ACCESS), Dapatkan Khidmat Pakar / Access Expertise (CONNECT), Taksir Kompetensi Murid / Assess Student Competencies (MEASURE). A line under them says that equipment requests, bookings and expert engagements are not operating yet.
+- **Menu.** Home, Plan, Equipment, Experts, Assess. The pillar words stay on the homepage and in the showcase. Below 1024 pixels the menu takes its own line.
+- **Less at once.** Project page: the teacher's three steps and the buttons stay open; the rest of the week and the notes about the proposal fold away. Lesson form: the list of what you receive folds away. Equipment and assessment pages drop their photograph on a phone. Expert pathways show small pictures on a phone. Notes on invented data, partners and the unvalidated assessment stay visible.
+- **Two teaching approaches** keep equal place, the lesson first: Focused ESD-STEM Lesson and Guided ESD Project-Based Learning.
+- **Second entry, Part 1.** `/programme` asks for the theme of the programme and opens the lesson form with it chosen. Part 2 replaces it.
+
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.19 | 28 Dec 2026 | T19z Part 1: friendly homepage, five actions, plain menu, less at once (18.24). Aligned with BRIEF 2.19, ARCHITECTURE 1.16, TICKETS 3.19 |
 | 2.18 | 28 Dec 2026 | How a teacher could borrow (18.23), found in acceptance testing. Aligned with BRIEF 2.18, ARCHITECTURE 1.16 (unchanged), TICKETS 3.18 |
 | 2.17 | 28 Dec 2026 | Final showcase opening and gold tagline (18.22), wording only. Aligned with BRIEF 2.17, ARCHITECTURE 1.16 (unchanged), TICKETS 3.17 |
 | 2.16 | 28 Dec 2026 | T19y: sustainability narrative in the showcase (18.22), wording only. Aligned with BRIEF 2.16, ARCHITECTURE 1.16, TICKETS 3.16 |

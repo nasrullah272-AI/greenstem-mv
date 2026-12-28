@@ -19,10 +19,10 @@ export function LeafMark() {
 }
 
 /** Pages that belong to a step of a teacher's work, so that the menu shows where they are. */
-const UNDER: Record<string, string> = { "/create": "/project", "/readiness": "/project", "/results": "/project" };
+const UNDER: Record<string, string> = Object.fromEntries(["/project", "/programme", "/readiness", "/results"].map((p) => [p, ACTIONS[0].path]));
 
 /**
- * One header for both workspaces (V3.1). A teacher sees four actions. The eight-stage journey is
+ * One header for both workspaces (V3.1). A teacher sees plain names for the four pillars. The eight-stage journey is
  * shown only in the Government Workspace.
  */
 export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string; t: Dictionary["common"] }) {
@@ -38,7 +38,7 @@ export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string
       >
         {t.skip}
       </a>
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-7 gap-y-2 px-6 py-2.5">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-7 gap-y-1 px-6 pt-2 lg:py-2.5">
         <Link href={to("/")} className="flex items-center gap-2.5 text-ink no-underline">
           <LeafMark />
           <span className="leading-tight">
@@ -53,25 +53,27 @@ export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string
             </Link>
           </p>
         ) : (
-          <nav aria-label={w.nav} className="order-last w-full md:order-none md:w-auto md:flex-1" data-workspace-nav>
-            <ul className="flex flex-wrap gap-x-6">
-              {ACTIONS.map((a) => (
-                <li key={a.id}>
+          <nav aria-label={w.nav} className="order-last text-[0.94rem] sm:text-base w-full lg:order-none lg:w-auto lg:flex-1" data-workspace-nav>
+            <ul className="flex justify-between gap-x-3 lg:justify-start lg:gap-x-6">
+              {[{ path: "/", tab: w.home }, ...ACTIONS.map((a) => ({ path: a.path, tab: w.actions[a.id].tab }))].map((a) => (
+                <li key={a.path}>
                   <Link
                     href={to(a.path)}
                     aria-current={here === a.path ? "page" : undefined}
                     className={`flex min-h-11 items-center border-b-[3px] font-semibold no-underline ${here === a.path ? "border-teal text-ink" : "border-transparent text-muted hover:text-ink"}`}
                   >
-                    {w.actions[a.id].word.charAt(0) + w.actions[a.id].word.slice(1).toLowerCase()}
+                    {a.tab}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
         )}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-          <StatusBar lang={lang} />
+        <div className="ml-auto lg:order-last">
           <LanguageSwitch lang={lang} path={path} label={t.languageSwitch} />
+        </div>
+        <div className="w-full lg:w-auto">
+          <StatusBar lang={lang} />
         </div>
       </div>
       {government && <JourneyBar lang={lang} path={path} />}

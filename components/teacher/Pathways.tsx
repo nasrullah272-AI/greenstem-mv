@@ -19,14 +19,14 @@ export default function Pathways({ lang, value, onChange }: { lang: Lang; value:
         {t.pathTitle}
       </h2>
       <p className="mt-0.5 max-w-3xl text-muted">{t.pathNote}</p>
-      <ul className="mt-3 grid gap-5 sm:grid-cols-3">
+      <ul className="mt-3 grid gap-3 sm:grid-cols-3 sm:gap-5">
         {PATHWAYS.map((p) => (
           <li key={p.id}>
-            <button type="button" aria-pressed={value === p.id} onClick={() => onChange(value === p.id ? null : p.id)} className={`flex h-full w-full flex-col border-t-[6px] bg-white text-left ${value === p.id ? "border-teal" : "border-edge hover:border-teal"}`} data-pathway={p.id}>
-              <Frame32 lang={lang} id={p.scene} sizes="(min-width: 40rem) 22rem, 100vw" className="w-full" />
-              <span className="px-4 pt-3 text-lg font-bold leading-snug">{t.modes[p.id]}</span>
-              <span className="px-4 pb-3 text-sm text-muted">{t.pathText[p.id]}</span>
-              <span className={`mt-auto px-4 pb-3 text-sm font-bold ${value === p.id ? "text-leaf" : "text-muted"}`}>{value === p.id ? `✓ ${t.pathOn}` : t.pathOff}</span>
+            <button type="button" aria-pressed={value === p.id} onClick={() => onChange(value === p.id ? null : p.id)} className={`grid h-full w-full grid-cols-[6.5rem_1fr] content-start border-t-[6px] bg-white text-left sm:flex sm:flex-col ${value === p.id ? "border-teal" : "border-edge hover:border-teal"}`} data-pathway={p.id}>
+              <Frame32 lang={lang} id={p.scene} sizes="(min-width: 40rem) 22rem, 100vw" className="row-span-3 h-full w-full max-sm:aspect-auto" />
+              <span className="px-4 max-sm:col-start-2 pt-3 text-lg font-bold leading-snug">{t.modes[p.id]}</span>
+              <span className="px-4 max-sm:col-start-2 pb-3 text-sm text-muted">{t.pathText[p.id]}</span>
+              <span className={`mt-auto px-4 max-sm:col-start-2 pb-3 text-sm font-bold ${value === p.id ? "text-leaf" : "text-muted"}`}>{value === p.id ? `✓ ${t.pathOn}` : t.pathOff}</span>
             </button>
           </li>
         ))}

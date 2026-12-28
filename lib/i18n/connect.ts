@@ -60,7 +60,7 @@ type Words = {
 
 export const CONNECT_TEXT: Record<Lang, Words> = {
   ms: {
-    title: "Cari pakar dan peluang pembelajaran",
+    title: "Dapatkan Khidmat Pakar",
     intro: "Pilih apa yang murid anda siasat. Lihat siapa yang boleh membantu, apa yang boleh dibuat bersama dan cara bertanya.",
     needTitle: "Apa yang murid anda siasat?",
     needs: { cooling: "Haba dan bangunan yang lebih sejuk", energy: "Penggunaan tenaga di sekolah", water: "Kualiti air" },
@@ -137,7 +137,7 @@ export const CONNECT_TEXT: Record<Lang, Words> = {
     },
   },
   en: {
-    title: "Find experts and learning opportunities",
+    title: "Access Expertise",
     intro: "Choose what your students are investigating. See who can help, what you could do together and how to ask.",
     needTitle: "What are your students investigating?",
     needs: { cooling: "Heat and cooler buildings", energy: "How the school uses energy", water: "Water quality" },

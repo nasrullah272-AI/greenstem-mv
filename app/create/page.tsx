@@ -43,17 +43,17 @@ export default async function CreatePage({ searchParams }: Props) {
           />
 
           <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
-            <div className="rounded-lg bg-brand p-6 text-white">
-              <h2 className="text-xl font-bold">{c.receiveHeading}</h2>
-              <ul className="mt-4 flex flex-col gap-2.5 text-[#e4ece9]">
+            <details className="border border-line bg-white p-5" data-more>
+              <summary className="cursor-pointer text-lg font-bold text-leaf underline">{c.receiveHeading}</summary>
+              <ul className="mt-4 flex flex-col gap-2.5">
                 {c.receive.map((item) => (
                   <li key={item} className="flex gap-2.5">
-                    <span aria-hidden="true" className="font-bold text-sun">✓</span>
+                    <span aria-hidden="true" className="font-bold text-leaf">✓</span>
                     {item}
                   </li>
                 ))}
               </ul>
-            </div>
+            </details>
             <p className="rounded-lg border border-line bg-white p-5 text-sm text-muted">
               <strong className="text-ink">{c.privacyHeading}</strong> {c.privacy}
             </p>
