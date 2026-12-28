@@ -160,7 +160,14 @@ export default function Showcase({ lang }: { lang: Lang }) {
                   <p className="mb-4 mt-2 text-lg text-muted">{t.parts[step.part].benefit}</p>
                 </>
               )}
-              {step.id === "offline" && <h1 className="mb-4 text-[2.5rem] leading-[1.08]">{t.now.offline}</h1>}
+              {step.id === "offline" && (
+                <>
+                  <h1 className="text-[2.5rem] leading-[1.08]">{t.now.offline}</h1>
+                  <p className="mb-4 mt-2 text-lg font-semibold leading-snug" data-fairness-message>
+                    {t.fairness.message}
+                  </p>
+                </>
+              )}
               {film && <Film lang={lang} scenes={film} />}
             </div>
             {step.part === "create" && <CreatePanel lang={lang} ready={has("lesson")} onPrepare={next} />}

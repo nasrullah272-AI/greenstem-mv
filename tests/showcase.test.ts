@@ -81,6 +81,24 @@ describe("Product Showcase (V3.1)", () => {
     expect(TEACHER_TEXT.ms.illustration).toMatch(/Bukan peristiwa sebenar/);
   });
 
+  it("opens and closes on sustainability, and keeps the fairness message in the offline step", () => {
+    expect(SHOWCASE_TEXT.en).toMatchObject({
+      title: "From sustainability policy to meaningful classroom action.",
+      subtitle: "One teacher. One class. One sustainability challenge.",
+      close: "Every child deserves the opportunity to learn, think and act for a sustainable future.",
+    });
+    expect(SHOWCASE_TEXT.ms).toMatchObject({
+      title: "Daripada dasar kelestarian kepada tindakan bermakna di bilik darjah.",
+      subtitle: "Seorang guru. Satu kelas. Satu cabaran kelestarian.",
+      close: "Setiap anak berhak mendapat peluang untuk belajar, berfikir dan bertindak demi masa depan yang lestari.",
+    });
+    expect(SHOWCASE_TEXT.en.fairness.message).toBe("A child's opportunity to learn should not depend on the strength of their school's internet connection.");
+    expect(SHOWCASE_TEXT.ms.fairness.message).toBe("Peluang seorang murid untuk belajar tidak sepatutnya bergantung pada kekuatan internet sekolahnya.");
+    const code = readFileSync("components/showcase/Showcase.tsx", "utf8");
+    expect(code).toMatch(/step\.id === "offline" && \([\s\S]{0,400}t\.fairness\.message/);
+    for (const lang of LANGS) expect(TEACHER_TEXT[lang].showcaseText).toBe(SHOWCASE_TEXT[lang].title);
+  });
+
   it("asks the AI only when the presenter does, and never replaces the prepared lesson", () => {
     const code = readFileSync("components/showcase/Panels.tsx", "utf8");
     expect(code.match(/fetch\(/g)).toHaveLength(1);

@@ -26,14 +26,14 @@ type Words = {
   live: { button: string; needs: string; standalone: string; waiting: string; done: string; mock: string; failed: string; seconds: string };
   access: { question: string; head: [string, string, string]; school: string; count: string; air: string; without: string; request: string; states: [string, string, string, string]; simulated: string };
   measure: { invented: string; ask: string; evidence: string; missing: string; result: string; none: string; noneText: string; change: string; detail: string; unvalidated: string };
-  fairness: { question: string; online: string; onlineText: string; turnOff: string; checking: string; offline: string; offlineText: string; standalone: string; standaloneText: string; works: string; worksList: string[]; needs: string; needsList: string[]; same: string; slide: string; aiOff: string };
+  fairness: { question: string; online: string; onlineText: string; turnOff: string; checking: string; offline: string; offlineText: string; standalone: string; standaloneText: string; works: string; worksList: string[]; needs: string; needsList: string[]; same: string; slide: string; aiOff: string; message: string };
   close: string;
 };
 
 export const SHOWCASE_TEXT: Record<Lang, Words> = {
   ms: {
-    title: "Daripada satu topik kepada empat minggu pembelajaran bermakna",
-    subtitle: "Satu guru, satu kelas, satu masalah sebenar di sekolah",
+    title: "Daripada dasar kelestarian kepada tindakan bermakna di bilik darjah.",
+    subtitle: "Seorang guru. Satu kelas. Satu cabaran kelestarian.",
     start: "Mulakan tayangan 3 minit", next: "Seterusnya", previous: "Sebelumnya", restart: "Mula semula", exit: "Keluar", end: "Tamat", step: "{n} / {all}", time: "Masa",
     unavailable: "Tayangan tidak dapat dibuka: pelajaran contoh tidak tersedia di sini.",
     unsaved: "Tayangan ini menggantikan pelajaran yang belum disimpan.", confirm: "Mulakan juga", cancel: "Batal",
@@ -57,12 +57,13 @@ export const SHOWCASE_TEXT: Record<Lang, Words> = {
       works: "Masih berfungsi", worksList: ["Pelan empat minggu, pelajaran dan slaid", "Lembaran kerja murid", "Cadangan untuk kelas", "Maklumat alat", "Butiran organisasi yang disimpan", "Taksiran murid", "PowerPoint dan cetakan"],
       needs: "Perlu sambungan", needsList: ["Penjanaan AI langsung", "Laman web dan video luar", "Maklumat terkini", "E-mel dan panggilan dalam talian", "Tempahan alat sebenar"],
       same: "Projek, kelas, kit dan skor yang sama masih di sini.", slide: "Slaid {n} daripada {all} dalam pelajaran yang sama", aiOff: "AI langsung, laman web luar, maklumat terkini dan komunikasi dalam talian masih perlu sambungan.",
+      message: "Peluang seorang murid untuk belajar tidak sepatutnya bergantung pada kekuatan internet sekolahnya.",
     },
-    close: "Peluang seorang murid untuk belajar tidak sepatutnya bergantung pada kekuatan internet sekolahnya.",
+    close: "Setiap anak berhak mendapat peluang untuk belajar, berfikir dan bertindak demi masa depan yang lestari.",
   },
   en: {
-    title: "From one curriculum topic to four weeks of meaningful learning",
-    subtitle: "One teacher, one class, one real problem at school",
+    title: "From sustainability policy to meaningful classroom action.",
+    subtitle: "One teacher. One class. One sustainability challenge.",
     start: "Start the 3-minute showcase", next: "Next", previous: "Back", restart: "Restart", exit: "Exit", end: "End", step: "{n} / {all}", time: "Time",
     unavailable: "The showcase cannot open: the example lesson is not available here.",
     unsaved: "The showcase replaces a lesson that is not saved.", confirm: "Start anyway", cancel: "Cancel",
@@ -86,7 +87,8 @@ export const SHOWCASE_TEXT: Record<Lang, Words> = {
       works: "Still works", worksList: ["Four-week plan, lesson and slides", "Student worksheet", "Class recommendations", "Equipment information", "Saved organisation details", "Student assessment", "PowerPoint and print"],
       needs: "Needs a connection", needsList: ["Live AI generation", "External websites and videos", "Updated information", "Email and online calls", "Real equipment bookings"],
       same: "The same project, class, kit and scores are still here.", slide: "Slide {n} of {all} in the same lesson", aiOff: "Live AI, external websites, updated information and online messages still need a connection.",
+      message: "A child's opportunity to learn should not depend on the strength of their school's internet connection.",
     },
-    close: "A child's opportunity to learn should not depend on the strength of their school's internet connection.",
+    close: "Every child deserves the opportunity to learn, think and act for a sustainable future.",
   },
 };
