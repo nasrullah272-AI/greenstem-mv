@@ -23,9 +23,9 @@ type Words = {
   reporters: Record<Reporter, string>;
   indicators: Record<IndicatorId, { name: string; source: string; target?: string }>;
   perf: {
-    title: string; intro: string; targets: string; head: { indicator: string; baseline: string; target: string; actual: string; trial: string; simulation: string; source: string; reporter: string; horizon: string };
+    title: string; targets: string; head: { indicator: string; baseline: string; target: string; actual: string; trial: string; simulation: string; source: string; reporter: string; horizon: string };
     baselineNone: string; actualNone: string; noTarget: string; notHere: string; at: string; notYet: string; perKit: string; days: string; minutes: string; less: string;
-    learning: string; learningText: string; approach: string; learningHead: [string, string, string, string]; matched: string; complete: string; hidden: string; points: string; noCause: string;
+    approach: string; matched: string; hidden: string; points: string; noCause: string;
     detail: string; usage: { title: string; slots: string; loans: string; use: string; met: string; text: string; do: string; doItems: string[]; never: string; separate: string };
     trialLabel: string;
   };
@@ -88,11 +88,11 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       costPerUse: { name: "Kos setiap penggunaan dipenuhi", source: "Rekod kewangan dan pinjaman" },
     },
     perf: {
-      title: "Prestasi kelestarian", intro: "Lima dimensi, tanpa skor keseluruhan. Penunjuk yang belum diukur dibiarkan kosong.", targets: "Sasaran perancangan yang dicadangkan, bukan standard rasmi KPM.",
+      title: "Prestasi kelestarian", targets: "Sasaran perancangan yang dicadangkan, bukan standard rasmi KPM.",
       head: { indicator: "Penunjuk", baseline: "Garis dasar", target: "Sasaran cadangan", actual: "Sebenar", trial: "Percubaan (rekaan)", simulation: "Simulasi (rekaan)", source: "Sumber bukti", reporter: "Dilaporkan oleh", horizon: "Ufuk" },
       baselineNone: "Belum ditetapkan", actualNone: "Belum diukur", noTarget: "Tiada sasaran", notHere: "Tidak berkaitan dalam senario ini", at: "Pada sasaran cadangan", notYet: "Belum mencapai sasaran cadangan", perKit: "{n} sekolah", days: "{n} hari setahun", minutes: "{n} minit setiap pelajaran", less: "Kurang {n}%",
-      learning: "Perkembangan kompetensi", learningText: "Bahagian murid yang menunjukkan kriteria yang dipersetujui, dalam kerja murid yang sama sebelum dan selepas.", approach: "Pendekatan: evidens PBD berpadanan yang dipetakan kepada kompetensi ESD terpilih. TP Sains tidak ditukar menjadi tahap ESD.",
-      learningHead: ["Kompetensi", "Sebelum", "Selepas", "Perubahan"], matched: "{n} murid berpadanan", complete: "{n}% evidens lengkap", hidden: "Kurang daripada lima murid berpadanan. Angka kumpulan disembunyikan.", points: "mata peratusan", noCause: "Tanpa kumpulan perbandingan, perubahan tidak membuktikan puncanya.",
+      approach: "Pendekatan: evidens PBD berpadanan yang dipetakan kepada kompetensi ESD terpilih. TP Sains tidak ditukar menjadi tahap ESD.",
+      matched: "{n} murid berpadanan", hidden: "Kurang daripada lima murid berpadanan. Angka kumpulan disembunyikan.", points: "mata peratusan", noCause: "Tanpa kumpulan perbandingan, perubahan tidak membuktikan puncanya.",
       detail: "Prestasi sumber terperinci",
       usage: { title: "Mengapa 66.7% bukan kegagalan", slots: "slot pinjaman setahun, dua kit", loans: "pinjaman dirancang", use: "slot digunakan", met: "permintaan dipenuhi", text: "Dua penunjuk ini berbeza. Kapasiti lebihan mungkin memberi kelonggaran, tetapi nilainya perlu disahkan dengan corak permintaan, masa henti dan kos sebenar.", do: "Tindakan yang dicadangkan", doItems: ["Semak permintaan sebenar.", "Teliti jadual dan liputan kawasan.", "Pertimbangkan sama ada bilangan kit sesuai.", "Nilai produktiviti aset dan daya tahan perkhidmatan."], never: "Jangan jana permintaan semata-mata untuk mencapai 70%.", separate: "Dua kit perintis ini berasingan daripada perbandingan kitar hayat tiga kit." },
       trialLabel: "Data percubaan rekaan. Bukan prestasi sebenar.",
@@ -178,11 +178,11 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       costPerUse: { name: "Cost for each fulfilled use", source: "Financial and loan records" },
     },
     perf: {
-      title: "Sustainability performance", intro: "Five dimensions and no overall score. What has not been measured stays empty.", targets: "Proposed planning targets, not official KPM standards.",
+      title: "Sustainability performance", targets: "Proposed planning targets, not official KPM standards.",
       head: { indicator: "Indicator", baseline: "Baseline", target: "Proposed target", actual: "Actual", trial: "Trial (invented)", simulation: "Simulated (invented)", source: "Evidence source", reporter: "Reported by", horizon: "Horizon" },
       baselineNone: "Not yet established", actualNone: "Not yet measured", noTarget: "No target", notHere: "Not relevant in this scenario", at: "At the proposed target", notYet: "Not yet at the proposed target", perKit: "{n} schools", days: "{n} days a year", minutes: "{n} minutes a lesson", less: "{n}% less",
-      learning: "Competency development", learningText: "Share of students showing the agreed criterion, in the same students' work before and after.", approach: "Approach: matched PBD learning evidence mapped to selected ESD competencies. A Science TP is not converted into an ESD level.",
-      learningHead: ["Competency", "Before", "After", "Change"], matched: "{n} matched students", complete: "{n}% of evidence complete", hidden: "Fewer than five matched students. Group figures are hidden.", points: "percentage points", noCause: "Without a comparison group, a change does not prove its cause.",
+      approach: "Approach: matched PBD learning evidence mapped to selected ESD competencies. A Science TP is not converted into an ESD level.",
+      matched: "{n} matched students", hidden: "Fewer than five matched students. Group figures are hidden.", points: "percentage points", noCause: "Without a comparison group, a change does not prove its cause.",
       detail: "Detailed resource performance",
       usage: { title: "Why 66.7% is not a failure", slots: "loan slots a year, two kits", loans: "planned loans", use: "of slots used", met: "of requests met", text: "These are two different indicators. Spare capacity may give flexibility, but its value has to be confirmed against real demand, downtime and cost.", do: "Recommended response", doItems: ["Review genuine demand.", "Examine scheduling and geographic coverage.", "Consider whether the number of kits is right.", "Evaluate asset productivity and service resilience."], never: "Do not generate requests just to reach 70%.", separate: "These two pilot kits are separate from the three-kit lifecycle comparison." },
       trialLabel: "Invented trial data. Not actual performance.",

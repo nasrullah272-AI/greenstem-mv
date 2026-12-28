@@ -10,7 +10,7 @@ type Words = {
   headline: string;
   hubs: { title: string; each: string; at: string; below: string; count: string };
   against: string; from: string;
-  explore: { title: string; pick: string; trend: string; quarter: string; target: string; do: string; all: string; competency: string; spend: string };
+  proposedTarget: string;
   actions: Record<Exclude<IndicatorId, "idle" | "serviceable" | "schoolsPerKit" | "maintenance" | "costPerUse">, string>;
   whatif: { intro: string; costs: string; costsText: string; full: string; questions: Record<ScaleQuestion, QuestionText> };
   rec: { title: string; threeTitle: string; three: [string, string][]; changeTitle: string; head: [string, string, string, string]; rows: { competency: string; prep: string; use: string; met: string; remote: string }; minutes: string; noTarget: string; yes: string; no: string; holds: string; askTitle: string; ask: string; askText: string; below: string };
@@ -22,7 +22,7 @@ export const SCALE_TEXT: Record<Lang, Words> = {
     headline: "Murid menunjukkan perkembangan dan kit digunakan dengan baik. Sekolah pedalaman perlu dibantu dahulu.",
     hubs: { title: "Di mana permintaan dipenuhi?", each: "Setiap titik ialah satu hab", at: "95% atau lebih", below: "Di bawah 95%", count: "{n} daripada {all} hab" },
     against: "Berbanding sasaran cadangan", from: "Suku 1: {n}%",
-    explore: { title: "Trend dan tindakan", pick: "Pilih penunjuk", trend: "{name}, terkumpul setiap suku tahun (%)", quarter: "Suku {n}", target: "Sasaran cadangan {n}%", do: "Tindakan yang dicadangkan", all: "Semua butiran: garis dasar, sasaran, sumber dan pelapor", competency: "Bahagian murid yang menunjukkan kriteria yang dipersetujui, sebelum dan selepas (%)", spend: "Had RM50,000 ialah untuk perintis sahaja. Senario ini menggunakan kos model tahun pertama: {total}." },
+    proposedTarget: "Sasaran cadangan {n}%",
     actions: {
       competency: "Bantu kompetensi yang paling lemah dahulu. Jangan kaitkan perubahan dengan GreenSTEM tanpa kumpulan perbandingan.",
       prepTime: "Teruskan. Kongsi rancangan pelajaran yang paling banyak digunakan.",
@@ -58,7 +58,7 @@ export const SCALE_TEXT: Record<Lang, Words> = {
     headline: "Students show growth and kits are well used. Remote schools need help next.",
     hubs: { title: "Where were requests met?", each: "Each dot is one hub", at: "95% or more", below: "Below 95%", count: "{n} of {all} hubs" },
     against: "Against the proposed targets", from: "Quarter 1: {n}%",
-    explore: { title: "Trends and actions", pick: "Choose an indicator", trend: "{name}, cumulative each quarter (%)", quarter: "Quarter {n}", target: "Proposed target {n}%", do: "Recommended action", all: "Every detail: baseline, target, source and reporter", competency: "Share of students showing the agreed criterion, before and after (%)", spend: "The RM50,000 limit is for the pilot only. This scenario uses a modelled first-year cost: {total}." },
+    proposedTarget: "Proposed target {n}%",
     actions: {
       competency: "Support the weakest competency first. Do not credit GreenSTEM without a comparison group.",
       prepTime: "Continue. Share the lesson plans teachers use most.",

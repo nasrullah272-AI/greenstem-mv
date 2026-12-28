@@ -141,7 +141,7 @@ function Against({ lang }: { lang: Lang }) {
             <li key={id} className="border-t border-line py-2.5">
               <p className="flex items-baseline justify-between gap-3"><strong>{w.indicators[id].name}</strong><strong className="text-xl tabular-nums">{id === "prepTime" ? "−" : ""}{oneDecimal(v)}%</strong></p>
               <div aria-hidden="true" className="relative mt-1.5 h-2.5 bg-brand-soft"><div className="h-full bg-teal" style={{ width: `${(v / scale) * 100}%` }} /><div className="absolute -inset-y-1 w-0.5 bg-ink" style={{ left: `${(target / scale) * 100}%` }} /></div>
-              <p className="mt-1 text-sm text-muted">{format(t.from, { n: TRENDS[id][0]! })}. {format(t.explore.target, { n: target })}</p>
+              <p className="mt-1 text-sm text-muted">{format(t.from, { n: TRENDS[id][0]! })}. {format(t.proposedTarget, { n: target })}</p>
             </li>
           );
         })}

@@ -1,5 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import Dashboard from "../components/government/Dashboard";
 import { beforeOf, CONFIRMED, GATES, RISKS, ROLES } from "../lib/governance";
 import type { Lang } from "../lib/i18n";
 import { SCALE_TEXT } from "../lib/i18n/scale";
@@ -35,6 +38,14 @@ describe("Government Workspace (SPEC 18.27): the real position", () => {
     const t = WORKSPACE_TEXT.en;
     expect([t.perf.baselineNone, t.perf.actualNone, t.indicators.competency.target, t.indicators.competency.source]).toEqual(["Not yet established", "Not yet measured", "To be agreed following instrument validation and baseline assessment", "Matched PBD learning evidence mapped to selected ESD competencies"]);
     expect(reached("competency", 99)).toBeNull();
+  });
+  it("the dashboard shows planned figures as planned: five budget parts add to RM50,000, and unmeasured gauges are empty", () => {
+    const b = PILOT.budget;
+    expect(b.kitShare + b.kitDirect + (b.operator + b.maintenance) + (b.training + b.platform) + b.evaluation + (b.consumables + b.contingency)).toBe(PILOT.ceiling);
+    const c = costOf("pool", sim.ASSUMPTIONS, 1);
+    expect(c.service + c.equipment + c.basic + c.consumables + c.maintenance).toBe(sim.YEAR_ONE);
+    expect(c.delivery).toBe(0);
+    expect(renderToStaticMarkup(createElement(Dashboard, { lang: "en", shown: { kind: "none", results: {}, learning: null, prep: null } })).match(/data-arc/g)).toHaveLength(2);
   });
   it("no overall score, no red or amber limit, nothing sent or stored", () => {
     expect(code).not.toMatch(/composite|overallScore|amber|bg-red|fetch\(|localStorage|sessionStorage|indexedDB|<form|sendBeacon/i);
