@@ -91,6 +91,17 @@ html {
   from { transform: scale(1.1) translate(1.5%, -1%); }
   to { transform: scale(1.02) translate(0, 0); }
 }
+/* Homepage photographs (18.29): a slow zoom and pan that ends after the next one has faded in. */
+@keyframes hero-in {
+  from { transform: scale(1.01); }
+  to { transform: scale(1.09) translate(-1.2%, -0.8%); }
+}
+@keyframes hero-out {
+  from { transform: scale(1.09) translate(1.2%, -0.8%); }
+  to { transform: scale(1.01); }
+}
+.hero-0 { animation: hero-in 8.4s ease-in-out both; }
+.hero-1 { animation: hero-out 8.4s ease-in-out both; }
 .scene-in { animation: scene-in 0.8s ease-out both; }
 .film-0 { animation: drift-in 7s ease-out both; }
 .film-1 { animation: drift-out 7s ease-out both; }

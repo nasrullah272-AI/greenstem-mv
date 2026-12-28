@@ -50,7 +50,7 @@ describe("two ways into one builder (SPEC 18.24)", () => {
       expect(Object.keys(t.programmes)).toEqual([...PROGRAMMES]);
       expect(Object.keys(t.resourceNames)).toEqual(RESOURCES.map((r) => r.id));
     }
-    expect(BRIDGE_TEXT.ms.noProblem).toBe("Tiada masalah, cikgu! Pembelajaran kelestarian masih boleh dirancang berdasarkan konteks sekolah dan sumber yang tersedia.");
+    expect(BRIDGE_TEXT.ms.noProblem).toBe("Tiada masalah, cikgu! Mulakan dengan satu masalah sebenar di sekolah.");
   });
 });
 

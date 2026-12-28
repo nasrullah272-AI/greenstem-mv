@@ -1,15 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { COOL_SCHOOL } from "@/lib/bridge";
 import type { Lang } from "@/lib/i18n";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
-import { srcOf } from "@/lib/scenes";
 import { DEMO_LESSON } from "@/lib/showcase";
 import { ACTIONS, PROGRAMME } from "@/lib/teacher";
 import Tagline from "../Tagline";
 import { usePreparedLesson } from "../usePreparedLesson";
+import HeroFilm from "./HeroFilm";
 
 const word = "font-display font-semibold tracking-wide";
 const Arrow = () => (
@@ -28,9 +27,7 @@ export default function TeacherHome({ lang }: { lang: Lang }) {
   return (
     <>
       <div className="lg:grid lg:grid-cols-2" data-actions>
-        <div className="relative h-40 overflow-hidden sm:h-56 lg:order-last lg:h-auto">
-          <Image src={srcOf("hero")} alt={t.scenes.hero.alt} fill priority sizes="(min-width: 64rem) 50vw, 100vw" className="object-cover object-[60%_35%]" />
-        </div>
+        <HeroFilm lang={lang} />
         <div className="px-6 py-7 lg:py-12 lg:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] lg:pr-14">
           <h1 className="text-4xl leading-[1.08] md:text-6xl">{t.hello}</h1>
           <p className="mt-2 text-xl leading-snug md:text-2xl">{t.ask}</p>

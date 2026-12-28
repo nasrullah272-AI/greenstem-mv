@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { format, type Lang } from "@/lib/i18n";
 import { PROJECT_TEXT } from "@/lib/i18n/project";
+import { STRATEGY_TEXT } from "@/lib/i18n/strategy";
 import { COOL_SCHOOL_JOURNEY } from "@/lib/journey";
 import { OPEN_PATH, READY_WEEK, WEEKS, type OpenId, type WeekId } from "@/lib/project";
 import { DEMO_LESSON } from "@/lib/showcase";
@@ -16,6 +17,7 @@ const list = "mt-1 list-disc space-y-1 pl-5";
 /** The flagship project: one week at a time, with the guidance that week needs and nothing more. */
 export default function ProjectRoadmap({ lang }: { lang: Lang }) {
   const t = PROJECT_TEXT[lang];
+  const { cycle } = STRATEGY_TEXT[lang];
   const [at, setAt] = useState<WeekId>("discover");
   const { journey, start } = useJourney();
   const prepared = usePreparedLesson(lang);
@@ -31,7 +33,6 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
   };
   return (
     <div data-project>
-      <p className="font-semibold text-muted">{t.approach}</p>
       <h1 className="mt-1 text-4xl">{t.title}</h1>
       <div className="on-dark mt-4 bg-brand px-6 py-5 text-white">
         <p className="font-bold text-sun">{t.questionTitle}</p>
@@ -47,11 +48,13 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
               </span>
               <span className="text-xl font-bold">{t.weeks[x.id].name}</span>
               <span className="text-muted">{t.weeks[x.id].line}</span>
+              <span className={`mt-1 text-sm font-semibold ${x.kit === "here" ? "text-ink" : "text-muted"}`} data-kit-week={x.kit}>{x.kit === "here" ? "■" : "□"} {t.kit[x.kit]}</span>
               <span className={`mt-auto pt-2 text-sm font-semibold ${x.id === READY_WEEK ? "text-leaf" : "text-ochre"}`}>{x.id === READY_WEEK ? t.isReady : t.isPart}</span>
             </button>
           </li>
         ))}
       </ol>
+      <p className="mt-2 text-sm text-muted" data-kit-note>{t.kitNote}</p>
       <section aria-label={`${format(t.week, { n: n + 1 })}: ${w.name}`} aria-live="polite" className="mt-3 bg-white p-6" data-week-detail={at}>
         <div className="grid gap-x-10 gap-y-6 lg:grid-cols-[1.25fr_1fr]">
           <div>
@@ -64,11 +67,6 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
           </div>
           <div>
             <h3 className="text-lg font-bold">{t.ready}</h3>
-            <ul className={list}>
-              {w.ready.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
             <div className="mt-3 flex flex-wrap gap-2">
               {week.open.map((id, i) => (
                 <button key={id} type="button" onClick={() => open(id)} className={`min-h-12 px-5 font-bold ${i === 0 ? "bg-teal text-white hover:bg-teal-deep" : "border border-brand text-brand hover:bg-brand-soft"}`} data-open={id}>
@@ -79,6 +77,14 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
             {prepared.failed && <p role="alert" className="mt-2 font-semibold text-red-800">{t.unavailable}</p>}
           </div>
         </div>
+        {at === "communicate" && (
+          <div className="mt-5 border-t border-line pt-4" data-answers>
+            <h3 className="text-lg font-bold">{cycle.title}</h3>
+            <p>{cycle.text}</p>
+            <dl className="mt-2 grid gap-x-8 gap-y-2 sm:grid-cols-3">{cycle.answers.map(([k, v]) => <div key={k} className="border-t-4 border-teal pt-1.5"><dt className="font-bold">{k}</dt><dd>{v}</dd></div>)}</dl>
+            <p className="mt-2 text-sm text-muted">{cycle.note}</p>
+          </div>
+        )}
         <details key={at} className="mt-5 border-t border-line pt-1" data-more>
           <summary className="min-h-12 cursor-pointer py-3 text-lg font-bold text-leaf underline">{t.moreWeek}</summary>
           <div className="grid gap-x-10 gap-y-6 pt-2 lg:grid-cols-[1.25fr_1fr]">
@@ -90,6 +96,10 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
+              </div>
+              <div data-ready-list>
+                <h3 className="text-lg font-bold">{t.materials}</h3>
+                <ul className={list}>{w.ready.map((x) => <li key={x}>{x}</li>)}</ul>
               </div>
               <p>
                 <strong className="block text-lg">{t.choice}</strong>
@@ -116,7 +126,6 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
           </div>
         </details>
       </section>
-      <p className="mt-3 text-sm text-muted">{t.example}</p>
       <details className="mt-4 border-t border-line pt-1" data-more data-about>
         <summary className="min-h-12 cursor-pointer py-3 text-lg font-bold text-leaf underline">{t.aboutTitle}</summary>
       <dl className="mb-4 grid grid-cols-2 gap-x-6 gap-y-3 lg:grid-cols-4" data-project-facts>
@@ -127,7 +136,9 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
           </div>
         ))}
       </dl>
+        <p className="font-semibold">{t.approach}</p>
         <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted">
+          <li>{t.example}</li>
           {t.about.map((x) => (
             <li key={x}>{x}</li>
           ))}

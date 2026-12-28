@@ -16,7 +16,7 @@ export default function Stages({ lang }: { lang: Lang }) {
           const need = i === 0 ? { hubs: 1, kits: PILOT.kits } : expansion(s.to);
           const last = i === STAGES.length - 1;
           return (
-            <li key={s.id} data-stage={s.id}>
+            <li key={s.id} data-growth-stage={s.id}>
               <p className="text-3xl font-bold tabular-nums">{x.schools}</p>
               <p className="text-lg font-bold leading-snug">{x.name}</p>
               <p className="text-sm text-muted">{format(t.need, need).replace(/^1 hubs/, "1 hub")}</p>

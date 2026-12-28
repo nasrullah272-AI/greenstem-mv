@@ -7,6 +7,7 @@ import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
 import { BORROW_TEXT } from "@/lib/i18n/borrow";
 import { PBD_TEXT } from "@/lib/i18n/pbd";
 import { PROJECT_TEXT } from "@/lib/i18n/project";
+import { STRATEGY_TEXT } from "@/lib/i18n/strategy";
 import { SHOWCASE_TEXT } from "@/lib/i18n/showcase";
 import { SPECIALIST_TEXT } from "@/lib/i18n/specialist";
 import { readinessOf } from "@/lib/journey";
@@ -385,6 +386,7 @@ export function MeasurePanel({ lang, seen, onSeen }: { lang: Lang; seen: boolean
     <div data-panel="measure" data-seen>
       <p className="text-xl font-bold">{t.message}</p>
       <div className="mt-3"><Answers lang={lang} /></div>
+      <p className="mt-3 border-l-[6px] border-teal pl-4" data-school-answer><strong>{t.school}</strong> {STRATEGY_TEXT[lang].cycle.answers.map(([k]) => k).join(" · ")}. <span className="text-muted">{t.schoolNote}</span></p>
       <section className="mt-4 border-t-2 border-ink pt-3" data-aggregate>
         <h2 className="font-sans text-lg font-bold">{t.programme}</h2>
         <p className={note}>{t.criterion}</p>

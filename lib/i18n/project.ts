@@ -32,11 +32,14 @@ type Words = {
   students: string;
   choice: string;
   ready: string;
+  materials: string;
   proposed: string;
   equipment: string;
   connect: string;
   evidence: string;
   open: Record<OpenId, string>;
+  kit: Record<"before" | "here" | "back", string>;
+  kitNote: string;
   example: string;
   unavailable: string;
   moreWeek: string;
@@ -50,7 +53,7 @@ export const PROJECT_TEXT: Record<Lang, Words> = {
     builder: "Pembina Projek & Pelajaran",
     modes: {
       lesson: ["Pelajaran ESD-STEM Berfokus", "Satu topik, satu atau dua sesi"],
-      project: ["Pembelajaran Berasaskan Projek ESD Berpandu", "Satu masalah sebenar, empat minggu"],
+      project: ["Projek ESD Berpandu", "Satu masalah sebenar, empat minggu"],
     },
     approach: "Pendidikan Pembangunan Lestari (ESD) berpandu melalui Pembelajaran Berasaskan Projek",
     title: "Cool School, Zero Energy",
@@ -66,16 +69,19 @@ export const PROJECT_TEXT: Record<Lang, Words> = {
     week: "Minggu {n}",
     minutes: "{n} minit",
     isReady: "Bahan mengajar tersedia",
-    isPart: "Panduan sahaja, sebahagian bahan belum ditulis",
+    isPart: "Panduan sahaja",
     guide: "Untuk guru",
     students: "Murid akan",
     choice: "Pilihan murid",
     ready: "Boleh dibuka sekarang",
+    materials: "Bahan minggu ini",
     proposed: "Dicadangkan, belum ditulis",
     equipment: "Alatan",
     connect: "Pakar dan komuniti",
     evidence: "Bukti setiap murid",
     open: { lesson: "Buka pelajaran Cool School", kit: "Lihat alatan", connect: "Cari pakar", measure: "Lihat taksiran" },
+    kit: { before: "Sebelum kit tiba", here: "Kit di sekolah", back: "Kit dipulangkan" },
+    kitNote: "Kit khusus adalah pilihan. Jika dipinjam, tempohnya tiga minggu.",
     example: "Skrin alatan, pakar dan taksiran dibuka dengan kelas contoh rekaan jika anda belum memasukkan kelas anda.",
     unavailable: "Pelajaran ini tidak tersedia di sini sekarang.",
     moreWeek: "Lagi tentang minggu ini",
@@ -141,7 +147,7 @@ export const PROJECT_TEXT: Record<Lang, Words> = {
     builder: "Project & Lesson Builder",
     modes: {
       lesson: ["Focused ESD-STEM Lesson", "One topic, one or two sessions"],
-      project: ["Guided ESD Project-Based Learning", "One real problem, four weeks"],
+      project: ["Guided ESD Project", "One real problem, four weeks"],
     },
     approach: "Guided Education for Sustainable Development through Project-Based Learning",
     title: "Cool School, Zero Energy",
@@ -157,16 +163,19 @@ export const PROJECT_TEXT: Record<Lang, Words> = {
     week: "Week {n}",
     minutes: "{n} minutes",
     isReady: "Teaching materials available",
-    isPart: "Guidance only, some materials not written yet",
+    isPart: "Guidance only",
     guide: "For the teacher",
     students: "Students will",
     choice: "Student choice",
     ready: "Open now",
+    materials: "This week's materials",
     proposed: "Proposed, not written yet",
     equipment: "Equipment",
     connect: "Experts and community",
     evidence: "Evidence from each student",
     open: { lesson: "Open the Cool School lesson", kit: "See the equipment", connect: "Find an expert", measure: "See the assessment" },
+    kit: { before: "Before the kit arrives", here: "Kit at school", back: "Kit returned" },
+    kitNote: "A specialist kit is optional. A loan lasts three weeks.",
     example: "The equipment, expert and assessment screens open with an invented example class if you have not entered your own.",
     unavailable: "This lesson is not available here at the moment.",
     moreWeek: "More about this week",

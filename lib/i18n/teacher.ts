@@ -28,6 +28,7 @@ type Words = {
   showcaseText: string;
   government: string;
   back: string;
+  motion: { pause: string; play: string };
   illustration: string;
   illustrationExpert: string;
   devices: string;
@@ -63,6 +64,7 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
     showcaseText: "Daripada dasar kepada pembelajaran bermakna.",
     government: "Ruang Kerja Kerajaan",
     back: "Kembali ke Ruang Kerja Guru",
+    motion: { pause: "Jeda gambar bergerak", play: "Sambung gambar bergerak" },
     illustration: "Ilustrasi janaan AI. Bukan peristiwa sebenar.",
     illustrationExpert: "Ilustrasi janaan AI. Bukan peristiwa atau organisasi sebenar.",
     devices: "Boleh dibuka dengan telefon, tablet atau komputer.",
@@ -122,6 +124,7 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
     showcaseText: "From policy to meaningful learning.",
     government: "Government Workspace",
     back: "Back to the Teacher Workspace",
+    motion: { pause: "Pause the moving pictures", play: "Resume the moving pictures" },
     illustration: "AI-generated illustration. Not a real event.",
     illustrationExpert: "AI-generated illustration. Not a real event or organisation.",
     devices: "Opens on a phone, tablet or computer.",
