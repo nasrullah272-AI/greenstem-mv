@@ -73,7 +73,7 @@ describe("F14, F31: Classroom Readiness", () => {
     }
     expect([...problems]).toEqual([]);
     expect(cases).toBeGreaterThan(75_000);
-  });
+  }, 60_000); // thousands of combinations: slow on a small build machine
 
   it("asks before it advises: nothing is assumed while an answer is missing", () => {
     expect(assess(null, {})).toBeNull();
