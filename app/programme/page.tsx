@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ProgrammeStart from "@/components/teacher/ProgrammeStart";
+import PlanBridge from "@/components/teacher/PlanBridge";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
 import { CONFIG } from "@/lib/config";
 import { dictionary, parseLang } from "@/lib/i18n";
@@ -18,7 +18,7 @@ export default async function ProgrammePage({ searchParams }: Props) {
       <SiteHeader lang={lang} path="/programme" t={t.common} />
       <main id="main" tabIndex={-1} className="page-bg flex-1">
         <div className="mx-auto w-full max-w-6xl px-6 py-8">
-          <ProgrammeStart lang={lang} limits={{ min: CONFIG.durationMinutes.min, max: CONFIG.durationMinutes.max, defaultMinutes: CONFIG.durationMinutes.default }} />
+          <PlanBridge start="programme" lang={lang} limits={{ min: CONFIG.durationMinutes.min, max: CONFIG.durationMinutes.max, defaultMinutes: CONFIG.durationMinutes.default }} />
         </div>
       </main>
       <SiteFooter lang={lang} t={t.common} />

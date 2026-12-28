@@ -11,7 +11,7 @@ import { challengeSchema, lessonSchema } from "../schema";
 import { sectionSchema, type SectionId } from "../sections";
 
 /** What the AI writes: the lesson minus the fields the server attaches. */
-export const lessonDraftSchema = lessonSchema.omit({ curriculum: true, sources: true, visuals: true });
+export const lessonDraftSchema = lessonSchema.omit({ curriculum: true, sources: true, visuals: true, programme: true });
 
 // The shape sent to Gemini is deliberately simpler than the Zod schema: fields,
 // types, required fields, enums and the five fixed 5E stages. Length, pattern,
@@ -50,7 +50,7 @@ export function toGeminiSchema(node: unknown): unknown {
 }
 
 /** The AI never chooses or draws a visual (SPEC 18.11), so it is never asked for one. */
-const APP_ONLY = ["picture", "space"];
+const APP_ONLY = ["picture", "space", "records"];
 /** The test mark is left out of an ordinary request, so that request stays exactly as it was before T15a. */
 const ORDINARY = [...APP_ONLY, "testStatus"];
 function without(names: string[], node: unknown): unknown {

@@ -100,9 +100,11 @@ function withoutServerFields(lesson: Lesson): Partial<Lesson> {
   delete copy.curriculum;
   delete copy.sources;
   delete copy.visuals; // drawings belong to the app, not the AI
+  delete copy.programme; // only prepared lessons have one
   for (const s of copy.worksheet?.sections ?? []) {
     delete s.picture;
     delete s.space;
+    delete s.records;
   }
   return copy;
 }

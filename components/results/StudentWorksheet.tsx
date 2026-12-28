@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/lib/i18n";
 import type { StudentWorksheet as Sheet } from "@/lib/results";
+import { GivenRecords } from "./ProgrammeCard";
 import AnswerSpace from "./AnswerSpace";
 import Visual from "./Visual";
 
@@ -38,6 +39,7 @@ export default function StudentWorksheet({
       {sheet.sections.map((s, sIndex) => (
         <section key={sIndex} className={`mt-5 ${s.space ? "print:break-inside-avoid" : ""}`}>
           <h4 className="font-semibold print:break-after-avoid">{s.heading}</h4>
+          <GivenRecords records={s.records} />
           {s.picture && <Visual name={s.picture} t={t} look="print" className="mt-2 max-w-md" />}
           {s.prompts.map((p, pIndex) => (
             <div key={pIndex} className="mt-2">

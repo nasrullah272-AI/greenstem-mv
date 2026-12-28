@@ -2,7 +2,7 @@
 import type { SceneId } from "./scenes";
 
 export const ACTIONS = [
-  { id: "create", path: "/create", scene: "create-3" },
+  { id: "create", path: "/plan", scene: "create-3" },
   { id: "access", path: "/kit", scene: "access-3" },
   { id: "connect", path: "/connect", scene: "connect-3" },
   { id: "measure", path: "/measure", scene: "measure-2" },

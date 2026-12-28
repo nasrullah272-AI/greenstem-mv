@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.19, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.20, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -961,7 +961,7 @@ On the Access page, before the Hab STEM workflow, and linked from step 5 of the 
 
 ---
 
-### 18.24 A friendly start **[Decided — owner, 28 Dec 2026; Part 1 built]**
+### 18.24 A friendly start **[Decided — owner, 28 Dec 2026; both parts built, review pending]**
 
 The owner used the Teacher Workspace and found it overwhelming. Part 1 changes presentation only: no rule, figure, score or stored value changes.
 
@@ -969,12 +969,36 @@ The owner used the Teacher Workspace and found it overwhelming. Part 1 changes p
 - **Menu.** Home, Plan, Equipment, Experts, Assess. The pillar words stay on the homepage and in the showcase. Below 1024 pixels the menu takes its own line.
 - **Less at once.** Project page: the teacher's three steps and the buttons stay open; the rest of the week and the notes about the proposal fold away. Lesson form: the list of what you receive folds away. Equipment and assessment pages drop their photograph on a phone. Expert pathways show small pictures on a phone. Notes on invented data, partners and the unvalidated assessment stay visible.
 - **Two teaching approaches** keep equal place, the lesson first: Focused ESD-STEM Lesson and Guided ESD Project-Based Learning.
-- **Second entry, Part 1.** `/programme` asks for the theme of the programme and opens the lesson form with it chosen. Part 2 replaces it.
+- **Checkpoint.** Part 1 alone is commit `0c1440d`. If Part 2 is withdrawn, that commit is the release and this part becomes a proposed pilot capability.
+
+**Part 2: two ways into one builder**
+
+| | A. From the curriculum (`/plan`) | B. From a programme (`/programme`) |
+|---|---|---|
+| Starts with | Subject (Science only), form, topic | One of six themes, or the teacher's own |
+| Then | Suggested sustainability contexts; "Does your school have a related programme?" Yes, No or Not sure | Suggested curriculum topics |
+| Programme details | Only after Yes | Shown at once |
+| Ends with | The same plan and the same next steps | The same plan and the same next steps |
+
+- **The next question appears only when the last one is answered.** The learning standard is chosen later, in the existing lesson form.
+- **No and Not sure lead to the same plan**, with the owner's welcoming sentence. No feature is withheld.
+- **Programme details are optional:** a name (Eco-Schools, Sekolah Lestari – Anugerah Alam Sekitar, agency, NGO or industry, the school's own, other), one activity of at most 120 characters, and five kinds of resource. Each ticked resource becomes something students do at a named 5E stage, with the GSCA domain it could give evidence for. Names are references, not partners; nothing is fetched from a programme.
+- **The plan** shows a question for students, STEM concepts, one environmental, one social and one economic objective, activities for a lesson and for a project, and assessment evidence. It separates programme activity counts from student learning.
+- **Privacy.** Held in memory (`bridge` in the journey state), cleared by a refresh, never stored, never in a request. The lesson form and the lesson show the programme part beside the lesson and say that the AI draft does not receive it. Sending it would be a new decision with a clear choice for the teacher.
+- **Next steps.** Form 2 Heat with energy opens a prepared lesson: E-04 without a programme, E-05 with one. Every other choice opens the lesson form with form, topic and theme filled in, and says that no finished lesson exists. The project button opens Cool School and says that it is the only prepared project.
+- **Rules, not AI.** `lib/bridge.ts` holds six contexts and ten topic links; wording is in `lib/i18n/bridge.ts`. All of it is a draft for a Science teacher to review.
+
+**Cool School: Eco-Schools Energy edition (E-05).** The same standard, minutes, fair test, safety rules and drawings as E-04. Changed: students choose the room from an energy audit and state what an electricity record cannot show; the design relates to that room; the campaign is weighed as an untested option; the rubric needs programme record and class data; each student writes one line for the programme's action plan. Every resource has a way to teach without it. Both records are invented and say so on the worksheet and the slides. The lesson states that model temperatures do not show electricity savings, and separates programme outputs, student learning and real environmental effect.
+
+*Reference checked on 28 December 2026:* the international Eco-Schools page on the seven steps (committee, sustainability review, activating the curriculum, action plan, measuring impact, informing and involving, eco-code) and the Eco-Schools Malaysia pages on its steps and themes, where Energy is a main theme. The lesson summarises them in its own words. It implies no partnership and no participating school.
+
+**New lesson fields, for prepared lessons only:** `programme` and `worksheet.sections[].records`. Neither is in the schema, the example or any request sent to the AI for a new lesson.
 
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.20 | 28 Dec 2026 | T19z Part 2: two-way integration and the Eco-Schools Energy edition (18.24). Aligned with BRIEF 2.20, ARCHITECTURE 1.17, TICKETS 3.20 |
 | 2.19 | 28 Dec 2026 | T19z Part 1: friendly homepage, five actions, plain menu, less at once (18.24). Aligned with BRIEF 2.19, ARCHITECTURE 1.16, TICKETS 3.19 |
 | 2.18 | 28 Dec 2026 | How a teacher could borrow (18.23), found in acceptance testing. Aligned with BRIEF 2.18, ARCHITECTURE 1.16 (unchanged), TICKETS 3.18 |
 | 2.17 | 28 Dec 2026 | Final showcase opening and gold tagline (18.22), wording only. Aligned with BRIEF 2.17, ARCHITECTURE 1.16 (unchanged), TICKETS 3.17 |

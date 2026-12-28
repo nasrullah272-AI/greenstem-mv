@@ -8,7 +8,7 @@ type Words = {
   nav: string;
   /** `tab` is the short name in the menu. The four pillar words stay on the homepage. */
   actions: Record<ActionId, { word: string; tab: string; name: string; text: string }>;
-  programme: { name: string; text: string; which: string; next: string };
+  programme: { name: string; text: string };
   home: string;
   hello: string;
   ask: string;
@@ -19,6 +19,7 @@ type Words = {
   ready: string;
   readyText: string;
   openProject: string;
+  openEco: string;
   open: string;
   unavailable: string;
   saved: string;
@@ -48,7 +49,7 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
       connect: { word: "HUBUNG", tab: "Pakar", name: "Dapatkan Khidmat Pakar", text: "Terokai bimbingan profesional, lawatan pendidikan, bengkel dan pembelajaran bersama." },
       measure: { word: "UKUR", tab: "Taksir", name: "Taksir Kompetensi Murid", text: "Taksir kompetensi kelestarian murid melalui bukti pembelajaran." },
     },
-    programme: { name: "Integrasikan Program Kelestarian", text: "Hubungkan program kelestarian sedia ada di sekolah dengan PdP.", which: "Apakah tema program itu?", next: "Borang pelajaran dibuka dengan tema ini. Cikgu kemudian memilih topik kurikulum." },
+    programme: { name: "Integrasikan Program Kelestarian", text: "Hubungkan program kelestarian sedia ada di sekolah dengan PdP." },
     home: "Utama",
     hello: "Hai, Cikgu!",
     ask: "Apa yang cikgu ingin lakukan hari ini?",
@@ -57,7 +58,8 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
     support: "Sokongan untuk cikgu",
     notReal: "Prototaip: permohonan peralatan, tempahan dan penglibatan pakar belum beroperasi.",
     ready: "Contoh sedia guna: Cool School, Zero Energy",
-    readyText: "Pelajaran Sains 120 minit tentang haba. Draf AI terdahulu, perlu disemak guru.",
+    readyText: "Dua versi pelajaran Sains 120 minit: untuk sekolah tanpa program, dan untuk sekolah yang ada program. Draf AI, perlu disemak guru.",
+    openEco: "Buka edisi Eco-Schools Energy",
     openProject: "Lihat projek empat minggu",
     open: "Buka pelajaran",
     unavailable: "Pelajaran ini tidak tersedia di sini sekarang.",
@@ -112,7 +114,7 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
       connect: { word: "CONNECT", tab: "Experts", name: "Access Expertise", text: "Explore professional guidance, educational visits, workshops and learning together." },
       measure: { word: "MEASURE", tab: "Assess", name: "Assess Student Competencies", text: "Assess students' sustainability competencies through learning evidence." },
     },
-    programme: { name: "Integrate Sustainability Initiatives", text: "Connect existing school sustainability programmes with classroom learning.", which: "What is the theme of the programme?", next: "The lesson form opens with this theme. You then choose the curriculum topic." },
+    programme: { name: "Integrate Sustainability Initiatives", text: "Connect existing school sustainability programmes with classroom learning." },
     home: "Home",
     hello: "Hello, Teacher!",
     ask: "What would you like to do today?",
@@ -121,7 +123,8 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
     support: "Support for you",
     notReal: "Prototype: equipment requests, bookings and expert engagements are not operating yet.",
     ready: "Ready to use: Cool School, Zero Energy",
-    readyText: "A 120-minute Science lesson on heat. An earlier AI draft that a teacher must review.",
+    readyText: "Two versions of a 120-minute Science lesson: for a school without a programme, and for a school with one. AI drafts that a teacher must review.",
+    openEco: "Open the Eco-Schools Energy edition",
     openProject: "See the four-week project",
     open: "Open the lesson",
     unavailable: "This lesson is not available here at the moment.",

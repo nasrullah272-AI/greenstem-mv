@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import type { Bridge } from "@/lib/bridge";
 import type { FormValues } from "@/lib/form";
 import type { StudentRecord } from "@/lib/gsca";
 import { EMPTY_JOURNEY, type Journey } from "@/lib/journey";
@@ -20,11 +21,15 @@ type JourneyState = {
   setValue: (value: Partial<Pick<Journey, "value" | "pilot">>) => void;
   setGsca: (value: StudentRecord[]) => void;
   start: (value: Journey) => void;
+  /** Where planning started (SPEC 18.24). Kept apart, so loading the example class never clears it. */
+  bridge: Bridge | null;
+  setBridge: (value: Bridge) => void;
 };
 const Context = createContext<JourneyState | null>(null);
 
 export function JourneyStateProvider({ children }: { children: ReactNode }) {
   const [journey, setJourney] = useState<Journey>(EMPTY_JOURNEY);
+  const [bridge, setBridge] = useState<Bridge | null>(null);
   const value = useMemo<JourneyState>(
     () => ({
       journey,
@@ -35,8 +40,10 @@ export function JourneyStateProvider({ children }: { children: ReactNode }) {
       setValue: (value) => setJourney((j) => ({ ...j, ...value })),
       setGsca: (gsca) => setJourney((j) => ({ ...j, gsca })),
       start: setJourney,
+      bridge,
+      setBridge,
     }),
-    [journey],
+    [journey, bridge],
   );
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

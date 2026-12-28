@@ -17,8 +17,8 @@ import Showcase from "@/components/showcase/Showcase";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
 import ConnectWorkspace from "@/components/teacher/ConnectWorkspace";
 import ModeChoice from "@/components/teacher/ModeChoice";
+import PlanBridge from "@/components/teacher/PlanBridge";
 import PlanSteps from "@/components/teacher/PlanSteps";
-import ProgrammeStart from "@/components/teacher/ProgrammeStart";
 import ProjectRoadmap from "@/components/teacher/ProjectRoadmap";
 import TeacherHome from "@/components/teacher/TeacherHome";
 import { CONFIG } from "@/lib/config";
@@ -75,7 +75,8 @@ function Page({ path, lang }: { path: string; lang: Lang }): ReactNode {
         <ProjectRoadmap lang={lang} />
       </>
     );
-  if (path === "/programme") return <ProgrammeStart lang={lang} limits={limits} />;
+  if (path === "/programme") return <PlanBridge lang={lang} limits={limits} start="programme" />;
+  if (path === "/plan") return <PlanBridge lang={lang} limits={limits} start="curriculum" />;
   if (path === "/create")
     return (
       <>

@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.16, 28 December 2026. Reads with BRIEF.md v2.16 (what and why), SPEC.md v2.16 (full detail), TICKETS.md v3.16 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.17, 28 December 2026. Reads with BRIEF.md v2.20 (what and why), SPEC.md v2.20 (full detail), TICKETS.md v3.20 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -211,6 +211,7 @@ Why not a Vercel environment variable or a private server file: both would place
 - **GSCA (T18):** `lib/gsca.ts` is pure arithmetic with a schema that accepts only invented identifiers. Records live in the journey (`gsca`), so they reach `impactInputs()` in `lib/measures.ts`, the single source for T16. `/measure` is in the offline pages.
 - **Decide (T16):** `lib/value.ts` holds the life-cycle and pilot sums, `lib/command.ts` the indicators. Assumptions live in the journey (`value`, `pilot`), in memory only. An invalid number hides the results and is never passed on.
 - **V3.1 (T19v):** `components/teacher/` is the Teacher Workspace, `components/showcase/` the three-minute showcase, `Decide` and `ContractView` the Government Workspace. `lib/showcase.ts` holds the steps; the state is `journey.demo`. `setAddress()` changes the address without a page move, so a refresh offline is reliable. `lib/scenes.ts` lists every photograph; `components/Photo.tsx` shows them with their label (T19x). `data/opportunities.json` holds LocalConnect opportunities with their origin; `lib/opportunities.ts` checks and matches them. `/api/regenerate` also returns `origin` (`mock` or `new_ai_draft`). `lib/runtime.ts` is replaced in the standalone build.
+- **Two ways into the builder (T19z):** `components/teacher/PlanBridge.tsx` serves `/plan` and `/programme`, both offline pages, with rules in `lib/bridge.ts`. It writes only to `journey.classInfo`, which the lesson form already reads, so there is one generation path. The programme details live in a separate `bridge` state in memory. No new request, storage or service. E-05 is a third entry in `data/exemplars.json`; `ProgrammeCard.tsx` draws its extra fields.
 - **Guided project (T19w):** `lib/project.ts` holds the weeks, minutes and links; wording is in `lib/i18n/project.ts`. `/project` joins the offline pages. No new state, storage, request or AI call.
 - **Standalone journey (T19):** `standalone/build.mjs` bundles `standalone/app/main.tsx` with Vite and fails if a website-only part was not replaced.
 - **Offline pack:** gained the readiness screen and the topic lists, so the form's lists also work offline. The lists are optional in the pack schema, so content already downloaded stays usable. Production lists validated records only.
@@ -327,6 +328,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.17 | 28 Dec 2026 | `/plan`, `/programme`, `bridge` state and E-05 (5.5). Aligned with BRIEF 2.20, SPEC 2.20, TICKETS 3.20 |
 | 1.16 | 28 Dec 2026 | No design change; showcase wording only (SPEC 18.22) |
 | 1.15 | 28 Dec 2026 | Photographs (`components/Photo.tsx`, `public/images/scenes`), three pathways in LocalConnect. Aligned with BRIEF 2.15, SPEC 2.15, TICKETS 3.15 |
 | 1.14 | 27 Dec 2026 | `/project` (5.5). Aligned with BRIEF 2.14, SPEC 2.14, TICKETS 3.14 |

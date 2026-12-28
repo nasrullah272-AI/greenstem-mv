@@ -9,6 +9,7 @@ import { useLessonState } from "@/components/LessonState";
 import AiOfflineNotice from "@/components/offline/AiOfflineNotice";
 import { useOffline } from "@/components/offline/useOffline";
 import ReadinessCarry from "@/components/ReadinessCarry";
+import { BridgeCarry } from "@/components/teacher/PlanBridge";
 import { useCurriculumLists } from "@/components/useCurriculumLists";
 import { checkConnection, reportAi } from "@/lib/offline/store";
 import { THEMES } from "@/lib/data-schema";
@@ -109,6 +110,7 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
       {offline && <AiOfflineNotice lang={lang} />}
+      <BridgeCarry lang={lang} topicId={values.topicId} />
       <ReadinessCarry lang={lang} topicId={values.topicId} where="form" />
       <p className="text-sm text-muted">{t.requiredNote}</p>
 

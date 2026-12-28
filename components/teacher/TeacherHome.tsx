@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { COOL_SCHOOL } from "@/lib/bridge";
 import type { Lang } from "@/lib/i18n";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { srcOf, type SceneId } from "@/lib/scenes";
@@ -75,6 +76,9 @@ export default function TeacherHome({ lang }: { lang: Lang }) {
           </div>
           <button type="button" onClick={() => void prepared.open(DEMO_LESSON)} className="min-h-12 bg-teal px-6 text-lg font-bold text-white hover:bg-teal-deep" data-home-lesson>
             {t.open}
+          </button>
+          <button type="button" onClick={() => void prepared.open(COOL_SCHOOL.programme)} className="min-h-12 border border-brand px-5 text-lg font-bold text-brand hover:bg-brand-soft" data-home-lesson-eco>
+            {t.openEco}
           </button>
           <Link href={to("/project")} className="inline-flex min-h-11 items-center font-semibold text-leaf underline" data-home-project>
             {t.openProject}

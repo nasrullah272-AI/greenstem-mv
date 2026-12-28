@@ -126,7 +126,7 @@ export async function handleRegenerate(request: Request, provider: RegeneratePro
       };
     }
     const conflicts: ConflictCode[] = [...failures.map((f) => f.code), ...(STALE_AFTER[sectionId] ?? [])];
-    if (sectionId === "worksheet" && lesson.worksheet.sections.some((s) => s.picture || s.space)) conflicts.push("visuals_check");
+    if (sectionId === "worksheet" && lesson.worksheet.sections.some((s) => s.picture || s.space || s.records)) conflicts.push("visuals_check");
     return {
       ok: true,
       value: { section: kept, sources: merged.data.sources, conflicts, origin: draft.mock === true ? ("mock" as const) : ("new_ai_draft" as const) },

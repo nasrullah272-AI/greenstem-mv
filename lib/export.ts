@@ -26,6 +26,7 @@ export function partText(lesson: Lesson, part: PrintPart, t: Dictionary["results
     push(...bullets(sheet.instructions));
     for (const s of sheet.sections) {
       push("", s.heading);
+      for (const r of s.records ?? []) push(`${r.title} (${r.label})`, r.columns.join(" | "), ...r.rows.map((x) => x.join(" | ")), "");
       const lines = s.space ? 0 : Math.min(s.responseLines, 4);
       s.prompts.forEach((p, i) => push(`${i + 1}. ${p}`, ...Array(lines).fill("____________________________________________")));
       if (s.space?.kind === "table") push(s.space.columns.join(" | "), ...s.space.rows.map((r) => `${r} |${" ______ |".repeat((s.space as { columns: string[] }).columns.length - 1)}`));

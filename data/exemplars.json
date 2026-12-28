@@ -973,5 +973,881 @@
         "Eksperimen ini belum dicuba secara fizikal. Guru mesti mencubanya dahulu, termasuk keselamatan dan masa."
       ]
     }
+  },
+  {
+    "id": "E-05",
+    "reviewStatus": "sample",
+    "reviewer": null,
+    "date": null,
+    "writtenBy": "ai",
+    "theme": "energy",
+    "lesson": {
+      "language": "ms",
+      "title": "Cool School, Zero Energy: Edisi Integrasi Eco-Schools Energy",
+      "curriculum": {
+        "recordId": "f2-haba-suhu-2",
+        "form": 2,
+        "edition": "KSSM",
+        "topicTitle": "[SAMPEL] Haba dan suhu",
+        "contentStandardCode": "[KOD SAMPEL 1.2]",
+        "contentStandardText": "Contoh standard kandungan sahaja: haba dan suhu.",
+        "learningStandardCode": "[KOD SAMPEL 1.2.1]",
+        "learningStandardText": "Contoh sahaja. Menyiasat perbezaan suhu antara dua tempat.",
+        "validationStatus": "sample"
+      },
+      "objectives": [
+        "Mentafsir rekod program tenaga sekolah dan menyatakan hadnya.",
+        "Mereka bentuk, membina dan menguji satu perubahan pasif secara adil dengan model kawalan.",
+        "Menganalisis data suhu dan menerangkannya menggunakan konduksi, perolakan dan sinaran.",
+        "Mencadangkan satu tindakan untuk pelan tindakan program, berdasarkan bukti, alam sekitar, sosial dan ekonomi."
+      ],
+      "successCriteria": [
+        "Saya boleh menyatakan apa yang ditunjukkan dan tidak ditunjukkan oleh rekod program.",
+        "Saya boleh menamakan satu perkara yang diubah, satu yang diukur dan sekurang-kurangnya tiga yang ditetapkan.",
+        "Saya boleh mengira kenaikan suhu bagi dua model dan menyatakan sama ada perbezaannya jelas atau tidak.",
+        "Saya boleh menulis satu cadangan untuk pelan tindakan, dengan bukti dan hadnya."
+      ],
+      "esdSdgAlignment": {
+        "explanation": "Murid menghubungkan konsep pemindahan haba dengan rekod program tenaga di sekolah. Mereka menimbang prestasi yang diukur, siapa yang mendapat manfaat, kos bahan dan kesan alam sekitar, kemudian mengembalikan cadangan kepada program itu.",
+        "sdgs": [
+          {
+            "target": "4.7",
+            "activity": "Murid menggunakan rekod program dan data sendiri untuk mempertahankan satu keputusan lestari."
+          },
+          {
+            "target": "7.3",
+            "activity": "Murid menguji cara mengurangkan haba masuk supaya keperluan penyejukan elektrik mungkin berkurang."
+          },
+          {
+            "target": "13.3",
+            "activity": "Murid membincangkan cara bangunan sekolah menyesuaikan diri dengan cuaca yang lebih panas."
+          }
+        ]
+      },
+      "esdCompetencies": [
+        {
+          "id": "systems-thinking",
+          "stageId": "engage",
+          "evidence": "Murid mengaitkan arah tingkap, teduhan, haba dan penggunaan kipas dalam rekod program."
+        },
+        {
+          "id": "critical-thinking",
+          "stageId": "evaluate",
+          "evidence": "Murid menilai sama ada rekod dan data kelas cukup kuat untuk menyokong cadangan mereka."
+        }
+      ],
+      "scienceBridge": "Setiap cadangan dinilai berdasarkan haba masuk yang dikurangkannya dan data suhu yang diukur, bukan berdasarkan slogan.",
+      "teachingSequence": [
+        {
+          "id": "engage",
+          "name": "Libat",
+          "minutes": 10,
+          "teacherActions": [
+            "Minit 0–4: wakil jawatankuasa program (atau guru) menunjukkan ringkasan audit tenaga. Tanya: Bilik manakah yang patut kita siasat, dan mengapa?",
+            "Minit 4–7: tunjukkan rekod elektrik bulanan. Tanya: Apakah yang rekod ini tidak boleh beritahu kita?",
+            "Minit 7–10: tunjukkan dua model kelas yang serupa. Terangkan bahawa model membantu kita membandingkan, bukan meramal suhu kelas sebenar."
+          ],
+          "studentActions": [
+            "Pilih satu bilik daripada rekod audit dan beri satu sebab.",
+            "Namakan satu perkara yang tidak dapat dipastikan daripada rekod elektrik.",
+            "Tulis ramalan awal dan satu sebab saintifik."
+          ]
+        },
+        {
+          "id": "explore",
+          "name": "Teroka",
+          "minutes": 35,
+          "teacherActions": [
+            "Minit 0–10: agihkan kotak sedia potong. Semak kedudukan termometer setiap kumpulan sebelum ujian bermula.",
+            "Minit 10–22: kawal masa ujian padanan. Kedua-dua kotak belum diubah.",
+            "Minit 22–35: semak reka bentuk setiap kumpulan dari segi keselamatan dan satu perubahan sahaja. Minta kumpulan menyatakan kaitan reka bentuk dengan bilik yang dipilih daripada audit."
+          ],
+          "studentActions": [
+            "Sediakan dua model kelas yang sama, A dan B.",
+            "Ujian 1 (padanan): rekod suhu udara A dan B setiap 2 minit selama 12 minit.",
+            "Pilih atau reka satu perubahan untuk model B yang sesuai dengan bilik yang dipilih. Lakar dan namakan bahan.",
+            "Tulis hipotesis kumpulan sebelum menguji perubahan itu."
+          ]
+        },
+        {
+          "id": "explain",
+          "name": "Terang",
+          "minutes": 15,
+          "teacherActions": [
+            "Gunakan data Ujian 1 dan lakaran murid untuk menerangkan sinaran, konduksi dan perolakan.",
+            "Jelaskan beza suhu udara, suhu permukaan dan keselesaan manusia.",
+            "Kembali kepada rekod audit. Tanya: Laluan haba manakah yang mungkin paling penting di bilik itu? Mengapa kita masih perlu menguji?"
+          ],
+          "studentActions": [
+            "Tandakan laluan sinaran, konduksi dan perolakan pada lakaran model.",
+            "Terangkan laluan haba yang cuba dikurangkan, dan padankannya dengan catatan audit.",
+            "Semak semula hipotesis dan reka bentuk jika perlu."
+          ]
+        },
+        {
+          "id": "elaborate",
+          "name": "Kembang",
+          "minutes": 40,
+          "teacherActions": [
+            "Minit 0–8: selia pemasangan. Pastikan model A tidak diubah.",
+            "Minit 8–20: kawal masa Ujian 2 dan pantau keselamatan sumber haba.",
+            "Minit 20–30: bimbing pengiraan. Tekankan bahawa keputusan yang tidak menyokong hipotesis tetap bernilai.",
+            "Minit 30–40: bimbing penambahbaikan. Uji semula hanya jika masa mencukupi dan kotak sudah kembali hampir kepada suhu awal."
+          ],
+          "studentActions": [
+            "Pasang satu perubahan pada model B sahaja.",
+            "Ujian 2: rekod suhu udara A dan B setiap 2 minit selama 12 minit, dengan cara yang sama.",
+            "Lukis graf dan kira kenaikan suhu A dan B.",
+            "Bandingkan perbezaan dalam Ujian 1 dan Ujian 2.",
+            "Lakar satu penambahbaikan dan nyatakan sebabnya."
+          ]
+        },
+        {
+          "id": "evaluate",
+          "name": "Nilai",
+          "minutes": 20,
+          "teacherActions": [
+            "Minit 0–6: kumpulkan keputusan semua kumpulan dalam satu jadual kelas, termasuk keputusan yang tidak jelas.",
+            "Minit 6–12: beri senarai harga bahan sebenar. Bimbing murid menimbang prestasi, siapa yang mendapat manfaat, kos dan alam sekitar. Bandingkan dengan tindakan kempen yang sedia ada.",
+            "Minit 12–20: minta setiap kumpulan membentangkan satu cadangan untuk pelan tindakan program. Tanya: Apakah yang perlu diukur di bilik sebenar dahulu?"
+          ],
+          "studentActions": [
+            "Bandingkan keputusan semua kumpulan.",
+            "Timbang prestasi yang diukur, kesan kepada pengguna bilik, kos bahan dan kesan alam sekitar.",
+            "Bentangkan satu cadangan, bukti dan had bukti itu.",
+            "Lengkapkan satu baris pelan tindakan secara individu."
+          ]
+        }
+      ],
+      "materialsPreparation": {
+        "materials": [
+          "12 kotak kasut yang sama saiz dan warna (2 bagi setiap kumpulan, 6 kumpulan). Alternatif: kotak kadbod terpakai yang seragam.",
+          "12 termometer makmal alkohol atau digital (bukan merkuri). Alternatif: 6 termometer bagi 3 kumpulan yang lebih besar.",
+          "Plastik lut sinar untuk tingkap model dan pita pelekat",
+          "Kerajang aluminium (bahagian bumbung sahaja)",
+          "Kad tebal untuk teduhan luar; kad putih kecil untuk termometer",
+          "Surat khabar lama atau plastik gelembung terpakai untuk penebat",
+          "Jam randik, pembaris, gunting hujung tumpul, kertas graf",
+          "Senarai harga bahan tempatan yang disediakan oleh guru",
+          "Rekod program, atau rekod sintetik dalam lembaran kerja"
+        ],
+        "preparation": [
+          "Minta jawatankuasa program memilih satu halaman rekod yang mudah dibaca. Buang nama orang dan maklumat sulit.",
+          "Potong satu tingkap yang sama saiz dan satu lubang termometer pada setiap kotak sebelum kelas.",
+          "Letakkan semua termometer bersama-sama selama beberapa minit. Pasangkan termometer yang memberi bacaan hampir sama.",
+          "Cuba kedua-dua ujian sekali sebelum kelas. Pastikan suhu kotak berubah dengan jelas dalam 12 minit dan persediaan itu selamat.",
+          "Pilih tempat rata yang menerima cahaya matahari sekata dan terlindung daripada angin. Sediakan pelan dalaman jika hujan.",
+          "Untuk pelan dalaman, sediakan lampu yang menghasilkan haba. Lampu LED biasa mungkin terlalu sedikit habanya.",
+          "Simpan kotak dalam keadaan kering di antara dua pelajaran, atau biarkan kotak kembali ke suhu bilik."
+        ],
+        "safety": [
+          "Jangan pandang matahari secara terus. Awasi pantulan silau daripada kerajang aluminium.",
+          "Hadkan masa di bawah matahari. Murid menunggu di tempat teduh, memakai topi dan minum air. Batalkan ujian luar jika cuaca terlalu panas atau ada kilat.",
+          "Lampu haba dikendalikan oleh guru sahaja, jauh dari kad, plastik dan kertas, pada jarak yang ditetapkan pengeluar dan telah diuji oleh guru. Jangan tinggalkan lampu tanpa pengawasan.",
+          "Matikan sumber haba serta-merta jika ada bau, asap atau bahan menjadi terlalu panas. Biarkan lampu sejuk sebelum disentuh.",
+          "Guru memotong kotak dengan pisau. Murid hanya menggunakan gunting. Tepi kerajang boleh melukakan jari.",
+          "Kendalikan termometer kaca dengan berhati-hati. Laporkan kaca pecah kepada guru dan jangan sentuh serpihannya."
+        ]
+      },
+      "decisionMaking": {
+        "context": "Jawatankuasa program tenaga sekolah sedang mengemas kini pelan tindakan. Audit menunjukkan beberapa bilik terasa panas pada waktu tengah hari. Wang dan masa terhad. Mereka meminta satu cadangan yang disokong oleh bukti murid.",
+        "question": "Tindakan manakah yang patut diuji di sebuah bilik sebenar, dan apakah buktinya?",
+        "options": [
+          {
+            "name": "Bumbung pemantul",
+            "environmental": "Tiada elektrik semasa digunakan. Kerajang memerlukan banyak tenaga untuk dihasilkan; pertimbangkan bahan guna semula.",
+            "social": "Pantulan boleh menyilaukan orang di sekitar. Kesan pada suhu: rujuk data kelas.",
+            "economic": "Kira kos bahan daripada senarai harga. Permukaan perlu kekal bersih.",
+            "testStatus": "model_test"
+          },
+          {
+            "name": "Teduhan luar",
+            "environmental": "Tiada elektrik semasa digunakan. Boleh menggunakan bahan terpakai atau tumbuhan.",
+            "social": "Mungkin mengurangkan cahaya siang dan pandangan. Kesan pada suhu: rujuk data kelas.",
+            "economic": "Kira kos bahan daripada senarai harga. Perlu tahan angin dan hujan.",
+            "testStatus": "model_test"
+          },
+          {
+            "name": "Penebat bumbung",
+            "environmental": "Tiada elektrik semasa digunakan. Bahan terpakai mengurangkan sisa, tetapi mesti selamat daripada api dan lembap.",
+            "social": "Tidak mengubah cahaya atau pandangan. Kesan pada suhu: rujuk data kelas.",
+            "economic": "Kira kos bahan daripada senarai harga. Pemasangan di bangunan sebenar perlu pakar.",
+            "testStatus": "model_test"
+          },
+          {
+            "name": "Kempen tutup suis",
+            "environmental": "Boleh mengurangkan penggunaan elektrik jika diamalkan. Ia tidak mengurangkan haba yang masuk.",
+            "social": "Bergantung pada kerjasama semua. Bilik yang panas masih memerlukan kipas.",
+            "economic": "Kos rendah, tetapi memerlukan masa dan peringatan berterusan.",
+            "testStatus": "not_tested"
+          },
+          {
+            "name": "Kipas tambahan",
+            "environmental": "Menggunakan elektrik setiap kali dihidupkan.",
+            "social": "Aliran udara boleh membantu keselesaan walaupun suhu udara tidak turun.",
+            "economic": "Ada kos pembelian dan kos elektrik berterusan.",
+            "testStatus": "not_tested"
+          }
+        ],
+        "evidenceRequired": [
+          "Satu catatan daripada rekod program yang menerangkan pemilihan bilik.",
+          "Kenaikan suhu udara model A dan B daripada kumpulan sendiri.",
+          "Keputusan sekurang-kurangnya satu kumpulan lain daripada jadual kelas.",
+          "Satu pertimbangan alam sekitar, satu pertimbangan sosial dan satu pertimbangan ekonomi.",
+          "Satu perkara yang masih belum dibuktikan oleh ujian model."
+        ],
+        "systemsOrFutureQuestion": "Jika semua bilik memasang lebih banyak kipas untuk mengatasi haba, apakah yang mungkin berlaku kepada rekod elektrik program, perbelanjaan sekolah dan matlamat pelan tindakan?",
+        "actionOrReflection": "Apakah satu ukuran yang jawatankuasa perlu ambil di bilik sebenar, sebelum dan selepas satu tindakan dicuba?"
+      },
+      "challenge": {
+        "pathway": "engineer",
+        "brief": "Jawatankuasa program tenaga sekolah berkata: “Audit kami menunjukkan beberapa bilik terasa panas pada waktu tengah hari. Kami tidak mahu menambah penggunaan elektrik. Tolong cadangkan satu tindakan untuk pelan tindakan kami, dan tunjukkan bukti anda.”",
+        "drivingQuestion": "Bagaimanakah kita boleh mengurangkan haba yang masuk ke dalam kelas tanpa menambah penggunaan elektrik?",
+        "constraints": [
+          "Tiada elektrik digunakan oleh reka bentuk semasa beroperasi.",
+          "Hanya satu jenis perubahan pada model B.",
+          "Siap dipasang dalam 8 minit dengan bahan yang disediakan.",
+          "Tingkap tidak boleh ditutup sepenuhnya, supaya cahaya siang masih masuk.",
+          "Selamat, dan disemak oleh guru sebelum diuji."
+        ],
+        "hypothesis": "Jika kami ________ pada model B, maka kenaikan suhu udara dalam B akan ________ berbanding A, kerana ________. Hipotesis kami tidak disokong jika ________.",
+        "fairTest": {
+          "changed": "Satu perubahan pasif pada model B.",
+          "control": "Model A: kotak yang sama, tanpa perubahan, diuji pada masa yang sama.",
+          "measured": "Suhu udara di tengah-tengah setiap kotak (°C), setiap 2 minit selama 12 minit.",
+          "keptSame": [
+            "Saiz, warna dan bahan kotak",
+            "Saiz dan arah tingkap",
+            "Sumber haba, jarak dan kedudukan kotak",
+            "Kedudukan dan ketinggian termometer",
+            "Suhu awal yang hampir sama",
+            "Masa mula dan tempoh ujian"
+          ]
+        },
+        "designOptions": [
+          {
+            "name": "Bumbung pemantul",
+            "description": "Lapisan berkilat pada bahagian luar bumbung."
+          },
+          {
+            "name": "Teduhan luar",
+            "description": "Kad yang menganjur di luar tingkap atau di atas bumbung, dengan ruang udara di antaranya."
+          },
+          {
+            "name": "Penebat bumbung",
+            "description": "Lapisan bahan yang memerangkap udara pada bumbung."
+          },
+          {
+            "name": "Idea kumpulan sendiri",
+            "description": "Satu perubahan pasif lain yang memenuhi semua had dan diluluskan oleh guru."
+          }
+        ],
+        "buildSteps": [
+          "Labelkan kotak A (kawalan) dan B. Tampal plastik lut sinar pada kedua-dua tingkap.",
+          "Masukkan termometer melalui lubang supaya bebuli berada di tengah kotak pada ketinggian yang sama.",
+          "Pastikan bebuli tidak menyentuh kotak. Teduhkan bebuli daripada cahaya terus dengan kad kecil, sama pada A dan B.",
+          "Tutup kedua-dua kotak dengan cara yang sama.",
+          "Selepas Ujian 1, pasang satu perubahan pada B sahaja."
+        ],
+        "testSteps": [
+          "Letakkan A dan B bersebelahan, menghadap arah yang sama. Tandakan kedudukannya.",
+          "Tunggu sehingga kedua-dua bacaan hampir sama dan stabil. Rekod bacaan pada minit 0.",
+          "Dedahkan kedua-dua kotak kepada sumber haba pada masa yang sama.",
+          "Baca A dan B setiap 2 minit sehingga minit 12, tanpa membuka kotak.",
+          "Kira kenaikan suhu: bacaan minit 12 tolak bacaan minit 0.",
+          "Ulang dengan cara yang sama bagi Ujian 2, pada kedudukan yang sama."
+        ],
+        "improve": "Berdasarkan data, ubah satu ciri reka bentuk anda dan nyatakan sebabnya. Jika masa mencukupi, uji semula dengan kawalan. Jika tidak, labelkannya sebagai “belum diuji”.",
+        "limits": [
+          "Suhu dalam model tidak membuktikan penjimatan elektrik. Untuk itu, elektrik bilik sebenar perlu diukur sebelum dan selepas, dalam keadaan yang setanding.",
+          "Rekod elektrik seluruh sekolah merangkumi banyak kegunaan. Ia tidak menunjukkan elektrik yang digunakan oleh satu bilik.",
+          "Ujian ini membandingkan dua model kecil. Bilangan darjah tidak boleh digunakan terus untuk kelas sebenar.",
+          "Kami mengukur suhu udara, bukan suhu permukaan dan bukan keselesaan murid.",
+          "Keselesaan juga bergantung pada kelembapan, pergerakan udara, haba sinaran, pakaian dan aktiviti.",
+          "Ujian ini hanya 12 minit. Kesan sepanjang hari belum diketahui.",
+          "“Zero Energy” bermaksud tiada tambahan elektrik semasa digunakan. Bahan masih memerlukan tenaga untuk dihasilkan."
+        ],
+        "teacherGuidance": [
+          "Tentang rekod: Mei lebih rendah dalam data sintetik, dan catatan menunjukkan minggu cuti. Bimbing murid melihat bahawa perubahan rekod mungkin ada banyak sebab.",
+          "Tiada keputusan yang dijamin. Perubahan pada B mungkin membantu, tidak membantu atau tidak memberi kesan yang jelas. Terima ketiga-tiganya jika ujian adil dan data direkod dengan jujur.",
+          "Cara mentafsir: bandingkan beza kenaikan suhu A dan B dalam Ujian 2 dengan beza dalam Ujian 1. Jika tidak lebih besar dengan jelas, atau kurang daripada satu senggatan termometer, katakan “tidak jelas”.",
+          "Sebab saintifik yang munasabah: permukaan pemantul mengurangkan sinaran yang diserap bumbung; teduhan menghalang sinaran sebelum sampai ke model; penebat memperlahankan konduksi melalui bumbung.",
+          "Sebab perubahan bumbung mungkin tidak ketara: banyak haba masih masuk melalui tingkap, lapisan terlalu nipis, atau masa ujian terlalu singkat.",
+          "Perolakan: lantai dan permukaan yang dipanaskan memanaskan udara di sisinya, lalu udara itu naik. Udara yang dipanaskan oleh bumbung cenderung kekal di bahagian atas. Sebab itu ketinggian termometer mesti sama.",
+          "Salah faham biasa: “penebat membuat sesuatu sejuk”. Penebat hanya memperlahankan pemindahan haba, ke dalam atau ke luar.",
+          "Jika bacaan A dan B dalam Ujian 1 jauh berbeza, semak kedudukan termometer, teduhan, tingkap dan arah kotak sebelum meneruskan Ujian 2."
+        ],
+        "sessions": [
+          {
+            "title": "Pelajaran 1: Siasat dan reka bentuk",
+            "stageIds": [
+              "engage",
+              "explore",
+              "explain"
+            ]
+          },
+          {
+            "title": "Pelajaran 2: Bina, uji dan cadangkan",
+            "stageIds": [
+              "elaborate",
+              "evaluate"
+            ]
+          }
+        ],
+        "shortVersion": {
+          "minutes": [
+            5,
+            25,
+            10,
+            12,
+            8
+          ],
+          "changes": [
+            "Guru menyediakan kotak dan bahan yang sudah siap dipotong.",
+            "Guru menjalankan ujian padanan lebih awal dan menunjukkan data sebenar itu kepada murid. Jika tidak dibuat, murid menyatakannya sebagai had bukti.",
+            "Murid memilih satu perubahan, memasangnya dan menjalankan satu ujian 12 minit.",
+            "Penambahbaikan dilakar sahaja dan dilabel “belum diuji”."
+          ]
+        }
+      },
+      "formativeAssessment": [
+        {
+          "stageId": "engage",
+          "method": "Tafsiran rekod dan ramalan awal",
+          "lookFor": "Pilihan bilik disokong oleh catatan audit; had rekod elektrik dinyatakan."
+        },
+        {
+          "stageId": "explore",
+          "method": "Semakan persediaan dan hipotesis",
+          "lookFor": "A dan B sepadan; hipotesis boleh diuji dan ditulis sebelum Ujian 2."
+        },
+        {
+          "stageId": "explain",
+          "method": "Lakaran laluan haba",
+          "lookFor": "Sinaran, konduksi dan perolakan ditandakan pada tempat yang sesuai."
+        },
+        {
+          "stageId": "elaborate",
+          "method": "Rekod data dan pengiraan",
+          "lookFor": "Bacaan sebenar direkod, termasuk bacaan yang tidak dijangka; kenaikan suhu dikira dengan betul."
+        },
+        {
+          "stageId": "evaluate",
+          "method": "Baris pelan tindakan individu",
+          "lookFor": "Cadangan terhad kepada perkara yang diuji, menyatakan had bukti dan satu ukuran seterusnya."
+        }
+      ],
+      "differentiation": {
+        "support": [
+          "Beri rangka ayat hipotesis, senarai semak ujian adil dan rekod audit yang sudah ditandakan.",
+          "Beri graf yang sudah berskala (dalam panduan aktiviti bergambar).",
+          "Tetapkan peranan: penjaga masa, pembaca A, pembaca B, perekod dan pemeriksa keselamatan."
+        ],
+        "extension": [
+          "Kira purata kadar kenaikan suhu (°C per minit) bagi A dan B.",
+          "Bincangkan cara menguji dua perubahan bersama-sama tanpa menjadikan ujian tidak adil.",
+          "Rancang ukuran elektrik sebelum dan selepas di bilik sebenar: apakah yang mesti ditetapkan supaya perbandingan adil?"
+        ]
+      },
+      "worksheet": {
+        "title": "Cool School, Zero Energy: Daripada audit kepada pelan tindakan",
+        "instructions": [
+          "Satu set bagi setiap kumpulan. Rekod bacaan sebenar, walaupun tidak seperti yang dijangka.",
+          "Ukur suhu udara di tengah kotak, bukan suhu bumbung.",
+          "Patuhi arahan keselamatan guru sepanjang masa."
+        ],
+        "sections": [
+          {
+            "heading": "A. Rekod program dan ramalan awal",
+            "prompts": [
+              "Pilih satu bilik untuk disiasat. Apakah catatan audit yang menyokong pilihan anda?",
+              "Apakah satu perkara yang rekod elektrik tidak boleh tunjukkan?",
+              "Ramalan: dari manakah haba masuk ke dalam bilik itu? Tulis satu sebab."
+            ],
+            "responseLines": 2,
+            "records": [
+              {
+                "title": "Ringkasan audit tenaga",
+                "label": "DATA SINTETIK, bukan rekod sekolah sebenar",
+                "columns": [
+                  "Bilik",
+                  "Arah tingkap",
+                  "Teduhan luar",
+                  "Suhu udara, 12:30 (°C)",
+                  "Kipas dihidupkan"
+                ],
+                "rows": [
+                  [
+                    "Bilik 1",
+                    "Barat",
+                    "Tiada",
+                    "33.5",
+                    "4 daripada 4"
+                  ],
+                  [
+                    "Bilik 2",
+                    "Utara",
+                    "Pokok",
+                    "31.0",
+                    "2 daripada 4"
+                  ],
+                  [
+                    "Bilik 3",
+                    "Timur",
+                    "Tiada",
+                    "32.0",
+                    "3 daripada 4"
+                  ]
+                ]
+              },
+              {
+                "title": "Rekod elektrik seluruh sekolah",
+                "label": "DATA SINTETIK, bukan rekod sekolah sebenar",
+                "columns": [
+                  "Bulan",
+                  "Elektrik (kWh)",
+                  "Catatan"
+                ],
+                "rows": [
+                  [
+                    "Mac",
+                    "4 200",
+                    "Persekolahan penuh"
+                  ],
+                  [
+                    "April",
+                    "4 350",
+                    "Cuaca panas"
+                  ],
+                  [
+                    "Mei",
+                    "3 600",
+                    "Satu minggu cuti"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "heading": "B. Lakaran reka bentuk kami",
+            "prompts": [
+              "Lakar model B dan satu perubahan anda. Namakan setiap bahan."
+            ],
+            "responseLines": 1,
+            "space": {
+              "kind": "sketch",
+              "labels": [
+                "Bahan",
+                "Laluan haba yang dikurangkan"
+              ]
+            }
+          },
+          {
+            "heading": "C. Hipotesis dan ujian adil",
+            "prompts": [
+              "Lengkapkan: Jika kami … pada model B, maka … berbanding A, kerana … . Hipotesis kami tidak disokong jika … .",
+              "Apakah yang diubah dan diukur? Senaraikan sekurang-kurangnya tiga perkara yang ditetapkan."
+            ],
+            "responseLines": 3
+          },
+          {
+            "heading": "D. Data suhu udara (°C)",
+            "prompts": [
+              "Ujian 1: A dan B belum diubah. Ujian 2: B diubah. Tulis bacaan sebenar."
+            ],
+            "responseLines": 1,
+            "space": {
+              "kind": "table",
+              "columns": [
+                "Masa (minit)",
+                "Ujian 1: A",
+                "Ujian 1: B",
+                "Ujian 2: A",
+                "Ujian 2: B"
+              ],
+              "rows": [
+                "0",
+                "2",
+                "4",
+                "6",
+                "8",
+                "10",
+                "12",
+                "Kenaikan (minit 12 − minit 0)"
+              ]
+            }
+          },
+          {
+            "heading": "E. Graf Ujian 2",
+            "prompts": [
+              "Pilih skala. Plot A dengan ● dan B dengan □. Labelkan kedua-dua garis."
+            ],
+            "responseLines": 1,
+            "space": {
+              "kind": "graph"
+            }
+          },
+          {
+            "heading": "F. Maksud data dan penambahbaikan",
+            "prompts": [
+              "Adakah beza A dan B dalam Ujian 2 jelas lebih besar daripada Ujian 1? Adakah hipotesis anda disokong, tidak disokong atau tidak jelas?",
+              "Terangkan keputusan menggunakan sinaran, konduksi atau perolakan.",
+              "Apakah satu ciri yang akan anda ubah, dan mengapa? Tandakan: sudah diuji semula / belum diuji."
+            ],
+            "responseLines": 3
+          },
+          {
+            "heading": "G. Bandingkan pilihan",
+            "prompts": [
+              "Gunakan data semua kumpulan dan senarai harga guru. Tulis “tiada bukti” jika pilihan itu tidak diuji."
+            ],
+            "responseLines": 1,
+            "space": {
+              "kind": "table",
+              "tall": true,
+              "columns": [
+                "Pilihan",
+                "Bukti daripada data kelas",
+                "Siapa mendapat manfaat?",
+                "Kos bahan (RM)",
+                "Kesan alam sekitar"
+              ],
+              "rows": [
+                "Bumbung pemantul",
+                "Teduhan luar",
+                "Penebat bumbung",
+                "Kempen tutup suis (tidak diuji)",
+                "Kipas tambahan (tidak diuji)"
+              ]
+            }
+          },
+          {
+            "heading": "H. Cadangan untuk pelan tindakan",
+            "prompts": [
+              "Lengkapkan sendiri. Tulis hanya perkara yang disokong oleh bukti kelas. Jangan tulis bahawa elektrik telah dijimatkan."
+            ],
+            "responseLines": 1,
+            "space": {
+              "kind": "table",
+              "tall": true,
+              "columns": [
+                "Soalan",
+                "Jawapan saya"
+              ],
+              "rows": [
+                "Tindakan yang kami cadangkan untuk diuji",
+                "Bukti daripada ujian model",
+                "Siapa yang terlibat, dan bila?",
+                "Apa yang diukur di bilik sebenar, sebelum dan selepas?",
+                "Apa yang belum dibuktikan?"
+              ]
+            }
+          }
+        ]
+      },
+      "visuals": {
+        "slides": [
+          {
+            "at": "title",
+            "name": "heat-scene"
+          },
+          {
+            "at": "stage-engage",
+            "name": "heat-scene"
+          },
+          {
+            "at": "setup",
+            "name": "fair-test-models"
+          },
+          {
+            "at": "build",
+            "name": "build-steps"
+          },
+          {
+            "at": "thermometer",
+            "name": "thermometer-position"
+          },
+          {
+            "at": "test",
+            "name": "test-steps"
+          },
+          {
+            "at": "design",
+            "name": "design-options"
+          },
+          {
+            "at": "stage-explain",
+            "name": "heat-question"
+          },
+          {
+            "at": "concept",
+            "name": "heat-paths"
+          }
+        ],
+        "guide": [
+          "fair-test-models",
+          "build-steps",
+          "thermometer-position",
+          "test-steps",
+          "design-options",
+          "heat-paths",
+          "graph-scaled",
+          "heat-paths-annotated",
+          "graph-trends"
+        ]
+      },
+      "rubric": {
+        "criteria": [
+          {
+            "criterion": "Hipotesis dan reka bentuk",
+            "levels": [
+              {
+                "level": 1,
+                "descriptor": "Memilih perubahan tanpa hipotesis atau sebab."
+              },
+              {
+                "level": 2,
+                "descriptor": "Menulis ramalan, tetapi sebabnya tidak berkaitan dengan haba."
+              },
+              {
+                "level": 3,
+                "descriptor": "Menulis hipotesis yang boleh diuji dan mengaitkannya dengan satu cara pemindahan haba."
+              },
+              {
+                "level": 4,
+                "descriptor": "Menulis hipotesis yang boleh diuji dengan sebab yang tepat, dan menyatakan keputusan yang akan menolaknya."
+              }
+            ]
+          },
+          {
+            "criterion": "Ujian adil dan data",
+            "levels": [
+              {
+                "level": 1,
+                "descriptor": "Ujian tidak mempunyai kawalan atau data tidak lengkap."
+              },
+              {
+                "level": 2,
+                "descriptor": "Ada kawalan, tetapi lebih daripada satu perkara berubah."
+              },
+              {
+                "level": 3,
+                "descriptor": "Satu perubahan diuji dengan kawalan; bacaan lengkap dengan unit."
+              },
+              {
+                "level": 4,
+                "descriptor": "Ujian adil dan lengkap; bacaan luar jangka direkod dan perbezaan awal A dan B diambil kira."
+              }
+            ]
+          },
+          {
+            "criterion": "Bukti dan cadangan",
+            "levels": [
+              {
+                "level": 1,
+                "descriptor": "Membuat cadangan tanpa data."
+              },
+              {
+                "level": 2,
+                "descriptor": "Menyebut rekod atau data, tetapi ia tidak menyokong cadangan."
+              },
+              {
+                "level": 3,
+                "descriptor": "Cadangan disokong oleh rekod program dan data kelas, serta menimbang sekurang-kurangnya dua daripada alam sekitar, sosial dan ekonomi."
+              },
+              {
+                "level": 4,
+                "descriptor": "Seperti tahap 3, menimbang ketiga-tiganya, menyatakan had bukti dan menamakan ukuran yang diperlukan di bilik sebenar."
+              }
+            ]
+          },
+          {
+            "criterion": "Penambahbaikan",
+            "levels": [
+              {
+                "level": 1,
+                "descriptor": "Tiada penambahbaikan dicadangkan."
+              },
+              {
+                "level": 2,
+                "descriptor": "Mencadangkan perubahan tanpa sebab."
+              },
+              {
+                "level": 3,
+                "descriptor": "Mencadangkan satu perubahan yang berkaitan dengan data."
+              },
+              {
+                "level": 4,
+                "descriptor": "Mencadangkan satu perubahan berdasarkan data dan sains, dan menyatakan sama ada ia sudah diuji."
+              }
+            ]
+          }
+        ]
+      },
+      "teacherAnswers": [
+        {
+          "prompt": "Bilik manakah yang patut disiasat? (Bahagian A, data sintetik)",
+          "answer": "Contoh: Bilik 1, kerana tingkapnya menghadap barat, tiada teduhan luar dan bacaan suhunya paling tinggi. Terima pilihan lain yang disokong oleh catatan.",
+          "reasoning": "Satu bacaan pada satu masa belum mencukupi. Matahari dari barat biasanya memberi kesan pada waktu petang, jadi masa audit juga penting."
+        },
+        {
+          "prompt": "Apakah yang tidak boleh ditunjukkan oleh rekod elektrik?",
+          "answer": "Elektrik yang digunakan oleh satu bilik, sebab penggunaan berubah, atau kesan satu tindakan.",
+          "reasoning": "Rekod itu merangkumi seluruh sekolah. Bulan Mei lebih rendah, tetapi ada satu minggu cuti."
+        },
+        {
+          "prompt": "Contoh hipotesis yang boleh diuji.",
+          "answer": "Contoh sahaja: Jika kami meletakkan teduhan luar pada model B, maka kenaikan suhu udara B akan lebih kecil berbanding A, kerana kurang sinaran sampai ke tingkap.",
+          "reasoning": "Terima hipotesis lain, termasuk ramalan “tiada beza”, jika boleh diuji dan mempunyai sebab. Jangan tunjukkan contoh ini sebelum murid menulis hipotesis sendiri."
+        },
+        {
+          "prompt": "Apakah yang diubah, diukur dan ditetapkan?",
+          "answer": "Diubah: satu perubahan pada B. Diukur: suhu udara di tengah kotak. Ditetapkan: kotak, tingkap, kedudukan, sumber haba, termometer dan masa.",
+          "reasoning": "Jika dua perkara berubah serentak, kita tidak tahu perkara yang menyebabkan beza itu."
+        },
+        {
+          "prompt": "Adakah hipotesis disokong?",
+          "answer": "Bergantung pada data kumpulan. Disokong jika beza dalam Ujian 2 jelas lebih besar daripada beza dalam Ujian 1 dan arahnya seperti yang diramal.",
+          "reasoning": "Dua kotak yang sama pun boleh berbeza sedikit. Ujian 1 menunjukkan saiz beza biasa itu, jadi beza yang lebih kecil bukan bukti."
+        },
+        {
+          "prompt": "Bagaimana jika B sama panas atau lebih panas daripada A?",
+          "answer": "Rekod keputusan itu seadanya. Katakan bahawa hipotesis tidak disokong atau keputusan tidak jelas, kemudian cari sebab yang mungkin.",
+          "reasoning": "Haba mungkin masih masuk melalui tingkap, perubahan mungkin memerangkap haba, atau persediaan tidak sepadan. Keputusan ini masih membantu pihak sekolah."
+        },
+        {
+          "prompt": "Contoh baris pelan tindakan yang wajar.",
+          "answer": "Bentuk jawapan: “Uji ____ di Bilik __ selama __ minggu. Dalam model kami, ____. Ukur suhu dan elektrik bilik itu sebelum dan selepas.”",
+          "reasoning": "Bukti model menyokong ujian seterusnya. Ia tidak membuktikan penjimatan elektrik, dan kempen tutup suis tidak diuji dalam pelajaran ini."
+        }
+      ],
+      "estimatedPreparationMinutes": 70,
+      "crossCurricularStem": [
+        {
+          "subject": "Matematik",
+          "link": "Murid melukis graf garis, mengira beza dan membandingkan kadar perubahan."
+        },
+        {
+          "subject": "Reka Bentuk dan Teknologi",
+          "link": "Murid mereka bentuk, membina, menguji dan menambah baik model dalam had yang diberi."
+        }
+      ],
+      "homeworkExtension": {
+        "homework": [
+          "Perhatikan satu bilik di rumah. Lakar laluan haba masuk dan cadangkan satu perubahan pasif untuk diuji. Jangan panjat atau ubah bangunan."
+        ],
+        "extension": [
+          "Tulis nota pendek kepada jawatankuasa program yang menerangkan cadangan, bukti dan perkara yang belum diketahui."
+        ]
+      },
+      "videoSearchTerms": [
+        "pemindahan haba konduksi perolakan sinaran",
+        "reka bentuk bangunan pasif iklim tropika"
+      ],
+      "sources": {
+        "curriculumRecordId": "f2-haba-suhu-2",
+        "esdCompetencyIds": [
+          "systems-thinking",
+          "critical-thinking"
+        ],
+        "sdgTargets": [
+          "4.7",
+          "7.3",
+          "13.3"
+        ],
+        "exemplarId": "E-05"
+      },
+      "warnings": [
+        "Draf ini ditulis oleh Claude, model AI, semasa pembangunan GreenSTEM, bukan oleh perkhidmatan AI dalam aplikasi ini. Menunggu semakan pakar.",
+        "Eksperimen ini belum dicuba secara fizikal. Guru mesti mencubanya dahulu, termasuk keselamatan dan masa."
+      ],
+      "programme": {
+        "name": "Eco-Schools: tema Tenaga",
+        "status": "Contoh rujukan sahaja. Bukan rakan kongsi GreenSTEM, dan tiada sekolah sebenar terlibat. Semua rekod dalam pelajaran ini sintetik.",
+        "reference": {
+          "summary": "Eco-Schools menggunakan tujuh langkah. Antaranya: jawatankuasa yang dipimpin murid, semakan kelestarian, pengaktifan kurikulum, pelan tindakan dan pengukuran kesan. Tenaga ialah salah satu temanya. Pelajaran ini merujuk kerangka itu; ia tidak menggantikan panduan rasmi program.",
+          "title": "Eco-Schools: The Seven Steps",
+          "url": "https://www.ecoschools.global/seven-steps-methodology",
+          "read": "2026-12-28"
+        },
+        "steps": [
+          {
+            "step": "Jawatankuasa",
+            "lesson": "Wakil jawatankuasa membuka pelajaran dan menerima cadangan murid."
+          },
+          {
+            "step": "Semakan kelestarian",
+            "lesson": "Ringkasan audit tenaga digunakan untuk memilih bilik yang disiasat."
+          },
+          {
+            "step": "Pengaktifan kurikulum",
+            "lesson": "Sains Tingkatan 2, haba dan suhu: ujian adil dengan dua model."
+          },
+          {
+            "step": "Pelan tindakan",
+            "lesson": "Setiap murid menulis satu baris cadangan dalam Bahagian H."
+          },
+          {
+            "step": "Pengukuran kesan",
+            "lesson": "Murid mencadangkan ukuran di bilik sebenar. Jawatankuasa yang menjalankannya kemudian."
+          }
+        ],
+        "uses": [
+          {
+            "resource": "Laporan audit tenaga",
+            "stageId": "engage",
+            "use": "Murid memilih bilik yang disiasat berdasarkan catatan audit.",
+            "without": "Guna ringkasan audit sintetik dalam lembaran kerja."
+          },
+          {
+            "resource": "Rekod penggunaan elektrik",
+            "stageId": "engage",
+            "use": "Murid menyatakan apa yang rekod itu boleh dan tidak boleh tunjukkan.",
+            "without": "Guna rekod elektrik sintetik dalam lembaran kerja."
+          },
+          {
+            "resource": "Bahan kempen",
+            "stageId": "evaluate",
+            "use": "Murid membandingkan tindakan kempen dengan perubahan yang diuji.",
+            "without": "Tulis satu slogan jimat tenaga di papan."
+          },
+          {
+            "resource": "Kemudahan dan alat sekolah",
+            "stageId": "explore",
+            "use": "Termometer sekolah digunakan untuk semua bacaan. Bilik sebenar menjadi rujukan reka bentuk.",
+            "without": "Kongsi termometer dalam kumpulan yang lebih besar."
+          },
+          {
+            "resource": "Aktiviti program",
+            "stageId": "explore",
+            "use": "Ahli rondaan tenaga menerangkan cara audit dibuat.",
+            "without": "Guru menerangkan cara membaca suhu bilik dengan adil."
+          },
+          {
+            "resource": "Jawatankuasa program",
+            "stageId": "evaluate",
+            "use": "Mendengar pembentangan dan menerima cadangan untuk dipertimbangkan.",
+            "without": "Bentangkan kepada guru atau pentadbir sekolah."
+          },
+          {
+            "resource": "Pakar atau rakan sedia ada",
+            "stageId": "evaluate",
+            "use": "Memberi maklum balas tentang bukti, bukan memilih jawapan.",
+            "without": "Tidak diperlukan. Guna rubrik."
+          }
+        ],
+        "cycle": [
+          "Program kelestarian sedia ada",
+          "Integrasi kurikulum",
+          "Pembelajaran dan bukti murid",
+          "Penambahbaikan program"
+        ],
+        "outcomes": {
+          "outputs": "Contoh: bilangan audit atau kempen. Ini bukan bukti pembelajaran murid.",
+          "learning": "Contoh: tafsiran rekod, ujian adil dan cadangan setiap murid. Taksir dengan rubrik dan GSCA.",
+          "environment": "Contoh: elektrik bilik sebenar, diukur sebelum dan selepas tindakan. Pelajaran ini tidak mengukurnya dan tidak membuktikan penjimatan."
+        }
+      }
+    }
   }
 ]

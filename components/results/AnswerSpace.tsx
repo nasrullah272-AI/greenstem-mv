@@ -24,8 +24,9 @@ export default function AnswerSpace({ space, t }: { space: Space; t: Dictionary[
       <table className="w-full min-w-[30rem] border-collapse text-sm print:min-w-0">
         <thead>
           <tr>
-            {space.columns.map((c) => (
-              <th key={c} scope="col" className="border border-muted p-1.5 text-left font-semibold">
+            {space.columns.map((c, i) => (
+              // Two columns are a question and its answer: the answer needs the room.
+              <th key={c} scope="col" className={`border border-muted p-1.5 text-left font-semibold ${i === 0 && space.columns.length === 2 ? "w-2/5" : ""}`}>
                 {c}
               </th>
             ))}

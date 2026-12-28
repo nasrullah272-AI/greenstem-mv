@@ -2,6 +2,7 @@ import type { Dictionary } from "@/lib/i18n";
 import { totalMinutes } from "@/lib/results";
 import type { Lesson } from "@/lib/schema";
 import { youtubeSearchUrl } from "@/lib/video";
+import ProgrammeCard from "./ProgrammeCard";
 import ChallengeCard from "./ChallengeCard";
 import VisualGuide from "./VisualGuide";
 import { Card, List } from "./ui";
@@ -24,6 +25,7 @@ export default function GuideTab({
         {t.total}: {mins.join(" + ")} = <strong className="text-ink">{totalMinutes(lesson)} {t.minutes}</strong>
       </p>
 
+      <ProgrammeCard lesson={lesson} lang={t.lang} />
       <ChallengeCard lesson={lesson} t={t} />
       <VisualGuide lesson={lesson} t={t} />
 

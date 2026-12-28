@@ -51,6 +51,10 @@ Use B only after five clean rehearsals on the presentation laptop. Before B: ope
 - That the prepared lesson is being generated now, or that AI generation works offline.
 - That a school was connected and then lost its connection, when you are using copy A.
 - That GSCA replaces PBD.
+- That Eco-Schools, Sekolah Lestari or any programme named in the list is a partner, or that GreenSTEM collects their data.
+- That a suggested topic is DSKP-aligned. No link has been verified.
+- That model temperatures show electricity savings, or that the audit and electricity records are real.
+- That lessons are ready for waste, water, gardens, biodiversity or food. Only Cool School is.
 - That all four weeks are ready. Only Week 2 has complete materials.
 - That a project is a KPM requirement, or that every Science topic needs one.
 - That an enquiry was sent. The product only prepares and copies it.
@@ -68,6 +72,26 @@ Use B only after five clean rehearsals on the presentation laptop. Before B: ope
 | `index.html` does not open | Open `1 Pelajaran - Lesson\index.html`, or its PowerPoint or PDFs |
 | V3.1 fails in rehearsal | Use the V3.0 ZIP and its guide |
 
+## Optional: show both ways of planning (about 90 seconds)
+
+This is outside the three-minute showcase. Use it in the question period, or rehearse it separately. It works offline.
+
+**A. From the curriculum, no programme**
+1. Teacher homepage → **Rancang PdP / Plan Learning**.
+2. **Form 2** → **Heat and temperature**. Say: "The link is a suggestion until it is checked against the DSKP."
+3. "Does your school have a related programme?" → **Tiada / No**. Read the welcoming sentence.
+4. **Open the Cool School lesson.** This is the original lesson, for a school without a programme.
+
+**B. From an existing programme**
+1. Homepage → **Integrasikan Program Kelestarian / Integrate Sustainability Initiatives**.
+2. **Energy efficiency** → name **Eco-Schools** → tick **Data and records** and **Experts or strategic partners**.
+3. **Form 2: Heat and temperature**. Point to how each ticked resource becomes something students do.
+4. **Open Cool School: Eco-Schools Energy Edition.** Show the four-part cycle, then the third tab: two records marked synthetic, and Section H, the student's line for the action plan.
+
+Say: "GreenSTEM is not another sustainability programme. It connects what schools teach, what they practise and what students learn."
+
+Both lessons also open directly from the bottom of the homepage.
+
 ## Questions to expect
 
 Open **Government Workspace** at the bottom of any page.
@@ -75,11 +99,13 @@ Open **Government Workspace** at the bottom of any page.
 | Question | Short answer | Where |
 |---|---|---|
 | Why share if it costs more? | The case is reach, dearer instruments, maintenance and calibration, not cost at 12 schools. On these assumptions sharing costs RM22,500 more over five years at 12 schools, and equals ownership at 15 | Public Value Simulator |
-| Can teachers find six hours? | We do not know yet. Two hours are the existing lesson and four are proposed. Teachers and curriculum officers must confirm the time. The pilot starts with one project | Create |
+| What if a school already has Eco-Schools or Sekolah Lestari? | Teachers start from that programme. Its audit, records and committee become part of the lesson, and students' recommendations go back to its action plan | Teacher homepage, second action; steps below |
+| What if a school has no programme? | Nothing is lost. The same plan opens, using the school's own context and materials | Teacher homepage, first action |
+| Can teachers find six hours? | We do not know yet. Two hours are the existing lesson and four are proposed. Teachers and curriculum officers must confirm the time. The pilot starts with one project | Plan, guided project |
 | Is this an AI product? | No. It is primarily Education for Sustainable Development. STEM is the learning approach, Project-Based Learning is the method, and AI is an enabling technology. The lesson can be taught without it | |
 | Is this a fifth pillar? | No. Project-Based Learning is how the four pillars work together | |
 | Do you want a five-year contract? | No. We ask for a decision on a conditional 12-month pilot, with a RM50,000 ceiling. Five years at 12 schools would commit RM120,000, so it needs evidence first | Five-year contract |
-| How would a teacher borrow a kit? | We propose five steps: check, ask, confirm, use, return. GreenSTEM prepares the list and a coordinator confirms the stock and dates. No loan system exists yet; the pilot should first confirm demand, stock and the coordinator's role | Access, How to borrow (link in step 5; it leaves the showcase) |
+| How would a teacher borrow a kit? | We propose five steps: check, ask, confirm, use, return. GreenSTEM prepares the list and a coordinator confirms the stock and dates. No loan system exists yet; the pilot should first confirm demand, stock and the coordinator's role | Equipment, How to borrow (link in step 5; it leaves the showcase) |
 | Are two kits enough? | On paper: 12 requests in 18 loan slots a year, 66.7% used, below the 70% target. If every school teaches heat in the same four weeks, there are only 2 slots | Pilot scenario |
 | How do you know GSCA works? | We do not yet. It needs expert review, two assessors comparing scores, and proof that the tasks are equally hard | Command centre |
 | Does the student's rise from 45% to 60% show impact? | No. The student is invented | |

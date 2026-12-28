@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import ReadinessCarry from "@/components/ReadinessCarry";
+import { BridgeCarry } from "@/components/teacher/PlanBridge";
 import { useLessonState } from "@/components/LessonState";
 import SavePanel from "@/components/offline/SavePanel";
 import { useOffline } from "@/components/offline/useOffline";
@@ -19,6 +20,7 @@ import SlideMode from "./SlideMode";
 import { buildSlides } from "@/lib/slides";
 import SectionTools, { type Conflict } from "./SectionTools";
 import { topicRule } from "@/lib/readiness";
+import { ProgrammeCycle } from "./ProgrammeCard";
 import SummaryTab from "./SummaryTab";
 import { Badge } from "./ui";
 
@@ -137,6 +139,8 @@ export default function ResultsView({ lang }: { lang: Lang }) {
         )}
       </header>
 
+      <ProgrammeCycle lesson={lesson} lang={lang} />
+      <BridgeCarry lang={lang} topicId={input.topicId} />
       <ReadinessCarry lang={lang} topicId={input.topicId} where="lesson" />
 
       <p role="note" className="flex items-start gap-3 rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sun-ink">

@@ -82,7 +82,7 @@ export function keepVisuals(lesson: Lesson, id: SectionId, value: SectionValue):
   const old = lesson.worksheet.sections;
   const sections = value.worksheet.sections.map((s) => {
     const from = old.find((o) => o.heading === s.heading);
-    return { ...s, ...(from?.picture ? { picture: from.picture } : {}), ...(from?.space ? { space: from.space } : {}) };
+    return { ...s, ...(from?.picture ? { picture: from.picture } : {}), ...(from?.space ? { space: from.space } : {}), ...(from?.records ? { records: from.records } : {}) };
   });
   return { ...value, worksheet: { ...value.worksheet, sections } };
 }

@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM
 
-Version 3.19, 28 December 2026. Aligned with BRIEF.md v2.19, SPEC.md v2.19, ARCHITECTURE.md v1.16 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
+Version 3.20, 28 December 2026. Aligned with BRIEF.md v2.20, SPEC.md v2.20, ARCHITECTURE.md v1.17 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -238,7 +238,7 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 | 11 | **T19w Guided ESD Project-Based Learning** *(built, awaiting review)* | A teacher sees how one lesson becomes a proposed four-week project | SPEC 18.20. Existing lesson, rules and figures unchanged; unwritten materials labelled. Last change before the freeze | 28 Dec |
 | 12 | **T19x Photographs, visit pathway and devices** *(built, awaiting review)* | The story is told with one consistent class; a teacher can choose how to work with an expert | SPEC 18.21. No change to rules, figures, privacy or offline design. Register lists every fault found | 29 Dec |
 | 13 | **T19y Sustainability narrative** *(built, awaiting review)* | The showcase opens and closes on sustainability | SPEC 18.22. Wording only, both languages; the fairness message moves to the offline step | 28 Dec |
-| 14 | **T19z Friendly start and programme integration** *(Part 1 built; Part 2 only if it passes by 31 December)* | A teacher starts from a topic or from what the school already does, and both lead to the same builder | SPEC 18.24. Part 1: homepage, menu, labels, phone layout; saved as tag `v3.1-part1`. Part 2: two-way integration and an Eco-Schools Energy variant of Cool School. **Out:** programme database, dashboards, programme management, sign-in, PBL library |
+| 14 | **T19z Friendly start and programme integration** *(both parts built, awaiting review)* | A teacher starts from a topic or from what the school already does, and both lead to the same builder | SPEC 18.24. Part 1: homepage, menu, labels, phone layout; checkpoint commit `0c1440d`. Part 2: two-way integration and an Eco-Schools Energy variant of Cool School. **Out:** programme database, dashboards, programme management, sign-in, PBL library |
 | — | **Freeze** | Only blocking fixes after this | Full regression (F20), Wi-Fi off | 2 Jan |
 | — | T20 LocalConnect module; T21 full Public Value Simulator; T22 Kit operations and Hab STEM workflow | *Stretch* | F17; F18; F15 | — |
 
@@ -273,6 +273,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 3.20 | 28 Dec 2026 | T19z Part 2 built and tested; awaiting owner and teacher review |
 | 3.19 | 28 Dec 2026 | T19z added in two parts; Part 1 built |
 | 3.18 | 28 Dec 2026 | From acceptance testing: simulated request made visible; proposed way to borrow added |
 | 3.17 | 28 Dec 2026 | T19y: final opening and tagline wording |

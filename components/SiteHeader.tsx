@@ -19,7 +19,7 @@ export function LeafMark() {
 }
 
 /** Pages that belong to a step of a teacher's work, so that the menu shows where they are. */
-const UNDER: Record<string, string> = Object.fromEntries(["/project", "/programme", "/readiness", "/results"].map((p) => [p, ACTIONS[0].path]));
+const UNDER: Record<string, string> = Object.fromEntries(["/project", "/programme", "/create", "/readiness", "/results"].map((p) => [p, ACTIONS[0].path]));
 
 /**
  * One header for both workspaces (V3.1). A teacher sees plain names for the four pillars. The eight-stage journey is

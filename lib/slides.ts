@@ -77,6 +77,15 @@ export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary, l
       ]
     : [];
 
+  // The programme records students interpret first, one to a slide, each with its own label.
+  const given: Omit<Slide, "label">[] = sheet.sections.flatMap((sec) => sec.records ?? []).map((g, i) => ({
+    id: `given-${i + 1}`,
+    title: g.title,
+    subtitle: g.label,
+    bullets: g.rows.map((row) => `${row[0]}: ${row.slice(1).map((v, j) => `${g.columns[j + 1]} ${v}`).join("; ")}`),
+    notes: [],
+  }));
+
   const slides: Omit<Slide, "label">[] = [
     {
       id: "title",
@@ -100,7 +109,7 @@ export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary, l
       bullets: stage.studentActions,
       notes: stage.teacherActions,
       ...visual(`stage-${stage.id}`),
-    }, ...(stage.id === "explore" ? howTo : stage.id === "explain" ? drawn("concept") : [])]),
+    }, ...(stage.id === "engage" ? given : stage.id === "explore" ? howTo : stage.id === "explain" ? drawn("concept") : [])]),
     ...(ch ? [{ id: "limits", title: x.limits, bullets: ch.limits, notes: [] }] : []),
     {
       id: "decision",

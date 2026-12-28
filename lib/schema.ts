@@ -168,6 +168,30 @@ export const lessonVisualsSchema = z
   })
   .strict();
 
+/** Data given to students to interpret. `label` always says what kind of data it is, such as synthetic. */
+export const givenRecordSchema = z
+  .object({ title: text(120), label: text(120), columns: z.array(text(60)).min(2).max(6), rows: z.array(z.array(text(120)).min(2).max(6)).min(1).max(12) })
+  .strict()
+  .refine((r) => r.rows.every((row) => row.length === r.columns.length), "every row has one cell for each column");
+export type GivenRecord = z.infer<typeof givenRecordSchema>;
+
+/**
+ * How a prepared lesson uses a programme the school already runs (SPEC 18.24). Only on lessons written
+ * for it. The reference says which public page describes the programme and when it was read; it never means a partnership.
+ */
+export const programmeLinkSchema = z
+  .object({
+    name: text(120),
+    status: text(400),
+    reference: z.object({ summary: text(600), title: text(160), url: z.url(), read: z.iso.date() }).strict(),
+    steps: z.array(z.object({ step: text(120), lesson: text(300) }).strict()).min(2).max(7),
+    uses: z.array(z.object({ resource: text(120), stageId: stageIdSchema, use: text(300), without: text(300) }).strict()).min(3).max(8),
+    cycle: z.array(text(160)).length(4),
+    outcomes: z.object({ outputs: text(300), learning: text(300), environment: text(400) }).strict(),
+  })
+  .strict();
+export type ProgrammeLink = z.infer<typeof programmeLinkSchema>;
+
 /** Student worksheet. Deliberately has no field that could hold an answer. */
 export const worksheetSchema = z
   .object({
@@ -182,6 +206,7 @@ export const worksheetSchema = z
             responseLines: z.number().int().min(1).max(20),
             picture: studentVisualSchema.optional(),
             space: answerSpaceSchema.optional(),
+            records: z.array(givenRecordSchema).max(2).optional(),
           })
           .strict(),
       )
@@ -245,6 +270,7 @@ export const lessonSchema = z
     challenge: challengeSchema.optional(),
     // Drawings made by the app (SPEC 18.11). The AI never writes this field.
     visuals: lessonVisualsSchema.optional(),
+    programme: programmeLinkSchema.optional(),
     // 7. Formative assessment tied to the objectives
     formativeAssessment: z
       .array(z.object({ stageId: stageIdSchema, method: text(300), lookFor: text(300) }).strict())
