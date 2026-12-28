@@ -20,7 +20,6 @@ type Words = {
   indicators: Record<IndicatorId, { name: string; value?: string; target?: string }>;
   none: string;
   invalid: string;
-  groups: { title: string; intro: string; rows: { classroom: string; sampled: string; matched: string; competent: string }; rule: string };
   decision: { title: string; recommendation: string; because: string; options: Record<Decision, { name: string; when: string }>; now: string; notYet: string; human: string };
   risksTitle: string;
   risksBefore: { pilot: string; scale: string };
@@ -49,12 +48,6 @@ type Words = {
     capacityInvalid: string;
     capacityShort: string;
     capacityWarn: string;
-    sample: string;
-    sampleText: string;
-    sampleHead: [string, string, string];
-    sampleAll: string;
-    samplePart: string;
-    sampleRule: string;
   };
   sim: {
     title: string;
@@ -136,9 +129,7 @@ const ms: Words = {
   none: "–",
   invalid: "Andaian dalam simulator belum sah. Tiada angka ditunjukkan.",
   indicators: {
-    gscaChange: { name: "Purata perubahan GSCA berpasangan", value: "{change} mata peratusan, {matched} daripada {records} rekod", target: "+{target} mata peratusan" },
-    criterion: { name: "Mencapai kriteria cadangan", value: "{reached} daripada {assessed} yang ditaksir sepenuhnya" },
-    completeness: { name: "Kelengkapan bukti", value: "{done} daripada {all} pentaksiran domain", target: "{target}%" },
+    competency: { name: "Perkembangan kompetensi kelestarian", target: "dipersetujui selepas pengesahan instrumen dan pentaksiran garis dasar" },
     activities: { name: "Aktiviti dirancang dan dilaksanakan" },
     pilotCost: { name: "Siling kos perintis", value: "{total}, belum diluluskan" },
     costPerPupil: { name: "Kos bagi setiap murid yang dirancang", value: "{cost} ({pupils} murid)" },
@@ -157,12 +148,6 @@ const ms: Words = {
     functional: { name: "Alat dihantar lengkap dan berfungsi", target: "sekurang-kurangnya {target}%" },
     partner: { name: "Penyertaan LocalConnect", value: "{partner}" },
     roles: { name: "Penyelaras dilantik, dengan masa yang diperuntukkan" },
-  },
-  groups: {
-    title: "Empat kumpulan yang berbeza",
-    intro: "Kelas dan pentaksiran tidak mempunyai bilangan murid yang sama.",
-    rows: { classroom: "Murid dalam kelas", sampled: "Mempunyai rekod GSCA", matched: "Lengkap sebelum dan selepas", competent: "Mencapai kriteria, daripada {assessed} yang ditaksir selepas pelajaran" },
-    rule: "Keputusan sampel tidak mewakili seluruh kelas. Kos perintis tidak dibahagi dengan bilangan ini, kerana ia datang daripada senario yang berbeza.",
   },
   decision: {
     title: "Keputusan yang wajar sekarang",
@@ -186,12 +171,12 @@ const ms: Words = {
     teacher: "Semakan guru terhadap pelajaran utama",
     science: "Semakan saintifik dan keselamatan",
     trial: "Ujian fizikal eksperimen",
-    rubric: "Semakan rubrik GSCA dan kesetaraan tugasan",
+    rubric: "Semakan panduan PBD–ESD dan kesetaraan tugasan",
     workload: "Semakan sama ada beban pentaksiran boleh dilaksanakan",
     coordinator: "Peranan dan kapasiti penyelaras disahkan",
     funding: "Kelulusan dana dan perolehan",
     schedule: "Alat tersedia dan jadualnya sepadan dengan kurikulum",
-    validation: "Pengesahan penuh instrumen GSCA",
+    validation: "Pengesahan penuh instrumen PBD–ESD",
     cost: "Keberkesanan kos sebenar",
     effect: "Penilaian sebab-akibat dengan perbandingan",
     scalability: "Penilaian kebolehluasan",
@@ -220,12 +205,6 @@ const ms: Words = {
     capacityInvalid: "Andaian kapasiti dalam simulator belum sah, jadi tiada angka ditunjukkan. Betulkan andaian itu dahulu.",
     capacityShort: "{slots} slot pinjaman sahaja untuk {needed} sekolah. {short} sekolah tidak mendapat giliran.",
     capacityWarn: "Jika semua sekolah mengajar haba dalam empat minggu yang sama, dua kit hanya memberi {slots} slot. Jadual mesti disahkan dahulu.",
-    sample: "Pentaksiran tanpa membebankan guru",
-    sampleText: "Semua murid menyertai pelajaran. Hanya sampel yang dipilih sebelum pelajaran ditaksir dengan GSCA, dan sebahagiannya dinilai semula oleh penilai bebas.",
-    sampleHead: ["Cara", "Murid ditaksir setiap kelas", "Pertimbangan skor"],
-    sampleAll: "Seluruh kelas",
-    samplePart: "Sampel, dengan {moderated} dinilai dua kali",
-    sampleRule: "Pilih sampel secara rawak atau berstrata, bukan mengikut prestasi. Saiz sampel perlu disahkan oleh penilai.",
   },
   sim: {
     title: "Simulator Nilai Awam",
@@ -319,9 +298,7 @@ const en: Words = {
   none: "–",
   invalid: "An assumption in the simulator is not valid. No figure is shown.",
   indicators: {
-    gscaChange: { name: "Average paired GSCA change", value: "{change} percentage points, {matched} of {records} records", target: "+{target} percentage points" },
-    criterion: { name: "Reached the proposed criterion", value: "{reached} of {assessed} fully assessed" },
-    completeness: { name: "Completeness of evidence", value: "{done} of {all} domain assessments", target: "{target}%" },
+    competency: { name: "Sustainability competency development", target: "to be agreed following instrument validation and baseline assessment" },
     activities: { name: "Activities planned and carried out" },
     pilotCost: { name: "Pilot cost ceiling", value: "{total}, not approved" },
     costPerPupil: { name: "Cost per planned pupil", value: "{cost} ({pupils} pupils)" },
@@ -340,12 +317,6 @@ const en: Words = {
     functional: { name: "Equipment delivered complete and working", target: "at least {target}%" },
     partner: { name: "LocalConnect participation", value: "{partner}" },
     roles: { name: "Coordinator appointed, with time allotted" },
-  },
-  groups: {
-    title: "Four different groups",
-    intro: "The class and the assessment do not have the same number of students.",
-    rows: { classroom: "Students in the class", sampled: "Have a GSCA record", matched: "Complete before and after", competent: "Reached the criterion, of {assessed} assessed after the lesson" },
-    rule: "The sample's results do not represent the whole class. The pilot cost is never divided by these numbers, because it comes from a different scenario.",
   },
   decision: {
     title: "The defensible decision now",
@@ -369,12 +340,12 @@ const en: Words = {
     teacher: "Teacher review of the flagship lesson",
     science: "Scientific and safety review",
     trial: "Physical trial of the experiment",
-    rubric: "Review of the GSCA rubric and whether the tasks are comparable",
+    rubric: "Review of the PBD–ESD guide and whether the tasks are comparable",
     workload: "A check that the assessment workload is feasible",
     coordinator: "The coordinator's role and capacity confirmed",
     funding: "Funding and procurement approval",
     schedule: "Equipment available, with a schedule that fits the curriculum",
-    validation: "Full validation of the GSCA instrument",
+    validation: "Full validation of the PBD–ESD instruments",
     cost: "Actual cost-effectiveness",
     effect: "An evaluation of cause, with a comparison",
     scalability: "An assessment of whether it can scale",
@@ -403,12 +374,6 @@ const en: Words = {
     capacityInvalid: "The capacity assumptions in the simulator are not valid yet, so no figure is shown. Correct them first.",
     capacityShort: "Only {slots} loan slots for {needed} schools. {short} schools would get no turn.",
     capacityWarn: "If every school teaches heat in the same four weeks, two kits give only {slots} slots. The timetable must be checked first.",
-    sample: "Assessment without overloading teachers",
-    sampleText: "Every student takes part in the lesson. Only a sample chosen before the lesson is assessed with GSCA, and some are scored again by an independent assessor.",
-    sampleHead: ["Approach", "Students assessed in each class", "Scoring decisions"],
-    sampleAll: "Whole class",
-    samplePart: "Sample, with {moderated} scored twice",
-    sampleRule: "Choose the sample at random or by strata, never by performance. An evaluator must confirm its size.",
   },
   sim: {
     title: "Public Value Simulator",

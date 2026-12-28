@@ -28,7 +28,7 @@ type Words = {
   planTitle: string; question: string; concepts: string; objectives: string; dimensions: [string, string, string]; ownObjective: string;
   usesTitle: string; usesActivity: string; stages: Record<Stage, string>; usesNone: string; usesOther: Record<ResourceId, string>; back: string; backText: string;
   localTitle: string; localItems: string[];
-  activities: string; asLesson: string; asProject: string; evidence: string; evidenceNote: string; gsca: string;
+  activities: string; asLesson: string; asProject: string; evidence: string; evidenceNote: string; esd: string;
   approach: string; lesson: string; project: string; prepared: { plain: string; programme: string }; preparedNote: { plain: string; programme: string };
   toPrepare: string; fillForm: string; formOnly: string; projectOpen: string; projectOnly: string; unavailable: string;
   support: string; carryTitle: string; carryNote: string; edit: string;
@@ -56,7 +56,7 @@ export const BRIDGE_TEXT: Record<Lang, Words> = {
     usesOther: { materials: "Murid menyemak satu dakwaan dalam bahan program: apakah buktinya?", activities: "Gunakan satu aktiviti program sebagai masa mengumpul data.", records: "Tafsir satu rekod: apa yang boleh dan tidak boleh ditunjukkannya?", facilities: "Gunakan kemudahan itu untuk pemerhatian yang selamat bersama guru.", partners: "Minta maklum balas tentang cadangan murid." },
     back: "Kembali kepada program", backText: "Cadangan murid boleh dihantar kepada jawatankuasa program untuk dipertimbangkan dalam pelan tindakan sekolah.",
     localTitle: "Tanpa program pun boleh", localItems: ["Mulakan dengan satu masalah sebenar di sekolah.", "Gunakan bahan yang ada di makmal atau bahan terpakai.", "Alat khusus dan pakar adalah pilihan, bukan syarat."],
-    activities: "Aktiviti pembelajaran", asLesson: "Satu pelajaran", asProject: "Satu projek", evidence: "Bukti pentaksiran", gsca: "Domain GSCA (rangka cadangan) yang mungkin ditaksir:", evidenceNote: "Bilangan aktiviti program bukan bukti pembelajaran murid. Taksir apa yang setiap murid tunjukkan.",
+    activities: "Aktiviti pembelajaran", asLesson: "Satu pelajaran", asProject: "Satu projek", evidence: "Bukti pentaksiran", esd: "Kompetensi kelestarian (UNESCO) yang mungkin dilihat dalam PBD:", evidenceNote: "Bilangan aktiviti program bukan bukti pembelajaran murid. Taksir apa yang setiap murid tunjukkan.",
     approach: "Pilih pendekatan", lesson: "Pelajaran ESD-STEM Berfokus", project: "Pembelajaran Berasaskan Projek ESD Berpandu",
     prepared: { plain: "Buka pelajaran Cool School", programme: "Buka Cool School: Edisi Eco-Schools Energy" },
     preparedNote: { plain: "Pelajaran 120 minit yang sudah disediakan, dalam Bahasa Melayu. Boleh dibuka di luar talian.", programme: "Pelajaran 120 minit yang menggunakan rekod program sekolah, dalam Bahasa Melayu. Contoh rujukan Eco-Schools; boleh disesuaikan untuk program lain." },
@@ -134,7 +134,7 @@ export const BRIDGE_TEXT: Record<Lang, Words> = {
     usesOther: { materials: "Students check one claim in the programme's materials: what is the evidence?", activities: "Use one programme activity as the time to gather data.", records: "Interpret one record: what can it show, and what can it not?", facilities: "Use the facility for safe observation with the teacher.", partners: "Ask for feedback on students' recommendations." },
     back: "Back to the programme", backText: "Students' recommendations can go to the programme committee, to be considered for the school's action plan.",
     localTitle: "It works without a programme", localItems: ["Start with one real problem at school.", "Use what the laboratory has, or reused materials.", "Specialist equipment and experts are options, not conditions."],
-    activities: "Learning activities", asLesson: "One lesson", asProject: "One project", evidence: "Assessment evidence", gsca: "GSCA domains (a proposed framework) that could be assessed:", evidenceNote: "The number of programme activities is not evidence of student learning. Assess what each student shows.",
+    activities: "Learning activities", asLesson: "One lesson", asProject: "One project", evidence: "Assessment evidence", esd: "Sustainability competencies (UNESCO) you may see during PBD:", evidenceNote: "The number of programme activities is not evidence of student learning. Assess what each student shows.",
     approach: "Choose an approach", lesson: "Focused ESD-STEM Lesson", project: "Guided ESD Project-Based Learning",
     prepared: { plain: "Open the Cool School lesson", programme: "Open Cool School: Eco-Schools Energy Edition" },
     preparedNote: { plain: "A prepared 120-minute lesson, in Bahasa Melayu. It opens offline.", programme: "A prepared 120-minute lesson that uses the school's programme records, in Bahasa Melayu. Eco-Schools is the example; it can be adapted for other programmes." },

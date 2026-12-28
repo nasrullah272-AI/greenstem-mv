@@ -4,7 +4,6 @@
  * Workspace, from the same synthetic class, and each step rebuilds that class, so a wrong click
  * never spoils the next one. No management view appears here.
  */
-import { SYNTHETIC_RECORDS, withMark, type StudentRecord } from "./gsca";
 import { COOL_SCHOOL_JOURNEY, type Journey } from "./journey";
 import type { WeekId } from "./project";
 import type { SceneId } from "./scenes";
@@ -54,19 +53,10 @@ export const FILMS: Partial<Record<StepId, readonly SceneId[]>> = {
   offline: ["fairness-3"],
 };
 
-/** The invented student whose one score has no evidence yet, and the evidence the teacher then records. */
-export const STUDENT = "S-10";
-export const GAP = { domain: "decision", occasion: "post", evidence: "evaluation" } as const;
-export function withEvidence(records: StudentRecord[], on: boolean): StudentRecord[] {
-  const mark = records.find((r) => r.id === STUDENT)![GAP.occasion][GAP.domain];
-  return withMark(records, STUDENT, GAP.occasion, GAP.domain, { ...mark, evidence: on ? [GAP.evidence] : [] });
-}
-
 /** The class at a step. "request" and later: the simulated kit has reached the classroom. */
 export const showcaseJourney = (index: number, startedAt: number): Journey => ({
   ...COOL_SCHOOL_JOURNEY,
   step: index >= stepIndex("request") ? 5 : 0,
-  gsca: index >= stepIndex("profile") ? withEvidence(SYNTHETIC_RECORDS, true) : SYNTHETIC_RECORDS,
   demo: { step: index, startedAt },
 });
 

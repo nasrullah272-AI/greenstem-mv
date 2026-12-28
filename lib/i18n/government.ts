@@ -55,7 +55,7 @@ export const GOVERNMENT_TEXT: Record<Lang, Words> = {
     areasTitle: "Lapan bidang keputusan",
     areas: {
       pilot: { name: "Perancangan perintis", now: "{schools} sekolah, {pupils} murid dirancang. Belum diluluskan.", open: "Lihat senario perintis" },
-      outcomes: { name: "Hasil pembelajaran", now: "Belum diukur. Rekod rekaan sahaja: {change} mata peratusan, {n} pasangan lengkap.", open: "Lihat petunjuk" },
+      outcomes: { name: "Hasil pembelajaran", now: "Belum diukur. Sasaran dipersetujui selepas pengesahan.", open: "Lihat petunjuk" },
       resources: { name: "Penggunaan sumber", now: "{needed} permintaan dalam {slots} slot pinjaman setahun: {percent}%.", open: "Lihat kapasiti" },
       partners: { name: "Peluang kerjasama", now: "{n} organisasi sebenar disenaraikan. Tiada satu pun rakan kongsi.", open: "Lihat LocalConnect" },
       equity: { name: "Ekuiti", now: "Belum diukur. Sasaran: akses untuk {target}% sekolah yang dirancang.", open: "Lihat petunjuk" },
@@ -87,7 +87,7 @@ export const GOVERNMENT_TEXT: Record<Lang, Words> = {
     areasTitle: "Eight decision areas",
     areas: {
       pilot: { name: "Pilot planning", now: "{schools} schools, {pupils} planned pupils. Not approved.", open: "See the pilot scenario" },
-      outcomes: { name: "Educational outcomes", now: "Not measured. Invented records only: {change} percentage points, {n} complete pairs.", open: "See the indicators" },
+      outcomes: { name: "Educational outcomes", now: "Not measured. The target is agreed after validation.", open: "See the indicators" },
       resources: { name: "Resource utilisation", now: "{needed} requests in {slots} loan slots a year: {percent}%.", open: "See capacity" },
       partners: { name: "Partnership opportunities", now: "{n} real organisations are listed. None is a partner.", open: "See LocalConnect" },
       equity: { name: "Equity", now: "Not measured. Target: access for {target}% of planned schools.", open: "See the indicators" },

@@ -179,7 +179,7 @@ export default function Showcase({ lang }: { lang: Lang }) {
             {step.part === "create" && <CreatePanel lang={lang} ready={has("lesson")} onPrepare={next} />}
             {step.part === "access" && <AccessPanel lang={lang} requested={has("request")} onRequest={next} onBorrow={toBorrow} />}
             {step.part === "connect" && <Connect key={step.id} lang={lang} told={has("together")} onTold={next} />}
-            {step.part === "measure" && <MeasurePanel lang={lang} onRecord={(on) => (on ? next() : go(stepIndex("evidence"), demo.startedAt))} />}
+            {step.part === "measure" && <MeasurePanel lang={lang} seen={step.id === "profile"} onSeen={next} />}
             {step.part === "fairness" && <FairnessPanel lang={lang} open={has("offline")} />}
           </div>
         )}

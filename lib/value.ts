@@ -102,14 +102,10 @@ export const PILOT_BASE: PilotInput = { participants: PILOT.pupils, spend: PILOT
 /** A question about "what if", never a record of money spent. */
 export const costPerPupil = ({ participants, spend }: PilotInput) => (participants > 0 && spend >= 0 ? spend / participants : null);
 
-/** Scoring decisions for an assessment: students x two occasions x five domains, plus those scored again by a second assessor. */
-export const judgements = (students: number, moderated = 0) => (students + moderated) * 2 * 5;
-export const SAMPLE = { classSize: 30, students: 10, moderated: 2 } as const;
-
 // --- Targets, labels and decision --------------------------------------------------------------
 
 /** Provisional pilot targets from the owner. Not results. */
-export const TARGETS = { gsca: 15, teacherTime: 30, costPerAccess: 40, utilisation: 70, access: 100, completeness: 100, onTime: 95, functional: 98 } as const;
+export const TARGETS = { teacherTime: 30, costPerAccess: 40, utilisation: 70, access: 100, onTime: 95, functional: 98 } as const;
 
 /** Every figure on the management view carries exactly one of these. */
 export const KINDS = ["actual", "synthetic", "target", "assumption", "notMeasured"] as const;

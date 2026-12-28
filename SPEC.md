@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.21, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.22, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -552,11 +552,11 @@ LocalConnect and public value stay visible inside it: a local challenge and the 
 | KitDirect | Proposed school-level provision of affordable, essential or frequently used equipment and consumables | Same |
 | Hab STEM | Proposed resource coordination and support function using suitable existing Malaysian education infrastructure | Do not assume every PPD runs a physical hub, or that the model is approved |
 | LocalConnect | Proposed link between curriculum-based learning and local sustainability challenges, community expertise and partners | Simulated partners are clearly fictional; a real one needs a source and permission |
-| GSCA | GreenSTEM Sustainability Competency Assessment: a proposed, unvalidated student performance-assessment framework | Not an official KPM instrument and not a replacement for PBD |
+| GSCA | GreenSTEM Sustainability Competency Assessment: a proposed, unvalidated student performance-assessment framework | Retired on 28 December 2026. Replaced by ESD evidence inside PBD (18.26) |
 
 Resource rule: **Asset First, Purchase Last.** Check school equipment, then a safe low-cost substitute, then sharing, then purchase.
 
-### 18.3 GSCA scoring
+### 18.3 GSCA scoring **[Retired 28 Dec 2026: see 18.26]**
 
 Five domains, each scored 0 to 4 (maximum 20): scientific knowledge and understanding; scientific reasoning and systems thinking; sustainability values and ethical consideration; evidence-based decision-making and action; collaboration and communication.
 
@@ -828,7 +828,7 @@ GreenSTEM does not claim that Malaysian schools lack basic laboratory equipment.
 
 **For T16:** compare owning, pooled sharing and a managed service for specialist equipment, with labelled illustrative assumptions. Thermometers are not the main example. No saving is claimed.
 
-### 18.16 Measure: GSCA **[Decided — owner, 27 Dec 2026; built in T18, conditionally accepted 27 Dec 2026]**
+### 18.16 Measure: GSCA **[Retired 28 Dec 2026: replaced by 18.26. Kept as a record of the earlier design]**
 
 One screen, `/measure`, for stage 7. Proposed and unvalidated. Not a KPM instrument, a national standard or a replacement for PBD.
 
@@ -1010,10 +1010,27 @@ Replaces the homepage, menu and on-screen scoring described in 18.16, 18.19 and 
 
 **Not reviewed:** the two tasks, their data and the scored example are drafts. No Science teacher or assessment expert has checked them, and nobody has tested whether they are equally hard.
 
+### 18.26 Assessment through PBD with ESD evidence **[Decided — owner, 28 Dec 2026; built as T24r, review pending]**
+
+Replaces 18.3, 18.16 and the MEASURE, toolkit and showcase 8–9 parts of 18.25. Wherever an older section mentions GSCA, this section wins.
+
+- **Name.** MEASURE — *Taksir Pembelajaran Murid / Assess Student Learning*. Service: PBD–ESD Toolkit. Message: *Satu pentaksiran. Penguasaan kurikulum dan kompetensi kelestarian. / One assessment. Curriculum mastery and sustainability competencies.*
+- **Three PDFs in each language, and no fourth form:** Panduan Guru, Instrumen PBD, Evidens PBD. No scale from 0 to 4, no total, no individual form, no Excel, no upload.
+- **Integrated guide, TP1 to TP6.** The Science column is the owner's summary of a usual progression, not DSKP text. The ESD column is proposed. The page and the PDFs say both, say that neither column decides the other, and leave the TP to the teacher.
+- **Curriculum reference.** DSKP KSSM Sains Tingkatan 2, area 9.0 Haba: 9.1, 9.2 and 9.4, performance standard on page 81. Read from an online copy, not a KPM site, on 28 December 2026. It is a reference in the guide, not a validated record in `data/`, and a teacher is told to check it.
+- **UNESCO competencies.** Systems thinking, critical thinking and integrated problem-solving for Cool School. Collaboration appears only as something to notice in group work. Source: UNESCO (2017), page 10.
+- **Two comparable tasks,** library and canteen: the same four questions, a control and two solutions that each change one thing, and one odd reading at the same minute. All readings and costs are invented. Nobody has tested whether they are equally hard.
+- **Measuring change is a programme job.** An appointed and resourced evaluator agrees a criterion for each competency first, reviews a sample of anonymised work, compares the same students before and after, and reports group figures. `changeOf()` in `lib/pbd.ts` does the sum. Worked example, always labelled as an illustration: 10 then 24 of 30 matched students, 33.3% then 80%, +46.7 percentage points. No comparison group means no claim about cause.
+- **The Government indicator** has no baseline, no result and no number for a target.
+- **Showcase step 8** shows the printed guide beside a class; step 9 shows two answers, then the illustrative group figures.
+
+**Not reviewed:** no Science teacher, curriculum expert or assessment expert has checked the guide, the mapping, the tasks or the criteria.
+
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.22 | 28 Dec 2026 | T24r: PBD with ESD evidence replaces GSCA everywhere in use (18.26). Aligned with BRIEF 2.22, ARCHITECTURE 1.19, TICKETS 3.22 |
 | 2.21 | 28 Dec 2026 | T24: four pillars, four stages, offline GSCA Toolkit; on-screen student scoring removed (18.25). Aligned with BRIEF 2.21, ARCHITECTURE 1.18, TICKETS 3.21 |
 | 2.20 | 28 Dec 2026 | T19z Part 2: two-way integration and the Eco-Schools Energy edition (18.24). Aligned with BRIEF 2.20, ARCHITECTURE 1.17, TICKETS 3.20 |
 | 2.19 | 28 Dec 2026 | T19z Part 1: friendly homepage, five actions, plain menu, less at once (18.24). Aligned with BRIEF 2.19, ARCHITECTURE 1.16, TICKETS 3.19 |

@@ -6,10 +6,10 @@
 import { z } from "zod";
 import opportunitiesJson from "../data/opportunities.json";
 import type { FormValues } from "./form";
-import { DOMAINS } from "./gsca";
 import { format, type Lang } from "./i18n";
 import { CONNECT_TEXT } from "./i18n/connect";
 import { ARRANGEMENTS } from "./mobilise";
+import { COMPETENCIES } from "./pbd";
 
 export const NEEDS = ["cooling", "energy", "water"] as const;
 export type Need = (typeof NEEDS)[number];
@@ -30,8 +30,8 @@ const opportunity = z.strictObject({
   purpose: both,
   outcomes: z.array(both).min(1),
   duration: z.strictObject({ text: both, basis: z.enum(["published", "estimated"]) }),
-  /** The GSCA domain in which the work can give evidence. */
-  evidence: z.enum(DOMAINS as [string, ...string[]]),
+  /** The sustainability competency in which the work can give evidence. */
+  evidence: z.enum(COMPETENCIES),
   /** A more exact official contact than the organisation's general one. */
   contact: contact.nullable(),
 });

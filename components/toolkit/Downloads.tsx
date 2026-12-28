@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Lang } from "@/lib/i18n";
-import { TOOLKIT_TEXT } from "@/lib/i18n/toolkit";
+import { PBD_TEXT } from "@/lib/i18n/pbd";
 import { fileBlob } from "@/lib/runtime";
 import { toolName, toolPath, TOOLS, type ToolId } from "@/lib/toolkit";
 
@@ -32,7 +32,7 @@ export function useDownload(lang: Lang) {
 }
 
 export default function Downloads({ lang }: { lang: Lang }) {
-  const t = TOOLKIT_TEXT[lang];
+  const t = PBD_TEXT[lang];
   const { save, saved, message } = useDownload(lang);
   return (
     <div data-toolkit>
@@ -47,14 +47,14 @@ export default function Downloads({ lang }: { lang: Lang }) {
               <span className="shrink-0 font-bold text-leaf">
                 <span className="sr-only">{t.get} </span>
                 {saved === id && <span aria-hidden="true">✓ </span>}
-                {t.tools[id].kind}
+                PDF
               </span>
             </button>
           </li>
         ))}
       </ul>
-      <button type="button" onClick={() => void save("form")} className="mt-5 min-h-14 w-full bg-teal px-7 text-lg font-bold text-white hover:bg-teal-deep sm:w-auto" data-primary data-tool-main>
-        {t.tools.form.button}
+      <button type="button" onClick={() => void save("guide")} className="mt-5 min-h-14 w-full bg-teal px-7 text-lg font-bold text-white hover:bg-teal-deep sm:w-auto" data-primary data-tool-main>
+        {t.tools.guide.button}
       </button>
       {message && <p role="alert" className="mt-3 font-semibold text-red-800">{message}</p>}
     </div>

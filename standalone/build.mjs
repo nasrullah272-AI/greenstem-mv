@@ -5,7 +5,7 @@
  *   index.html                     the whole journey in one file; opens by double-click, no server
  *   1 Pelajaran - Lesson/          the Cool School lesson alone, with its PowerPoint and PDF handouts:
  *                                  a second, simpler way in if index.html ever fails
- *   3 Kit Taksir - GSCA Toolkit/   the assessment forms, guide, tasks and Excel class summary
+ *   3 PBD-ESD Toolkit/   the teacher guide, PBD instruments and learning evidence
  *   2 Sandaran - Fallback/         the same files for the original heat lesson
  *   BACA DAHULU - READ FIRST.txt
  *
@@ -160,8 +160,7 @@ async function buildJourney() {
   const sources = new Set(["/images/kit-urusetia.jpg", ...SCENES.map(srcOf)]);
   const pictures = Object.fromEntries([...sources].map((src) => [src, `data:image/jpeg;base64,${readFileSync(join(ROOT, "public", src)).toString("base64")}`]));
   // The assessment toolkit: the same files the website serves.
-  const type = (path) => (path.endsWith(".pdf") ? "application/pdf" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-  const files = Object.fromEntries(["ms", "en"].flatMap((lang) => TOOLS.map((id) => [toolPath(id, lang), `data:${type(toolPath(id, lang))};base64,${readFileSync(join(ROOT, "public", toolPath(id, lang))).toString("base64")}`])));
+  const files = Object.fromEntries(["ms", "en"].flatMap((lang) => TOOLS.map((id) => [toolPath(id, lang), `data:application/pdf;base64,${readFileSync(join(ROOT, "public", toolPath(id, lang))).toString("base64")}`])));
   const DATA = { "virtual:greenstem-pack": pack, "virtual:greenstem-images": pictures, "virtual:greenstem-files": files };
   const swapped = new Set();
   const result = await vite({
@@ -211,7 +210,7 @@ await build(STANDALONE_ID, join(OUT, "1 Pelajaran - Lesson"));
 await build(FALLBACK_ID, join(OUT, "2 Sandaran - Fallback"));
 await buildJourney();
 // The toolkit as ordinary files too, for printing without opening the page.
-const kit = join(OUT, "3 Kit Taksir - GSCA Toolkit");
+const kit = join(OUT, "3 PBD-ESD Toolkit");
 mkdirSync(kit);
 for (const lang of ["ms", "en"]) for (const id of TOOLS) writeFileSync(join(kit, toolName(id, lang)), readFileSync(join(ROOT, "public", toolPath(id, lang))));
 writeFileSync(
@@ -231,8 +230,8 @@ writeFileSync(
     "Jika halaman dimuat semula semasa tayangan, ia bersambung pada langkah yang sama.",
     "If the page is reloaded during the showcase, it continues at the same step.",
     "",
-    "Borang dan Excel pentaksiran / Assessment forms and Excel:",
-    "  3 Kit Taksir - GSCA Toolkit",
+    "Panduan dan instrumen PBD / PBD guide and instruments:",
+    "  3 PBD-ESD Toolkit",
     "",
     "Jika index.html gagal / If index.html fails:",
     "  1 Pelajaran - Lesson\\index.html, PowerPoint, PDF",

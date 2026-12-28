@@ -32,10 +32,6 @@ type Words = {
   illustrationExpert: string;
   devices: string;
   more: string;
-  focus: string;
-  focusNone: string;
-  focusTop: string;
-  focusNote: string;
   scenes: Record<SceneId, Shot>;
 };
 
@@ -46,7 +42,7 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
       create: { word: "CREATE", tab: "Rancang", name: "Rancang PdP", text: "Hubungkan topik kurikulum dengan pembelajaran kelestarian yang bermakna.", service: "Project & Lesson Builder" },
       access: { word: "ACCESS", tab: "Peralatan", name: "Dapatkan Peralatan STEM", text: "Gunakan peralatan sedia ada, bahan pembelajaran dan sumber STEM yang dikongsi.", service: "KitShare · KitDirect" },
       connect: { word: "CONNECT", tab: "Pakar", name: "Dapatkan Khidmat Pakar", text: "Terokai bimbingan profesional, lawatan pendidikan, bengkel dan pembelajaran bersama.", service: "LocalConnect" },
-      measure: { word: "MEASURE", tab: "Taksir", name: "Taksir Kompetensi Murid", text: "Taksir kompetensi kelestarian murid melalui bukti pembelajaran.", service: "GSCA Toolkit" },
+      measure: { word: "MEASURE", tab: "Taksir", name: "Taksir Pembelajaran Murid", text: "Satu pentaksiran. Penguasaan kurikulum dan kompetensi kelestarian.", service: "PBD–ESD Toolkit" },
     },
     starts: { curriculum: { name: "Mulakan dengan kurikulum", text: "Pilih topik yang akan diajar" }, programme: { name: "Integrasikan Program Kelestarian", text: "Guna program yang sudah ada di sekolah" } },
     stages: { label: "Perjalanan PdP", names: ["Rancang", "Sediakan", "Laksanakan", "Taksir"] },
@@ -71,10 +67,6 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
     illustrationExpert: "Ilustrasi janaan AI. Bukan peristiwa atau organisasi sebenar.",
     devices: "Boleh dibuka dengan telefon, tablet atau komputer.",
     more: "Lagi pilihan dan butiran",
-    focus: "Fokus pengajaran seterusnya",
-    focusNone: "Lengkapkan bukti dahulu.",
-    focusTop: "Semua domain berada pada skor tertinggi.",
-    focusNote: "Domain dengan skor terendah. Guru yang memutuskan.",
     scenes: {
       hero: { caption: "Murid menyiasat haba bersama guru", alt: "Seorang guru Sains dan murid menguji model bangunan di sekolah (ilustrasi janaan AI)" },
       "create-1": { caption: "Guru merancang dengan telefon", alt: "Seorang guru menggunakan telefon pintar di meja, dengan komputer riba, pelan bercetak dan dua model bangunan (ilustrasi janaan AI)" },
@@ -109,7 +101,7 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
       create: { word: "CREATE", tab: "Plan", name: "Plan Learning", text: "Connect curriculum topics with meaningful sustainability learning.", service: "Project & Lesson Builder" },
       access: { word: "ACCESS", tab: "Equipment", name: "Access STEM Equipment", text: "Use existing equipment, learning materials and shared STEM resources.", service: "KitShare · KitDirect" },
       connect: { word: "CONNECT", tab: "Experts", name: "Access Expertise", text: "Explore professional guidance, educational visits, workshops and learning together.", service: "LocalConnect" },
-      measure: { word: "MEASURE", tab: "Assess", name: "Assess Student Competencies", text: "Assess students' sustainability competencies through learning evidence.", service: "GSCA Toolkit" },
+      measure: { word: "MEASURE", tab: "Assess", name: "Assess Student Learning", text: "One assessment. Curriculum mastery and sustainability competencies.", service: "PBD–ESD Toolkit" },
     },
     starts: { curriculum: { name: "Start with the curriculum", text: "Choose the topic you will teach" }, programme: { name: "Integrate Sustainability Initiatives", text: "Use a programme your school already runs" } },
     stages: { label: "Lesson journey", names: ["Plan", "Prepare", "Teach", "Assess"] },
@@ -134,10 +126,6 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
     illustrationExpert: "AI-generated illustration. Not a real event or organisation.",
     devices: "Opens on a phone, tablet or computer.",
     more: "More options and details",
-    focus: "Next focus for teaching",
-    focusNone: "Complete the evidence first.",
-    focusTop: "Every domain has the highest score.",
-    focusNote: "The domains with the lowest score. The teacher decides.",
     scenes: {
       hero: { caption: "Students investigate heat with their teacher", alt: "A Science teacher and students test model buildings at school (AI-generated illustration)" },
       "create-1": { caption: "The teacher plans on a phone", alt: "A teacher uses a smartphone at her desk, with a laptop, a printed plan and two model buildings (AI-generated illustration)" },

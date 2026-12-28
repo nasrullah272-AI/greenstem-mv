@@ -3,9 +3,8 @@
 import { useState } from "react";
 import { format, type Lang } from "@/lib/i18n";
 import { CONNECT_TEXT } from "@/lib/i18n/connect";
-import { GSCA_TEXT } from "@/lib/i18n/gsca";
+import { PBD_TEXT } from "@/lib/i18n/pbd";
 import type { FormValues } from "@/lib/form";
-import type { Domain } from "@/lib/gsca";
 import type { ArrangementId } from "@/lib/mobilise";
 import { enquiry, matchOrganisations, type Need, type Opportunity, type Organisation } from "@/lib/opportunities";
 
@@ -105,7 +104,7 @@ function Details({ lang, need, o, p, classInfo }: { lang: Lang; need: Need; o: O
     [t.mode, t.modes[p.mode]],
     [t.duration, p.duration.text[lang]],
     [t.cost, o.kind === "real" ? t.costUnknown : t.costInvented],
-    [t.evidence, GSCA_TEXT[lang].domains[p.evidence as Domain].name],
+    [t.evidence, PBD_TEXT[lang].competencies[p.evidence]],
   ];
   return (
     <section aria-label={t.categories[p.category]} className="mt-6 grid items-start gap-6 border-t-2 border-ink pt-5 lg:grid-cols-[1fr_24rem]" data-details={p.id}>

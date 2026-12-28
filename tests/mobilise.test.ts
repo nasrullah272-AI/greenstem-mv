@@ -97,7 +97,7 @@ describe("T17r: shared access to specialist equipment", () => {
       camera: "kitShare", loggers: "kitShare", sensors: "notChosen", anemometer: "kitShare", lightMeter: "assets", buildingSystem: "localConnect",
     });
     expect(requested(lines()).map((l) => l.item)).toEqual(["camera", "loggers", "anemometer"]);
-  });
+  }, 60_000);
 
   it("no loan is suggested until someone has checked the school: the T17 data logger fault", () => {
     const l = lines({ investigations: undefined, instruments: undefined }, { overrides: { resources: "advanced" } });

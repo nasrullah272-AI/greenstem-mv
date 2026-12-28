@@ -39,7 +39,7 @@ const ms: Words = {
     expertNone: "Pilih satu peluang LocalConnect di bawah.",
     investigate: "Uji model secara adil, kemudian kumpul data tambahan untuk soalan yang dipilih.",
     design: "Baiki satu perubahan pasif berdasarkan data sendiri.",
-    assess: "GSCA: setiap murid ditaksir secara individu.",
+    assess: "PBD: lihat jawapan setiap murid, bukan kumpulan sahaja.",
   },
   kit: {
     eyebrow: "Kit KitShare yang dicadangkan",
@@ -114,7 +114,7 @@ const en: Words = {
     expertNone: "Choose a LocalConnect opportunity below.",
     investigate: "Test the models fairly, then collect extra data for the chosen questions.",
     design: "Improve one passive change using their own data.",
-    assess: "GSCA: each student is assessed individually.",
+    assess: "PBD: look at each student's answer, not only the group's.",
   },
   kit: {
     eyebrow: "Proposed KitShare kit",

@@ -11,7 +11,7 @@ export const DIMENSIONS = ["policy", "economic", "environment", "equity", "insti
 export type Dimension = (typeof DIMENSIONS)[number];
 
 export const INDICATORS = [
-  "gscaChange", "criterion", "completeness", "activities",
+  "competency", "activities",
   "pilotCost", "costPerPupil", "costPerAccess", "teacherTime",
   "setsNeeded", "energy", "reuse", "travel",
   "schoolsReached", "specialistAccess", "location", "support",
@@ -32,8 +32,6 @@ export type Indicator = {
 
 export function indicators(j: Journey): Indicator[] {
   const x = impactInputs(j);
-  const g = x.gsca;
-  const s = g?.summary;
   const synthetic = (value: Indicator["value"]) => ({ kind: value ? ("synthetic" as const) : ("notMeasured" as const), value });
   const assumed = (value: Indicator["value"]) => ({ kind: value ? ("assumption" as const) : ("notMeasured" as const), value });
   const open = { kind: "notMeasured" as const, value: null };
@@ -44,9 +42,8 @@ export function indicators(j: Journey): Indicator[] {
   const modelled = (value: Indicator["value"]): Pick<Indicator, "kind" | "value" | "invalid"> => (broken ? { kind: "assumption", value: null, invalid: true } : assumed(value));
   const row = (id: IndicatorId, dimension: Dimension, rest: Pick<Indicator, "kind" | "value" | "invalid">, target: number | null = null): Indicator => ({ id, dimension, ...rest, target });
   return [
-    row("gscaChange", "policy", synthetic(s && s.change !== null ? { change: s.change, matched: s.matched, records: s.students } : null), TARGETS.gsca),
-    row("criterion", "policy", synthetic(g && g.criterion.assessed > 0 ? { reached: g.criterion.reached, assessed: g.criterion.assessed } : null)),
-    row("completeness", "policy", synthetic(s ? { done: s.assessed, all: s.planned } : null), TARGETS.completeness),
+    // No baseline, no target number: both wait for a validated instrument and a baseline assessment (SPEC 18.26).
+    row("competency", "policy", open),
     row("activities", "policy", open),
     row("pilotCost", "economic", assumed({ total: PILOT.ceiling })),
     // The planned scenario, not the "what if" figures a visitor may have typed.

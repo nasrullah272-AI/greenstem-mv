@@ -1,7 +1,6 @@
 import { existsSync, readFileSync, statSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import exemplarsJson from "../data/exemplars.json";
-import { changeOf, nextFocus, resultOf, SYNTHETIC_RECORDS, withMark } from "../lib/gsca";
 import type { Lang } from "../lib/i18n";
 import { GOVERNMENT_TEXT } from "../lib/i18n/government";
 import { SHOWCASE_TEXT } from "../lib/i18n/showcase";
@@ -15,7 +14,7 @@ import { PATHWAYS } from "../components/teacher/Pathways";
 import { CONNECT_TEXT } from "../lib/i18n/connect";
 import { ARRANGEMENTS } from "../lib/mobilise";
 import { SCENES, srcOf } from "../lib/scenes";
-import { clock, DEMO_LESSON, FILMS, PARTS, showcaseJourney, startOf, stepInAddress, stepIndex, STEPS, STUDENT, TOTAL_SECONDS, withEvidence } from "../lib/showcase";
+import { clock, DEMO_LESSON, FILMS, PARTS, showcaseJourney, startOf, stepInAddress, stepIndex, STEPS, TOTAL_SECONDS } from "../lib/showcase";
 import { BASELINE, breakEven, costOf } from "../lib/value";
 import { APP_TEXT } from "../standalone/app/text";
 
@@ -49,31 +48,17 @@ describe("Product Showcase (V3.1)", () => {
     expect(requested(allocate(r, COOL_SCHOOL_JOURNEY.answers)).map((l) => l.item)).toEqual(["camera", "loggers", "anemometer"]);
   });
 
-  it("one tick of evidence, and nothing else, completes the invented student's profile", () => {
-    const before = SYNTHETIC_RECORDS.find((r) => r.id === STUDENT)!;
-    const after = withEvidence(SYNTHETIC_RECORDS, true).find((r) => r.id === STUDENT)!;
-    expect(resultOf(before.post).total).toBeNull();
-    expect([resultOf(after.pre).percent, resultOf(after.post).percent, changeOf(after)]).toEqual([45, 60, 15]);
-    expect(after.post.decision.score).toBe(before.post.decision.score);
-    expect(showcaseJourney(stepIndex("evidence"), 0).gsca).toBe(SYNTHETIC_RECORDS);
-    expect(withEvidence(withEvidence(SYNTHETIC_RECORDS, true), false)).toEqual(SYNTHETIC_RECORDS);
-  });
-
-  it("the next focus names the lowest domains, never for an incomplete picture", () => {
-    const post = (rs: typeof SYNTHETIC_RECORDS) => rs.find((r) => r.id === STUDENT)!.post;
-    expect(nextFocus(post(SYNTHETIC_RECORDS))).toEqual([]);
-    expect(nextFocus(post(withEvidence(SYNTHETIC_RECORDS, true)))).toEqual(["knowledge", "values", "collaboration"]);
-    let top = withEvidence(SYNTHETIC_RECORDS, true);
-    for (const d of ["knowledge", "reasoning", "values", "decision", "collaboration"] as const) top = withMark(top, STUDENT, "post", d, { ...post(top)[d], score: 4 });
-    expect(nextFocus(post(top))).toEqual([]);
+  it("the assessment steps use existing evidence: no score, no Excel, and an illustration that says so", () => {
+    for (const lang of LANGS) expect(JSON.stringify(SHOWCASE_TEXT[lang])).not.toMatch(/Excel|skor|\bscores?\b/i);
+    expect(SHOWCASE_TEXT.ms.measure.message).toBe("Bukti pembelajaran sedia ada. Dapatan kelestarian yang bermakna.");
+    expect(SHOWCASE_TEXT.en.measure.message).toBe("Existing learning evidence. Meaningful sustainability insights.");
+    expect(SHOWCASE_TEXT.en.measure.illustrative).toMatch(/illustration only.*no real findings.*not been validated/);
   });
 
   it("keeps the honest labels in both languages", () => {
     const en = SHOWCASE_TEXT.en;
     expect(en.create.origin).toMatch(/earlier by an AI model, not live.*Not yet reviewed/);
     expect(en.access.simulated).toMatch(/Simulated\. Nothing was reserved, bought or delivered/);
-    expect(en.measure.invented).toMatch(/not a real student/);
-    expect(en.measure.unvalidated).toMatch(/not been validated/);
     expect(en.live.mock).toMatch(/not AI/);
     expect(en.fairness.needsList.join(" ")).toMatch(/Live AI.*External websites.*Updated information.*Email and online calls/);
     for (const lang of LANGS) for (const s of STEPS) expect(SHOWCASE_TEXT[lang].now[s.id]).toBeTruthy();

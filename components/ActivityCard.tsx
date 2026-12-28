@@ -1,10 +1,10 @@
 import type { Lang } from "@/lib/i18n";
 import { DETECTIVES } from "@/lib/i18n/detectives";
-import { GSCA_TEXT } from "@/lib/i18n/gsca";
+import { PBD_TEXT } from "@/lib/i18n/pbd";
 import { InstrumentPhoto } from "./Photo";
 import ThermalPicture from "./ThermalPicture";
 
-/** Thermal Detectives: one optional card that ties the specialist kit to the lesson and to GSCA. Prints on its own when open. */
+/** Thermal Detectives: one optional card that ties the specialist kit to the lesson and to sustainability competencies. Prints on its own when open. */
 export default function ActivityCard({ lang }: { lang: Lang }) {
   const c = DETECTIVES[lang];
   return (
@@ -40,11 +40,11 @@ export default function ActivityCard({ lang }: { lang: Lang }) {
             );
           })}
           <div className="print:break-inside-avoid">
-            <h3 className="mb-1 font-sans text-sm font-bold text-leaf">{c.gscaTitle}</h3>
+            <h3 className="mb-1 font-sans text-sm font-bold text-leaf">{c.esdTitle}</h3>
             <ul className="flex list-disc flex-col gap-1 pl-5">
-              {c.gsca.map((g) => (
-                <li key={g.domain}>
-                  <strong>{GSCA_TEXT[lang].domains[g.domain].short}:</strong> {g.text}
+              {c.esd.map((g) => (
+                <li key={g.competency}>
+                  <strong>{PBD_TEXT[lang].competencies[g.competency]}:</strong> {g.text}
                 </li>
               ))}
             </ul>

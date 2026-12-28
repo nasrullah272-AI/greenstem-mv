@@ -2,23 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 import { friendlyError } from "@/lib/client-errors";
-import { DOMAINS, nextFocus, resultOf, stateOf, summarise } from "@/lib/gsca";
 import { dictionary, format, type Lang } from "@/lib/i18n";
-import { GSCA_TEXT } from "@/lib/i18n/gsca";
 import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
 import { BORROW_TEXT } from "@/lib/i18n/borrow";
+import { PBD_TEXT } from "@/lib/i18n/pbd";
 import { PROJECT_TEXT } from "@/lib/i18n/project";
 import { SHOWCASE_TEXT } from "@/lib/i18n/showcase";
 import { SPECIALIST_TEXT } from "@/lib/i18n/specialist";
-import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { readinessOf } from "@/lib/journey";
 import { allocate, type Line } from "@/lib/mobilise";
+import { changeOf, ILLUSTRATION, oneDecimal, signed } from "@/lib/pbd";
 import { checkConnection, reportAi } from "@/lib/offline/store";
 import { READY_WEEK, WEEKS } from "@/lib/project";
 import { studentWorksheet } from "@/lib/results";
 import { STANDALONE } from "@/lib/runtime";
 import type { Lesson } from "@/lib/schema";
-import { GAP, STUDENT } from "@/lib/showcase";
 import { buildSlides } from "@/lib/slides";
 import { INSTRUMENTS, type Instrument } from "@/lib/specialist";
 import { useJourney } from "../JourneyState";
@@ -27,7 +25,8 @@ import { useLessonState, type CurrentLesson } from "../LessonState";
 import { useOffline } from "../offline/useOffline";
 import { SlideFrame } from "../results/SlideMode";
 import Visual from "../results/Visual";
-import PaperForm from "../toolkit/PaperForm";
+import Answers from "../toolkit/Answers";
+import IntegratedRubric from "../toolkit/IntegratedRubric";
 
 export const primary = "min-h-12 bg-teal px-6 text-lg font-bold text-white hover:bg-teal-deep";
 const secondary = "min-h-12 border border-brand px-5 font-semibold text-brand hover:bg-brand-soft";
@@ -361,70 +360,48 @@ export function AccessPanel({ lang, requested, onRequest, onBorrow }: { lang: La
   );
 }
 
-const plain = (n: number) => n.toFixed(0);
-/** Measure: the paper form of one invented student, then the class in the Excel file. No score is entered on screen. */
-export function MeasurePanel({ lang, onRecord }: { lang: Lang; onRecord: (on: boolean) => void }) {
+/** Measure: the printed PBD–ESD guide beside one student's answer, then what a programme could learn from matched evidence. Nothing is entered. */
+export function MeasurePanel({ lang, seen, onSeen }: { lang: Lang; seen: boolean; onSeen: () => void }) {
   const t = SHOWCASE_TEXT[lang].measure;
-  const g = GSCA_TEXT[lang];
-  const w = TEACHER_TEXT[lang];
-  const { journey } = useJourney();
-  const record = journey.gsca.find((r) => r.id === STUDENT);
-  if (!record) return null;
-  const on = stateOf(record[GAP.occasion][GAP.domain]) === "assessed";
-  const [pre, post] = [resultOf(record.pre), resultOf(record.post)];
-  if (!on)
+  const p = PBD_TEXT[lang];
+  if (!seen)
     return (
-      <div className="min-w-0" data-panel="measure" data-recorded={false}>
-        <p className="mb-2 font-bold text-ochre">{t.invented}</p>
-        <div className="overflow-x-auto border border-line p-3 shadow-[0_6px_24px_rgba(23,43,54,0.10)]">
-          <div className="min-w-[44rem] [zoom:0.72] xl:[zoom:0.76]"><PaperForm lang={lang} record={record} notes={false} /></div>
+      <div className="min-w-0" data-panel="measure" data-seen={false}>
+        <p className="text-xl font-bold">{p.message}</p>
+        <p className="mt-1">{t.classroom}</p>
+        <div className="mt-3 overflow-x-auto border border-line p-3 shadow-[0_6px_24px_rgba(23,43,54,0.10)]" data-printed>
+          <p className="mb-2 font-bold text-leaf">PBD–ESD Toolkit · {t.excerpt}</p>
+          <div className="min-w-[34rem]"><IntegratedRubric lang={lang} only={[2, 4, 5]} /></div>
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <div role="status" className="min-w-52 flex-1" data-result>
-            <p className="text-2xl font-bold">{t.none}</p>
-            <p>{format(t.noneText, { domain: g.domains[GAP.domain].short })}</p>
-          </div>
-          <button type="button" onClick={() => onRecord(true)} className={primary} data-evidence>{t.evidence}</button>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <p className={`${note} min-w-52 flex-1`}>{p.rubric.status}</p>
+          <button type="button" onClick={onSeen} className={primary} data-evidence>{t.see}</button>
         </div>
       </div>
     );
-  const s = summarise(journey.gsca);
-  const cell = "border border-line px-3 py-1.5";
+  const c = changeOf(ILLUSTRATION)!;
+  const bars = [[t.before, c.before, ILLUSTRATION.before], [t.after, c.after, ILLUSTRATION.after]] as const;
   return (
-    <div data-panel="measure" data-recorded>
-      <div className="grid gap-5 border-b-2 border-ink pb-3 sm:grid-cols-2">
-        <div role="status" data-result>
-          <p className={note}>{STUDENT} · {t.result}</p>
-          <p className="text-3xl font-bold tabular-nums">{format(t.change, { pre: plain(pre.percent!), post: plain(post.percent!) })}</p>
-          <p>{format(t.detail, { a: pre.total!, b: post.total! })}</p>
+    <div data-panel="measure" data-seen>
+      <p className="text-xl font-bold">{t.message}</p>
+      <div className="mt-3"><Answers lang={lang} /></div>
+      <section className="mt-4 border-t-2 border-ink pt-3" data-aggregate>
+        <h2 className="font-sans text-lg font-bold">{t.programme}</h2>
+        <p className={note}>{t.criterion}</p>
+        <div className="mt-2 grid items-center gap-x-8 gap-y-3 sm:grid-cols-[1fr_auto]">
+          <dl>
+            {bars.map(([k, share, n]) => (
+              <div key={k} className="grid grid-cols-[5.5rem_1fr_12rem] items-center gap-3 py-1">
+                <dt>{k}</dt>
+                <dd aria-hidden="true" className="h-4 bg-brand-soft"><div className="h-full bg-teal" style={{ width: `${share}%` }} /></dd>
+                <dd className="tabular-nums"><strong>{oneDecimal(share)}%</strong> · {format(t.of, { n, all: ILLUSTRATION.matched })}</dd>
+              </div>
+            ))}
+          </dl>
+          <p><strong className="block text-3xl tabular-nums" data-change>{signed(c.points)}</strong>{t.points}</p>
         </div>
-        <div data-focus>
-          <p className={note}>{w.focus}</p>
-          <p className="text-xl font-bold">{nextFocus(record.post).map((d) => g.domains[d].short).join(", ")}</p>
-        </div>
-      </div>
-      <h2 className="mt-4 font-sans text-lg font-bold">{t.excel}</h2>
-      <p className={note}>{t.invented}</p>
-      <table className="mt-2 w-full border-collapse bg-white text-lg tabular-nums" data-class-table>
-        <thead>
-          <tr className="bg-brand-soft text-left text-base">
-            <th scope="col" className={cell}>{g.summary.domains}</th>
-            <th scope="col" className={`${cell} text-right`}>{g.occasions.pre}</th>
-            <th scope="col" className={`${cell} text-right`}>{g.occasions.post}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {DOMAINS.map((d) => (
-            <tr key={d}>
-              <th scope="row" className={`${cell} text-left font-normal`}>{g.domains[d].short}</th>
-              <td className={`${cell} text-right`}>{s.domains[d].pre!.toFixed(1)}</td>
-              <td className={`${cell} text-right font-bold`}>{s.domains[d].post!.toFixed(1)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="mt-3 text-lg"><strong>{format(t.matched, { n: s.matched, all: s.students })}</strong> {t.report}</p>
-      <p className={`${note} mt-2`}>{t.unvalidated}</p>
+        <p className="mt-2 inline-block bg-sun-soft px-3 py-1.5 font-semibold text-sun-ink">{t.illustrative}</p>
+      </section>
     </div>
   );
 }

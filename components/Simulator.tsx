@@ -4,7 +4,7 @@ import { useState } from "react";
 import { format, type Lang } from "@/lib/i18n";
 import { VALUE_TEXT } from "@/lib/i18n/value";
 import { BASELINE, breakEven, capacityOf, costOf, costPerUse, FIELD_IDS, FIELDS, HORIZONS, invalidFields, MODELS, rm, validField, type Cost, type Field } from "@/lib/value";
-import { signed } from "./DotRow";
+import { signed } from "@/lib/pbd";
 import { chipClass } from "./fields";
 import { useJourney } from "./JourneyState";
 import KindBadge from "./KindBadge";

@@ -8,9 +8,9 @@ Date: 28 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from th
 
 | Area | Result |
 |---|---|
-| Automated tests | 453 of 453, including 12 new ones for the toolkit, the four pillars and the four stages |
+| Automated tests | 434 of 434. Nineteen fewer than before: the tests of the retired GSCA rules, form and Excel file were removed with them, and new ones cover the PBD–ESD guide, tasks and matched evidence |
 | **Checkpoint 1 (T24):** pillars, stages and toolkit | 106 of 106 on the website, both languages, online and then with the connection removed: the whole journey by main buttons only, each pillar opened alone, one main button on every stage, substitutes, loan request, 360 pixel width, nothing sent or stored |
-| Assessment files | All eight download online, offline and from the offline copy. The Excel example equals the app's own rules. Three invented classes of 45, 30 and 6 students gave the right totals, and the report hid the class with three complete students. Recalculated with LibreOffice, not Microsoft Excel |
+| PBD–ESD Toolkit (T24r) | Six PDFs, three in each language, download online, offline and from the offline copy. No field, score or total on any screen. 33.3%, 80% and +46.7 follow from 10 and 24 of 30. Not printed on paper |
 | Two ways of planning and both Cool School lessons (T19z) | 178 of 178 on the website, in both languages, online and then with the connection removed: all six themes, a teacher's own theme, Yes, No and Not sure, every programme box empty or filled, the form filled in, 360 and 768 pixel widths, nothing sent or stored. 28 of 28 in the offline copy, unzipped and with all networking removed, at laptop and phone size |
 | New lesson, printed and as slides | Every part prints to the same number of pages as the original, except the teaching guide (14 pages, original 12). PowerPoint made with 27 slides; both invented records carry their label |
 | Sustainability wording (T19y), offline copy | 256 of 256: all 12 showcase steps, both languages, four emulated screen sizes. New opening and closing shown; the fairness message appears in the offline step only; no sideways scroll; every step fits 1366 × 768; nothing sent. The website was also checked once in each language, losing its connection at step 10 |
@@ -20,7 +20,7 @@ Date: 28 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from th
 | Showcase on the website, both languages | 30 of 30: online, offline, connection lost at the reveal, immediate refresh, restart, remote keys, language change, nothing sent |
 | Standalone copy, all networking removed | 51 of 51: showcase, refresh, browser restart, teacher pages, Government Workspace, first PowerPoint export, folder name with spaces |
 | Government Workspace and simulator | 190 of 190 |
-| GSCA page and downloads | All passed, both languages, online and offline |
+| MEASURE page and downloads | All passed, both languages, online and offline |
 | Specialist kit; kits and LocalConnect; readiness | 98, 130 and 78, all passed |
 | Website journeys | 24 of 24 in each language |
 | Website offline | 41 of 41 in each language |
@@ -32,7 +32,7 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 
 **All browser rows were repeated on the final version of T19z on 28 December 2026.** No failures. The sustainability wording row, the photo sequences and the lesson-only copies were last run in full before T19z; those parts did not change.
 
-**Unchanged from V3.0:** financial calculations, GSCA scoring, readiness and allocation rules, curriculum safeguards, service worker, limits and privacy controls.
+**Unchanged from V3.0:** financial calculations, readiness and allocation rules, curriculum safeguards, service worker, limits and privacy controls.
 
 **Photographs (T19x):** 25 pictures, 7.4 MB, as supplied. The single offline file grew from 1.9 to 11 MB and opened in 0.5 seconds here, and in 1.9 seconds with the processor slowed four times. The website's offline download is 9.7 MB.
 
@@ -71,7 +71,7 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 
 - **Only Week 2 of the four-week project has complete teaching materials.** Weeks 1, 3 and 4 have guidance. Eight materials are named as not written: observation sheet, question sorting, starting task, feedback record, second-test sheet, presentation guide, final task and reflection sheet.
 - **The six hours are not validated.** The split of 60, 120, 120 and 60 minutes is the builder's proposal. Two hours are the existing lesson; four hours are extra teaching time that nobody has checked against a school timetable.
-- **Weeks 1 and 4 use GSCA's before and after records, but the matching tasks are not written.** GSCA has no record for the weeks between. The invented records do not show development over a project.
+- **The library and canteen tasks for Weeks 1 and 4 are drafts.** Nobody has checked that they are equally hard, and no teacher or curriculum expert has reviewed the integrated guide or its DSKP reference.
 - The week-by-week guidance was written during development and has not been reviewed by a teacher.
 - The page has one project. It does not create others, track progress or save anything.
 
@@ -81,7 +81,7 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 - Real Gemini has not been tested on this version. No answer time has been recorded.
 - LocalConnect lists two real public organisations from their own pages, read on 27 December 2026. Neither has been contacted. Cost, group size and suitability for students are not published there. The other three organisations are invented.
 - The lesson is an AI draft on a SAMPLE curriculum record, in Bahasa Melayu.
-- The limits of the V3.0 report on cost, GSCA, capacity and QR labels still apply.
+- The limits of the V3.0 report on cost, capacity and QR labels still apply.
 
 ## 3. Not tested
 
@@ -100,7 +100,7 @@ None of these has been reported as done:
 - [ ] Decision: keep Part 2, or return to the Part 1 checkpoint (by 31 December)
 - [ ] Teacher review of the four-week plan: hours, order and guidance (by 30 December)
 - [ ] Curriculum check of the project against the official DSKP
-- [ ] Teacher review of the lesson, shared control, GSCA rubric and activity card (by 30 December)
+- [ ] Teacher review of the lesson, shared control, PBD–ESD guide and activity card (by 30 December)
 - [ ] V3.1 on the presentation laptop with projector and remote (1 January)
 - [ ] PowerPoint file opened in Microsoft PowerPoint
 - [ ] Showcase rehearsed aloud three times within 3:00; five times if the connected way is used

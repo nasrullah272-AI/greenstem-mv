@@ -2,7 +2,7 @@
 
 import { format, type Lang } from "@/lib/i18n";
 import { VALUE_TEXT } from "@/lib/i18n/value";
-import { BUDGET_LINES, capacityOf, costPerPupil, invalidFields, judgements, PILOT, PILOT_BASE, rm, SAMPLE, TARGETS } from "@/lib/value";
+import { BUDGET_LINES, capacityOf, costPerPupil, invalidFields, PILOT, PILOT_BASE, rm, TARGETS } from "@/lib/value";
 import { useJourney } from "./JourneyState";
 import KindBadge from "./KindBadge";
 import NumberField from "./NumberField";
@@ -106,37 +106,6 @@ export default function PilotView({ lang }: { lang: Lang }) {
           )}
           <p className="mt-3 text-sm font-semibold">{t.notTimetable}</p>
           <p className="mt-2 text-sm text-muted">{t.separate}</p>
-        </Card>
-        <Card title={t.sample} className="min-w-0">
-          <p className="mb-3 text-sm">{t.sampleText}</p>
-          <table className="w-full border-collapse text-sm" data-sample>
-            <thead>
-              <tr className="text-left">
-                {t.sampleHead.map((h) => (
-                  <th key={h} scope="col" className="border-b border-line p-2">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {(
-                [
-                  [t.sampleAll, SAMPLE.classSize, judgements(SAMPLE.classSize)],
-                  [format(t.samplePart, { moderated: SAMPLE.moderated }), SAMPLE.students, judgements(SAMPLE.students, SAMPLE.moderated)],
-                ] as const
-              ).map(([name, n, j]) => (
-                <tr key={name}>
-                  <th scope="row" className="border-b border-line p-2 text-left font-semibold">
-                    {name}
-                  </th>
-                  <td className="border-b border-line p-2 tabular-nums">{n}</td>
-                  <td className="border-b border-line p-2 font-bold tabular-nums">{j}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-3 text-sm">{t.sampleRule}</p>
         </Card>
       </div>
     </div>

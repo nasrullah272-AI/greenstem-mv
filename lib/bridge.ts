@@ -4,7 +4,7 @@
  * Fixed rules only. Nothing here is saved, sent, retrieved from a programme, or checked against an official DSKP.
  */
 import type { Theme } from "./form";
-import type { Domain } from "./gsca";
+import type { Competency } from "./pbd";
 
 /** Everyday sustainability contexts, each with the lesson form's theme and the sample topics it may suit. */
 export const CONTEXTS = [
@@ -22,16 +22,14 @@ export type TopicId = (typeof CONTEXTS)[number]["topics"][number];
 export const PROGRAMMES = ["ecoSchools", "slaas", "agency", "ngo", "school", "other"] as const;
 export type ProgrammeId = (typeof PROGRAMMES)[number];
 
-/** What a school may already have, the lesson stage it helps, and the GSCA domain it can give evidence for. */
+/** What a school may already have, the lesson stage it helps, and the sustainability competency it can give evidence for. */
 export const RESOURCES = [
-  { id: "materials", stage: "evaluate", domain: "values" },
-  { id: "activities", stage: "explore", domain: "collaboration" },
-  { id: "records", stage: "engage", domain: "reasoning" },
-  { id: "facilities", stage: "explore", domain: "reasoning" },
-  { id: "partners", stage: "evaluate", domain: "decision" },
-] as const satisfies readonly { id: string; stage: Stage; domain: Domain }[];
-/** What one lesson or project can usually show, in GSCA terms. */
-export const EVIDENCE_DOMAINS = ["knowledge", "reasoning", "values", "decision"] as const satisfies readonly Domain[];
+  { id: "materials", stage: "evaluate", competency: "systems-thinking" },
+  { id: "activities", stage: "explore", competency: "collaboration" },
+  { id: "records", stage: "engage", competency: "critical-thinking" },
+  { id: "facilities", stage: "explore", competency: "critical-thinking" },
+  { id: "partners", stage: "evaluate", competency: "integrated-problem-solving" },
+] as const satisfies readonly { id: string; stage: Stage; competency: Competency }[];
 export type Stage = "engage" | "explore" | "explain" | "elaborate" | "evaluate";
 export type ResourceId = (typeof RESOURCES)[number]["id"];
 

@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
-import { ACTIVITY_MAX, CONTEXTS, contextOf, contextsFor, formOf, newBridge, planReady, preparedFor, PROGRAMMES, RESOURCES, usesOf, COOL_SCHOOL, EVIDENCE_DOMAINS, type Bridge, type HasProgramme, type ProgrammeId, type TopicId } from "@/lib/bridge";
+import { ACTIVITY_MAX, CONTEXTS, contextOf, contextsFor, formOf, newBridge, planReady, preparedFor, PROGRAMMES, RESOURCES, usesOf, COOL_SCHOOL, type Bridge, type HasProgramme, type ProgrammeId, type TopicId } from "@/lib/bridge";
 import { initialValues, type FormLimits } from "@/lib/form";
 import { format, type Lang } from "@/lib/i18n";
 import { BRIDGE_TEXT } from "@/lib/i18n/bridge";
-import { GSCA_TEXT } from "@/lib/i18n/gsca";
+import { PBD_TEXT } from "@/lib/i18n/pbd";
+import { SELECTED } from "@/lib/pbd";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { ACTIONS } from "@/lib/teacher";
 import { chipClass, inputClass } from "../fields";
@@ -272,7 +273,7 @@ function Plan({ lang, b, limits }: { lang: Lang; b: Bridge; limits: FormLimits }
               <div key={k}><dt className="font-bold">{k}</dt><dd>{v}</dd></div>
             ))}
           </dl>
-          <p className="mt-3">{t.gsca} {EVIDENCE_DOMAINS.map((d) => GSCA_TEXT[lang].domains[d].short).join(", ")}.</p>
+          <p className="mt-3">{t.esd} {SELECTED.map((c) => PBD_TEXT[lang].competencies[c]).join(", ")}.</p>
           <p className="mt-1 text-sm text-muted">{t.evidenceNote}</p>
         </details>
       )}
@@ -329,7 +330,7 @@ export function Uses({ lang, b }: { lang: Lang; b: Bridge }) {
             <div key={r.id} className="grid gap-x-4 sm:grid-cols-[13rem_1fr]" data-use={r.id}>
               <dt className="font-bold">{t.stages[r.stage]} · {t.resourceNames[r.id]}</dt>
               <dd>
-                {(w?.uses ?? t.usesOther)[r.id]} <span className="text-sm text-muted">GSCA: {GSCA_TEXT[lang].domains[r.domain].short}</span>
+                {(w?.uses ?? t.usesOther)[r.id]} <span className="text-sm text-muted">ESD: {PBD_TEXT[lang].competencies[r.competency]}</span>
               </dd>
             </div>
           ))}

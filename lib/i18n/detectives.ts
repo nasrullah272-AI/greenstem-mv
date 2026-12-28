@@ -1,4 +1,4 @@
-import type { Domain } from "../gsca";
+import type { Competency } from "../pbd";
 import type { Lang } from "./index";
 
 /** The one Specialist Investigation Activity Card (T18). Optional, a draft, not part of the core lesson. */
@@ -15,8 +15,8 @@ type Card = {
   recordNote: string;
   answersTitle: string;
   answers: string[];
-  gscaTitle: string;
-  gsca: { domain: Domain; text: string }[];
+  esdTitle: string;
+  esd: { competency: Competency; text: string }[];
   open: string;
 };
 
@@ -46,13 +46,12 @@ export const DETECTIVES: Record<Lang, Card> = {
     recordNote: "Isi dengan ukuran sendiri. Jangan reka data. Jika tiada kamera, biarkan suhu permukaan kosong.",
     answersTitle: "Tulis secara sendiri",
     answers: ["Corak yang saya lihat dan sebab saintifiknya:", "Bacaan yang mungkin mengelirukan, dan mengapa:", "Perubahan yang akan saya uji dahulu, dan bukti saya:"],
-    gscaTitle: "Pautan kepada domain GSCA",
-    gsca: [
-      { domain: "knowledge", text: "Menjelaskan corak dengan cara haba berpindah." },
-      { domain: "reasoning", text: "Mengukur secara konsisten dan menyoal bacaan yang mengelirukan." },
-      { domain: "values", text: "Menimbang siapa yang paling terkesan oleh tempat yang panas." },
-      { domain: "decision", text: "Memilih perubahan untuk diuji berdasarkan data." },
-      { domain: "collaboration", text: "Berkongsi peranan, kemudian menulis penjelasan sendiri." },
+    esdTitle: "Kompetensi kelestarian yang boleh dilihat",
+    esd: [
+      { competency: "critical-thinking", text: "Mengukur secara konsisten dan menyoal bacaan yang mengelirukan." },
+      { competency: "systems-thinking", text: "Mengaitkan haba dengan bahan, waktu dan orang yang paling terkesan." },
+      { competency: "integrated-problem-solving", text: "Memilih perubahan untuk diuji berdasarkan data." },
+      { competency: "collaboration", text: "Berkongsi peranan, kemudian menulis penjelasan sendiri." },
     ],
     open: "Buka kad aktiviti",
   },
@@ -81,13 +80,12 @@ export const DETECTIVES: Record<Lang, Card> = {
     recordNote: "Fill in your own measurements. Never invent data. Without a camera, leave surface temperature blank.",
     answersTitle: "Write on your own",
     answers: ["The pattern I see and its scientific reason:", "A reading that may mislead, and why:", "The change I would test first, and my evidence:"],
-    gscaTitle: "Links to GSCA domains",
-    gsca: [
-      { domain: "knowledge", text: "Explains the pattern by how heat travels." },
-      { domain: "reasoning", text: "Measures consistently and questions misleading readings." },
-      { domain: "values", text: "Weighs who is most affected by hot places." },
-      { domain: "decision", text: "Chooses a change to test from the data." },
-      { domain: "collaboration", text: "Shares roles, then writes an individual explanation." },
+    esdTitle: "Sustainability competencies you may see",
+    esd: [
+      { competency: "critical-thinking", text: "Measures consistently and questions misleading readings." },
+      { competency: "systems-thinking", text: "Links heat with materials, time of day and the people most affected." },
+      { competency: "integrated-problem-solving", text: "Chooses a change to test from the data." },
+      { competency: "collaboration", text: "Shares roles, then writes an individual explanation." },
     ],
     open: "Open the activity card",
   },

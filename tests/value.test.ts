@@ -4,7 +4,7 @@ import type { Lang } from "../lib/i18n";
 import { VALUE_TEXT } from "../lib/i18n/value";
 import { COOL_SCHOOL_JOURNEY, EMPTY_JOURNEY, STAGES } from "../lib/journey";
 import { beforeOf, DIMENSIONS, indicators, RISKS } from "../lib/command";
-import { BASELINE, breakEven, BUDGET_LINES, capacityOf, costOf, costPerPupil, costPerUse, FIELD_IDS, HORIZONS, invalidFields, judgements, KINDS, MODELS, PILOT, PILOT_BASE, purchases, rm, SAMPLE, type Assumptions, type Model } from "../lib/value";
+import { BASELINE, breakEven, BUDGET_LINES, capacityOf, costOf, costPerPupil, costPerUse, FIELD_IDS, HORIZONS, invalidFields, KINDS, MODELS, PILOT, PILOT_BASE, purchases, rm, type Assumptions, type Model } from "../lib/value";
 
 const LANGS: Lang[] = ["ms", "en"];
 const total = (m: Model, y: number, a: Assumptions = BASELINE) => costOf(m, a, y).total;
@@ -94,11 +94,6 @@ describe("the arithmetic", () => {
     expect(costPerUse("provider", BASELINE, 5)).toBeNull();
   });
 
-  it("assessment workload: 300 judgements for a class, 120 for a sample of ten with two scored again", () => {
-    expect(judgements(SAMPLE.classSize)).toBe(300);
-    expect(judgements(SAMPLE.students, SAMPLE.moderated)).toBe(120);
-  });
-
   it("formats money the same way everywhere", () => {
     expect([rm(0), rm(999), rm(1000), rm(1234567), rm(-22500), rm(138.888, true)]).toEqual(["RM0", "RM999", "RM1,000", "RM1,234,567", "−RM22,500", "RM138.89"]);
   });
@@ -132,7 +127,11 @@ describe("F13, F18: the Command Centre", () => {
 
   it("without a journey, synthetic values disappear instead of turning into zero", () => {
     expect(indicators(EMPTY_JOURNEY).filter((i) => i.kind === "synthetic")).toEqual([]);
-    expect(indicators(EMPTY_JOURNEY).find((i) => i.id === "gscaChange")).toMatchObject({ kind: "notMeasured", value: null });
+  });
+
+  it("learning has no baseline, no result and no borrowed target number", () => {
+    expect(all.find((i) => i.id === "competency")).toMatchObject({ kind: "notMeasured", value: null, target: null });
+    expect(VALUE_TEXT.en.indicators.competency.target).toMatch(/agreed following instrument validation and baseline/);
   });
 
   it("a half-typed simulator number never reaches the Command Centre", () => {

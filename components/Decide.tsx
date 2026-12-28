@@ -13,8 +13,7 @@ import { impactInputs, type ImpactInputs } from "@/lib/measures";
 import { PARTNERS } from "@/lib/mobilise";
 import { ORGANISATIONS } from "@/lib/opportunities";
 import { BASELINE, capacityOf, costOf, DECISIONS, KINDS, PILOT, rm, TARGETS, type Kind } from "@/lib/value";
-import { SYNTHETIC_RECORDS, summarise } from "@/lib/gsca";
-import { signed } from "./DotRow";
+import { signed } from "@/lib/pbd";
 import { useJourney } from "./JourneyState";
 import ContractView from "./ContractView";
 import KindBadge from "./KindBadge";
@@ -91,17 +90,16 @@ const GO: Record<Area, { tab?: Tab; anchor?: string; page?: string }> = {
   pilot: { tab: "pilot" }, resources: { tab: "pilot" }, finance: { tab: "simulator" }, partners: { page: "/connect" },
   outcomes: { anchor: "dimension-policy" }, equity: { anchor: "dimension-equity" }, value: { anchor: "dimensions-title" }, governance: { anchor: "conditions" },
 };
-const AREA_KIND: Record<Area, Kind> = { pilot: "assumption", outcomes: "synthetic", resources: "assumption", partners: "notMeasured", equity: "notMeasured", finance: "assumption", value: "notMeasured", governance: "notMeasured" };
+const AREA_KIND: Record<Area, Kind> = { pilot: "assumption", outcomes: "notMeasured", resources: "assumption", partners: "notMeasured", equity: "notMeasured", finance: "assumption", value: "notMeasured", governance: "notMeasured" };
 
 /** One line for each area a programme owner asks about, worked out from the same rules as the detail. */
 function Areas({ lang, onTab }: { lang: Lang; onTab: (t: Tab) => void }) {
   const w = GOVERNMENT_TEXT[lang];
-  const s = summarise(SYNTHETIC_RECORDS);
   const cap = capacityOf(PILOT.kits, PILOT.schools, BASELINE);
   const own = costOf("own", BASELINE, 5).total;
   const values: Record<Area, Record<string, string | number>> = {
     pilot: { schools: PILOT.schools, pupils: PILOT.pupils },
-    outcomes: { change: signed(s.change!), n: s.matched },
+    outcomes: {},
     resources: { needed: cap.needed, slots: cap.slots, percent: cap.utilisation.toFixed(1) },
     partners: { n: ORGANISATIONS.filter((o) => o.kind === "real").length },
     equity: { target: TARGETS.access },
@@ -196,7 +194,6 @@ function Centre({ lang, journey, onLoad, onTab }: { lang: Lang; journey: Journey
         </div>
       </section>
       <div className="grid items-start gap-4 lg:grid-cols-2">
-        {x.gsca && x.students !== null && <Groups lang={lang} x={x} />}
         <div id="conditions" className="scroll-mt-4"><Card title={t.risksTitle}>
           {(["pilot", "scale"] as const).map((b) => (
             <div key={b} className="mb-3" data-risks={b}>
@@ -280,7 +277,6 @@ function valueText(lang: Lang, r: Indicator): string {
   const w = VALUE_TEXT[lang].indicators[r.id].value;
   if (!r.value || !w) return VALUE_TEXT[lang].none;
   const v: Record<string, string | number> = { ...r.value };
-  if (r.id === "gscaChange") v.change = signed(v.change as number);
   if (r.id === "pilotCost") v.total = rm(v.total as number);
   if (r.id === "costPerPupil") v.cost = rm(v.cost as number, true);
   if (r.id === "costPerAccess") Object.assign(v, { own: rm(v.own as number), pool: rm(v.pool as number), percent: signed(v.percent as number) });
@@ -302,38 +298,11 @@ function Row({ lang, r }: { lang: Lang; r: Indicator }) {
         </p>
       )}
       {r.value && <p className="font-bold">{valueText(lang, r)}</p>}
-      {r.target !== null && w.target && (
+      {(r.target !== null || r.id === "competency") && w.target && (
         <p className="mt-1 flex flex-wrap items-center gap-2 text-muted">
-          <KindBadge lang={lang} kind="target" /> {format(w.target, { target: r.target })}
+          <KindBadge lang={lang} kind="target" /> {format(w.target, { target: r.target ?? "" })}
         </p>
       )}
     </li>
-  );
-}
-
-function Groups({ lang, x }: { lang: Lang; x: ImpactInputs }) {
-  const t = VALUE_TEXT[lang].groups;
-  const { summary, criterion } = x.gsca!;
-  const rows: [string, number][] = [
-    [t.rows.classroom, x.students!],
-    [t.rows.sampled, summary.students],
-    [t.rows.matched, summary.matched],
-    [format(t.rows.competent, { assessed: criterion.assessed }), criterion.reached],
-  ];
-  return (
-    <Card title={t.title}>
-      <p className="mb-3 text-sm">
-        {t.intro} <KindBadge lang={lang} kind="synthetic" />
-      </p>
-      <ul className="flex flex-col gap-2" data-groups>
-        {rows.map(([name, n]) => (
-          <li key={name} className="flex items-center justify-between gap-4 border-b border-line pb-2 text-sm last:border-0">
-            <span>{name}</span>
-            <strong className="text-xl tabular-nums">{n}</strong>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-3 rounded-lg bg-sun-soft p-3 text-sm text-sun-ink">{t.rule}</p>
-    </Card>
   );
 }
