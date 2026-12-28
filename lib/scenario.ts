@@ -7,10 +7,11 @@ import { changeOf, SELECTED } from "./pbd";
 import type { Learning, Results } from "./performance";
 import { BASELINE, capacityOf, costOf, HORIZONS, MODELS, type Assumptions } from "./value";
 
+/** onTarget: hubs that met at least 95% of requests. */
 export const AREAS = [
-  { id: "urban", schools: 750, hubs: 35, met: 735 },
-  { id: "rural", schools: 525, hubs: 25, met: 509 },
-  { id: "remote", schools: 225, hubs: 15, met: 196 },
+  { id: "urban", schools: 750, hubs: 35, onTarget: 33, met: 735 },
+  { id: "rural", schools: 525, hubs: 25, onTarget: 21, met: 509 },
+  { id: "remote", schools: 225, hubs: 15, onTarget: 3, met: 196 },
 ] as const;
 export type AreaId = (typeof AREAS)[number]["id"];
 const sum = (f: (a: (typeof AREAS)[number]) => number) => AREAS.reduce((n, a) => n + f(a), 0);
@@ -28,9 +29,6 @@ export const COSTS = HORIZONS.map((years) => ({ years, totals: MODELS.map((m) =>
 
 /** Requests met, for each area, as a share of the schools that asked. */
 export const areaShare = (a: (typeof AREAS)[number]) => (a.met / a.schools) * 100;
-/** Cumulative through the year. Invented; the last quarter equals the yearly figures. */
-export const QUARTERS = { met: [90, 93, 95, (MET / SCHOOLS) * 100], use: [50, 61, 67, (MET / SLOTS) * 100] } as const;
-
 const MATCHED = 900;
 const PAIRS = [[306, 603], [342, 621], [270, 540]] as const;
 export const LEARNING: Learning = { matched: MATCHED, complete: 90, hidden: false, rows: SELECTED.map((competency, i) => ({ competency, ...changeOf({ matched: MATCHED, before: PAIRS[i]![0], after: PAIRS[i]![1] })! })) };
@@ -49,3 +47,17 @@ export const RESULTS: Results = {
   maintenance: costOf("pool", ASSUMPTIONS, 1).maintenance,
   costPerUse: YEAR_ONE / MET,
 };
+
+export type TrendId = "prepTime" | "utilisation" | "fulfilment" | "access" | "onTime" | "functional" | "inventory";
+/** Each quarter, cumulative and invented. The last quarter is always the yearly result above. */
+export const TRENDS: Record<TrendId, readonly number[]> = {
+  prepTime: [12, 21, 28, RESULTS.prepTime!],
+  utilisation: [50, 61, 67, RESULTS.utilisation!],
+  fulfilment: [90, 93, 95, RESULTS.fulfilment!],
+  access: [86, 94, 98.7, RESULTS.access!],
+  onTime: [88, 92, 95, RESULTS.onTime!],
+  functional: [96, 97, 98, RESULTS.functional!],
+  inventory: [97, 98, 99, RESULTS.inventory!],
+};
+/** Remote schools' requests met in the first quarter. Invented. */
+export const REMOTE_START = 74;

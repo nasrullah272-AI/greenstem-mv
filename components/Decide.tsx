@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/lib/i18n";
+import { SCALE_TEXT } from "@/lib/i18n/scale";
 import { VIEWS, WORKSPACE_TEXT, type View } from "@/lib/i18n/workspace";
 import type { PilotData } from "@/lib/performance";
 import Governance from "./government/Governance";
@@ -47,15 +48,29 @@ export default function Decide({ lang }: { lang: Lang }) {
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
-  const results = view === "overview" || view === "performance";
+  const mode = SCALE_TEXT[lang].mode;
   return (
     <div className="flex flex-col gap-7">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
         <div>
           <h1 className="text-4xl">{w.title}</h1>
           <p className="mt-1 text-lg font-semibold text-leaf">{w.motto}</p>
+          <p className="text-muted">{w.promise}</p>
         </div>
-        <p className="text-muted">{w.promise}</p>
+        <fieldset data-mode={sim ? "simulation" : "actual"}>
+          <legend className="sr-only">{mode.label}</legend>
+          <div className="flex border-2 border-brand bg-white">
+            {([[false, mode.real], [true, mode.sim]] as const).map(([value, name]) => (
+              <label key={name} className="flex cursor-pointer" data-mode-option={value ? "simulation" : "actual"}>
+                <input type="radio" name="mode" checked={sim === value} onChange={() => {
+                  setSim(value);
+                  setForm(false);
+                }} className="peer sr-only" />
+                <span className="flex min-h-12 items-center px-4 font-bold text-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-teal">{name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
       </div>
       <div role="tablist" aria-label={w.title} className="flex flex-wrap gap-x-7 border-b border-line print:hidden">
         {VIEWS.map((id, i) => (
@@ -81,7 +96,7 @@ export default function Decide({ lang }: { lang: Lang }) {
           </button>
         ))}
       </div>
-      {sim && results && <SimulationBanner lang={lang} onClose={() => setSim(false)} />}
+      {sim && <SimulationBanner lang={lang} onClose={() => setSim(false)} />}
       <div role="tabpanel" id="decide-panel" aria-labelledby={`tab-${view}`} data-tab={view}>
         {view === "overview" && <Overview lang={lang} sim={sim} onSim={() => setSim(true)} onView={go} />}
         {view === "performance" && (form && !sim ? (
@@ -90,8 +105,8 @@ export default function Decide({ lang }: { lang: Lang }) {
             setForm(false);
           }} />
         ) : <Performance lang={lang} sim={sim} data={data} onData={() => setForm(true)} />)}
-        {view === "whatif" && <WhatIf lang={lang} />}
-        {view === "governance" && <Governance lang={lang} need={need} />}
+        {view === "whatif" && <WhatIf key={String(sim)} lang={lang} sim={sim} />}
+        {view === "governance" && <Governance lang={lang} sim={sim} need={need} />}
       </div>
     </div>
   );

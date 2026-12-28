@@ -2,55 +2,70 @@
 
 import { useState } from "react";
 import { format, type Lang } from "@/lib/i18n";
+import { SCALE_TEXT, type QuestionText } from "@/lib/i18n/scale";
 import { VALUE_TEXT } from "@/lib/i18n/value";
 import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
+import { oneDecimal } from "@/lib/pbd";
+import { ASSUMPTIONS } from "@/lib/scenario";
 import { BASELINE, costOf, HORIZONS, MODELS, rm } from "@/lib/value";
-import { QUESTIONS, SETUPS, sideOf, type Question } from "@/lib/whatif";
+import { PILOT_QUESTIONS, SCALE_QUESTIONS, SETUPS, sideOf, type Question } from "@/lib/whatif";
 import Simulator from "../Simulator";
 import { Fold, quiet } from "./ui";
 
+const textOf = (lang: Lang, q: Question): QuestionText => ({ ...WORKSPACE_TEXT[lang].whatif.questions, ...SCALE_TEXT[lang].whatif.questions })[q];
+const commas = (n: number) => Math.round(n).toLocaleString("en-US");
+const money = (n: number) => (Math.abs(n) >= 1e6 ? `RM${(n / 1e6).toFixed(2)}m` : rm(n));
+const showX = (q: Question, v: number) => {
+  const u = SETUPS[q].unitX;
+  return u === "rm" ? rm(v) : u === "percent" ? `${oneDecimal(v)}%` : Number.isInteger(v) ? commas(v) : oneDecimal(v);
+};
+const showY = (q: Question, v: number) => (SETUPS[q].unitY === "rm" ? money(v) : commas(v));
+
 /** One question, one slider, one graph, one reading. The full simulator folds away below. */
-export default function WhatIf({ lang }: { lang: Lang }) {
+export default function WhatIf({ lang, sim }: { lang: Lang; sim: boolean }) {
   const w = WORKSPACE_TEXT[lang].whatif;
-  const [q, setQ] = useState<Question>("service");
-  const [values, setValues] = useState<Record<Question, number>>({ service: SETUPS.service.start, uses: SETUPS.uses.start });
+  const big = SCALE_TEXT[lang].whatif;
+  const questions: readonly Question[] = sim ? SCALE_QUESTIONS : PILOT_QUESTIONS;
+  const [q, setQ] = useState<Question>(questions[0]!);
+  const [moved, setMoved] = useState<Partial<Record<Question, number>>>({});
   const s = SETUPS[q];
-  const t = w.questions[q];
-  const x = values[q];
+  const t = textOf(lang, q);
+  const x = moved[q] ?? s.start;
   const p = s.at(x);
   const side = sideOf(q, x);
-  const show = (v: number) => (q === "service" ? rm(v) : `${v.toFixed(Number.isInteger(v) ? 0 : 1)}%`);
+  const show = (v: number) => showX(q, v);
+  const costs = sim ? ASSUMPTIONS : BASELINE;
   const r = t.reading;
   const reading: [string, string][] = [
     [w.heads.changed, format(r.changed, { x: show(x) })],
-    [w.heads.result, format(r.result[side], { gap: rm(Math.abs(p.b - p.a)) })],
-    [w.heads.threshold, format(r.threshold, { t: show(s.threshold) })],
+    [w.heads.result, format(r.result[side], { gap: showY(q, Math.abs(p.b - (p.a ?? s.at(s.start).b))), a: p.a === null ? "" : showY(q, p.a), b: showY(q, p.b) })],
+    [w.heads.threshold, format(r.threshold, { t: s.threshold === null ? "" : show(s.threshold) })],
     [w.heads.action, r.action[side]],
   ];
   return (
     <div className="flex flex-col gap-9" data-whatif={q}>
       <div>
         <h2 className="text-3xl">{w.title}</h2>
-        <p className="mt-1 text-lg text-muted">{w.intro}</p>
+        <p className="mt-1 text-lg text-muted">{sim ? big.intro : w.intro}</p>
       </div>
       <fieldset>
         <legend className="sr-only">{w.pick}</legend>
-        <div className="flex flex-col gap-2 md:flex-row md:gap-4">
-          {QUESTIONS.map((id) => (
-            <label key={id} className="flex flex-1 cursor-pointer" data-question={id}>
+        <div className={`grid gap-2 md:gap-3 ${sim ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2"}`}>
+          {questions.map((id) => (
+            <label key={id} className="flex cursor-pointer" data-question={id}>
               <input type="radio" name="question" checked={q === id} onChange={() => setQ(id)} className="peer sr-only" />
-              <span className="flex min-h-14 w-full items-center border-2 border-line bg-white px-4 py-2 text-lg font-bold peer-checked:border-teal peer-checked:bg-brand-soft peer-focus-visible:outline-3 peer-focus-visible:outline-teal">{w.questions[id].name}</span>
+              <span className="flex min-h-14 w-full items-center border-2 border-line bg-white px-4 py-2 text-lg font-bold peer-checked:border-teal peer-checked:bg-brand-soft peer-focus-visible:outline-3 peer-focus-visible:outline-teal">{textOf(lang, id).name}</span>
             </label>
           ))}
         </div>
       </fieldset>
       <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[1.35fr_1fr] [&>*]:min-w-0">
         <div>
-          <Graph q={q} x={x} lang={lang} show={show} />
+          <Graph q={q} x={x} lang={lang} />
           <div className="mt-3">
             <label htmlFor="whatif-range" className="flex flex-wrap items-baseline justify-between gap-2 font-semibold"><span>{t.axis}</span><output htmlFor="whatif-range" className="text-3xl font-bold tabular-nums" data-value>{show(x)}</output></label>
-            <input id="whatif-range" type="range" min={s.min} max={s.max} step={s.step} value={x} aria-valuetext={show(x)} onChange={(e) => setValues({ ...values, [q]: Number(e.target.value) })} className="mt-2 h-11 w-full accent-teal" />
-            {x !== s.start ? <button type="button" onClick={() => setValues({ ...values, [q]: s.start })} className={quiet} data-reset-whatif>{w.reset}</button> : <p className="flex min-h-11 items-center text-muted">{format(t.now, { x: show(s.start) })}</p>}
+            <input id="whatif-range" type="range" min={s.min} max={s.max} step={s.step} value={x} aria-valuetext={show(x)} onChange={(e) => setMoved({ ...moved, [q]: Number(e.target.value) })} className="mt-2 h-11 w-full accent-teal" />
+            {x !== s.start ? <button type="button" onClick={() => setMoved({ ...moved, [q]: s.start })} className={quiet} data-reset-whatif>{w.reset}</button> : <p className="flex min-h-11 items-center text-muted">{format(t.now, { x: show(s.start) })}</p>}
           </div>
         </div>
         <dl className="flex flex-col" aria-live="polite" data-reading={side}>
@@ -59,8 +74,8 @@ export default function WhatIf({ lang }: { lang: Lang }) {
       </div>
       <div className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
         <section aria-labelledby="costs-title" className="min-w-0">
-          <h3 id="costs-title" className="font-display text-2xl font-semibold">{w.costs}</h3>
-          <p className="text-sm text-muted">{w.costsText}</p>
+          <h3 id="costs-title" className="font-display text-2xl font-semibold">{sim ? big.costs : w.costs}</h3>
+          <p className="text-sm text-muted">{sim ? big.costsText : w.costsText}</p>
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={w.costs}>
             <table className="mt-2 w-full border-collapse tabular-nums" data-costs>
               <thead><tr className="border-b-2 border-ink"><th /><>{MODELS.map((m) => <th key={m} scope="col" className="px-2 py-2 text-right align-bottom text-sm">{VALUE_TEXT[lang].sim.models[m].name}</th>)}</></tr></thead>
@@ -68,7 +83,7 @@ export default function WhatIf({ lang }: { lang: Lang }) {
                 {HORIZONS.map((y) => (
                   <tr key={y} className="border-b border-line" data-years={y}>
                     <th scope="row" className="whitespace-nowrap py-2 text-left">{format(VALUE_TEXT[lang].sim.years, { n: y }).replace(/^1 years/, "1 year")}</th>
-                    {MODELS.map((m) => <td key={m} className="px-2 py-2 text-right">{rm(costOf(m, BASELINE, y).total)}</td>)}
+                    {MODELS.map((m) => <td key={m} className="px-2 py-2 text-right">{rm(costOf(m, costs, y).total)}</td>)}
                   </tr>
                 ))}
               </tbody>
@@ -81,51 +96,56 @@ export default function WhatIf({ lang }: { lang: Lang }) {
         </section>
       </div>
       <p className="border-l-8 border-gold bg-sun-soft px-5 py-3 font-semibold text-sun-ink" data-audit>{w.audit}</p>
-      <Fold title={w.full} name="full-model"><Simulator lang={lang} /></Fold>
+      <Fold title={sim ? big.full : w.full} name="full-model"><Simulator lang={lang} /></Fold>
     </div>
   );
 }
 
-/** Cost of A and B along the assumption. A is dashed and B solid, both named on the line, so colour is never the only sign. */
-function Graph({ q, x, lang, show }: { q: Question; x: number; lang: Lang; show: (v: number) => string }) {
+/** The two lines along the assumption. A is dashed and B solid, both named on the graph, so colour is never the only sign. */
+function Graph({ q, x, lang }: { q: Question; x: number; lang: Lang }) {
   const w = WORKSPACE_TEXT[lang].whatif;
-  const t = w.questions[q];
+  const t = textOf(lang, q);
   const s = SETUPS[q];
   const W = 680, H = 360, L = 78, R = 16, T = 34, B = 40;
-  const steps = 60;
-  const points = Array.from({ length: steps + 1 }, (_, i) => s.at(s.min + ((s.max - s.min) * i) / steps));
-  const top = q === "service" ? 200000 : 2500;
-  const tick = q === "service" ? 50000 : 500;
+  const points = Array.from({ length: 121 }, (_, i) => s.at(s.min + ((s.max - s.min) * i) / 120));
   const px = (v: number) => L + ((v - s.min) / (s.max - s.min)) * (W - L - R);
-  const py = (v: number) => T + (1 - v / top) * (H - T - B);
+  const py = (v: number) => T + (1 - v / s.top) * (H - T - B);
   const here = s.at(x);
-  const ticksX = q === "service" ? [5000, 10000, 15000, 20000, 25000, 30000] : [0, 10, 20, 30, 40, 50, 60];
-  const line = (k: "a" | "b") => points.map((p) => `${px(p.x)},${py(p[k])}`).join(" ");
+  const single = here.a === null;
+  const line = (k: "a" | "b") => points.map((p) => `${px(p.x)},${py(p[k]!)}`).join(" ");
   const text = { fontSize: 15, fill: "#465a66" };
   const end = points.at(-1)!;
+  const upper = end.a === null || end.b > end.a ? "b" : "a";
+  const axis = (v: number) => (s.unitY === "count" ? commas(v) : v >= 1e6 ? `RM${v / 1e6}m` : v >= 10000 ? `RM${v / 1000}k` : rm(v));
+  const label = (k: "a" | "b") => py(end[k]!) + (k === upper && !single ? -12 : 25);
+  const lines = (single ? [[t.b, here.b]] : [[t.a, here.a!], [t.b, here.b]]) as [string, number][];
   return (
     <figure className="m-0" data-graph>
       <figcaption className="font-bold">{t.y}</figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${t.y}. ${t.a}: ${rm(here.a)}. ${t.b}: ${rm(here.b)}. ${w.threshold}: ${show(s.threshold)}.`} className="mt-1 w-full">
-        {Array.from({ length: top / tick + 1 }, (_, i) => i * tick).map((v) => (
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${t.y}. ${lines.map(([k, v]) => `${k}: ${showY(q, v)}`).join(". ")}.${s.threshold === null ? "" : ` ${w.threshold}: ${showX(q, s.threshold)}.`}`} className="mt-1 w-full">
+        {Array.from({ length: s.top / s.tick + 1 }, (_, i) => i * s.tick).map((v) => (
           <g key={v}>
             <line x1={L} x2={W - R} y1={py(v)} y2={py(v)} stroke="#d5dde2" />
-            <text x={L - 8} y={py(v) + 5} textAnchor="end" {...text}>{v >= 1000 && q === "service" ? `RM${v / 1000}k` : rm(v)}</text>
+            <text x={L - 8} y={py(v) + 5} textAnchor="end" {...text}>{axis(v)}</text>
           </g>
         ))}
-        {ticksX.map((v) => <text key={v} x={px(v)} y={H - 12} textAnchor={v === s.max ? "end" : v === s.min ? "start" : "middle"} {...text}>{q === "service" ? `RM${v / 1000}k` : `${v}%`}</text>)}
-        <line x1={px(s.threshold)} x2={px(s.threshold)} y1={T - 8} y2={H - B} stroke="#7f5a16" strokeWidth="2" strokeDasharray="3 4" />
-        <text x={px(s.threshold)} y={T - 14} textAnchor="middle" fontSize="15" fontWeight="700" fill="#7f5a16">{w.threshold}: {show(s.threshold)}</text>
-        <polyline points={line("a")} fill="none" stroke="#172b36" strokeWidth="3" strokeDasharray="10 6" />
+        {s.ticks.map((v) => <text key={v} x={px(v)} y={H - 12} textAnchor={v === s.max ? "end" : v === s.min ? "start" : "middle"} {...text}>{s.unitX === "rm" ? `RM${v / 1000}k` : showX(q, v)}</text>)}
+        {s.threshold !== null && (
+          <>
+            <line x1={px(s.threshold)} x2={px(s.threshold)} y1={T - 8} y2={H - B} stroke="#7f5a16" strokeWidth="2" strokeDasharray="3 4" />
+            <text x={px(s.threshold)} y={T - 14} textAnchor="middle" fontSize="15" fontWeight="700" fill="#7f5a16">{w.threshold}: {showX(q, s.threshold)}</text>
+          </>
+        )}
+        {!single && <polyline points={line("a")} fill="none" stroke="#172b36" strokeWidth="3" strokeDasharray="10 6" />}
         <polyline points={line("b")} fill="none" stroke="#087f8c" strokeWidth="4" />
-        <text x={W - R} y={py(end.a) + (q === "service" ? 24 : -12)} textAnchor="end" fontSize="16" fontWeight="700" fill="#172b36">{t.a}</text>
-        <text x={W - R} y={py(end.b) + (q === "service" ? -14 : 26)} textAnchor="end" fontSize="16" fontWeight="700" fill="#172b36">{t.b}</text>
         <line x1={px(x)} x2={px(x)} y1={T} y2={H - B} stroke="#087f8c" strokeWidth="1.5" />
-        <circle cx={px(x)} cy={py(here.a)} r="6" fill="#172b36" stroke="#f5f7fa" strokeWidth="2" />
+        {!single && <circle cx={px(x)} cy={py(here.a!)} r="6" fill="#172b36" stroke="#f5f7fa" strokeWidth="2" />}
         <circle cx={px(x)} cy={py(here.b)} r="8" fill="#087f8c" stroke="#f5f7fa" strokeWidth="2" data-marker />
+        {!single && <text x={W - R} y={label("a")} textAnchor="end" fontSize="16" fontWeight="700" fill="#172b36" stroke="#f5f7fa" strokeWidth="6" paintOrder="stroke">{t.a}</text>}
+        <text x={W - R} y={label("b")} textAnchor="end" fontSize="16" fontWeight="700" fill="#172b36" stroke="#f5f7fa" strokeWidth="6" paintOrder="stroke">{t.b}</text>
       </svg>
       <dl className="flex flex-wrap gap-x-10 gap-y-1 text-lg tabular-nums" data-now>
-        {([[t.a, here.a], [t.b, here.b]] as const).map(([k, v]) => <div key={k} className="flex gap-2"><dt>{k}:</dt><dd className="font-bold">{rm(v)}</dd></div>)}
+        {lines.map(([k, v]) => <div key={k} className="flex gap-2"><dt>{k}:</dt><dd className="font-bold">{showY(q, v)}</dd></div>)}
       </dl>
     </figure>
   );

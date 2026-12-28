@@ -6,15 +6,17 @@ import { DECISIONS } from "@/lib/value";
 import ContractView from "../ContractView";
 import PilotView from "../PilotView";
 import { List } from "../results/ui";
+import Recommendation from "./Recommendation";
 import { Fold } from "./ui";
 
 /** Who owns, who runs, and what must be true before money is spent. No organisation is named or implied. */
-export default function Governance({ lang, need }: { lang: Lang; need: boolean }) {
+export default function Governance({ lang, sim, need }: { lang: Lang; sim: boolean; need: boolean }) {
   const w = WORKSPACE_TEXT[lang].gov;
   const v = VALUE_TEXT[lang];
   const h3 = "mb-2 font-display text-2xl font-semibold";
   return (
     <div className="flex flex-col gap-10" data-governance>
+      {sim && <Recommendation lang={lang} />}
       <div>
         <h2 className="text-3xl">{w.title}</h2>
         <p className="mt-2 max-w-4xl border-l-8 border-teal pl-5 font-display text-2xl leading-snug" data-principle>{w.principle}</p>

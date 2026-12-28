@@ -2,11 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { beforeOf, CONFIRMED, GATES, RISKS, ROLES } from "../lib/governance";
 import type { Lang } from "../lib/i18n";
+import { SCALE_TEXT } from "../lib/i18n/scale";
 import { VALUE_TEXT } from "../lib/i18n/value";
 import { VIEWS, WORKSPACE_TEXT } from "../lib/i18n/workspace";
 import { DETAIL, DIMENSIONS, INDICATOR_IDS, INDICATORS, learningOf, MAIN, PILOT_CAPACITY, PILOT_GROUPS, pilotSchema, problemsIn, reached, resultsOf, TRIAL } from "../lib/performance";
 import * as sim from "../lib/scenario";
-import { SETUPS, sideOf } from "../lib/whatif";
+import { SCALE_QUESTIONS, SETUPS, sideOf } from "../lib/whatif";
 import { BASELINE, breakEven, costOf, costPerUse, PILOT } from "../lib/value";
 
 const LANGS: Lang[] = ["ms", "en"];
@@ -54,13 +55,14 @@ describe("the 1,500-school scenario", () => {
     expect(sim.COSTS[1]!.totals).toEqual([13500000, 10687500, 17250000]);
     expect(sim.AREAS.map((a) => sim.areaShare(a).toFixed(1))).toEqual(["98.0", "97.0", "87.1"]);
     expect([sim.RESULTS.fulfilment, sim.RESULTS.utilisation!.toFixed(1)]).toEqual([96, "71.1"]);
-    expect(sim.QUARTERS.met.at(-1)).toBe(sim.RESULTS.fulfilment);
+    for (const [id, v] of Object.entries(sim.TRENDS)) expect([v.length, v.at(-1)], id).toEqual([4, sim.RESULTS[id as sim.TrendId]]);
+    for (const a of sim.AREAS) expect(a.onTarget).toBeLessThanOrEqual(a.hubs);
   });
   it("carries the owner's label and names no programme, company or ministry", () => {
     expect(WORKSPACE_TEXT.en.sim.label).toBe("Illustrative simulation — not actual programme performance.");
     expect(WORKSPACE_TEXT.en.sim.name).toBe("1,500 schools — illustrative scale scenario");
-    expect(code).toMatch(/sim && results && <SimulationBanner/);
-    for (const l of LANGS) expect(JSON.stringify([WORKSPACE_TEXT[l].sim, WORKSPACE_TEXT[l].overview])).not.toMatch(/Duta Guru|PETRONAS|KPM|\bMOE\b|SMK|SK /);
+    expect(code).toMatch(/\{sim && <SimulationBanner/);
+    for (const l of LANGS) expect(JSON.stringify([WORKSPACE_TEXT[l].sim, WORKSPACE_TEXT[l].overview, SCALE_TEXT[l]])).not.toMatch(/Duta Guru|PETRONAS|KPM|\bMOE\b|SMK|SK /);
     expect(readFileSync("lib/scenario.ts", "utf8")).not.toMatch(/Duta Guru|PETRONAS|KPM|SMK/);
   });
 });
@@ -101,13 +103,26 @@ describe("What-if", () => {
   });
   it("use: B needs more than 20.8% extra comparable uses, and the text says that it is not universal", () => {
     const s = SETUPS.uses;
-    expect(s.threshold.toFixed(1)).toBe("20.8");
+    expect(s.threshold!.toFixed(1)).toBe("20.8");
     expect(s.at(0)).toEqual({ x: 0, a: costPerUse("own", BASELINE, 5), b: costPerUse("pool", BASELINE, 5) });
     expect([20, 21].map((x) => sideOf("uses", x))).toEqual(["aLower", "bLower"]);
     // Two ways to reach the same number.
     expect(s.at(21).b).toBeCloseTo(costOf("pool", BASELINE, 5).total / (60 * 1.21), 6);
     expect(WORKSPACE_TEXT.en.whatif.questions.uses.reading.threshold).toMatch(/not a universal limit/);
     expect(WORKSPACE_TEXT.ms.whatif.questions.uses.reading.threshold).toMatch(/bukan had sejagat/);
+  });
+  it("1,500 schools: six questions, all from the unchanged cost model, with hand-worked meeting points", () => {
+    expect(SCALE_QUESTIONS).toHaveLength(6);
+    expect(SETUPS.schools.at(1500)).toEqual({ x: 1500, a: 13500000, b: 10687500 });
+    expect(SETUPS.perHub.threshold).toBeCloseTo(15, 9);
+    expect(SETUPS.perHub.at(20)).toEqual({ x: 20, a: 9000, b: 7125 });
+    expect(SETUPS.hubService.threshold).toBeCloseTo(25500, 6);
+    expect(sideOf("hubService", 25500)).toBe("equal");
+    expect([1, 2, 3].map((k) => SETUPS.kits.at(k).b)).toEqual([675, 1350, 2025]);
+    expect(SETUPS.hubUses.threshold!.toFixed(1)).toBe("15.8");
+    expect(SETUPS.students.at(45000).b.toFixed(2)).toBe("80.83");
+    expect(["aLower", "equal", "bLower"]).toEqual([30000, 45000, 54000].map((x) => sideOf("students", x)));
+    for (const q of SCALE_QUESTIONS) for (const x of [SETUPS[q].min, SETUPS[q].max]) for (const v of [SETUPS[q].at(x).a ?? 0, SETUPS[q].at(x).b]) expect(v, q).toBeLessThanOrEqual(SETUPS[q].top);
   });
   it("says that an asset audit is needed and projects no saving", () => {
     expect(WORKSPACE_TEXT.en.whatif.audit).toMatch(/asset audit is needed.*no savings projection/);

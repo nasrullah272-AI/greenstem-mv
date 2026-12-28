@@ -1,12 +1,14 @@
 import { Fragment } from "react";
 import { format, type Lang } from "@/lib/i18n";
 import { PBD_TEXT } from "@/lib/i18n/pbd";
+import { SCALE_TEXT } from "@/lib/i18n/scale";
 import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
 import { oneDecimal, signed } from "@/lib/pbd";
 import { DETAIL, INDICATORS, learningOf, MAIN, PILOT_CAPACITY, reached, resultsOf, type IndicatorId, type Learning, type PilotData, type Results } from "@/lib/performance";
 import { LEARNING, PREP, RESULTS } from "@/lib/scenario";
 import { rm } from "@/lib/value";
 import { List } from "../results/ui";
+import Explorer from "./Explorer";
 import { Fold, outline } from "./ui";
 
 type Shown = { kind: "none" | "trial" | "simulation"; results: Results; learning: Learning | null; prepBefore: number | null };
@@ -27,7 +29,7 @@ export default function Performance({ lang, sim, data, onData }: { lang: Lang; s
         {!sim && <button type="button" onClick={onData} className={outline} data-update-data>{w.data.open}</button>}
       </div>
       {shown.kind === "trial" && <p role="status" className="border-l-8 border-gold bg-sun-soft px-5 py-3 text-lg font-bold text-sun-ink" data-trial>{t.trialLabel}</p>}
-      <Table lang={lang} ids={MAIN} shown={shown} />
+      {sim ? <><Explorer lang={lang} /><Fold title={SCALE_TEXT[lang].explore.all} name="all"><Table lang={lang} ids={MAIN} shown={shown} /></Fold></> : <Table lang={lang} ids={MAIN} shown={shown} />}
       <section aria-labelledby="learning-title" data-learning>
         <h3 id="learning-title" className="font-display text-2xl font-semibold">{t.learning}</h3>
         <p className="mt-1">{t.learningText}</p>

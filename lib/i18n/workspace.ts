@@ -1,12 +1,12 @@
 import type { Gate, Role } from "../governance";
 import type { Dimension, HorizonId, IndicatorId, PilotField, PilotGroup, Reporter } from "../performance";
 import type { AreaId } from "../scenario";
-import type { Question } from "../whatif";
+import type { PILOT_QUESTIONS } from "../whatif";
 import type { Lang } from "./index";
+import type { QuestionText } from "./scale";
 
 export const VIEWS = ["overview", "performance", "whatif", "governance"] as const;
 export type View = (typeof VIEWS)[number];
-type Reading = { changed: string; result: { aLower: string; equal: string; bLower: string }; threshold: string; action: { aLower: string; equal: string; bLower: string } };
 /** Wording of the four Government views (SPEC 18.27). */
 type Words = {
   title: string; motto: string; promise: string; views: Record<View, string>;
@@ -15,7 +15,7 @@ type Words = {
   overview: {
     decision: string; decisionText: string; ask: string; attention: string; items: { title: string; text: string; view: View; open: string }[];
     horizons: string; kpis: { schools: string; schoolsText: string; met: string; metText: string; use: string; useText: string; cost: string; costText: string };
-    areas: string; areaNames: Record<AreaId, string>; areaText: string; target: string; trend: string; trendText: string; series: { met: string; use: string }; quarter: string;
+    areaNames: Record<AreaId, string>; areaText: string;
     simDecision: string; simDecisionText: string; simWhy: string[];
   };
   horizons: Record<HorizonId, { name: string; when: string; text: string }>;
@@ -31,7 +31,7 @@ type Words = {
   };
   data: { open: string; title: string; intro: string; groups: Record<PilotGroup, string>; fields: Record<PilotField, string>; fill: string; apply: string; close: string; clear: string; whole: string; over: string; privacy: string };
   whatif: {
-    title: string; intro: string; pick: string; questions: Record<Question, { name: string; axis: string; unit: string; y: string; a: string; b: string; now: string; reading: Reading }>;
+    title: string; intro: string; pick: string; questions: Record<(typeof PILOT_QUESTIONS)[number], QuestionText>;
     threshold: string; heads: { changed: string; result: string; threshold: string; action: string }; reset: string;
     costs: string; costsText: string; differ: string; differItems: [string, string][]; audit: string; full: string;
   };
@@ -59,8 +59,7 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       ],
       horizons: "Empat ufuk masa",
       kpis: { schools: "sekolah", schoolsText: "{students} murid, {hubs} hab, {kits} kit", met: "permintaan dipenuhi", metText: "{met} daripada {all}", use: "slot kit digunakan", useText: "{met} daripada {slots}", cost: "kos tahun pertama", costText: "{each} bagi setiap penggunaan dipenuhi" },
-      areas: "Siapa yang mendapat alat apabila memerlukannya?", areaNames: { urban: "Bandar", rural: "Luar bandar", remote: "Pedalaman" }, areaText: "Permintaan dipenuhi, {schools} sekolah", target: "Sasaran cadangan {n}%",
-      trend: "Penggunaan meningkat sepanjang tahun", trendText: "Terkumpul sehingga setiap suku tahun, peratus", series: { met: "Permintaan dipenuhi", use: "Slot kit digunakan" }, quarter: "S{n}",
+      areaNames: { urban: "Bandar", rural: "Luar bandar", remote: "Pedalaman" }, areaText: "Permintaan dipenuhi, {schools} sekolah",
       simDecision: "Cadangan dalam senario ini", simDecisionText: "Teruskan di bandar dan luar bandar. Baiki akses pedalaman sebelum meluaskan.",
       simWhy: ["Jurang utama ialah pedalaman: 87.1% berbanding sasaran cadangan 95%.", "Penggunaan keseluruhan 71.1%, jadi semak jadual dan lokasi hab dahulu sebelum menambah kit.", "Jika hab tidak berdaya maju di sesuatu kawasan, nilai perkhidmatan penyedia atau LocalConnect."],
     },
@@ -112,11 +111,11 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       title: "Simulator What-if", intro: "Satu soalan, satu andaian, satu graf. Dua belas sekolah, lima tahun, angka ilustrasi.", pick: "Soalan",
       questions: {
         service: {
-          name: "Pada kos perkhidmatan berapakah berkongsi lebih murah?", axis: "Kos perkhidmatan setahun, Model B", unit: "RM", y: "Jumlah kos lima tahun", a: "A. Milik sekolah", b: "B. Dikongsi", now: "Andaian asal {x}",
+          name: "Pada kos perkhidmatan berapakah berkongsi lebih murah?", axis: "Kos perkhidmatan setahun, Model B", y: "Jumlah kos lima tahun", a: "A. Milik sekolah", b: "B. Dikongsi", now: "Andaian asal {x}",
           reading: { changed: "Kos perkhidmatan Model B ialah {x} setahun. Andaian lain tetap.", result: { aLower: "Model B {gap} lebih mahal daripada A dalam lima tahun.", equal: "Kedua-dua model sama kosnya dalam lima tahun.", bLower: "Model B {gap} lebih murah daripada A dalam lima tahun. Ini perbezaan ilustrasi, bukan penjimatan." }, threshold: "Titik pulang modal ialah {t} setahun.", action: { aLower: "Dapatkan kos perkhidmatan sebenar daripada pasaran sebelum memilih B. Jangan pilih A atas sebab kos sahaja.", equal: "Kos tidak lagi menentukan. Bandingkan akses, kebolehpercayaan dan risiko aset terbiar.", bLower: "Sahkan bahawa kos ini cukup untuk logistik dan penyelenggaraan yang boleh dipercayai." } },
         },
         uses: {
-          name: "Berapa banyak lagi penggunaan supaya berkongsi lebih berbaloi?", axis: "Penggunaan setara tambahan di bawah Model B, berbanding A", unit: "%", y: "Kos setiap penggunaan dipenuhi", a: "A. Milik sekolah", b: "B. Dikongsi", now: "Andaian asal {x}",
+          name: "Berapa banyak lagi penggunaan supaya berkongsi lebih berbaloi?", axis: "Penggunaan setara tambahan di bawah Model B, berbanding A", y: "Kos setiap penggunaan dipenuhi", a: "A. Milik sekolah", b: "B. Dikongsi", now: "Andaian asal {x}",
           reading: { changed: "Model B memenuhi {x} lebih banyak penggunaan setara daripada A.", result: { aLower: "Setiap penggunaan masih {gap} lebih mahal di bawah B.", equal: "Kos setiap penggunaan adalah sama.", bLower: "Setiap penggunaan {gap} lebih murah di bawah B. Jumlah perbelanjaan B masih lebih tinggi." }, threshold: "B perlu lebih daripada {t} penggunaan setara tambahan. Had ini bergantung pada andaian penggunaan A; ia bukan had sejagat.", action: { aLower: "Audit penggunaan alat yang sudah ada di sekolah. Uji permintaan sebenar dalam perintis.", equal: "Semak sama ada permintaan sebenar melepasi tahap ini.", bLower: "Sahkan bahawa penggunaan tambahan itu perlu untuk pembelajaran, bukan dijana untuk mencapai KPI." } },
         },
       },
@@ -150,8 +149,7 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       ],
       horizons: "Four time horizons",
       kpis: { schools: "schools", schoolsText: "{students} students, {hubs} hubs, {kits} kits", met: "of requests met", metText: "{met} of {all}", use: "of kit slots used", useText: "{met} of {slots}", cost: "first-year cost", costText: "{each} for each fulfilled use" },
-      areas: "Who gets equipment when they need it?", areaNames: { urban: "Urban", rural: "Rural", remote: "Remote" }, areaText: "Requests met, {schools} schools", target: "Proposed target {n}%",
-      trend: "Use grows through the year", trendText: "Cumulative to the end of each quarter, percent", series: { met: "Requests met", use: "Kit slots used" }, quarter: "Q{n}",
+      areaNames: { urban: "Urban", rural: "Rural", remote: "Remote" }, areaText: "Requests met, {schools} schools",
       simDecision: "Recommendation in this scenario", simDecisionText: "Continue in urban and rural areas. Fix remote access before scaling.",
       simWhy: ["The main gap is remote schools: 87.1% against a proposed target of 95%.", "Overall use is 71.1%, so review schedules and hub locations before adding kits.", "Where a hub is not viable, evaluate a provider's service or LocalConnect."],
     },
@@ -203,11 +201,11 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       title: "What-if Simulator", intro: "One question, one assumption, one graph. Twelve schools, five years, illustrative figures.", pick: "Question",
       questions: {
         service: {
-          name: "At what service cost does sharing become cheaper?", axis: "Service cost a year, Model B", unit: "RM", y: "Total cost over five years", a: "A. School-owned", b: "B. Shared", now: "Original assumption {x}",
+          name: "At what service cost does sharing become cheaper?", axis: "Service cost a year, Model B", y: "Total cost over five years", a: "A. School-owned", b: "B. Shared", now: "Original assumption {x}",
           reading: { changed: "Model B's service costs {x} a year. Everything else stays the same.", result: { aLower: "Model B costs {gap} more than A over five years.", equal: "Both models cost the same over five years.", bLower: "Model B costs {gap} less than A over five years. This is an illustrative difference, not a saving." }, threshold: "Break-even is {t} a year.", action: { aLower: "Get a real service cost from the market before choosing B. Do not choose A on cost alone.", equal: "Cost no longer decides. Compare access, reliability and the risk of idle assets.", bLower: "Confirm that this amount can pay for dependable logistics and maintenance." } },
         },
         uses: {
-          name: "How much more use makes sharing worthwhile?", axis: "Extra comparable uses under Model B, compared with A", unit: "%", y: "Cost for each fulfilled use", a: "A. School-owned", b: "B. Shared", now: "Original assumption {x}",
+          name: "How much more use makes sharing worthwhile?", axis: "Extra comparable uses under Model B, compared with A", y: "Cost for each fulfilled use", a: "A. School-owned", b: "B. Shared", now: "Original assumption {x}",
           reading: { changed: "Model B fulfils {x} more comparable uses than A.", result: { aLower: "Each use still costs {gap} more under B.", equal: "Each use costs the same.", bLower: "Each use costs {gap} less under B. B's total spending is still higher." }, threshold: "B needs more than {t} extra comparable uses. This depends on how often A is assumed to be used; it is not a universal limit.", action: { aLower: "Audit how often schools use the equipment they have. Test real demand in the pilot.", equal: "Check whether real demand goes beyond this level.", bLower: "Confirm that the extra use serves learning, and is not created to reach a KPI." } },
         },
       },
