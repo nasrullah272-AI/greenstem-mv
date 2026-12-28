@@ -33,7 +33,7 @@ Use B only after five clean rehearsals on the presentation laptop. Before B: ope
 | 3 Week 2 lesson | 0:37 | Week 2 is ready to open: lesson, slides, worksheet and rubric. It was drafted earlier with AI. The teacher reviews it and decides. | Minggu 2 sedia dibuka: pelajaran, slaid, lembaran kerja dan rubrik. Ia didraf lebih awal dengan AI. Guru menyemak dan memutuskan. |
 | 4 Equipment | 0:55 | Students ask where the heat enters. The teacher first checks what the school already has. | Murid bertanya di mana haba masuk. Guru menyemak dahulu alat yang ada di sekolah. |
 | 5 Request | 1:07 | Only what is missing would be borrowed. This request is simulated, and the lesson also works without it. | Hanya yang tiada akan dipinjam. Permintaan ini simulasi, dan pelajaran boleh dibuat tanpanya. |
-| 6 Who can help | 1:25 | In Week 3, students need feedback from someone who knows buildings. Two of these are real public organisations, not partners. One is invented. | Pada Minggu 3, murid perlukan maklum balas daripada orang yang tahu tentang bangunan. Dua ialah organisasi awam sebenar, bukan rakan kongsi. Satu rekaan. |
+| 6 Who can help | 1:25 | In Week 3, students need feedback from someone who knows buildings. The expert can come to school, students can visit, or they can talk online. The teacher chooses one. Two of these organisations are real, but not partners. | Pada Minggu 3, murid perlukan maklum balas daripada orang yang tahu tentang bangunan. Pakar boleh datang, murid boleh melawat, atau berbincang dalam talian. Guru memilih satu. Dua organisasi ini sebenar, tetapi bukan rakan kongsi. |
 | 7 Feedback | 1:37 | GreenSTEM prepares an enquiry for the teacher to copy. Nothing has been sent. The expert would question the design. The students would revise it and test again. | GreenSTEM menyediakan pertanyaan untuk disalin oleh guru. Tiada apa-apa dihantar. Pakar akan menyoal reka bentuk. Murid akan menambah baik dan menguji semula. |
 | 8 A score without evidence | 1:55 | In Week 4, each student is assessed individually. A good score, but no evidence. So, no total. | Pada Minggu 4, setiap murid ditaksir. Skor baik, tetapi tiada bukti. Jadi tiada jumlah. |
 | 9 Evidence | 2:03 | The teacher records what she saw. The picture is complete, and it shows what to teach next. This student is invented. | Guru merekod apa yang dilihat. Gambarannya lengkap, dan menunjukkan apa yang perlu diajar seterusnya. Murid ini rekaan. |
@@ -45,7 +45,9 @@ Use B only after five clean rehearsals on the presentation laptop. Before B: ope
 
 - That GreenSTEM improves results, saves money or saves teachers' time. Nothing has been measured.
 - That KPM, any school or any organisation has approved it or is a partner. Suruhanjaya Tenaga and UTM are named only from their public pages.
-- That the photographs show real GreenSTEM lessons. They are AI-generated illustrations.
+- That the photographs show real GreenSTEM lessons or a real visit. They are AI-generated illustrations. The visit building is invented; it is not Suruhanjaya Tenaga or UTM.
+- That the AI screen in the step 10 photograph is GreenSTEM. It is invented, and its caption says so.
+- That GreenSTEM has been tested on phones. It has been checked at phone and tablet sizes in Chrome, not on real devices.
 - That the prepared lesson is being generated now, or that AI generation works offline.
 - That a school was connected and then lost its connection, when you are using copy A.
 - That GSCA replaces PBD.

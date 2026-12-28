@@ -1,6 +1,6 @@
 # Image manifest: GreenSTEM V3.1
 
-Version 2, 27 December 2026. For the product owner, who arranges the images. The product already runs without them.
+Version 3, 28 December 2026. For the product owner, who arranges the images. **All 22 pictures and 3 extras were supplied on 28 December and are now in the product.** Where they appear and what differs from these prompts is in [IMAGE-REGISTER.md](IMAGE-REGISTER.md). This file is kept for replacements.
 
 **Needed by 30 December** to leave time for the full regression test before the freeze. If only some arrive, use this order: hero, connect-1 to connect-3, measure-3, create-1 to create-4, measure-1 and measure-2, fairness-1 to fairness-3, access-1 to access-3, instruments.
 
@@ -258,22 +258,3 @@ The characters are invented. Do not use a real student's or teacher's photograph
 - It is never used as evidence that GreenSTEM has been carried out.
 - The equipment and the test are scientifically plausible. A Science teacher should check `create-4`, `access-3` and `fairness-3`.
 - Motion is a slow drift and a crossfade between still images. It is never described as a recording.
-
-## Stand-ins in use now
-
-These four came with earlier versions. They are photorealistic, AI-generated and labelled, and each carries its own true caption.
-
-| Stand-in | Takes the place of | Why it should be replaced |
-|---|---|---|
-| `hero-aktiviti-sains.jpg` | `hero.jpg` | Uniform colours; shows a water activity, not the model classrooms |
-| `murid-ukur-suhu.jpg` | `create-4.jpg` | Hands only, no model |
-| `kit-urusetia.jpg` | `access-1.jpg` | Basic thermometers and stopwatches, not specialist instruments |
-| `perbincangan-kumpulan.jpg` | `measure-1.jpg` | A discussion, not a presentation |
-
-Until an image arrives, its frame is left out of the sequence. Where a sequence has no image at all, the screen shows the caption in words.
-
-## Register (completed when images are added)
-
-| File | Made with | Date | Supplied by | Checked for science and uniform |
-|---|---|---|---|---|
-| The four stand-ins | Not recorded in this repository | Before 10 December 2026 | Owner | Not checked |

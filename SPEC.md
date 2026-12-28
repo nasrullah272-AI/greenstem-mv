@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.14, 27 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.15, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -904,7 +904,7 @@ Five-year break-even: B at RM13,500 a year for the service; C at RM1,500 a year 
 
 **Appearance.** Premium institutional: Forest, Teal, Gold, Ink, Paper; Source Serif 4 for headings and Inter for text; one main action on a screen; square edges.
 
-**Photographs.** People, places and events are shown only by photorealistic images, never by simple drawn shapes. Images are AI-generated, supplied by the owner from `docs/IMAGE-MANIFEST.md`, stored in the app and labelled "AI-generated illustration. Not a real event." A missing picture shows a plain card with its caption. Movement is short, can be skipped, and stops when the device asks for reduced motion. Scientific diagrams (18.11) stay drawings, because accuracy matters more there.
+**Photographs.** People, places and events are shown only by photorealistic images, never by simple drawn shapes. Images are AI-generated, supplied by the owner from `docs/IMAGE-MANIFEST.md`, stored in the app and labelled "AI-generated illustration. Not a real event." Movement is short, can be skipped, and stops when the device asks for reduced motion. Scientific diagrams (18.11) stay drawings, because accuracy matters more there.
 
 ### 18.20 Guided ESD Project-Based Learning **[Decided — owner, 27 Dec 2026; built in T19w, teacher and curriculum validation pending]**
 
@@ -927,12 +927,23 @@ Five-year break-even: B at RM13,500 a year for the service; C at RM1,500 a year 
 
 **Showcase.** Still 12 steps and 180 seconds. The second step is the four-week plan; the next steps name their week. The internet step lists live AI, external websites, updated information and online communication as needing a connection.
 
+### 18.21 Photographs, visits and devices **[Decided — owner, 28 Dec 2026; built in T19x, science and uniform review pending]**
+
+**Photographs.** 25 AI-generated pictures supplied by the owner replace every stand-in and the drawn instruments. They are stored in the app, work offline, are never stretched, and are always labelled as illustrations. A caption says only what its picture shows. `docs/IMAGE-REGISTER.md` lists each one, its place and its known faults. A picture is never evidence or an instruction for the experiment.
+
+**Movement.** Sequences play once with crossfades and a slow drift, and can be skipped or replayed. Each new week or step fades in. Nothing moves when the device asks for reduced motion. The working screens stay beside the pictures.
+
+**LocalConnect has three ways to work together:** the expert comes to school, students go to the expert, or remote. The teacher may choose one to see only those opportunities, or leave all open. No project needs both a visit and a session at school. The visit pictures show an invented building, never a named organisation.
+
+**Devices.** The same pages adjust to phone, tablet and laptop. There is no separate mobile app. This is checked in Chrome at emulated screen sizes; real phones and tablets are not tested.
+
 ---
 
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.15 | 28 Dec 2026 | T19x: photographs, visit pathway, device checks (18.21). Aligned with BRIEF 2.15, ARCHITECTURE 1.15, TICKETS 3.15 |
 | 2.14 | 27 Dec 2026 | T19w: Guided ESD Project-Based Learning (18.20); showcase retold across four weeks. Aligned with BRIEF 2.14, ARCHITECTURE 1.14, TICKETS 3.14 |
 | 2.13 | 27 Dec 2026 | T19v: teacher-first V3.1 (18.19). Aligned with BRIEF 2.13, ARCHITECTURE 1.13, TICKETS 3.13 |
 | 2.12 | 27 Dec 2026 | T16 conditionally accepted. T19: financial refinements (18.17), guided demonstration and standalone copy of the whole journey (18.18). Aligned with BRIEF 2.12, ARCHITECTURE 1.12, TICKETS 3.12 |

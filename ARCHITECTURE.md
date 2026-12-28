@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.14, 27 December 2026. Reads with BRIEF.md v2.14 (what and why), SPEC.md v2.14 (full detail), TICKETS.md v3.14 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.15, 28 December 2026. Reads with BRIEF.md v2.15 (what and why), SPEC.md v2.15 (full detail), TICKETS.md v3.15 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -210,7 +210,7 @@ Why not a Vercel environment variable or a private server file: both would place
 - **Specialist equipment (T17r):** `lib/specialist.ts` holds instruments, profiles and `routeFor()`; wording is in `lib/i18n/specialist.ts`. Chosen questions and known equipment are optional answers in the same journey record, so readiness, allocation, request and LocalConnect all follow from one change.
 - **GSCA (T18):** `lib/gsca.ts` is pure arithmetic with a schema that accepts only invented identifiers. Records live in the journey (`gsca`), so they reach `impactInputs()` in `lib/measures.ts`, the single source for T16. `/measure` is in the offline pages.
 - **Decide (T16):** `lib/value.ts` holds the life-cycle and pilot sums, `lib/command.ts` the indicators. Assumptions live in the journey (`value`, `pilot`), in memory only. An invalid number hides the results and is never passed on.
-- **V3.1 (T19v):** `components/teacher/` is the Teacher Workspace, `components/showcase/` the three-minute showcase, `Decide` and `ContractView` the Government Workspace. `lib/showcase.ts` holds the steps; the state is `journey.demo`. `setAddress()` changes the address without a page move, so a refresh offline is reliable. `lib/scenes.ts` lists every photograph and which have been supplied. `data/opportunities.json` holds LocalConnect opportunities with their origin; `lib/opportunities.ts` checks and matches them. `/api/regenerate` also returns `origin` (`mock` or `new_ai_draft`). `lib/runtime.ts` is replaced in the standalone build.
+- **V3.1 (T19v):** `components/teacher/` is the Teacher Workspace, `components/showcase/` the three-minute showcase, `Decide` and `ContractView` the Government Workspace. `lib/showcase.ts` holds the steps; the state is `journey.demo`. `setAddress()` changes the address without a page move, so a refresh offline is reliable. `lib/scenes.ts` lists every photograph; `components/Photo.tsx` shows them with their label (T19x). `data/opportunities.json` holds LocalConnect opportunities with their origin; `lib/opportunities.ts` checks and matches them. `/api/regenerate` also returns `origin` (`mock` or `new_ai_draft`). `lib/runtime.ts` is replaced in the standalone build.
 - **Guided project (T19w):** `lib/project.ts` holds the weeks, minutes and links; wording is in `lib/i18n/project.ts`. `/project` joins the offline pages. No new state, storage, request or AI call.
 - **Standalone journey (T19):** `standalone/build.mjs` bundles `standalone/app/main.tsx` with Vite and fails if a website-only part was not replaced.
 - **Offline pack:** gained the readiness screen and the topic lists, so the form's lists also work offline. The lists are optional in the pack schema, so content already downloaded stays usable. Production lists validated records only.
@@ -327,6 +327,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.15 | 28 Dec 2026 | Photographs (`components/Photo.tsx`, `public/images/scenes`), three pathways in LocalConnect. Aligned with BRIEF 2.15, SPEC 2.15, TICKETS 3.15 |
 | 1.14 | 27 Dec 2026 | `/project` (5.5). Aligned with BRIEF 2.14, SPEC 2.14, TICKETS 3.14 |
 | 1.13 | 27 Dec 2026 | V3.1 pages and parts (5.5): `/connect`, `/showcase`, photographs, address without a page move. Aligned with BRIEF 2.13, SPEC 2.13, TICKETS 3.13 |
 | 1.12 | 27 Dec 2026 | Guided demonstration and one-file journey (5.5). Aligned with BRIEF 2.12, SPEC 2.12, TICKETS 3.12 |

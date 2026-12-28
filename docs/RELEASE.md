@@ -1,14 +1,16 @@
 # GreenSTEM V3.1 preview: test report, limits and checklist
 
-Date: 27 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from the V3.0 release candidate (`4f5de11`). Not merged to `main`; production is unchanged. V3.0 is kept unchanged on `release/v3.0-rc1` and in its own ZIP ([its report](RELEASE-V3.0.md)).
+Date: 28 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from the V3.0 release candidate (`4f5de11`). Not merged to `main`; production is unchanged. V3.0 is kept unchanged on `release/v3.0-rc1` and in its own ZIP ([its report](RELEASE-V3.0.md)).
 
-**Status: preview, awaiting photographs and review. Not ready for schools.** "Pass" means that the software behaves as written in one Linux workspace with Google Chrome. It does not mean that the science, the assessment or the cost assumptions are right.
+**Status: preview, with photographs, awaiting review. Not ready for schools.** "Pass" means that the software behaves as written in one Linux workspace with Google Chrome. It does not mean that the science, the assessment or the cost assumptions are right.
 
 ## 1. Test report
 
 | Area | Result |
 |---|---|
-| Automated tests | 426 of 426 |
+| Automated tests | 427 of 427 |
+| Phone and tablet sizes | Five emulated screens (360 and 390 pixel phones, a phone on its side, 768 and 1024 pixel tablets), both languages, by touch: 9 pages, the lesson, a visit enquiry and all 12 showcase steps. All passed after the fixes below |
+| Visit pathways and photo sequences | 30 of 30: each way shows only its own opportunities, keyboard, skip, replay, reduced motion, no stretching, nothing sent |
 | Four-week project page, both languages, online and offline | 70 of 70: every week, links to the existing screens, a teacher's own class kept, keyboard, nothing sent or stored |
 | Showcase on the website, both languages | 30 of 30: online, offline, connection lost at the reveal, immediate refresh, restart, remote keys, language change, nothing sent |
 | Standalone copy, all networking removed | 51 of 51: showcase, refresh, browser restart, teacher pages, Government Workspace, first PowerPoint export, folder name with spaces |
@@ -25,10 +27,16 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 
 **Unchanged from V3.0:** financial calculations, GSCA scoring, readiness and allocation rules, curriculum safeguards, service worker, limits and privacy controls.
 
+**Photographs (T19x):** 25 pictures, 7.4 MB, as supplied. The single offline file grew from 1.9 to 11 MB and opened in 0.5 seconds here, and in 1.9 seconds with the processor slowed four times. The website's offline download is 9.7 MB.
+
 **Guided project (T19w):** a new page and new wording only. The 120-minute lesson and its materials are unchanged.
 
 **Found and fixed**
 
+- On a phone, three showcase steps were wider than the screen, and on one of them the Next button did not respond. The earlier 390 pixel check missed this, because it did not imitate a real phone browser.
+- On a 1024 pixel tablet, the assessment chart was cut off.
+- Two photo steps were too tall for a 1366 × 768 screen.
+- Some small buttons in the lesson were hard to press with a finger.
 - Offline, the step in the address was up to a second or more behind the screen, so a quick refresh went back one step.
 - An answer from the test AI could have been labelled as live AI. The server now says where the text came from, and anything else is called sample text.
 
@@ -40,7 +48,9 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 - The week-by-week guidance was written during development and has not been reviewed by a teacher.
 - The page has one project. It does not create others, track progress or save anything.
 
-- **Most photographs are not made yet.** Four earlier AI-generated photographs stand in for `hero`, `create-4`, `access-1` and `measure-1`. The other places show a plain green card. The short photo sequences start only when their pictures exist, so they have not been seen with real pictures ([IMAGE-MANIFEST.md](IMAGE-MANIFEST.md)).
+- **Some photographs do not match the science.** Ten need a decision: two should be replaced if possible (`connect-3`: helmet and vest in a classroom, models of different sizes; `measure-3`: a craft knife, several changes at once) and eight need a Science teacher's view. Several show no heat source or an open model. All are listed in [IMAGE-REGISTER.md](IMAGE-REGISTER.md). They are illustrations; the lesson is the only guide.
+- **The remote pathway has no photograph of an online session.** A telephone call stands for it.
+- **Phones and tablets were emulated in Chrome.** No real phone, iPhone, Safari or Android device was used, and the offline download was not tried on one. The offline ZIP is meant for a laptop.
 - Real Gemini has not been tested on this version. No answer time has been recorded.
 - LocalConnect lists two real public organisations from their own pages, read on 27 December 2026. Neither has been contacted. Cost, group size and suitability for students are not published there. The other three organisations are invented.
 - The lesson is an AI draft on a SAMPLE curriculum record, in Bahasa Melayu.
@@ -48,13 +58,15 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 
 ## 3. Not tested
 
-The presentation laptop, projector and remote with V3.1; Microsoft Edge and Safari; Microsoft PowerPoint; a printer; a phone camera with the QR label; a screen reader. No teacher, scientist, safety officer or finance officer has reviewed it.
+The presentation laptop, projector and remote with V3.1; any real phone or tablet; Microsoft Edge and Safari; Microsoft PowerPoint; a printer; a phone camera with the QR label; a screen reader. No teacher, scientist, safety officer or finance officer has reviewed it.
 
 ## 4. Owner checklist
 
 None of these has been reported as done:
 
-- [ ] Master character reference and `hero` reviewed, then the other photographs (by 30 December)
+- [ ] Decision on the ten photographs marked in the image register
+- [ ] Uniform and science review of the photographs by a teacher (by 30 December)
+- [ ] The website opened once on a real phone, with the offline download
 - [ ] Teacher review of the four-week plan: hours, order and guidance (by 30 December)
 - [ ] Curriculum check of the project against the official DSKP
 - [ ] Teacher review of the lesson, shared control, GSCA rubric and activity card (by 30 December)

@@ -20,6 +20,7 @@ V3.0 adds a labelled demonstration of the proposed delivery model around the Les
 | `TICKETS.md` | Build order: Lesson Builder tickets, then the V3.0 demonstration (T13–T22) |
 | `AGENTS.md` / `CLAUDE.md` | House rules for the AI coding agent |
 | `docs/ACCEPTANCE.md` | F01–F12 acceptance record and the real-AI smoke test |
+| `docs/IMAGE-REGISTER.md` | The 25 photographs in the product: where each appears and its known faults |
 | `docs/IMAGE-MANIFEST.md` | The photographs V3.1 needs: prompts, sizes, placement and movement |
 | `docs/DEMO-GUIDE.md`, `docs/RELEASE.md` | What to say in three minutes; test report, limits and checklist. V3.0 versions are kept beside them |
 | `mockups/` | Round 1 screen mockups (open `mockups/index.html`): layout and wording. The Round 2 design sets the visual style |
@@ -56,7 +57,7 @@ Open **Luar talian & pelajaran tersimpan** while online and press **Muat turun u
 
 ## Tests
 
-`npm test` runs Vitest: 426 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
+`npm test` runs Vitest: 427 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
 
 `scripts/smoke.mjs` is the **real-AI smoke test**: 8 lessons (BM and English × 4 themes), reporting median and range of seconds against the 60-second target, failures, and whether each lesson has all 14 parts, the official code and correct minutes. Usage is in the file and in `docs/ACCEPTANCE.md`.
 
