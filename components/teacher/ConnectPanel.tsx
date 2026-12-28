@@ -6,6 +6,7 @@ import { CONNECT_TEXT } from "@/lib/i18n/connect";
 import { GSCA_TEXT } from "@/lib/i18n/gsca";
 import type { FormValues } from "@/lib/form";
 import type { Domain } from "@/lib/gsca";
+import type { ArrangementId } from "@/lib/mobilise";
 import { enquiry, matchOrganisations, type Need, type Opportunity, type Organisation } from "@/lib/opportunities";
 
 type Props = {
@@ -18,6 +19,8 @@ type Props = {
   onOpportunity: (p: Opportunity) => void;
   /** The showcase leaves out what a teacher needs only when planning for real. */
   brief?: boolean;
+  /** Only this way of working together. */
+  mode?: ArrangementId | null;
 };
 
 /** Copies text, or shows it for copying by hand where the browser does not allow it. */
@@ -40,13 +43,16 @@ export async function copyText(text: string): Promise<boolean> {
 const row = (on: boolean) => `block w-full cursor-pointer border-l-[6px] px-4 py-2.5 text-left ${on ? "border-teal bg-brand-soft" : "border-line bg-white hover:bg-brand-soft"}`;
 
 /** Who can help, what to do together, and how to ask. The same panel serves the workspace and the showcase. */
-export default function ConnectPanel({ lang, need, classInfo, organisation, opportunity, onOrganisation, onOpportunity, brief = false }: Props) {
+export default function ConnectPanel({ lang, need, classInfo, organisation, opportunity, onOrganisation, onOpportunity, brief = false, mode = null }: Props) {
   const t = CONNECT_TEXT[lang];
-  const all = matchOrganisations(need);
+  const all = matchOrganisations(need)
+    .map((o) => ({ ...o, opportunities: o.opportunities.filter((p) => mode === null || p.mode === mode) }))
+    .filter((o) => o.opportunities.length > 0);
   // The showcase has room for three: the real ones, then one invented.
   const list = brief ? all.slice(0, 3) : all;
   const o = list.find((x) => x.id === organisation);
   const p = o?.opportunities.find((x) => x.id === opportunity);
+  if (list.length === 0) return <p className="border-l-[6px] border-line bg-white px-4 py-3 text-muted" data-connect-panel>{t.pathNone}</p>;
   return (
     <div data-connect-panel>
       <div className={`grid items-start gap-x-6 gap-y-5 ${brief ? "lg:grid-cols-[1fr_1.45fr]" : "lg:grid-cols-[20rem_1fr]"}`}>

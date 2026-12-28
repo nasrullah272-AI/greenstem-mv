@@ -12,6 +12,7 @@ import { COOL_SCHOOL_JOURNEY, readinessOf } from "@/lib/journey";
 import { impactInputs, MEASURES, type ImpactInputs, type Measure as MeasureId } from "@/lib/measures";
 import { PARTNERS } from "@/lib/mobilise";
 import { useJourney } from "./JourneyState";
+import Photo from "./Photo";
 import { Badge, Card, List } from "./results/ui";
 import StudentAssessment from "./StudentAssessment";
 import DotRow, { Legend, signed } from "./DotRow";
@@ -32,9 +33,12 @@ export default function Measure({ lang }: { lang: Lang }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <div>
-        <h1 className="text-4xl font-bold">{t.title}</h1>
-        <p className="mt-2 max-w-3xl text-lg text-muted">{t.intro}</p>
+      <div className="grid items-center gap-x-10 gap-y-5 lg:grid-cols-[1fr_20rem]">
+        <div>
+          <h1 className="text-4xl font-bold">{t.title}</h1>
+          <p className="mt-2 max-w-3xl text-lg text-muted">{t.intro}</p>
+        </div>
+        <Photo lang={lang} id="measure-2" className="max-w-md" />
       </div>
       <div role="note" className="flex flex-col gap-2 rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sun-ink">
         <p className="flex items-start gap-3">

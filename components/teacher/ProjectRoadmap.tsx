@@ -8,6 +8,7 @@ import { COOL_SCHOOL_JOURNEY } from "@/lib/journey";
 import { OPEN_PATH, READY_WEEK, WEEKS, type OpenId, type WeekId } from "@/lib/project";
 import { DEMO_LESSON } from "@/lib/showcase";
 import { useJourney } from "../JourneyState";
+import Photo from "../Photo";
 import { usePreparedLesson } from "../usePreparedLesson";
 
 const list = "mt-1 list-disc space-y-1 pl-5";
@@ -81,6 +82,7 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
             <strong className="block text-lg">{t.choice}</strong>
             {w.choice}
           </p>
+          <Photo key={week.scene} lang={lang} id={week.scene} sizes="(min-width: 64rem) 36rem, 100vw" className="max-w-xl" />
         </div>
         <div className="flex flex-col gap-5">
           <div>

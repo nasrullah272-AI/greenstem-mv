@@ -1,60 +1,13 @@
-import type { Instrument, Theme } from "@/lib/specialist";
+import type { Theme } from "@/lib/specialist";
 
-/** Small original drawings for the kit and catalogue (T17r). Generic shapes: no brand, no photograph, works offline. */
+/** Small original symbols for the catalogue themes (T17r). Instruments are photographs (T19x). Generic shapes: no brand, no photograph, works offline. */
 const S = "#0f4a2a";
 const G = "#7fb5b9";
 const Y = "#f5b83d";
 const B = "#9ccfe8";
 const R = "#d9532c";
 const W = "#ffffff";
-const ART: Record<Instrument | Theme, React.ReactNode> = {
-  camera: (
-    <>
-      <rect x="14" y="8" width="36" height="30" rx="4" fill={W} />
-      <rect x="19" y="13" width="26" height="20" fill={B} />
-      <path d="M19 33l9-11 7 6 5-5 5 6v4z" fill={R} />
-      <path d="M22 24l6-6 7 5" stroke={Y} />
-      <path d="M26 38h12l-2 18h-8z" fill={G} />
-    </>
-  ),
-  loggers: (
-    <>
-      <rect x="8" y="10" width="34" height="26" rx="3" fill={W} />
-      <path d="M13 31l7-6 6 2 10-11" stroke={R} />
-      <path d="M13 32l9-3 14-5" stroke={S} />
-      <path d="M14 36v8c0 5 8 4 8 10M25 36v8c0 5 8 4 8 10M36 36v6c0 6 8 4 8 12" />
-      <circle cx="22" cy="56" r="3" fill={R} />
-      <circle cx="33" cy="56" r="3" fill={Y} />
-      <circle cx="44" cy="56" r="3" fill={G} />
-    </>
-  ),
-  sensors: (
-    <>
-      <rect x="10" y="12" width="26" height="40" rx="4" fill={W} />
-      <rect x="15" y="17" width="16" height="12" fill={G} />
-      <path d="M17 37h12M17 43h8" />
-      <path d="M48 20c6 8 8 11 8 15a8 8 0 0 1-16 0c0-4 2-7 8-15z" fill={B} />
-    </>
-  ),
-  anemometer: (
-    <>
-      <path d="M32 26v32M22 58h20" />
-      <path d="M32 26L14 16M32 26l18-10M32 26v-16" />
-      <path d="M8 18a7 7 0 0 1 12-6z" fill={G} />
-      <path d="M44 12a7 7 0 0 1 12 6z" fill={Y} />
-      <circle cx="32" cy="26" r="4" fill={W} />
-      <path d="M46 38h12M42 45h14" stroke={B} />
-    </>
-  ),
-  lightMeter: (
-    <>
-      <rect x="22" y="26" width="24" height="32" rx="3" fill={W} />
-      <rect x="26" y="31" width="16" height="9" fill={G} />
-      <path d="M27 47h14M27 52h9" />
-      <path d="M22 20a12 8 0 0 1 24 0z" fill={Y} />
-      <path d="M34 20v6M10 8l6 5M8 20h8M58 8l-6 5" />
-    </>
-  ),
+const ART: Record<Theme, React.ReactNode> = {
   building: (
     <>
       <path d="M8 28L32 10l24 18" fill="none" />
@@ -115,7 +68,7 @@ const ART: Record<Instrument | Theme, React.ReactNode> = {
 };
 
 /** Decorative: the name always stands beside it in text. */
-export default function KitArt({ name, className = "h-16 w-16" }: { name: Instrument | Theme; className?: string }) {
+export default function KitArt({ name, className = "h-16 w-16" }: { name: Theme; className?: string }) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" data-art={name} className={`shrink-0 rounded-lg bg-brand-soft p-1.5 ${className}`} fill="none" stroke={S} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       {ART[name]}

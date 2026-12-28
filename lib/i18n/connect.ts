@@ -18,6 +18,12 @@ type Words = {
   provenance: Record<(typeof PROVENANCES)[number], string>;
   categories: Record<Category, string>;
   modes: Record<ArrangementId, string>;
+  pathTitle: string;
+  pathNote: string;
+  pathText: Record<ArrangementId, string>;
+  pathOn: string;
+  pathOff: string;
+  pathNone: string;
   purpose: string;
   outcomes: string;
   mode: string;
@@ -67,6 +73,12 @@ export const CONNECT_TEXT: Record<Lang, Words> = {
     pickOrganisation: "Pilih satu organisasi untuk melihat peluangnya.",
     provenance: { published: "Diterbitkan oleh organisasi", proposed: "Cadangan kami, bukan program yang diterbitkan", invented: "Contoh rekaan" },
     categories: { expert: "Jemput pakar ke bilik darjah", visit: "Lawat bangunan atau tapak", workshop: "Bengkel STEM praktikal", mentor: "Bimbingan projek murid", challenge: "Cabaran STEM dunia sebenar", equipment: "Akses alat dan makmal", online: "Sesi pakar dalam talian", training: "Pembangunan profesional guru", citizenScience: "Sains warga", livingLab: "Makmal hidup kelestarian sekolah" },
+    pathTitle: "Bagaimana anda mahu bekerjasama?",
+    pathNote: "Pilih satu cara, atau biarkan semua. Fikirkan tujuan pembelajaran, akses murid dan keadaan sekolah. Projek tidak memerlukan lawatan dan sesi di sekolah sekali gus.",
+    pathText: { expertToSchool: "Pakar menyoal reka bentuk dan data murid di dalam kelas.", schoolToExpert: "Murid melihat ciri bangunan yang sebenar. Ikut peraturan lawatan sekolah anda.", remote: "Perbualan melalui telefon atau dalam talian, tanpa perjalanan." },
+    pathOn: "Dipilih. Tekan untuk lihat semua.",
+    pathOff: "Lihat peluang ini",
+    pathNone: "Tiada padanan untuk cara ini bagi topik ini. Cuba cara lain.",
     modes: { schoolToExpert: "Murid pergi kepada pakar", expertToSchool: "Pakar datang ke sekolah", remote: "Dari jauh" },
     purpose: "Tujuan",
     outcomes: "Murid dapat",
@@ -138,6 +150,12 @@ export const CONNECT_TEXT: Record<Lang, Words> = {
     pickOrganisation: "Choose an organisation to see what you could do.",
     provenance: { published: "Published by the organisation", proposed: "Our proposal, not a published programme", invented: "Invented example" },
     categories: { expert: "Invite an expert to the classroom", visit: "Visit a building or site", workshop: "Hands-on STEM workshop", mentor: "Mentoring for student projects", challenge: "Real-world STEM challenge", equipment: "Equipment and laboratory access", online: "Online expert session", training: "Teacher professional development", citizenScience: "Citizen science", livingLab: "School sustainability living lab" },
+    pathTitle: "How do you want to work together?",
+    pathNote: "Choose one way, or leave them all open. Think about the learning goal, access for every student and your school. A project does not need both a visit and a session at school.",
+    pathText: { expertToSchool: "The expert questions the students' designs and data in class.", schoolToExpert: "Students see the features of a real building. Follow your school's rules for visits.", remote: "A conversation by phone or online, with no travel." },
+    pathOn: "Chosen. Press to see all.",
+    pathOff: "See these opportunities",
+    pathNone: "No match for this way on this topic. Try another way.",
     modes: { schoolToExpert: "Students go to the expert", expertToSchool: "The expert comes to school", remote: "Remote" },
     purpose: "Purpose",
     outcomes: "Students can",

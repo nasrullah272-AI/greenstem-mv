@@ -68,7 +68,7 @@ export default function SummaryTab({
             </Badge>
           ))}
         </p>
-        <button type="button" onClick={onOpenDecision} className="mt-3 text-sm font-semibold text-brand underline">
+        <button type="button" onClick={onOpenDecision} className="mt-3 text-sm font-semibold text-brand underline min-h-11">
           {t.seeDecision} →
         </button>
       </Card>

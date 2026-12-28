@@ -10,6 +10,7 @@ type Words = {
     title: string;
     intro: string;
     core: string;
+    photos: string;
     pick: string;
     choose: string;
     level: string;
@@ -45,6 +46,7 @@ const ms: Words = {
     title: "Kit Siasatan Bangunan Pintar & Terma",
     intro: "Pelajaran teras hanya memerlukan alatan asas. Alat ini membuka soalan yang tidak dapat dijawab oleh termometer biasa. Pilih soalan dahulu; alat mengikut kemudian.",
     core: "Laluan asas kekal lengkap tanpa kit ini, dan ia tidak menjejaskan pentaksiran murid.",
+    photos: "Gambar alat ialah ilustrasi janaan AI. Ia bukan spesifikasi pembekal atau stok sebenar.",
     pick: "Apakah yang ingin disiasat oleh kelas ini?",
     choose: "Siasat soalan ini",
     level: "Tahap",
@@ -119,6 +121,7 @@ const en: Words = {
     title: "Smart Building & Thermal Investigation Kit",
     intro: "The core lesson needs only basic equipment. These instruments open questions that an ordinary thermometer cannot answer. Choose the question first; the instrument follows.",
     core: "The basic pathway is complete without this kit, and students' assessment does not depend on it.",
+    photos: "Pictures of instruments are AI-generated illustrations. They are not supplier specifications or real stock.",
     pick: "What does this class want to investigate?",
     choose: "Investigate this",
     level: "Level",

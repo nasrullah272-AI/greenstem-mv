@@ -7,7 +7,9 @@ import { NEEDS, needOf, type Need } from "@/lib/opportunities";
 import { chipClass } from "../fields";
 import { useJourney } from "../JourneyState";
 import LocalConnect from "../LocalConnect";
+import type { ArrangementId } from "@/lib/mobilise";
 import ConnectPanel from "./ConnectPanel";
+import Pathways from "./Pathways";
 
 /** Stage 5 (V3.1): from what the class investigates to who can help and how to ask. */
 export default function ConnectWorkspace({ lang }: { lang: Lang }) {
@@ -19,6 +21,7 @@ export default function ConnectWorkspace({ lang }: { lang: Lang }) {
   const need = chosen ?? suggested;
   const [organisation, setOrganisation] = useState<string | null>(null);
   const [opportunity, setOpportunity] = useState<string | null>(null);
+  const [mode, setMode] = useState<ArrangementId | null>(null);
   const reset = () => {
     setOrganisation(null);
     setOpportunity(null);
@@ -41,8 +44,10 @@ export default function ConnectWorkspace({ lang }: { lang: Lang }) {
         </div>
         <p className="mt-2 text-sm text-muted">{need === null ? t.pickNeed : chosen === null ? t.fromClass : null}</p>
       </fieldset>
+      <Pathways lang={lang} value={mode} onChange={(m) => { setMode(m); reset(); }} />
       {need && (
         <ConnectPanel
+          mode={mode}
           lang={lang}
           need={need}
           classInfo={journey.classInfo}

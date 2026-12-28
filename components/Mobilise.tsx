@@ -18,6 +18,7 @@ import EquipmentGuide from "./EquipmentGuide";
 import { chipClass } from "./fields";
 import GapList from "./GapList";
 import { useJourney } from "./JourneyState";
+import Photo from "./Photo";
 import { Card, List } from "./results/ui";
 import SpecialistKit, { Factors, OwnedQuestion } from "./SpecialistKit";
 
@@ -37,9 +38,12 @@ export default function Mobilise({ lang }: { lang: Lang }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="print:hidden">
-        <h1 className="text-4xl font-bold">{t.title}</h1>
-        <p className="mt-2 max-w-3xl text-lg text-muted">{t.intro}</p>
+      <div className="grid items-center gap-x-10 gap-y-5 lg:grid-cols-[1fr_20rem] print:hidden">
+        <div>
+          <h1 className="text-4xl font-bold">{t.title}</h1>
+          <p className="mt-2 max-w-3xl text-lg text-muted">{t.intro}</p>
+        </div>
+        <Photo lang={lang} id="access-1" className="max-w-md" />
       </div>
       <p role="note" className="flex items-start gap-3 rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sun-ink print:hidden">
         <span className="shrink-0 rounded bg-sun px-2 py-0.5 text-xs font-bold text-ink">{t.demoLabel}</span>

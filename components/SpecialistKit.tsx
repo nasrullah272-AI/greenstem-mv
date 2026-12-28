@@ -6,7 +6,7 @@ import { SPECIALIST_TEXT } from "@/lib/i18n/specialist";
 import { ownedOf } from "@/lib/readiness";
 import { INSTRUMENTS, LEVEL, PROFILES, type Instrument } from "@/lib/specialist";
 import { useJourney } from "./JourneyState";
-import KitArt from "./KitArt";
+import { InstrumentPhoto } from "./Photo";
 import { Badge } from "./results/ui";
 
 /** Yes or no for one instrument. Leaving it blank means "not checked", never "no". */
@@ -49,6 +49,7 @@ export default function SpecialistKit({ lang }: { lang: Lang }) {
         </h2>
         <p className="mt-2 max-w-3xl text-lg text-muted">{k.intro}</p>
         <p className="mt-2 max-w-3xl font-semibold">{k.core}</p>
+        <p className="mt-2 text-sm text-muted">{k.photos}</p>
       </div>
       <fieldset>
         <legend className="mb-3 text-xl font-bold">{k.pick}</legend>
@@ -60,7 +61,7 @@ export default function SpecialistKit({ lang }: { lang: Lang }) {
             return (
               <li key={i} className={`flex flex-col gap-3 rounded-lg border bg-white p-4 ${on ? "border-2 border-teal" : "border-line"}`} data-instrument={i} data-on={on}>
                 <div className="flex items-start gap-3">
-                  <KitArt name={i} />
+                  <InstrumentPhoto lang={lang} name={i} />
                   <div>
                     <p className="font-bold leading-snug">{w.question}</p>
                     <p className="mt-1 text-sm text-muted">{w.name}</p>

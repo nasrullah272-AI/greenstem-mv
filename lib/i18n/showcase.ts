@@ -41,7 +41,7 @@ export const SHOWCASE_TEXT: Record<Lang, Words> = {
     parts: {
       create: { headline: "Bimbing projek, minggu demi minggu", benefit: "Panduan ringkas apabila guru memerlukannya." },
       access: { headline: "Alat khusus tanpa perlu memilikinya", benefit: "Guna yang ada dahulu. Pinjam hanya yang tiada." },
-      connect: { headline: "Komuniti menjadi sebahagian bilik darjah", benefit: "Maklum balas pakar yang murid gunakan untuk menambah baik reka bentuk." },
+      connect: { headline: "Komuniti menjadi sebahagian bilik darjah", benefit: "Maklum balas pakar untuk reka bentuk murid." },
       measure: { headline: "Ukur perkara yang penting", benefit: "Bukti setiap murid. Tiada bukti, tiada skor." },
     },
     now: { open: "Pengenalan", roadmap: "Satu masalah, empat minggu", lesson: "Bahan Minggu 2 sudah ada", assets: "Semak alat sekolah dahulu", request: "Daripada permintaan ke bilik darjah", matches: "Siapa boleh membantu", together: "Cara bertanya", evidence: "Satu skor tanpa bukti", profile: "Bukti mengubah gambaran", connection: "Bagaimana jika internet gagal?", offline: "Pelajaran masih di sini", close: "Penutup" },
@@ -70,7 +70,7 @@ export const SHOWCASE_TEXT: Record<Lang, Words> = {
     parts: {
       create: { headline: "Guide a project, week by week", benefit: "Short guidance when the teacher needs it." },
       access: { headline: "Specialist technology without unnecessary ownership", benefit: "Use what is there first. Borrow only what is missing." },
-      connect: { headline: "The community becomes an extension of the classroom", benefit: "Expert feedback that students use to improve their designs." },
+      connect: { headline: "The community becomes an extension of the classroom", benefit: "Expert feedback on students' designs." },
       measure: { headline: "Measure what matters", benefit: "Evidence from each student. No evidence, no score." },
     },
     now: { open: "Introduction", roadmap: "One problem, four weeks", lesson: "Week 2 materials are ready", assets: "School equipment first", request: "From request to classroom", matches: "Who can help", together: "How to ask", evidence: "One score has no evidence", profile: "Evidence changes the picture", connection: "What if the internet fails?", offline: "The lesson is still here", close: "Closing" },

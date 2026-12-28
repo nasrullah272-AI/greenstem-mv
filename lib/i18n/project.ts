@@ -118,7 +118,7 @@ export const PROJECT_TEXT: Record<Lang, Words> = {
         ready: ["Langkah ujian dan penambahbaikan dalam pelajaran Cool School", "Pertanyaan LocalConnect untuk disalin"],
         proposed: ["Rekod maklum balas", "Lembaran data ujian kedua"],
         equipment: "Model dan termometer yang sama.",
-        connect: "Pakar sebagai mentor: di sekolah atau dalam talian. Anda yang menghubungi mereka.",
+        connect: "Satu pautan pakar jika sesuai: di sekolah, melalui lawatan atau dalam talian. Anda yang memilih dan menghubungi.",
         evidence: "Keputusan dan kerjasama, diperhatikan bagi setiap murid.",
       },
       communicate: {
@@ -208,7 +208,7 @@ export const PROJECT_TEXT: Record<Lang, Words> = {
         ready: ["Test and improvement steps in the Cool School lesson", "A LocalConnect enquiry to copy"],
         proposed: ["Feedback record", "Second-test data sheet"],
         equipment: "The same models and thermometers.",
-        connect: "An expert as mentor: at school or online. You make the contact.",
+        connect: "One expert link if it helps: at school, on a visit or online. You choose and make the contact.",
         evidence: "Decision-making and collaboration, seen for each student.",
       },
       communicate: {

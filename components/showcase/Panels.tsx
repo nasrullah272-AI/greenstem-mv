@@ -22,7 +22,7 @@ import { buildSlides } from "@/lib/slides";
 import { INSTRUMENTS, type Instrument } from "@/lib/specialist";
 import DotRow, { Legend } from "../DotRow";
 import { useJourney } from "../JourneyState";
-import KitArt from "../KitArt";
+import { InstrumentPhoto } from "../Photo";
 import { useLessonState, type CurrentLesson } from "../LessonState";
 import { useOffline } from "../offline/useOffline";
 import { SlideFrame } from "../results/SlideMode";
@@ -273,8 +273,8 @@ export function AccessPanel({ lang, requested, onRequest }: { lang: Lang; reques
       <table className="w-full border-collapse border-t-2 border-ink">
         <thead>
           <tr className="text-left text-sm">
-            {t.head.map((h) => (
-              <th key={h} scope="col" className="border-b border-line py-2 pr-3">
+            {t.head.map((h, i) => (
+              <th key={h} scope="col" className={`border-b border-line py-2 pr-3 ${i === 1 ? "hidden sm:table-cell" : ""}`}>
                 {h}
               </th>
             ))}
@@ -285,12 +285,16 @@ export function AccessPanel({ lang, requested, onRequest }: { lang: Lang; reques
             <tr key={l.item} data-line={l.item} data-source={l.source}>
               <th scope="row" className="border-b border-line py-1.5 pr-3 text-left">
                 <span className="flex items-center gap-3">
-                  {isInstrument(l.item) ? <KitArt name={l.item} className="h-11 w-11" /> : <span className="h-11 w-11" />}
-                  {names[l.item]}
+                  {isInstrument(l.item) ? <InstrumentPhoto lang={lang} name={l.item} className="w-14 sm:w-[4.5rem]" /> : <span className="hidden w-[4.5rem] shrink-0 sm:block" />}
+                  <span>
+                    {names[l.item]}
+                    {/* On a phone the question goes under the name, so that the table fits. */}
+                    <span className="block text-sm font-normal sm:hidden">{isInstrument(l.item) ? kit[l.item].question : t.air}</span>
+                  </span>
                 </span>
               </th>
-              <td className="border-b border-line py-1.5 pr-3">{isInstrument(l.item) ? kit[l.item].question : t.air}</td>
-              <td className={`w-52 border-b border-line py-1.5 font-bold ${l.source === "assets" ? "text-leaf" : "text-ochre"}`}>{from(l)}</td>
+              <td className="hidden border-b border-line py-1.5 pr-3 sm:table-cell">{isInstrument(l.item) ? kit[l.item].question : t.air}</td>
+              <td className={`w-28 border-b border-line py-1.5 font-bold sm:w-52 ${l.source === "assets" ? "text-leaf" : "text-ochre"}`}>{from(l)}</td>
             </tr>
           ))}
         </tbody>

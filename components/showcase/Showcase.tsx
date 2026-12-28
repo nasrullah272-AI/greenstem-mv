@@ -11,7 +11,7 @@ import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { IDENTITY } from "@/lib/identity";
 import { WEEKS } from "@/lib/project";
 import { setAddress } from "@/lib/runtime";
-import { pictureOf } from "@/lib/scenes";
+import { srcOf } from "@/lib/scenes";
 import { clock, DEMO_LESSON, FILMS, showcaseJourney, stepInAddress, stepIndex, STEPS, TOTAL_SECONDS, WEEK_OF } from "@/lib/showcase";
 import { ACTIONS } from "@/lib/teacher";
 import { useJourney } from "../JourneyState";
@@ -22,7 +22,7 @@ import { useOffline } from "../offline/useOffline";
 import { LeafMark } from "../SiteHeader";
 import ConnectPanel from "../teacher/ConnectPanel";
 import { usePreparedLesson } from "../usePreparedLesson";
-import Film, { shot } from "./Film";
+import Film from "./Film";
 import { AccessPanel, CreatePanel, FairnessPanel, MeasurePanel } from "./Panels";
 
 const LAST = STEPS.length - 1;
@@ -141,14 +141,14 @@ export default function Showcase({ lang }: { lang: Lang }) {
   const has = (id: Parameters<typeof stepIndex>[0]) => at >= stepIndex(id);
   const film = FILMS[step.id];
   const week = WEEK_OF[step.id];
-  const button = "min-h-11 px-5 font-bold disabled:opacity-40";
+  const button = "min-h-11 px-3 font-bold sm:px-5 disabled:opacity-40";
   return (
     <Frame lang={lang} path={`/showcase?step=${at + 1}`}>
       <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none" data-step={step.id} data-part={step.part}>
         {step.part === "open" && <Opening lang={lang} />}
         {step.part === "close" && <Closing lang={lang} />}
         {step.part !== "open" && step.part !== "close" && (
-          <div className="grid flex-1 items-start gap-x-11 gap-y-6 px-6 py-6 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:px-12">
+          <div className="grid flex-1 grid-cols-[minmax(0,1fr)] items-start gap-x-11 gap-y-6 px-6 py-6 lg:py-4 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:px-12">
             <div>
               {step.part !== "fairness" && (
                 <>
@@ -239,7 +239,6 @@ function Frame({ lang, path, children }: { lang: Lang; path: string; children: R
 /** The opening and closing photograph, with words on solid Forest so that they are always readable. */
 function Cover({ lang, title, children }: { lang: Lang; title?: string; children?: React.ReactNode }) {
   const t = SHOWCASE_TEXT[lang];
-  const p = pictureOf("hero")!;
   return (
     <div className="on-dark grid flex-1 bg-brand text-white lg:grid-cols-[5fr_6fr]">
       <div className="flex flex-col justify-center gap-5 px-6 py-10 lg:px-12">
@@ -250,7 +249,7 @@ function Cover({ lang, title, children }: { lang: Lang; title?: string; children
       </div>
       <div className="relative min-h-72 overflow-hidden">
         <div className="film-0 absolute inset-0">
-          <Image src={p.src} alt={shot(lang, p).alt} fill priority sizes="(min-width: 64rem) 55vw, 100vw" className="object-cover object-[80%_center]" />
+          <Image src={srcOf("hero")} alt={TEACHER_TEXT[lang].scenes.hero.alt} fill priority sizes="(min-width: 64rem) 55vw, 100vw" className="object-cover object-[80%_center]" />
         </div>
         <p className="absolute bottom-0 right-0 bg-ink/80 px-3 py-1.5 text-sm">{TEACHER_TEXT[lang].illustration}</p>
       </div>

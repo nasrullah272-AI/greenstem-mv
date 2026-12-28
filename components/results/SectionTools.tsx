@@ -55,7 +55,7 @@ export default function SectionTools({
               type="button"
               onClick={() => open(id, "edit")}
               aria-expanded={mode?.id === id && mode.kind === "edit"}
-              className="rounded px-2 py-0.5 text-brand underline hover:bg-brand-soft"
+              className="min-h-10 rounded px-2 text-brand underline hover:bg-brand-soft"
             >
               {t.edit.button}
             </button>
@@ -64,7 +64,7 @@ export default function SectionTools({
                 type="button"
                 onClick={() => open(id, "regenerate")}
                 aria-expanded={mode?.id === id && mode.kind === "regenerate"}
-                className="rounded px-2 py-0.5 text-brand underline hover:bg-brand-soft"
+                className="min-h-10 rounded px-2 text-brand underline hover:bg-brand-soft"
               >
                 {t.regenerate.button}
               </button>

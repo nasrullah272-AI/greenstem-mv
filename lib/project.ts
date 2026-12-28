@@ -4,12 +4,14 @@
  * only when each week happens and which working screen it uses. It is a plan, not a project manager:
  * nothing here is saved, tracked or scored.
  */
+import type { SceneId } from "./scenes";
+
 export const WEEKS = [
-  { id: "discover", minutes: 60, open: ["lesson", "measure"] },
-  { id: "investigate", minutes: 120, open: ["lesson", "kit"] },
-  { id: "innovate", minutes: 120, open: ["lesson", "connect"] },
-  { id: "communicate", minutes: 60, open: ["lesson", "measure"] },
-] as const satisfies readonly { id: string; minutes: number; open: readonly ("lesson" | "kit" | "connect" | "measure")[] }[];
+  { id: "discover", minutes: 60, open: ["lesson", "measure"], scene: "create-2" },
+  { id: "investigate", minutes: 120, open: ["lesson", "kit"], scene: "create-4" },
+  { id: "innovate", minutes: 120, open: ["lesson", "connect"], scene: "measure-3" },
+  { id: "communicate", minutes: 60, open: ["lesson", "measure"], scene: "measure-1" },
+] as const satisfies readonly { id: string; minutes: number; open: readonly ("lesson" | "kit" | "connect" | "measure")[]; scene: SceneId }[];
 export type WeekId = (typeof WEEKS)[number]["id"];
 export type OpenId = (typeof WEEKS)[number]["open"][number];
 

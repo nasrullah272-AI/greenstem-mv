@@ -1,7 +1,7 @@
 import type { Lang } from "@/lib/i18n";
 import { DETECTIVES } from "@/lib/i18n/detectives";
 import { GSCA_TEXT } from "@/lib/i18n/gsca";
-import KitArt from "./KitArt";
+import { InstrumentPhoto } from "./Photo";
 import ThermalPicture from "./ThermalPicture";
 
 /** Thermal Detectives: one optional card that ties the specialist kit to the lesson and to GSCA. Prints on its own when open. */
@@ -10,7 +10,7 @@ export default function ActivityCard({ lang }: { lang: Lang }) {
   return (
     <details id="activity" className="scroll-mt-4 rounded-lg border-[1.5px] border-[#7fb5b9] bg-white print:border-0" data-activity>
       <summary className="flex min-h-16 cursor-pointer flex-wrap items-center gap-4 p-4 print:list-none">
-        <KitArt name="camera" className="h-14 w-14" />
+        <InstrumentPhoto lang={lang} name="camera" className="w-20" />
         <span className="flex-1">
           <span className="block text-sm font-bold text-leaf">{c.kind}</span>
           <span className="block text-xl font-bold">{c.title}</span>

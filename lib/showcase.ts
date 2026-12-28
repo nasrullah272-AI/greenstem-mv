@@ -42,11 +42,11 @@ export const WEEK_OF: Partial<Record<StepId, WeekId>> = {
 
 /** The photographs that play once after a step's action. The other steps show the first one, still. */
 export const FILMS: Partial<Record<StepId, readonly SceneId[]>> = {
-  roadmap: ["create-1", "create-2"],
+  roadmap: ["create-1", "create-1-laptop", "create-2"],
   lesson: ["create-3", "create-4"],
   assets: ["access-1"],
   request: ["access-1", "access-2", "access-3"],
-  matches: ["connect-1"],
+  matches: ["connect-1", "connect-4"],
   together: ["connect-2", "connect-3", "measure-3"],
   evidence: ["measure-1"],
   profile: ["measure-1", "measure-2"],

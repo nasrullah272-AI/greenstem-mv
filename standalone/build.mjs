@@ -41,7 +41,7 @@ const { packLessons } = await import("../lib/offline/lessons.ts");
 const { allLists } = await import("../lib/curriculum.ts");
 const { buildSlides } = await import("../lib/slides.ts");
 const { IDENTITY } = await import("../lib/identity.ts");
-const { pictureOf, SCENES } = await import("../lib/scenes.ts");
+const { srcOf, SCENES } = await import("../lib/scenes.ts");
 const { default: Pptx } = await import("pptxgenjs");
 
 let commit = "local";
@@ -155,7 +155,7 @@ async function buildJourney() {
   // SAMPLE curriculum is allowed here only because this folder is never deployed or committed.
   const pack = { version, commit, builtAt: new Date().toISOString(), pages: [], files: [], lessons: packLessons(exemplarsJson, { production: false }), curriculum: allLists({ allowSample: true }) };
   // Every photograph a screen can show, so that no picture is ever missing offline.
-  const sources = new Set(["/images/kit-urusetia.jpg", ...SCENES.map((id) => pictureOf(id)?.src).filter(Boolean)]);
+  const sources = new Set(["/images/kit-urusetia.jpg", ...SCENES.map(srcOf)]);
   const pictures = Object.fromEntries([...sources].map((src) => [src, `data:image/jpeg;base64,${readFileSync(join(ROOT, "public", src)).toString("base64")}`]));
   const DATA = { "virtual:greenstem-pack": pack, "virtual:greenstem-images": pictures };
   const swapped = new Set();

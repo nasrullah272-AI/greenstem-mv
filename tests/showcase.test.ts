@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import exemplarsJson from "../data/exemplars.json";
 import { changeOf, nextFocus, resultOf, SYNTHETIC_RECORDS, withMark } from "../lib/gsca";
@@ -10,7 +10,11 @@ import { COOL_SCHOOL_JOURNEY, readinessOf } from "../lib/journey";
 import { impactInputs } from "../lib/measures";
 import { allocate, requested } from "../lib/mobilise";
 import { OFFLINE_PAGES } from "../lib/offline/config";
-import { filmOf, pictureOf, SCENES, STAND_INS, SUPPLIED } from "../lib/scenes";
+import { noteOf } from "../components/Photo";
+import { PATHWAYS } from "../components/teacher/Pathways";
+import { CONNECT_TEXT } from "../lib/i18n/connect";
+import { ARRANGEMENTS } from "../lib/mobilise";
+import { SCENES, srcOf } from "../lib/scenes";
 import { clock, DEMO_LESSON, FILMS, PARTS, showcaseJourney, startOf, stepInAddress, stepIndex, STEPS, STUDENT, TOTAL_SECONDS, withEvidence } from "../lib/showcase";
 import { BASELINE, breakEven, costOf } from "../lib/value";
 import { APP_TEXT } from "../standalone/app/text";
@@ -99,32 +103,37 @@ describe("Product Showcase (V3.1)", () => {
 describe("photographs (V3.1)", () => {
   it("every photograph in use is stored in the product and light enough to travel in one file", () => {
     for (const id of SCENES) {
-      const p = pictureOf(id);
-      if (!p) continue;
-      expect(existsSync(`public${p.src}`), p.src).toBe(true);
-      expect(statSync(`public${p.src}`).size, p.src).toBeLessThan(400_000);
+      expect(existsSync(`public${srcOf(id)}`), id).toBe(true);
+      expect(statSync(`public${srcOf(id)}`).size, id).toBeLessThan(400_000);
     }
+    expect(readdirSync("public/images/scenes").sort()).toEqual(SCENES.map((id) => `${id}.jpg`).sort());
   });
-  it("a missing photograph is left out of a film, never replaced by something else", () => {
-    expect(filmOf(["create-2", "create-4"], []).map((p) => p.id)).toEqual(["create-4"]);
-    expect(filmOf(["create-2", "create-4"], ["create-2", "create-4"])).toEqual([
-      { id: "create-2", src: "/images/scenes/create-2.jpg", standIn: false },
-      { id: "create-4", src: "/images/scenes/create-4.jpg", standIn: false },
+  it("captions say only what the picture shows", () => {
+    const en = TEACHER_TEXT.en.scenes;
+    expect(en["fairness-1"].caption).toMatch(/not GreenSTEM/);
+    for (const id of ["connect-4", "connect-5"] as const) expect(en[id].caption).toMatch(/^An option/);
+    expect([noteOf("en", ["connect-4"]), noteOf("ms", ["connect-2"])]).toEqual([
+      "AI-generated illustration. Not a real event or organisation.",
+      "Ilustrasi janaan AI. Bukan peristiwa atau organisasi sebenar.",
     ]);
-    expect(filmOf(["connect-1"], [])).toEqual([]);
+  });
+  it("the showcase never makes a visit and a school session both look required", () => {
+    expect(FILMS.matches).toContain("connect-4");
+    expect(FILMS.together).not.toContain("connect-4");
+    expect(PATHWAYS.map((p) => p.id).sort()).toEqual([...ARRANGEMENTS].sort());
+    expect(CONNECT_TEXT.en.pathNote).toMatch(/does not need both/);
+    expect(CONNECT_TEXT.ms.pathNote).toMatch(/tidak memerlukan lawatan dan sesi/);
   });
   it("each says that it is an AI-generated illustration, in both languages", () => {
     for (const id of SCENES) {
       expect(TEACHER_TEXT.en.scenes[id].alt).toContain("(AI-generated illustration)");
       expect(TEACHER_TEXT.ms.scenes[id].alt).toContain("(ilustrasi janaan AI)");
     }
-    for (const id of Object.keys(STAND_INS) as (keyof typeof STAND_INS)[]) expect(TEACHER_TEXT.en.standIns[id].alt).toContain("(AI-generated illustration)");
   });
-  it("the manifest lists every photograph the product can show", () => {
-    const manifest = readFileSync("docs/IMAGE-MANIFEST.md", "utf8");
-    for (const id of SCENES) expect(manifest).toContain(`${id}.jpg`);
+  it("the register lists every photograph the product can show", () => {
+    const register = readFileSync("docs/IMAGE-REGISTER.md", "utf8");
+    for (const id of SCENES) expect(register).toContain(`${id}.jpg`);
     for (const ids of Object.values(FILMS)) for (const id of ids) expect(SCENES).toContain(id);
-    expect(new Set(SUPPLIED).size).toBe(SUPPLIED.length);
   });
 });
 
