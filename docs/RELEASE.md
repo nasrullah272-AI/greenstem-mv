@@ -8,9 +8,11 @@ Date: 28 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from th
 
 | Area | Result |
 |---|---|
-| Automated tests | 430 of 430 |
+| Automated tests | 441 of 441, including 11 new ones for the two ways of planning and the new lesson |
+| Two ways of planning and both Cool School lessons (T19z) | 178 of 178 on the website, in both languages, online and then with the connection removed: all six themes, a teacher's own theme, Yes, No and Not sure, every programme box empty or filled, the form filled in, 360 and 768 pixel widths, nothing sent or stored. 28 of 28 in the offline copy, unzipped and with all networking removed, at laptop and phone size |
+| New lesson, printed and as slides | Every part prints to the same number of pages as the original, except the teaching guide (14 pages, original 12). PowerPoint made with 27 slides; both invented records carry their label |
 | Sustainability wording (T19y), offline copy | 256 of 256: all 12 showcase steps, both languages, four emulated screen sizes. New opening and closing shown; the fairness message appears in the offline step only; no sideways scroll; every step fits 1366 × 768; nothing sent. The website was also checked once in each language, losing its connection at step 10 |
-| Phone and tablet sizes | Five emulated screens (360 and 390 pixel phones, a phone on its side, 768 and 1024 pixel tablets), both languages, by touch: 9 pages, the lesson, a visit enquiry and all 12 showcase steps. All passed after the fixes below |
+| Phone and tablet sizes | Five emulated screens (360 and 390 pixel phones, a phone on its side, 768 and 1024 pixel tablets), both languages, by touch: 11 pages, the lesson, a visit enquiry and all 12 showcase steps. All passed after the fixes below |
 | Visit pathways and photo sequences | 30 of 30: each way shows only its own opportunities, keyboard, skip, replay, reduced motion, no stretching, nothing sent |
 | Four-week project page, both languages, online and offline | 70 of 70: every week, links to the existing screens, a teacher's own class kept, keyboard, nothing sent or stored |
 | Showcase on the website, both languages | 30 of 30: online, offline, connection lost at the reveal, immediate refresh, restart, remote keys, language change, nothing sent |
@@ -26,7 +28,7 @@ Date: 28 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from th
 
 The browser tests were changed to follow the new navigation. Their checks of rules, figures and privacy are the same. The eleven-step V3.0 demo tests were replaced by the showcase tests. Unit tests rewritten: the demo test, two homepage wording tests and one list of labels.
 
-**All rows were repeated after the wording change (T19y) on 28 December 2026.** No failures.
+**All browser rows were repeated on the final version of T19z on 28 December 2026.** No failures. The sustainability wording row, the photo sequences and the lesson-only copies were last run in full before T19z; those parts did not change.
 
 **Unchanged from V3.0:** financial calculations, GSCA scoring, readiness and allocation rules, curriculum safeguards, service worker, limits and privacy controls.
 
@@ -44,7 +46,20 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 - Offline, the step in the address was up to a second or more behind the screen, so a quick refresh went back one step.
 - An answer from the test AI could have been labelled as live AI. The server now says where the text came from, and anything else is called sample text.
 
+- **Reported by the owner, 28 December:** the Teacher Workspace was overwhelming. The homepage, menu and long pages were simplified (SPEC 18.24). On a 390 pixel phone the homepage is 44% shorter than before Part 1.
+- During T19z: the new homepage was too wide at 768 pixels, the level buttons were too wide at 360 pixels, and the answer column on the new worksheet was too narrow. All corrected before release.
+
+**Checkpoints.** V3.0: `4f5de11`. V3.1 before this change: `d9d3c01`. Part 1 only (homepage, menu, labels): `0c1440d`. All three stay in the history.
+
 ## 2. Known limitations
+
+- **Working now:** both ways of planning, optional programme details, the plan, the two Cool School lessons, and all of it offline. **Proposed for a pilot, not built:** verified DSKP links, finished lessons for the other five themes, sending programme details to the AI with a teacher's consent, real equipment requests and expert bookings.
+- **The planner is fixed rules, not AI.** It has six themes, ten topic links and Science only. Its suggestions, objectives and activities were drafted during development and no teacher has reviewed them.
+- **No curriculum link is verified.** All topic records are samples.
+- **The programme details do not change an AI draft.** They are shown beside it. Only the prepared Eco-Schools Energy lesson is written around them.
+- **The Eco-Schools Energy lesson is an AI draft and has never been taught.** The opening now includes reading two records in ten minutes, which may be too short. The invented audit has one reading for each room. Eco-Schools has not reviewed it.
+- The Eco-Schools reference comes from its public pages, read on 28 December 2026. The formal programme handbook was not checked.
+- The printed one-page summary of both lessons runs two or three lines onto a second page in this check.
 
 - **Only Week 2 of the four-week project has complete teaching materials.** Weeks 1, 3 and 4 have guidance. Eight materials are named as not written: observation sheet, question sorting, starting task, feedback record, second-test sheet, presentation guide, final task and reflection sheet.
 - **The six hours are not validated.** The split of 60, 120, 120 and 60 minutes is the builder's proposal. Two hours are the existing lesson; four hours are extra teaching time that nobody has checked against a school timetable.
@@ -72,6 +87,9 @@ None of these has been reported as done:
 - [ ] Teacher's decision on the eight other photographs marked in the image register; kept provisionally
 - [ ] Uniform and science review of the photographs by a teacher (by 30 December)
 - [ ] The website opened on a real phone, with the offline download (owner will test)
+- [ ] Teacher Workspace checked again on a real phone after T19z
+- [ ] Science teacher's review of the ten topic links, the objectives and the Eco-Schools Energy lesson, including the ten-minute opening
+- [ ] Decision: keep Part 2, or return to the Part 1 checkpoint (by 31 December)
 - [ ] Teacher review of the four-week plan: hours, order and guidance (by 30 December)
 - [ ] Curriculum check of the project against the official DSKP
 - [ ] Teacher review of the lesson, shared control, GSCA rubric and activity card (by 30 December)
