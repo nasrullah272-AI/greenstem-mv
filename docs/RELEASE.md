@@ -46,7 +46,7 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 - Offline, the step in the address was up to a second or more behind the screen, so a quick refresh went back one step.
 - An answer from the test AI could have been labelled as live AI. The server now says where the text came from, and anything else is called sample text.
 
-- **Reported by the owner, 28 December:** the Teacher Workspace was overwhelming. The homepage, menu and long pages were simplified (SPEC 18.24). On a 390 pixel phone the homepage is 44% shorter than before Part 1.
+- **Reported by the owner, 28 December:** the Teacher Workspace was overwhelming. The homepage, menu and long pages were simplified (SPEC 18.24). On a 390 pixel phone the homepage is 41% shorter than before (2,215 pixels, was 3,774).
 - During T19z: the new homepage was too wide at 768 pixels, the level buttons were too wide at 360 pixels, and the answer column on the new worksheet was too narrow. All corrected before release.
 
 **Checkpoints.** V3.0: `4f5de11`. V3.1 before this change: `d9d3c01`. Part 1 only (homepage, menu, labels): `0c1440d`. All three stay in the history.
