@@ -254,12 +254,46 @@ function LiveAdapt({ lang }: { lang: Lang }) {
   );
 }
 
+/**
+ * The pretend request, one stage at a time. Timed here and not by an animation, so that it can also
+ * be followed on a device that asks for less motion.
+ */
+function RequestProgress({ states, running, follow }: { states: readonly string[]; running: boolean; follow: boolean }) {
+  const [done, setDone] = useState(0);
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    if (!running || done >= states.length) return;
+    const timer = setTimeout(() => setDone(done + 1), done === 0 ? 400 : 1100);
+    return () => clearTimeout(timer);
+  }, [running, done, states.length]);
+  // On a phone the stages are far down the page: keep them in view after the button is pressed.
+  useEffect(() => {
+    if (running && follow) list.current?.scrollIntoView({ block: "center" });
+  }, [running, follow]);
+  return (
+    <ol ref={list} className="flex min-w-72 flex-1 text-sm font-bold" data-states data-done={done}>
+      {states.map((s, i) => (
+        <li key={s} className={`flex-1 border-t-[6px] pt-1.5 ${i < done ? "border-teal text-leaf" : "border-line text-muted"}`}>
+          <span aria-hidden="true" className={`mr-1.5 flex h-5 w-5 items-center sm:inline-flex justify-center rounded-full border-2 text-xs ${i < done ? "border-teal bg-teal text-white" : "border-edge"}`}>
+            {i < done ? "✓" : i + 1}
+          </span>
+          {s}
+        </li>
+      ))}
+      <li className="sr-only" role="status">
+        {done > 0 ? states[done - 1] : ""}
+      </li>
+    </ol>
+  );
+}
+
 /** Access: the allocation rules, as one short table. */
 export function AccessPanel({ lang, requested, onRequest }: { lang: Lang; requested: boolean; onRequest: () => void }) {
   const t = SHOWCASE_TEXT[lang].access;
   const names = MOBILISE_TEXT[lang].needs.items;
   const kit = SPECIALIST_TEXT[lang].kit.instruments;
   const { journey } = useJourney();
+  const [presses, setPresses] = useState(0);
   const r = readinessOf(journey);
   if (!r) return null;
   const isInstrument = (x: string): x is Instrument => (INSTRUMENTS as readonly string[]).includes(x);
@@ -301,16 +335,18 @@ export function AccessPanel({ lang, requested, onRequest }: { lang: Lang; reques
       </table>
       <p className="my-3 text-lg font-bold">{t.without}</p>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <button type="button" onClick={onRequest} className={primary} data-request>
-          {t.request}
+        <button
+          type="button"
+          onClick={() => {
+            setPresses((n) => n + 1);
+            if (!requested) onRequest();
+          }}
+          className={primary}
+          data-request
+        >
+          {requested ? SHOWCASE_TEXT[lang].play : t.request}
         </button>
-        <ol className="flex min-w-72 flex-1 text-sm font-bold" data-states>
-          {t.states.map((s, i) => (
-            <li key={s} className={`flex-1 border-t-[6px] pt-1.5 ${requested ? "border-teal transition-colors duration-500" : "border-line"}`} style={{ transitionDelay: `${i * 0.9}s` }}>
-              {s}
-            </li>
-          ))}
-        </ol>
+        <RequestProgress key={`${requested}-${presses}`} states={t.states} running={requested} follow={presses > 0} />
       </div>
       <p className="mt-3 text-sm font-semibold text-ochre">{t.simulated}</p>
     </div>

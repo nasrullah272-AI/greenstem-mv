@@ -36,6 +36,7 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 
 **Found and fixed**
 
+- **Reported by the owner in acceptance testing, 28 December:** the simulated request in the showcase looked as if it did not move. Each stage now gets a number, then a tick, one after another, also when the device has animation switched off. On a phone the stages stay in view. A second press plays it again and no longer jumps to the next step. After this fix, these were repeated: automated tests, showcase, phone and tablet sizes, offline website and standalone copy.
 - On a phone, three showcase steps were wider than the screen, and on one of them the Next button did not respond. The earlier 390 pixel check missed this, because it did not imitate a real phone browser.
 - On a 1024 pixel tablet, the assessment chart was cut off.
 - Two photo steps were too tall for a 1366 × 768 screen.
