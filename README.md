@@ -57,7 +57,7 @@ Open **Luar talian & pelajaran tersimpan** while online and press **Muat turun u
 
 ## Tests
 
-`npm test` runs Vitest: 427 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
+`npm test` runs Vitest: 430 tests covering input validation, curriculum filtering, the lesson schema and checks (including Malay spelling), the mock and Gemini providers with the network stubbed, retries, both POST routes, editing, regenerating, printing parts, slides and error messages. Vercel runs `npm run ci` on every push, so a failing test blocks the deployment.
 
 `scripts/smoke.mjs` is the **real-AI smoke test**: 8 lessons (BM and English × 4 themes), reporting median and range of seconds against the 60-second target, failures, and whether each lesson has all 14 parts, the official code and correct minutes. Usage is in the file and in `docs/ACCEPTANCE.md`.
 

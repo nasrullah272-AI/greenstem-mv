@@ -6,6 +6,7 @@ import { changeOf, DOMAINS, nextFocus, resultOf, stateOf } from "@/lib/gsca";
 import { dictionary, format, type Lang } from "@/lib/i18n";
 import { GSCA_TEXT } from "@/lib/i18n/gsca";
 import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
+import { BORROW_TEXT } from "@/lib/i18n/borrow";
 import { PROJECT_TEXT } from "@/lib/i18n/project";
 import { SHOWCASE_TEXT } from "@/lib/i18n/showcase";
 import { SPECIALIST_TEXT } from "@/lib/i18n/specialist";
@@ -288,7 +289,7 @@ function RequestProgress({ states, running, follow }: { states: readonly string[
 }
 
 /** Access: the allocation rules, as one short table. */
-export function AccessPanel({ lang, requested, onRequest }: { lang: Lang; requested: boolean; onRequest: () => void }) {
+export function AccessPanel({ lang, requested, onRequest, onBorrow }: { lang: Lang; requested: boolean; onRequest: () => void; onBorrow: () => void }) {
   const t = SHOWCASE_TEXT[lang].access;
   const names = MOBILISE_TEXT[lang].needs.items;
   const kit = SPECIALIST_TEXT[lang].kit.instruments;
@@ -348,7 +349,14 @@ export function AccessPanel({ lang, requested, onRequest }: { lang: Lang; reques
         </button>
         <RequestProgress key={`${requested}-${presses}`} states={t.states} running={requested} follow={presses > 0} />
       </div>
-      <p className="mt-3 text-sm font-semibold text-ochre">{t.simulated}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
+        <p className="text-sm font-semibold text-ochre">{t.simulated}</p>
+        {requested && (
+          <button type="button" onClick={onBorrow} className="min-h-11 font-semibold text-leaf underline" data-to-borrow>
+            {BORROW_TEXT[lang].from}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.17, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.18, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -953,12 +953,19 @@ Wording only. ESD is the purpose; STEM is the learning approach; Project-Based L
 
 The 12 steps, 180 seconds, four pillars, Government Workspace, simulator and assessment rules do not change.
 
+### 18.23 How a teacher could borrow **[Decided — owner, 28 Dec 2026, during acceptance testing; proposal only]**
+
+On the Access page, before the Hab STEM workflow, and linked from step 5 of the showcase. **Five steps:** check, ask, confirm, receive and use, return. The teacher copies a ready-made request holding only what the school does not have, the class size and the number of groups; dates and place are left blank. The teacher gives it to a coordinator.
+
+**It is not a booking system.** Nothing is booked, sent or stored, no name is asked for, and no stock is shown. The page and the copied text say that no loan system exists yet. If the kit is not available, the basic lesson goes ahead and assessment is not affected. **Not decided:** who the coordinator is, real stock, notice period, responsibility for damage.
+
 ---
 
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.18 | 28 Dec 2026 | How a teacher could borrow (18.23), found in acceptance testing. Aligned with BRIEF 2.18, ARCHITECTURE 1.16 (unchanged), TICKETS 3.18 |
 | 2.17 | 28 Dec 2026 | Final showcase opening and gold tagline (18.22), wording only. Aligned with BRIEF 2.17, ARCHITECTURE 1.16 (unchanged), TICKETS 3.17 |
 | 2.16 | 28 Dec 2026 | T19y: sustainability narrative in the showcase (18.22), wording only. Aligned with BRIEF 2.16, ARCHITECTURE 1.16, TICKETS 3.16 |
 | 2.15 | 28 Dec 2026 | T19x: photographs, visit pathway, device checks (18.21). Aligned with BRIEF 2.15, ARCHITECTURE 1.15, TICKETS 3.15 |

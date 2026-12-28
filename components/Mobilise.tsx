@@ -5,6 +5,7 @@ import Link from "next/link";
 import { format, type Lang } from "@/lib/i18n";
 import { JOURNEY_TEXT } from "@/lib/i18n/journey";
 import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
+import { BORROW_TEXT } from "@/lib/i18n/borrow";
 import { CONNECT_TEXT } from "@/lib/i18n/connect";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { SPECIALIST_TEXT } from "@/lib/i18n/specialist";
@@ -13,6 +14,7 @@ import { allocate, PARTNERS, requested, STORY, SUPPORT, WORKFLOW, type Line } fr
 import { topicRule, type Readiness } from "@/lib/readiness";
 import ActivityCard from "./ActivityCard";
 import { INSTRUMENTS, PROFILES, type Instrument } from "@/lib/specialist";
+import BorrowGuide from "./BorrowGuide";
 import Catalogue from "./Catalogue";
 import EquipmentGuide from "./EquipmentGuide";
 import { chipClass } from "./fields";
@@ -50,7 +52,7 @@ export default function Mobilise({ lang }: { lang: Lang }) {
         <span>{t.demo}</span>
       </p>
       <nav aria-label={t.title} className="flex flex-wrap gap-x-6 border-b border-line print:hidden">
-        {([...(result?.arrangement ? [["kit", t.jump.kit] as const] : []), ["needs", t.jump.needs], ["workflow", t.jump.workflow], ["guide", t.jump.guide], ["catalogue", t.jump.catalogue]] as const).map(([id, label]) => (
+        {([...(result?.arrangement ? [["kit", t.jump.kit] as const] : []), ["needs", t.jump.needs], ...(result ? [["borrow", BORROW_TEXT[lang].jump] as const] : []), ["workflow", t.jump.workflow], ["guide", t.jump.guide], ["catalogue", t.jump.catalogue]] as const).map(([id, label]) => (
           <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center font-semibold text-leaf underline">
             {label}
           </a>
@@ -242,6 +244,7 @@ function Needs({ lang, r, readinessHref }: { lang: Lang; r: Readiness; readiness
           </Card>
         )}
       </section>
+      <BorrowGuide lang={lang} r={r} />
       <Workflow lang={lang} items={requested(lines)} />
     </>
   );

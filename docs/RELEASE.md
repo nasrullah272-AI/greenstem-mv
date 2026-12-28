@@ -8,7 +8,7 @@ Date: 28 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from th
 
 | Area | Result |
 |---|---|
-| Automated tests | 428 of 428 |
+| Automated tests | 430 of 430 |
 | Sustainability wording (T19y), offline copy | 256 of 256: all 12 showcase steps, both languages, four emulated screen sizes. New opening and closing shown; the fairness message appears in the offline step only; no sideways scroll; every step fits 1366 × 768; nothing sent. The website was also checked once in each language, losing its connection at step 10 |
 | Phone and tablet sizes | Five emulated screens (360 and 390 pixel phones, a phone on its side, 768 and 1024 pixel tablets), both languages, by touch: 9 pages, the lesson, a visit enquiry and all 12 showcase steps. All passed after the fixes below |
 | Visit pathways and photo sequences | 30 of 30: each way shows only its own opportunities, keyboard, skip, replay, reduced motion, no stretching, nothing sent |
@@ -36,7 +36,7 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 
 **Found and fixed**
 
-- **Reported by the owner in acceptance testing, 28 December:** the simulated request in the showcase looked as if it did not move. Each stage now gets a number, then a tick, one after another, also when the device has animation switched off. On a phone the stages stay in view. A second press plays it again and no longer jumps to the next step. After this fix, these were repeated: automated tests, showcase, phone and tablet sizes, offline website and standalone copy.
+- **Reported by the owner in acceptance testing, 28 December:** the simulated request in the showcase looked as if it did not move. Each stage now gets a number, then a tick, one after another, also when the device has animation switched off. On a phone the stages stay in view. A second press plays it again and no longer jumps to the next step. It then led nowhere, so step 5 now links to a proposed way to borrow on the Access page (SPEC 18.23): five steps and a request to copy, checked in both languages at laptop and phone size. All tests were repeated afterwards.
 - On a phone, three showcase steps were wider than the screen, and on one of them the Next button did not respond. The earlier 390 pixel check missed this, because it did not imitate a real phone browser.
 - On a 1024 pixel tablet, the assessment chart was cut off.
 - Two photo steps were too tall for a 1366 × 768 screen.

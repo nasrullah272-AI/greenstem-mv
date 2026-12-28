@@ -105,6 +105,11 @@ export default function Showcase({ lang }: { lang: Lang }) {
     start({ ...journey, demo: null });
     router.push(home);
   };
+  /** Leaves the showcase for the Access page, with the same invented class. Back returns to this step. */
+  const toBorrow = () => {
+    start({ ...journey, step: 0, demo: null });
+    router.push(`/kit${lang === "en" ? "?lang=en" : ""}#borrow`);
+  };
 
   if (!demo || !current || at === null)
     return (
@@ -172,7 +177,7 @@ export default function Showcase({ lang }: { lang: Lang }) {
               {film && <Film lang={lang} scenes={film} />}
             </div>
             {step.part === "create" && <CreatePanel lang={lang} ready={has("lesson")} onPrepare={next} />}
-            {step.part === "access" && <AccessPanel lang={lang} requested={has("request")} onRequest={next} />}
+            {step.part === "access" && <AccessPanel lang={lang} requested={has("request")} onRequest={next} onBorrow={toBorrow} />}
             {step.part === "connect" && <Connect key={step.id} lang={lang} told={has("together")} onTold={next} />}
             {step.part === "measure" && <MeasurePanel lang={lang} onRecord={(on) => (on ? next() : go(stepIndex("evidence"), demo.startedAt))} />}
             {step.part === "fairness" && <FairnessPanel lang={lang} open={has("offline")} />}

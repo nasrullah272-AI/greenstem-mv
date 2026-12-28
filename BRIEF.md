@@ -1,6 +1,6 @@
 # BRIEF: GreenSTEM (one page, no more)
 
-Version 2.17, 28 December 2026. This file wins on scope. It replaces both documents numbered v1.6 (4 and 10 December). Detail lives in SPEC.md, the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original brief of 30 November is archived in `docs/`.
+Version 2.18, 28 December 2026. This file wins on scope. It replaces both documents numbered v1.6 (4 and 10 December). Detail lives in SPEC.md, the build design in ARCHITECTURE.md, the build order in TICKETS.md, the screens in `mockups/`, and the house rules for the AI in AGENTS.md. The original brief of 30 November is archived in `docs/`.
 
 ## Position (owner decision, 26 Dec 2026)
 GreenSTEM is an evidence-informed strategic intervention, proposed through the owner's PRESTIJ government sustainability consultancy. It is a proposal, not an approved KPM programme. **The Lesson Builder is the working product. The wider ecosystem is a labelled demonstration of the proposed delivery model.**
@@ -55,7 +55,7 @@ Out, with the reason:
 - A national platform or rollout, because the pilot must prove value first; revisit at the Continue/Adapt/Scale decision
 - A resource library or separate project generator, because existing initiatives (Mission 4.7, Eco-Schools) already cover this; revisit with partners
 - Live dashboards using school, teacher or student data, because they need governance approval and pilot evidence; revisit at the Continue/Adapt/Scale decision. Labelled demonstration views are allowed
-- Real partner directories, bookings and equipment inventories, because no agreement or verified data exists yet
+- Real partner directories, bookings and equipment inventories, because no agreement or verified data exists yet. The Access page may explain a proposed way to borrow and give a request to copy (owner decision, 28 Dec 2026)
 - Offline assessment records, equipment requests that send on reconnection, and synchronisation with institutional systems, because they need data governance and agreements first
 - Badges and STEM Play Pass, because they don't test the hypothesis
 - KP2027 Form 1 content, because official documents aren't validated yet; the data model is ready, and content is added when BPK confirms. The 2027 pilot therefore covers Forms 2–3

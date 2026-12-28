@@ -79,6 +79,7 @@ Open **Government Workspace** at the bottom of any page.
 | Is this an AI product? | No. It is primarily Education for Sustainable Development. STEM is the learning approach, Project-Based Learning is the method, and AI is an enabling technology. The lesson can be taught without it | |
 | Is this a fifth pillar? | No. Project-Based Learning is how the four pillars work together | |
 | Do you want a five-year contract? | No. We ask for a decision on a conditional 12-month pilot, with a RM50,000 ceiling. Five years at 12 schools would commit RM120,000, so it needs evidence first | Five-year contract |
+| How would a teacher borrow a kit? | We propose five steps: check, ask, confirm, use, return. GreenSTEM prepares the list and a coordinator confirms the stock and dates. No loan system exists yet; the pilot should first confirm demand, stock and the coordinator's role | Access, How to borrow (link in step 5; it leaves the showcase) |
 | Are two kits enough? | On paper: 12 requests in 18 loan slots a year, 66.7% used, below the 70% target. If every school teaches heat in the same four weeks, there are only 2 slots | Pilot scenario |
 | How do you know GSCA works? | We do not yet. It needs expert review, two assessors comparing scores, and proof that the tasks are equally hard | Command centre |
 | Does the student's rise from 45% to 60% show impact? | No. The student is invented | |
