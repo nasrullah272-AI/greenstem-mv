@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.24, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.25, 29 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -1041,7 +1041,7 @@ Replaces the screens of 18.17 (Command Centre) and the Government part of 18.19.
 - **Decisions and Governance.** Eight readiness gates, none confirmed and no control to confirm one; five separate roles; three ownership models with their risks; location apart from ownership; fallback from B to C to existing equipment and LocalConnect. The RM9,000 operations line cannot fund a full-time operator. Decision options, conditions, pilot budget and the five-year contract fold away.
 - **Benchmarks** are in `docs/BENCHMARKS.md`, with what could not be verified.
 
-### 18.28 The pilot: six schools, three months **[Decided — owner, 29 Dec 2026, 00:58; built, review pending]**
+### 18.28 The pilot: six schools, three months (budget, indicators and growth replaced by 18.29) **[Decided — owner, 29 Dec 2026, 00:58; built, review pending]**
 
 | Part | Rule |
 |---|---|
@@ -1054,10 +1054,30 @@ Replaces the screens of 18.17 (Command Centre) and the Government part of 18.19.
 | It cannot prove | Cause (no comparison group), a year's use, how long kits last, lifecycle cost, savings, or a case for national rollout |
 | Budget | RM50,000 ceiling, unchanged until the owner reviews it. KitDirect and consumables are halved with the number of schools (RM3,000 and RM1,200). The RM4,200 freed is held as contingency (RM8,800). RM277.78 for each planned student, against RM138.89 before. Operator, training and evaluation lines were written for 12 months and need a new estimate |
 
+### 18.29 Final strategic refinement **[Decided — owner, 29 Dec 2026, 01:50; built as T26, review pending]**
+
+Where this section and 18.27 or 18.28 differ, this section wins.
+
+- **Budget.** RM45,000 planned (RM39,200 base and RM5,800 contingency), RM5,000 conditional reserve, RM50,000 ceiling. RM250.00 for each student, RM7,500 for each loan, RM2,000 planned direct operating cost for each loan. Lines and audit: `docs/FINANCIAL-MODEL.md`.
+- **Readiness.** 13 items before week 1, none confirmed. Four have a budget line; nine say that no funding source has been identified. The screen has no control to confirm one.
+- **Capacity.** Delivery, collection, checks and cleaning are inside the 10% downtime. After them, the three reserve weeks leave about 1.8 weeks.
+- **Overview** shows the pilot's status, one priority, five headline indicators, the rotation, the money and a timeline: readiness, weeks 1–12, decision, medium term, five years.
+- **Headline indicators:** 6 schools complete; preparation time down 20%; growth in 2 of 3 competencies with at least 80% matched evidence in every school; within the ceiling; 6 schools answer their students. Twelve more sit behind folds. Shared-kit use has no target; the 70% target is withdrawn.
+- **Decision rules:** `lib/decision.ts` and `docs/PILOT-EVALUATION.md`. Order: pause, not enough evidence, adapt, continue.
+- **Update Pilot Data.** New counts for completion, answers, adequate schools, change in teachers' time (which may be negative), orientation, operating cost, authorisation, safety concerns and operating arrangement. An empty box means "not reported". The invented example misses two conditions on purpose, so the rules say adapt.
+- **What-if, actual view:** pilot cost; a late kit; hubs and kits; sharing or owning; cost of each use. Each has its assumptions in a fold. The simulation keeps its six questions.
+- **Stage gates** replace the yearly path. RM5,461,900 is reproduced line by line in a fold, labelled as a check and not a schedule.
+- **Correction.** The larger model no longer takes downtime off weeks that are already usable: 2,250 loans at 1,500 schools, not 2,025. Simulated use is 64.0%, not 71.1%. The archived 12-school scenario is unchanged.
+- **Teacher plan** (`PlanBridge`): name, question, three sustainability sides with icons, four short facts, then two photographs with one button each. Objectives, curriculum link, activities, programme uses and the note that a cooler model is not evidence of electricity saved are one press away. Visible words fell from 245 to 137 in the plan with a programme, and from 145 to 117 without one (Bahasa Melayu). The owner's 50–60% aim is not fully met.
+- **Four-week project.** Each week says whether a borrowed kit is needed: before, at school (weeks 2 and 3), returned. The three-week loan does not limit the project. Week 4 shows how a school answers: implement, adapt or decline.
+- **Homepage motion** (`HeroFilm`): four approved local photographs, seven seconds each, a slow zoom and a cross-fade. Words and buttons do not move. It can be paused, stays still when the device asks for less motion or less data, and shows a picture only after it has loaded. No new library or image.
+- **Showcase:** one line on step 9 says that the school answers its students, planned and not yet happened.
+
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.25 | 29 Dec 2026 | T26: feasibility pilot, five headlines, decision rules, stage gates, financial audit, visual lesson plan, homepage motion (18.29). Aligned with BRIEF 2.25, ARCHITECTURE 1.22, TICKETS 3.25 |
 | 2.24 | 29 Dec 2026 | Pilot of six schools for three months (18.28); growth and timetable What-if; 12-school comparison becomes a supporting report. Aligned with BRIEF 2.24, ARCHITECTURE 1.21, TICKETS 3.24 |
 | 2.23 | 28 Dec 2026 | T25: Government Workspace in four views (18.27); benchmark report. Aligned with BRIEF 2.23, ARCHITECTURE 1.20, TICKETS 3.23 |
 | 2.22 | 28 Dec 2026 | T24r: PBD with ESD evidence replaces GSCA everywhere in use (18.26). Aligned with BRIEF 2.22, ARCHITECTURE 1.19, TICKETS 3.22 |

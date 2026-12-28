@@ -100,17 +100,21 @@ Open **Government Workspace** at the bottom of any page.
 
 | Question | Short answer | Where |
 |---|---|---|
-| Why share if it costs more? | The case is reach, dearer instruments, maintenance and calibration, not cost at a small number of schools. In the supporting comparison sharing costs RM22,500 more over five years at 12 schools, and equals ownership at 15 | What-if Simulator |
+| Why share if it costs more? | The case is reach, dearer instruments, maintenance and calibration, not cost at a small number of schools. In the archived scenario sharing costs RM22,500 more over five years at 12 schools, and equals ownership at 15 | What-if Simulator |
 | What if a school already has Eco-Schools or Sekolah Lestari? | Teachers start from that programme. Its audit, records and committee become part of the lesson, and students' recommendations go back to its action plan | Teacher homepage, second action; steps below |
 | What if a school has no programme? | Nothing is lost. The same plan opens, using the school's own context and materials | Teacher homepage, first action |
 | Can teachers find six hours? | We do not know yet. Two hours are the existing lesson and four are proposed. Teachers and curriculum officers must confirm the time. The pilot starts with one project | Plan, guided project |
 | Is this an AI product? | No. It is primarily Education for Sustainable Development. STEM is the learning approach, Project-Based Learning is the method, and AI is an enabling technology. The lesson can be taught without it | |
 | Is this a fifth pillar? | No. Project-Based Learning is how the four pillars work together | |
-| Do you want a five-year contract? | No. We ask for a decision on a conditional three-month pilot in six schools, with a RM50,000 ceiling. In the supporting comparison, five years at 12 schools would commit RM120,000, so it needs evidence first | Decisions and Governance |
+| Do you want a five-year contract? | No. We ask for a decision on a conditional 12-week feasibility pilot in six schools: RM45,000 planned, RM50,000 ceiling. In the archived scenario, five years at 12 schools would commit RM120,000, so it needs evidence first | Decisions and Governance |
 | How would a teacher borrow a kit? | We propose five steps: check, ask, confirm, use, return. GreenSTEM prepares the list and a coordinator confirms the stock and dates. No loan system exists yet; the pilot should first confirm demand, stock and the coordinator's role | Equipment, How to borrow (link in step 5; it leaves the showcase) |
-| Are two kits enough? | Only just: six loans for six schools, three weeks each, in 12 weeks. A kit can be away for up to three weeks; longer, and a school misses its turn | What-if Simulator |
+| Are two kits enough? | Only just: six loans for six schools, three weeks each, in 12 weeks. On paper a kit can be away for three weeks. After handovers and checks, the real room is about 1.8 weeks | What-if Simulator |
 | Why only six schools? | So that every student gets the full experience, and so that the timetable is honest: with three-week loans, two kits cannot reach twelve schools in three months | What-if Simulator |
-| RM50,000 for 180 students is about RM278 each. Why so much? | A pilot carries fixed costs: kits, training, operator and evaluation. It is not the cost at scale. The ceiling has not been reviewed since the pilot was made smaller | Decisions and Governance |
+| RM45,000 for 180 students is RM250 each. Why so much? | A pilot carries fixed costs: kits, orientation, operator and evaluation. Running one loan is planned at about RM2,000. It is not the cost at scale | Decisions and Governance |
+| Who pays for the preparation before week 1? | Not settled. Nine of 13 readiness items have no funding source yet, and the screen says so | Decisions and Governance |
+| What would make you stop? | Four schools or fewer complete, no operator, a safety or data concern, or spending over the limit without authorisation | Decisions and Governance |
+| How do you get from six schools to 1,500? | We do not propose to. The next step is 18–24 schools, and only if the evidence supports it. 1,500 is a modelling option | Decisions and Governance |
+| 10 students in each school is a small sample. | Yes. It tests whether the evidence can be collected. It cannot prove that GreenSTEM caused a change | Sustainability Performance |
 | Are you adding to teachers' assessment work? | No. Teachers do their usual PBD. There is no ESD score, form or report. Comparing evidence before and after is the job of an appointed evaluator, with its own budget | MEASURE, *Siapa buat apa* |
 | How will you know that ESD improved? | We do not know yet. An evaluator agrees a criterion for each competency, then compares the same students' work before and after. The guide needs expert and teacher validation first. The target is agreed after the baseline | MEASURE; Government Workspace |
 | Does the student's rise from 45% to 60% show impact? | No. The student is invented | |

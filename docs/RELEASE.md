@@ -1,6 +1,6 @@
 # GreenSTEM V3.1 preview: test report, limits and checklist
 
-Date: 28 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from the V3.0 release candidate (`4f5de11`). Not merged to `main`; production is unchanged. V3.0 is kept unchanged on `release/v3.0-rc1` and in its own ZIP ([its report](RELEASE-V3.0.md)).
+Date: 29 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from the V3.0 release candidate (`4f5de11`). Not merged to `main`; production is unchanged. V3.0 is kept unchanged on `release/v3.0-rc1` and in its own ZIP ([its report](RELEASE-V3.0.md)).
 
 **Status: provisionally accepted by the owner as the preferred defence release candidate (28 Dec 2026). Not ready for schools.** The choice between V3.1 and V3.0 is still made on 2 January. "Pass" means that the software behaves as written in one Linux workspace with Google Chrome. It does not mean that the science, the assessment or the cost assumptions are right.
 
@@ -10,7 +10,7 @@ Owner's laptop, phone and projector steps: [DEVICE-TESTS.md](DEVICE-TESTS.md). N
 
 | Area | Result |
 |---|---|
-| Automated tests | 446 of 446. Tests of the retired GSCA rules, form and Excel file were removed with them; new ones cover the PBD–ESD guide, matched evidence, performance, scenario, What-if and governance |
+| Automated tests | 466 of 466. Tests of the retired GSCA rules, form and Excel file were removed with them; new ones cover the PBD–ESD guide, matched evidence, performance, scenario, What-if and governance |
 | **Checkpoint 1 (T24):** pillars, stages and toolkit | 106 of 106 on the website, both languages, online and then with the connection removed: the whole journey by main buttons only, each pillar opened alone, one main button on every stage, substitutes, loan request, 360 pixel width, nothing sent or stored |
 | PBD–ESD Toolkit (T24r) | Six PDFs, three in each language, download online, offline and from the offline copy. No field, score or total on any screen. 33.3%, 80% and +46.7 follow from 10 and 24 of 30. Not printed on paper |
 | Two ways of planning and both Cool School lessons (T19z) | 178 of 178 on the website, in both languages, online and then with the connection removed: all six themes, a teacher's own theme, Yes, No and Not sure, every programme box empty or filled, the form filled in, 360 and 768 pixel widths, nothing sent or stored. 28 of 28 in the offline copy, unzipped and with all networking removed, at laptop and phone size |
@@ -21,7 +21,8 @@ Owner's laptop, phone and projector steps: [DEVICE-TESTS.md](DEVICE-TESTS.md). N
 | Four-week project page, both languages, online and offline | 70 of 70: every week, links to the existing screens, a teacher's own class kept, keyboard, nothing sent or stored |
 | Showcase on the website, both languages | 30 of 30: online, offline, connection lost at the reveal, immediate refresh, restart, remote keys, language change, nothing sent |
 | Standalone copy, all networking removed | 51 of 51: showcase, refresh, browser restart, teacher pages, Government Workspace, first PowerPoint export, folder name with spaces |
-| Government Workspace (T25) | All passed, both languages, online and with the connection removed: real position first, simulation label, trial data, the pilot timetable, growth and six scale questions by keyboard, unchanged costs, eight gates, 360 to 1280 pixels |
+| Government Workspace (T25) | All passed, both languages, online and with the connection removed: real position first, simulation label, five headlines, decision rules, trial data with gaps, pilot cost, timetable, capacity, five-year audit and six scale questions by keyboard, unchanged costs, eight gates, 360 to 1280 pixels |
+| Homepage motion (T26) | Passed: order, pause, no layout shift, still when less motion is asked for, first photograph stays when others cannot load |
 | MEASURE page and downloads | All passed, both languages, online and offline |
 | Specialist kit; kits and LocalConnect; readiness | 98, 130 and 78, all passed |
 | Website journeys | 24 of 24 in each language |
@@ -83,6 +84,9 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 - Real Gemini has not been tested on this version. No answer time has been recorded.
 - LocalConnect lists two real public organisations from their own pages, read on 27 December 2026. Neither has been contacted. Cost, group size and suitability for students are not published there. The other three organisations are invented.
 - The lesson is an AI draft on a SAMPLE curriculum record, in Bahasa Melayu.
+- **Preparation is not fully funded.** Nine of 13 readiness items have no funding source, and expert time is not in the budget.
+- **The pilot conditions are proposals.** 20%, 2 of 3 and 80% come from the owner, not from research or KPM.
+- **Teacher pages are shorter, but not by the full 50–60%.** The plan with a programme shows 44% fewer words, the plan without one 19% fewer, the project page 16% fewer.
 - **The 1,500-school scenario and the trial data are invented.** They show how the workspace would be used, not what a programme would achieve.
 - **Graph labels are small on a 390-pixel phone.** The same figures are written below the graph.
 - **Ownership and repair arrangements could not be verified** for any benchmark ([report](BENCHMARKS.md)).

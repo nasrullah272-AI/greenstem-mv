@@ -40,10 +40,10 @@ export default function Link({ href, ...rest }: ComponentProps<"a"> & { href: st
 }
 
 /** Pictures travel inside the file. */
-export function Image({ src, alt, fill, className, title, width, height }: ComponentProps<"img"> & { src: string; alt: string; fill?: boolean; priority?: boolean }) {
+export function Image({ src, alt, fill, className, title, width, height, onLoad }: ComponentProps<"img"> & { src: string; alt: string; fill?: boolean; priority?: boolean }) {
   const style: CSSProperties | undefined = fill ? { position: "absolute", inset: 0, width: "100%", height: "100%" } : undefined;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={images[src] ?? ""} alt={alt} style={style} className={className} title={title} width={width} height={height} />;
+  return <img onLoad={onLoad} src={images[src] ?? ""} alt={alt} style={style} className={className} title={title} width={width} height={height} />;
 }
 
 /** Links such as "#guide" move within the page; only addresses that start with "#/" change the page. */
