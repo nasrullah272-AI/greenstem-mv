@@ -2,21 +2,23 @@
 
 import { useState } from "react";
 import { format, type Lang } from "@/lib/i18n";
-import { GROWTH_TEXT } from "@/lib/i18n/growth";
 import { PILOT_TEXT } from "@/lib/i18n/pilot";
 import { SCALE_TEXT } from "@/lib/i18n/scale";
+import { STRATEGY_TEXT } from "@/lib/i18n/strategy";
 import { VALUE_TEXT } from "@/lib/i18n/value";
 import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
 import { oneDecimal } from "@/lib/pbd";
 import { ASSUMPTIONS } from "@/lib/scenario";
 import { costOf, HORIZONS, MODELS, rm } from "@/lib/value";
 import { SCALE_QUESTIONS, SETUPS, sideOf, type Question } from "@/lib/whatif";
-import Growth from "./Growth";
+import Capacity from "./Capacity";
+import FiveYear from "./FiveYear";
+import PilotCost from "./PilotCost";
 import PilotSchedule from "./PilotSchedule";
-import { quiet } from "./ui";
+import { Assumptions, Fold, quiet } from "./ui";
 
 const textOf = (lang: Lang, q: Question) => SCALE_TEXT[lang].whatif.questions[q];
-type Choice = "pilot" | "growth" | Question;
+type Choice = "cost" | "delay" | "capacity" | Question;
 const commas = (n: number) => Math.round(n).toLocaleString("en-US");
 const money = (n: number) => (Math.abs(n) >= 1e6 ? `RM${(n / 1e6).toFixed(2)}m` : rm(n));
 const showX = (q: Question, v: number) => {
@@ -25,16 +27,18 @@ const showX = (q: Question, v: number) => {
 };
 const showY = (q: Question, v: number) => (SETUPS[q].unitY === "rm" ? money(v) : commas(v));
 
-const PILL = "flex min-h-14 w-full items-center border-2 border-line bg-white px-4 py-2 text-lg font-bold peer-checked:border-teal peer-checked:bg-brand-soft peer-focus-visible:outline-3 peer-focus-visible:outline-teal";
+const PILL = "flex min-h-14 w-full flex-col justify-center border-2 border-line bg-white px-4 py-2 text-lg font-bold peer-checked:border-teal peer-checked:bg-brand-soft peer-focus-visible:outline-3 peer-focus-visible:outline-teal";
 
 /**
- * One question, one slider, one graph, one reading. The actual view asks about the pilot and about growth from it; the
- * scenario asks about growth and six things at 1,500 schools. The twelve-school comparison is a supporting report.
+ * One question, one graph, one reading. The actual view asks five planning questions, from the pilot outwards; the
+ * scenario asks six at 1,500 schools. Pilot money, a larger service and lifecycle cost are kept apart.
  */
 export default function WhatIf({ lang, sim }: { lang: Lang; sim: boolean }) {
   const w = WORKSPACE_TEXT[lang].whatif;
   const big = SCALE_TEXT[lang].whatif;
-  const choices: [Choice, string][] = [...(sim ? [] : [["pilot", PILOT_TEXT[lang].name] as [Choice, string]]), ["growth", GROWTH_TEXT[lang].name], ...(sim ? SCALE_QUESTIONS.map((id) => [id, big.questions[id].name] as [Choice, string]) : [])];
+  const s = STRATEGY_TEXT[lang];
+  const actual: [Choice, string, string][] = [["cost", s.cost.name, w.scopes.pilot], ["delay", PILOT_TEXT[lang].name, w.scopes.pilot], ["capacity", s.capacity.name, w.scopes.expansion], ["perHub", s.life, w.scopes.lifecycle], ["hubUses", s.use, w.scopes.lifecycle]];
+  const choices = sim ? SCALE_QUESTIONS.map((id): [Choice, string, string] => [id, big.questions[id].name, ""]) : actual;
   const [choice, setChoice] = useState<Choice>(choices[0]![0]);
   return (
     <div className="flex flex-col gap-9" data-whatif={choice}>
@@ -43,23 +47,26 @@ export default function WhatIf({ lang, sim }: { lang: Lang; sim: boolean }) {
         <p className="mt-1 text-lg text-muted">{sim ? big.intro : w.intro}</p>
       </div>
       <fieldset>
-        <legend className="sr-only">{w.pick}</legend>
-        <div className={`grid gap-2 md:gap-3 ${sim ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2"}`}>
-          {choices.map(([id, name]) => (
-            <label key={id} className={`flex cursor-pointer ${sim && id === "growth" ? "sm:col-span-2 lg:col-span-3" : ""}`} data-question={id}>
+        <legend className="mb-2 font-bold">{w.pick}</legend>
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          {choices.map(([id, name, scope]) => (
+            <label key={id} className="flex cursor-pointer" data-question={id}>
               <input type="radio" name="question" checked={choice === id} onChange={() => setChoice(id)} className="peer sr-only" />
-              <span className={PILL}>{name}</span>
+              <span className={PILL}>{scope && <span className="text-sm font-semibold text-leaf">{scope}</span>}{name}</span>
             </label>
           ))}
         </div>
       </fieldset>
-      {choice === "pilot" ? <PilotSchedule lang={lang} /> : choice === "growth" ? <Growth lang={lang} /> : <Scale lang={lang} q={choice} />}
-      {choice !== "pilot" && <p className="border-l-8 border-gold bg-sun-soft px-5 py-3 font-semibold text-sun-ink" data-audit>{w.audit}</p>}
+      {choice === "cost" ? <PilotCost lang={lang} /> : choice === "delay" ? <PilotSchedule lang={lang} /> : choice === "capacity" ? <Capacity lang={lang} /> : <Scale key={choice} lang={lang} q={choice} sim={sim} />}
+      <div>
+        {!sim && <Fold title={s.five.title} name="five"><FiveYear lang={lang} /></Fold>}
+        <p className="border-t border-line pt-4 text-muted" data-audit-note>{w.audit}</p>
+      </div>
     </div>
   );
 }
 
-function Scale({ lang, q }: { lang: Lang; q: Question }) {
+function Scale({ lang, q, sim }: { lang: Lang; q: Question; sim: boolean }) {
   const w = WORKSPACE_TEXT[lang].whatif;
   const big = SCALE_TEXT[lang].whatif;
   const [moved, setMoved] = useState<Partial<Record<Question, number>>>({});
@@ -92,7 +99,7 @@ function Scale({ lang, q }: { lang: Lang; q: Question }) {
         </dl>
       </div>
       <div className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
-        <section aria-labelledby="costs-title" className="min-w-0">
+        {sim ? <section aria-labelledby="costs-title" className="min-w-0">
           <h3 id="costs-title" className="font-display text-2xl font-semibold">{big.costs}</h3>
           <p className="text-sm text-muted">{big.costsText}</p>
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={big.costs}>
@@ -108,7 +115,7 @@ function Scale({ lang, q }: { lang: Lang; q: Question }) {
               </tbody>
             </table>
           </div>
-        </section>
+        </section> : <Assumptions lang={lang} items={STRATEGY_TEXT[lang].lifeAssume} />}
         <section aria-labelledby="differ-title" data-differ>
           <h3 id="differ-title" className="font-display text-2xl font-semibold">{w.differ}</h3>
           <dl className="mt-2">{w.differItems.map(([k, v]) => <div key={k} className="border-t border-line py-1.5"><dt className="inline font-bold">{k}: </dt><dd className="inline">{v}</dd></div>)}</dl>

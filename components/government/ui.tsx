@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Lang } from "@/lib/i18n";
+import { STRATEGY_TEXT } from "@/lib/i18n/strategy";
 import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
 
 export const primary = "min-h-12 bg-teal px-6 text-lg font-bold text-white hover:bg-teal-deep";
@@ -25,4 +26,20 @@ export function Fold({ title, name, open, children }: { title: string; name: str
       <div className="pb-5 pt-2">{children}</div>
     </details>
   );
+}
+export function Slider({ id, label, value, min, max, step, text, onChange }: { id: string; label: string; value: number; min: number; max: number; step: number; text: string; onChange: (n: number) => void }) {
+  return (
+    <div className="flex flex-col">
+      <label htmlFor={id} className="mt-2 font-semibold leading-snug">{label}</label>
+      <output htmlFor={id} className="mt-auto text-2xl font-bold tabular-nums">{text}</output>
+      <input id={id} type="range" min={min} max={max} step={step} value={value} aria-valuetext={text} onChange={(e) => onChange(Number(e.target.value))} className="h-11 w-full accent-teal" />
+    </div>
+  );
+}
+/** What changed, the consequence, the threshold and the action. */
+export function Reading({ rows }: { rows: [string, string][] }) {
+  return <dl className="flex flex-col" aria-live="polite" data-reading-panel>{rows.map(([k, v]) => <div key={k} className="border-t border-line py-3 first:border-t-2 first:border-ink"><dt className="font-bold text-leaf">{k}</dt><dd className="text-lg leading-snug">{v}</dd></div>)}</dl>;
+}
+export function Assumptions({ lang, items }: { lang: Lang; items: string[] }) {
+  return <Fold title={STRATEGY_TEXT[lang].assumptions} name="assumptions"><ul className="list-disc space-y-1 pl-5">{items.map((x) => <li key={x}>{x}</li>)}</ul></Fold>;
 }

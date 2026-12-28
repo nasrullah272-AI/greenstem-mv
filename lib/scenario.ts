@@ -1,11 +1,12 @@
 /**
  * "1,500 schools — illustrative scale scenario" (SPEC 18.27). Everything here is INVENTED so that the workspace can be
- * shown working. It describes no school, programme, ministry or company. Costs come from the unchanged simulator, with
- * the owner's twelve-school assumptions scaled up.
+ * shown working. It describes no school, programme, ministry or company. Costs come from the simulator's
+ * unit costs, with one service for each hub. The 30 weeks are already usable weeks, so no downtime is taken off again.
  */
 import { changeOf, SELECTED } from "./pbd";
 import type { Learning, Results } from "./performance";
-import { BASELINE, capacityOf, costOf, HORIZONS, MODELS, type Assumptions } from "./value";
+import { EXPANSION, KITS_PER_HUB } from "./growth";
+import { capacityOf, costOf, HORIZONS, MODELS, type Assumptions } from "./value";
 
 /** onTarget: hubs that met at least 95% of requests. */
 export const AREAS = [
@@ -15,14 +16,12 @@ export const AREAS = [
 ] as const;
 export type AreaId = (typeof AREAS)[number]["id"];
 const sum = (f: (a: (typeof AREAS)[number]) => number) => AREAS.reduce((n, a) => n + f(a), 0);
-export const KITS_PER_HUB = 3;
 export const HUBS = sum((a) => a.hubs);
 export const SCHOOLS = sum((a) => a.schools);
 export const STUDENTS = SCHOOLS * 30;
 export const MET = sum((a) => a.met);
 export const KITS = HUBS * KITS_PER_HUB;
-/** The twelve-school assumptions, with one service for each hub. */
-export const ASSUMPTIONS: Assumptions = { ...BASELINE, schools: SCHOOLS, sharedSets: KITS, poolService: BASELINE.poolService * HUBS };
+export const ASSUMPTIONS: Assumptions = { ...EXPANSION, schools: SCHOOLS, sharedSets: KITS, poolService: EXPANSION.poolService * HUBS };
 export const SLOTS = capacityOf(KITS, SCHOOLS, ASSUMPTIONS).slots;
 export const YEAR_ONE = costOf("pool", ASSUMPTIONS, 1).total;
 export const COSTS = HORIZONS.map((years) => ({ years, totals: MODELS.map((m) => costOf(m, ASSUMPTIONS, years).total) }));
@@ -52,7 +51,7 @@ export type TrendId = "prepTime" | "utilisation" | "fulfilment" | "access" | "on
 /** Each quarter, cumulative and invented. The last quarter is always the yearly result above. */
 export const TRENDS: Record<TrendId, readonly number[]> = {
   prepTime: [12, 21, 28, RESULTS.prepTime!],
-  utilisation: [50, 61, 67, RESULTS.utilisation!],
+  utilisation: [45, 55, 60, RESULTS.utilisation!],
   fulfilment: [90, 93, 95, RESULTS.fulfilment!],
   access: [86, 94, 98.7, RESULTS.access!],
   onTime: [88, 92, 95, RESULTS.onTime!],

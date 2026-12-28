@@ -87,9 +87,8 @@ export function costPerUse(model: Model, a: Assumptions, years: number): number 
 // --- Pilot scenario --------------------------------------------------------------------------
 
 /**
- * Six schools for three months (owner decision, 29 December 2026). The ceiling is unchanged until the owner reviews it.
- * The two lines that depend on the number of schools are halved, and the RM4,200 this frees is held as contingency,
- * because the timetable has no spare loan.
+ * Feasibility and Implementation Pilot (owner decision, 29 December 2026, SPEC 18.29). Planning assumptions only. The
+ * planned RM45,000 already includes the contingency. The RM5,000 reserve sits on top and is not spending.
  */
 export const PILOT = {
   schools: 6,
@@ -98,26 +97,33 @@ export const PILOT = {
   weeks: 12,
   loanWeeks: 3,
   downtime: 10,
+  planned: 45000,
+  reserve: 5000,
   ceiling: 50000,
   kits: 2,
   kitCost: 5000,
-  budget: { kitShare: 10000, kitDirect: 3000, consumables: 1200, platform: 5000, training: 5000, operator: 9000, maintenance: 1000, evaluation: 7000, contingency: 8800 },
+  budget: { kitShare: 10000, kitDirect: 3000, consumables: 1200, platform: 3000, training: 3000, operator: 10000, maintenance: 2000, evaluation: 7000, contingency: 5800 },
+  operatorParts: { coordination: 6000, transport: 4000 },
+  /** Evaluation sample: a share of students gives before-and-after evidence, and all students take part. */
+  samplePerSchool: 10,
+  matchedShare: 80,
 } as const;
 export type BudgetLine = keyof typeof PILOT.budget;
 export const BUDGET_LINES = Object.keys(PILOT.budget) as BudgetLine[];
 export type PilotInput = { participants: number; spend: number };
-export const PILOT_BASE: PilotInput = { participants: PILOT.pupils, spend: PILOT.ceiling };
+export const PILOT_BASE: PilotInput = { participants: PILOT.pupils, spend: PILOT.planned };
 /** A question about "what if", never a record of money spent. */
 export const costPerPupil = ({ participants, spend }: PilotInput) => (participants > 0 && spend >= 0 ? spend / participants : null);
 
-// --- Labels and decision --------------------------------------------------------------
+/** What it costs to run the loans: coordination, transport, maintenance and repair. Not the kits, training or evaluation. */
+export const PLANNED_SERVICE = PILOT.budget.operator + PILOT.budget.maintenance;
+export const perLoan = (amount: number, loans: number) => (loans > 0 ? amount / loans : null);
+
+// --- Labels --------------------------------------------------------------
 
 /** Every figure on the management view carries exactly one of these. */
 export const KINDS = ["actual", "synthetic", "target", "assumption", "notMeasured"] as const;
 export type Kind = (typeof KINDS)[number];
-
-export const DECISIONS = ["continue", "adapt", "pause", "stop", "scale"] as const;
-export type Decision = (typeof DECISIONS)[number];
 
 /** RM with thousands separators; sen only where they matter. The same on every device. */
 export function rm(n: number, sen = false): string {

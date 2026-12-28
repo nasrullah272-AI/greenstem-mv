@@ -3,15 +3,16 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import Dashboard from "../components/government/Dashboard";
-import { beforeOf, CONFIRMED, GATES, RISKS, ROLES } from "../lib/governance";
-import { growthPath } from "../lib/growth";
+import { beforeOf, CONFIRMED, GATES, READINESS, RISKS, ROLES } from "../lib/governance";
+import { decide, statusOf } from "../lib/decision";
+import { AUDIT, expansion, STAGES, sumOf } from "../lib/growth";
 import type { Lang } from "../lib/i18n";
-import { GROWTH_TEXT } from "../lib/i18n/growth";
 import { PILOT_TEXT } from "../lib/i18n/pilot";
+import { STRATEGY_TEXT } from "../lib/i18n/strategy";
 import { SCALE_TEXT } from "../lib/i18n/scale";
 import { VALUE_TEXT } from "../lib/i18n/value";
 import { VIEWS, WORKSPACE_TEXT } from "../lib/i18n/workspace";
-import { DETAIL, DIMENSIONS, INDICATOR_IDS, INDICATORS, learningOf, MAIN, PILOT_CAPACITY, PILOT_GROUPS, pilotSchema, problemsIn, reached, resultsOf, TRIAL } from "../lib/performance";
+import { DIMENSIONS, HEADLINES, INDICATOR_IDS, INDICATORS, learningOf, MAIN, PILOT_CAPACITY, PILOT_GROUPS, pilotSchema, problemsIn, reached, resultsOf, TRIAL } from "../lib/performance";
 import { DELAY, LONGEST, schedule } from "../lib/schedule";
 import * as sim from "../lib/scenario";
 import { SCALE_QUESTIONS, SETUPS, sideOf } from "../lib/whatif";
@@ -28,24 +29,28 @@ describe("Government Workspace (SPEC 18.27): the real position", () => {
     expect(code).toMatch(/\[sim, setSim\] = useState\(false\)/);
     for (const l of LANGS) {
       const f = WORKSPACE_TEXT[l].real.facts.map(([x]) => x);
-      expect(f.slice(0, 3)).toEqual([String(PILOT.schools), String(PILOT.pupils), "RM50,000"]);
+      expect(f.slice(0, 3)).toEqual([String(PILOT.schools), `±${PILOT.pupils}`, String(PILOT.kits)]);
     }
-    expect(WORKSPACE_TEXT.en.real.title).toBe("The proposed pilot has not commenced");
+    expect(WORKSPACE_TEXT.en.real.title).toBe("Pilot not commenced");
   });
-  it("nine indicators first, five more for equipment, across all five dimensions, with the owner's targets", () => {
-    expect([MAIN.length, DETAIL.length]).toEqual([9, 5]);
-    for (const d of DIMENSIONS) expect(MAIN.some((i) => INDICATORS[i].dimension === d), d).toBe(true);
-    expect(MAIN.map((i) => INDICATORS[i].target)).toEqual([null, 30, 70, 95, 100, 95, 98, 99, 50000]);
+  it("five headline indicators, with the owner's conditions, and more detail behind them", () => {
+    expect([...MAIN].sort()).toEqual([...HEADLINES].sort());
+    expect(HEADLINES.map((i) => INDICATORS[i].target)).toEqual([6, 20, 2, 50000, 6]);
+    for (const d of DIMENSIONS) expect(INDICATOR_IDS.some((i) => INDICATORS[i].dimension === d), d).toBe(true);
+    // Kit use is reported but has no target, so nobody is pushed to fill spare slots.
+    expect(INDICATORS.utilisation.target).toBeNull();
     for (const l of LANGS) for (const i of INDICATOR_IDS) expect(WORKSPACE_TEXT[l].indicators[i].source).toBeTruthy();
+    expect(STRATEGY_TEXT.en.headlines.proposed).toMatch(/not official standards/);
   });
-  it("learning: baseline, result and target are all open, in the owner's words", () => {
+  it("learning starts unmeasured, and its condition waits for validated instruments", () => {
     const t = WORKSPACE_TEXT.en;
-    expect([t.perf.baselineNone, t.perf.actualNone, t.indicators.competency.target, t.indicators.competency.source]).toEqual(["Not yet established", "Not yet measured", "To be agreed following instrument validation and baseline assessment", "Matched PBD learning evidence mapped to selected ESD competencies"]);
-    expect(reached("competency", 99)).toBeNull();
+    expect([t.perf.baselineNone, t.perf.actualNone]).toEqual(["Not yet established", "Not yet measured"]);
+    expect(t.indicators.competency.target).toMatch(/once the instruments are validated/);
+    expect([reached("competency", 1), reached("competency", 2), reached("utilisation", 10)]).toEqual([false, true, null]);
   });
-  it("the dashboard shows planned figures as planned: five budget parts add to RM50,000, and unmeasured gauges are empty", () => {
+  it("the dashboard shows planned figures as planned: five budget parts add to RM45,000, and unmeasured gauges are empty", () => {
     const b = PILOT.budget;
-    expect(b.kitShare + b.kitDirect + (b.operator + b.maintenance) + (b.training + b.platform) + b.evaluation + (b.consumables + b.contingency)).toBe(PILOT.ceiling);
+    expect(b.kitShare + b.kitDirect + (b.operator + b.maintenance) + (b.training + b.platform) + b.evaluation + (b.consumables + b.contingency)).toBe(PILOT.planned);
     const c = costOf("pool", sim.ASSUMPTIONS, 1);
     expect(c.service + c.equipment + c.basic + c.consumables + c.maintenance).toBe(sim.YEAR_ONE);
     expect(c.delivery).toBe(0);
@@ -64,11 +69,11 @@ describe("Government Workspace (SPEC 18.27): the real position", () => {
 
 describe("the 1,500-school scenario", () => {
   it("adds up, and its costs are the unchanged simulator's", () => {
-    expect([sim.SCHOOLS, sim.HUBS, sim.KITS, sim.SLOTS, sim.MET, sim.STUDENTS]).toEqual([1500, 75, 225, 2025, 1440, 45000]);
+    expect([sim.SCHOOLS, sim.HUBS, sim.KITS, sim.SLOTS, sim.MET, sim.STUDENTS]).toEqual([1500, 75, 225, 2250, 1440, 45000]);
     expect(sim.YEAR_ONE).toBe(3637500);
     expect(sim.COSTS[1]!.totals).toEqual([13500000, 10687500, 17250000]);
     expect(sim.AREAS.map((a) => sim.areaShare(a).toFixed(1))).toEqual(["98.0", "97.0", "87.1"]);
-    expect([sim.RESULTS.fulfilment, sim.RESULTS.utilisation!.toFixed(1)]).toEqual([96, "71.1"]);
+    expect([sim.RESULTS.fulfilment, sim.RESULTS.utilisation!.toFixed(1)]).toEqual([96, "64.0"]);
     for (const [id, v] of Object.entries(sim.TRENDS)) expect([v.length, v.at(-1)], id).toEqual([4, sim.RESULTS[id as sim.TrendId]]);
     for (const a of sim.AREAS) expect(a.onTarget).toBeLessThanOrEqual(a.hubs);
   });
@@ -82,16 +87,15 @@ describe("the 1,500-school scenario", () => {
 });
 
 describe("Update Pilot Data", () => {
-  it("the invented example is valid and gives these results", () => {
+  it("the invented example is valid, misses two conditions, and the rules say adapt", () => {
     expect(problemsIn(TRIAL)).toEqual({});
     const r = resultsOf(TRIAL);
-    expect([r.prepTime, r.utilisation!.toFixed(1), r.fulfilment, r.onTime!.toFixed(1), r.functional, r.inventory, r.spend]).toEqual([25, "100.0", 100, "83.3", 100, 98.75, 47200]);
-    expect(r.competency).toBeUndefined();
-    expect([reached("prepTime", 25), reached("spend", 47200), reached("spend", 50001), reached("onTime", 95)]).toEqual([false, true, false, true]);
-    expect(learningOf(TRIAL).rows.map((x) => x.points.toFixed(1))).toEqual(["34.5", "25.0", "27.4"]);
+    expect([r.completion, r.prepTime, r.competency, r.spend, r.voice, r.onTime!.toFixed(1), r.evidence!.toFixed(1), Math.round(r.costPerUse!)]).toEqual([6, 17, 3, 43900, 6, "83.3", "88.3", 1933]);
+    expect(statusOf(TRIAL)).toEqual({ completion: "met", prepTime: "notYet", competency: "unknown", spend: "met", voice: "met" });
+    expect(decide(TRIAL)).toEqual({ outcome: "adapt", pause: [], adapt: ["workload", "thinEvidence"], missing: [] });
   });
   it("refuses impossible counts and has no place for a name", () => {
-    expect(problemsIn({ ...TRIAL, matched: 91 }).matched).toBe("sampled");
+    expect(problemsIn({ ...TRIAL, matched: 61 }).matched).toBe("sampled");
     expect(problemsIn({ ...TRIAL, fulfilled: 7 }).fulfilled).toBe("requests");
     expect(problemsIn({ ...TRIAL, spend: NaN }).spend).toBe("number");
     expect(pilotSchema.safeParse({ ...TRIAL, school: "x" }).success).toBe(false);
@@ -99,7 +103,7 @@ describe("Update Pilot Data", () => {
   });
   it("hides a very small group, and gives no figure where nothing was counted", () => {
     const small = { ...TRIAL, matched: 4, systemsBefore: 1, systemsAfter: 2, criticalBefore: 1, criticalAfter: 2, integratedBefore: 1, integratedAfter: 2 };
-    expect(learningOf(small)).toMatchObject({ hidden: true, rows: [] });
+    expect(learningOf(small)!).toMatchObject({ hidden: true, rows: [] });
     expect(resultsOf({ ...TRIAL, requests: 0, fulfilled: 0, onTime: 0, functional: 0 })).not.toHaveProperty("fulfilment");
   });
   it("is separate from the simulator, and warns against real data", () => {
@@ -108,17 +112,61 @@ describe("Update Pilot Data", () => {
   });
 });
 
+describe("the proposed decision rules", () => {
+  const good = { ...TRIAL, adequate: 6, prepCut: 22 };
+  it("continue only when every condition holds", () => expect(decide(good)).toEqual({ outcome: "continue", pause: [], adapt: [], missing: [] }));
+  it.each([
+    ["five schools", { completed: 5 }, "adapt"],
+    ["four schools", { completed: 4 }, "pause"],
+    ["19% less time", { prepCut: 19 }, "adapt"],
+    ["more time, not less", { prepCut: -10 }, "adapt"],
+    ["one school does not answer", { responses: 5 }, "adapt"],
+    ["thin evidence in one school", { adequate: 5 }, "adapt"],
+    ["one competency grows", { systemsAfter: 17, criticalAfter: 20 }, "adapt"],
+    ["no operating arrangement", { operator: 0 }, "pause"],
+    ["over the ceiling, not authorised", { spend: 50001 }, "pause"],
+    ["over the ceiling, authorised", { spend: 50001, authorised: 1 }, "adapt"],
+    ["reserve used without approval", { spend: 47000 }, "adapt"],
+    ["reserve used with approval", { spend: 47000, authorised: 1 }, "continue"],
+    ["dear service", { service: 12001 }, "adapt"],
+  ] as const)("%s: %s", (_, change, outcome) => expect(decide({ ...good, ...change }).outcome).toBe(outcome));
+  it("a serious concern outweighs good results", () => expect(decide({ ...good, concerns: 1 })).toMatchObject({ outcome: "pause", pause: ["safety"] }));
+  it("a gap is a gap, not a failure", () => {
+    const v = decide({ ...good, spend: undefined, service: undefined, prepCut: undefined });
+    expect(v).toEqual({ outcome: "insufficient", pause: [], adapt: [], missing: ["prepCut", "spend"] });
+    expect(statusOf({})).toEqual({ completion: "unknown", prepTime: "unknown", competency: "unknown", spend: "unknown", voice: "unknown" });
+    // A known safety concern still pauses, whatever else is missing.
+    expect(decide({ concerns: 2 }).outcome).toBe("pause");
+  });
+  it("is labelled as a proposal and never as national approval", () => {
+    expect(STRATEGY_TEXT.en.rules.note).toMatch(/Not official policy/);
+    expect(STRATEGY_TEXT.en.rules.columns.continue.text).toMatch(/not national approval/);
+  });
+  it("readiness: thirteen items, and the nine without a funding source are said to have none", () => {
+    expect([READINESS.length, READINESS.filter((r) => r.line === null).length]).toEqual([13, 9]);
+    expect(STRATEGY_TEXT.en.priority.why).toMatch(/0 of 13.*Nine/);
+    expect(STRATEGY_TEXT.ms.priority.why).toMatch(/0 daripada 13.*Sembilan/);
+  });
+});
+
 describe("What-if", () => {
-  it("growth: six schools held still match the simulator, and the path starts with the pilot", () => {
-    const still = growthPath(6).at(-1)!;
-    const six = { ...BASELINE, schools: 6 };
-    expect([still.totalOwn, still.totalShared]).toEqual([costOf("own", six, 5).total, costOf("pool", six, 5).total]);
-    const p = growthPath(1500);
-    expect(p.map((y) => [y.schools, y.hubs, y.kits])).toEqual([[6, 1, 3], [155, 8, 24], [454, 23, 69], [902, 46, 138], [1500, 75, 225]]);
-    // By hand: 1,500 schools x RM5,500 to equip, plus RM700 for each of 3,017 school-years.
-    expect(p[4]!.totalOwn).toBe(1500 * 5500 + 3017 * 700);
-    expect(p[4]!.totalShared).toBe(1500 * 500 + 3017 * 200 + 225 * 5000 + 153 * (3 * 500 + 18000));
-    for (const l of LANGS) expect(GROWTH_TEXT[l].label).toMatch(/Bukan sasaran|Not an approved target/);
+  it("the earlier five-year path is reproduced to the ringgit, and only new kits are bought", () => {
+    expect(AUDIT.map((y) => [y.schools, y.hubs, y.kits])).toEqual([[6, 1, 3], [155, 8, 24], [454, 23, 69], [902, 46, 138], [1500, 75, 225]]);
+    expect([sumOf("equipment"), sumOf("service"), sumOf("maintenance"), sumOf("basic"), sumOf("consumables"), sumOf("replacement")]).toEqual([1125000, 2754000, 229500, 750000, 603400, 0]);
+    expect(sumOf("equipment") + sumOf("service")).toBe(3879000);
+    expect([sumOf("total"), AUDIT[4]!.running, sumOf("own")]).toEqual([5461900, 5461900, 10361900]);
+    expect(AUDIT.reduce((n, y) => n + y.kitsAdded, 0)).toBe(225);
+    for (const l of LANGS) expect(STRATEGY_TEXT[l].five.label).toMatch(/Bukan jadual yang disyorkan|Not a recommended schedule/);
+  });
+  it("capacity at 1,500 schools gives the owner's figures, with downtime not taken off twice", () => {
+    expect(expansion(1500)).toMatchObject({ hubs: 75, kits: 225, slots: 2250, kitCost: 1125000, serviceCost: 1350000 });
+    expect(expansion(1500).use.toFixed(1)).toBe("66.7");
+    expect(expansion(21).hubs).toBe(2);
+  });
+  it("stages are ranges behind gates, with no dates", () => {
+    expect(STAGES.map((s) => [s.from, s.to])).toEqual([[6, 6], [18, 24], [48, 60], [150, 155], [null, 1500]]);
+    expect(STRATEGY_TEXT.en.stages.text).toMatch(/evidence and approval, not on a date/);
+    expect(JSON.stringify(STRATEGY_TEXT.en.stages)).not.toMatch(/[Yy]ear \d|20[2-9]\d/);
   });
   it("pilot: two kits reach six schools in twelve weeks, and a breakdown longer than three weeks costs a school its turn", () => {
     expect([PILOT.schools, PILOT.pupils, PILOT.months, PILOT.weeks, PILOT.loanWeeks]).toEqual([6, 180, 3, 12, 3]);
@@ -135,7 +183,7 @@ describe("What-if", () => {
     expect(readFileSync("components/government/WhatIf.tsx", "utf8")).not.toMatch(/<Simulator/);
     expect(readFileSync("components/government/Governance.tsx", "utf8")).toMatch(/name="legacy"[\s\S]*<Simulator/);
     expect([costOf("own", BASELINE, 5).total, costOf("pool", BASELINE, 5).total, breakEven("pool", BASELINE, 5)]).toEqual([108000, 130500, 13500]);
-    expect(PILOT_TEXT.en.legacyNote).toMatch(/not the pilot, and not a five-year target/);
+    expect(PILOT_TEXT.en.legacyNote).toMatch(/not the pilot, and not a current decision figure/);
   });
   it("1,500 schools: six questions, all from the unchanged cost model, with hand-worked meeting points", () => {
     expect(SCALE_QUESTIONS).toHaveLength(6);
@@ -144,7 +192,7 @@ describe("What-if", () => {
     expect(SETUPS.perHub.at(20)).toEqual({ x: 20, a: 9000, b: 7125 });
     expect(SETUPS.hubService.threshold).toBeCloseTo(25500, 6);
     expect(sideOf("hubService", 25500)).toBe("equal");
-    expect([1, 2, 3].map((k) => SETUPS.kits.at(k).b)).toEqual([675, 1350, 2025]);
+    expect([1, 2, 3].map((k) => SETUPS.kits.at(k).b)).toEqual([750, 1500, 2250]);
     expect(SETUPS.hubUses.threshold!.toFixed(1)).toBe("15.8");
     expect(SETUPS.students.at(45000).b.toFixed(2)).toBe("80.83");
     expect(["aLower", "equal", "bLower"]).toEqual([30000, 45000, 54000].map((x) => sideOf("students", x)));
@@ -163,8 +211,8 @@ describe("governance", () => {
     expect(g.principle).toBe("Government specifies the outcomes. The operator delivers the service. Teachers focus on teaching.");
     expect(g.rule).toBe("No asset without an operating model. No investment without lifecycle accountability.");
     expect(g.roleNote).toMatch(/No organisation has been appointed.*does not pass to PKG officers or teachers/);
-    expect(g.fund).toMatch(/RM9,000.*market validation.*cannot fund a full-time operator/);
-    expect(PILOT.budget.operator).toBe(9000);
+    expect(g.fund).toMatch(/RM10,000.*market validation.*cannot fund a full-time team/);
+    expect(PILOT.budget.operator).toBe(PILOT.operatorParts.coordination + PILOT.operatorParts.transport);
     expect(g.modelNote).toMatch(/No model is automatically better.*not a reason to choose school ownership/);
   });
   it("nine checks before a pilot, four before any later decision, all in both languages", () => {

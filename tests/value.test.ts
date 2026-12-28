@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Lang } from "../lib/i18n";
 import { VALUE_TEXT } from "../lib/i18n/value";
 import { STAGES } from "../lib/journey";
-import { BASELINE, breakEven, BUDGET_LINES, capacityOf, costOf, costPerPupil, costPerUse, FIELD_IDS, HORIZONS, invalidFields, MODELS, PILOT, PILOT_BASE, purchases, rm, type Assumptions, type Model } from "../lib/value";
+import { BASELINE, breakEven, BUDGET_LINES, capacityOf, costOf, costPerPupil, costPerUse, FIELD_IDS, HORIZONS, invalidFields, MODELS, PILOT, PILOT_BASE, perLoan, PLANNED_SERVICE, purchases, rm, type Assumptions, type Model } from "../lib/value";
 
 const LANGS: Lang[] = ["ms", "en"];
 const total = (m: Model, y: number, a: Assumptions = BASELINE) => costOf(m, a, y).total;
@@ -42,12 +42,13 @@ describe("F18: the owner's expected values", () => {
     expect(total("provider", 5, { ...BASELINE, providerFee: 1500 })).toBe(total("own", 5));
   });
 
-  it("pilot: the lines add to RM50,000, six classes of thirty, RM277.78 per planned pupil", () => {
-    expect(BUDGET_LINES.reduce((n, l) => n + PILOT.budget[l], 0)).toBe(50000);
+  it("pilot: the lines add to RM45,000, the reserve takes it to RM50,000, and the unit costs are the owner's", () => {
+    expect(BUDGET_LINES.reduce((n, l) => n + PILOT.budget[l], 0)).toBe(PILOT.planned);
+    expect(PILOT.planned + PILOT.reserve).toBe(PILOT.ceiling);
     expect(PILOT.pupils / PILOT.schools).toBe(30);
     expect(PILOT.kits * PILOT.kitCost).toBe(PILOT.budget.kitShare);
-    expect(rm(costPerPupil(PILOT_BASE)!, true)).toBe("RM277.78");
-    expect(rm(costPerPupil({ participants: 300, spend: 50000 })!, true)).toBe("RM166.67");
+    expect([rm(costPerPupil(PILOT_BASE)!, true), rm(costPerPupil({ participants: 180, spend: 50000 })!, true)]).toEqual(["RM250.00", "RM277.78"]);
+    expect([rm(perLoan(45000, 6)!, true), rm(perLoan(50000, 6)!, true), perLoan(PLANNED_SERVICE, 6), perLoan(45000, 0)]).toEqual(["RM7,500.00", "RM8,333.33", 2000, null]);
     expect(costPerPupil({ participants: 0, spend: 50000 })).toBeNull();
   });
 });
@@ -98,10 +99,9 @@ describe("the arithmetic", () => {
 });
 
 describe("the words around the figures", () => {
-  it("no claimed saving, and scaling only after an evaluation", () => {
+  it("no claimed saving", () => {
     for (const lang of LANGS) {
       expect(JSON.stringify(VALUE_TEXT[lang])).not.toMatch(/\bwill save|has saved|telah menjimatkan|akan menjimatkan|guarantee/i);
-      expect(VALUE_TEXT[lang].decision.options.scale.when).toMatch(/penilaian|evaluation/);
     }
   });
   it("all eight stages are built, and the simulator keeps its fourteen assumptions", () => {

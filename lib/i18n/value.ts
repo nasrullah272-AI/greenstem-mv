@@ -1,12 +1,11 @@
 import type { Risk } from "../governance";
-import type { BudgetLine, Decision, Field, Kind, Model } from "../value";
+import type { BudgetLine, Field, Kind, Model } from "../value";
 import type { Lang } from "./index";
 
 /** Wording for the pilot budget, the full simulator and the decision conditions (T16). The four Government views are in workspace.ts. */
 type Words = {
   kinds: Record<Kind, { name: string; text: string }>;
   need: { title: string; text: string; items: string[]; evidence: string };
-  decision: { options: Record<Decision, { name: string; when: string }> };
   risksBefore: { pilot: string; scale: string };
   risks: Record<Risk, string>;
   pilot: {
@@ -16,23 +15,14 @@ type Words = {
     budget: string;
     lines: Record<BudgetLine, string>;
     total: string;
-    explore: string;
-    exploreText: string;
-    participants: string;
-    spend: string;
-    result: string;
-    planned: string;
-    invalid: string;
+    reserve: string;
+    most: string;
+    operatorNote: string;
     capacity: string;
     capacityText: string;
     capacityOk: string;
-   
-   
     notTimetable: string;
     separate: string;
-   
-   
-   
   };
   sim: {
     title: string;
@@ -94,15 +84,6 @@ const ms: Words = {
     items: ["Guru memerlukan pelajaran yang boleh diajar dengan masa dan alatan yang ada.", "Sekolah memerlukan akses kepada alat khusus yang jarang digunakan.", "Pembuat keputusan memerlukan bukti pembelajaran, bukan bilangan aktiviti."],
     evidence: "Dapatan tinjauan guru tidak diterbitkan dalam versi ini. Pernyataan di atas ialah hujah cadangan, bukan statistik.",
   },
-  decision: {
-    options: {
-      continue: { name: "Teruskan", when: "Ke perintis bersyarat sahaja, selepas syarat sebelum perintis dipenuhi." },
-      adapt: { name: "Ubah suai", when: "Jika semakan pakar atau ujian fizikal menunjukkan pelajaran, kit atau rubrik perlu diubah." },
-      pause: { name: "Jeda", when: "Jika keselamatan, dana atau masa penyelaras belum pasti." },
-      stop: { name: "Hentikan", when: "Jika murid tidak mendapat manfaat pembelajaran, atau beban guru bertambah tanpa penyelesaian." },
-      scale: { name: "Pertimbangkan peluasan", when: "Hanya selepas penilaian yang sesuai, dengan kumpulan perbandingan dan kos sebenar." },
-    },
-  },
   risksBefore: { pilot: "Sebelum perintis", scale: "Sebelum peluasan" },
   risks: {
     curriculum: "Pengesahan standard terhadap DSKP rasmi",
@@ -120,19 +101,15 @@ const ms: Words = {
     scalability: "Penilaian kebolehluasan",
   },
   pilot: {
-    title: "Perintis tiga bulan di enam sekolah",
+    title: "Perintis Kebolehlaksanaan dan Pelaksanaan: enam sekolah, 12 minggu",
     intro: "Senario perancangan ilustrasi. Bukan dana yang diluluskan, dan tiada wang telah dibelanjakan.",
-    facts: { schools: "sekolah", pupils: "murid dirancang", months: "bulan", ceiling: "siling" },
+    facts: { schools: "sekolah", pupils: "murid dirancang", months: "bulan", ceiling: "dirancang" },
     budget: "Belanjawan ilustrasi",
-    lines: { kitShare: "KitShare: dua kit khusus", kitDirect: "KitDirect", consumables: "Bahan habis guna", platform: "Platform", training: "Latihan guru", operator: "Pengendali", maintenance: "Penyelenggaraan", evaluation: "Penilaian", contingency: "Luar jangka" },
-    total: "Jumlah",
-    explore: "Bagaimana jika penyertaan atau kos berubah?",
-    exploreText: "Kebanyakan kos ini tidak berkurang apabila murid berkurang, jadi kos bagi setiap murid meningkat. Had RM50,000 belum disemak semula selepas perintis dikecilkan.",
-    participants: "Murid yang benar-benar menyertai",
-    spend: "Jumlah kos (RM)",
-    result: "bagi setiap murid yang menyertai",
-    planned: "Rancangan: {cost}",
-    invalid: "Masukkan nombor bulat: 1 hingga 180 murid, dan RM0 hingga RM500,000.",
+    lines: { kitShare: "KitShare: dua kit khusus", kitDirect: "KitDirect", consumables: "Bahan habis guna", platform: "Platform dan sokongan teknikal", training: "Orientasi guru", operator: "Pengendali dan logistik", maintenance: "Penyelenggaraan dan pembaikan", evaluation: "Penilaian bebas", contingency: "Luar jangka" },
+    total: "Perbelanjaan dirancang",
+    reserve: "Simpanan bersyarat, belum diperuntukkan",
+    most: "Siling cadangan maksimum",
+    operatorNote: "Pengendali: RM6,000 penyelarasan dan RM4,000 pengangkutan, dengan andaian organisasi itu sudah mempunyai kakitangan. Ia tidak membiayai pasukan sepenuh masa baharu. Pembaikan dikira berasingan di bawah penyelenggaraan, bukan dua kali.",
     capacity: "Cukupkah dua kit?",
     capacityText: "Andaian sementara, belum disahkan: {weeks} minggu, {cycle} minggu bagi setiap pinjaman, {downtime}% masa henti.",
     capacityOk: "{needed} sekolah dalam {slots} pinjaman yang mungkin: {percent}% digunakan, tiada lebihan.",
@@ -142,7 +119,7 @@ const ms: Words = {
   sim: {
     title: "Simulator Nilai Awam",
     intro: "Tiga cara menyediakan alat khusus kepada sekolah, dengan andaian yang boleh anda ubah.",
-    separate: "Model ini hanya mengira sumber. Ia berasingan daripada belanjawan perintis RM50,000. Jangan jumlahkan kedua-duanya.",
+    separate: "Model ini hanya mengira sumber. Ia berasingan daripada belanjawan perintis RM45,000. Jangan jumlahkan kedua-duanya.",
     models: {
       own: { name: "A. Milik sekolah", text: "Setiap sekolah membeli satu set." },
       pool: { name: "B. Dikongsi, milik kerajaan", text: "Set kerajaan, dengan perkhidmatan logistik." },
@@ -182,13 +159,13 @@ const ms: Words = {
     sets: "Set khusus",
     slots: "Slot pinjaman setahun",
     use: "Permintaan dipenuhi",
-    used: "Slot yang digunakan (sasaran: 70%)",
+    used: "Slot yang digunakan",
     cost: "Kos model bagi setiap penggunaan yang dipenuhi, 5 tahun",
     ownSet: "Sentiasa di sekolah",
     byContract: "Ditentukan oleh kontrak",
     notComparable: "Tidak dikira",
     accessText: "Memiliki set bermaksud ia ada pada bila-bila masa. Meminjam bermaksud menunggu giliran. Kesetaraan akses belum dibuktikan, jadi kos di sini hanya kos model bagi setiap penggunaan yang dipenuhi. Ia ditunjukkan hanya apabila semua permintaan dipenuhi.",
-    hypothesis: "Sasaran perintis ialah kos 40% lebih rendah bagi setiap akses setara. Andaian semasa memberi {percent}%. Sasaran itu masih hipotesis.",
+    hypothesis: "Sasaran asal ialah kos 40% lebih rendah bagi setiap akses setara. Andaian semasa memberi {percent}%. Sasaran itu masih hipotesis.",
     excludedTitle: "Tidak termasuk dalam kiraan",
     excluded: ["Masa guru, penyelaras dan pegawai", "Storan dan insurans", "Pembiayaan dan inflasi", "Nilai baki alat", "Pembaikan besar, kehilangan dan kecurian", "Latihan dan penilaian"],
     whyTitle: "Perkongsian tidak semestinya lebih murah",
@@ -211,15 +188,6 @@ const en: Words = {
     items: ["Teachers need lessons they can teach with the time and equipment they have.", "Schools need access to specialist instruments that are rarely used.", "Decision-makers need evidence of learning, not a count of activities."],
     evidence: "Findings from the teacher survey are not published in this version. The statements above are the proposal's argument, not statistics.",
   },
-  decision: {
-    options: {
-      continue: { name: "Continue", when: "To a conditional pilot only, once the conditions before a pilot are met." },
-      adapt: { name: "Adapt", when: "If expert review or a physical trial shows that the lesson, kit or rubric must change." },
-      pause: { name: "Pause", when: "If safety, funding or the coordinator's time is not certain." },
-      stop: { name: "Stop", when: "If students gain no learning benefit, or teachers' workload grows with no solution." },
-      scale: { name: "Consider scaling", when: "Only after an appropriate evaluation, with a comparison group and actual costs." },
-    },
-  },
   risksBefore: { pilot: "Before a pilot", scale: "Before scaling" },
   risks: {
     curriculum: "Standards verified against the official DSKP",
@@ -237,19 +205,15 @@ const en: Words = {
     scalability: "An assessment of whether it can scale",
   },
   pilot: {
-    title: "A three-month pilot in six schools",
+    title: "Feasibility and Implementation Pilot: six schools, 12 weeks",
     intro: "An illustrative planning scenario. It is not approved funding, and no money has been spent.",
-    facts: { schools: "schools", pupils: "planned pupils", months: "months", ceiling: "ceiling" },
+    facts: { schools: "schools", pupils: "planned pupils", months: "months", ceiling: "planned" },
     budget: "Illustrative budget",
-    lines: { kitShare: "KitShare: two specialist kits", kitDirect: "KitDirect", consumables: "Consumables", platform: "Platform", training: "Teacher training", operator: "Operator", maintenance: "Maintenance", evaluation: "Evaluation", contingency: "Contingency" },
-    total: "Total",
-    explore: "What if participation or cost changes?",
-    exploreText: "Most of these costs do not fall when fewer pupils take part, so the cost for each pupil rises. The RM50,000 ceiling has not been reviewed since the pilot was made smaller.",
-    participants: "Pupils who really take part",
-    spend: "Total cost (RM)",
-    result: "for each pupil who takes part",
-    planned: "Plan: {cost}",
-    invalid: "Enter whole numbers: 1 to 180 pupils, and RM0 to RM500,000.",
+    lines: { kitShare: "KitShare: two specialist kits", kitDirect: "KitDirect", consumables: "Consumables", platform: "Platform and technical support", training: "Teacher orientation", operator: "Operator and logistics", maintenance: "Maintenance and repair", evaluation: "Independent evaluation", contingency: "Contingency" },
+    total: "Planned spending",
+    reserve: "Conditional reserve, not allocated",
+    most: "Proposed maximum ceiling",
+    operatorNote: "Operator: RM6,000 for coordination and RM4,000 for transport, assuming the organisation already has staff. It cannot fund a new full-time team. Repair is counted once, under maintenance.",
     capacity: "Are two kits enough?",
     capacityText: "Provisional and unverified: {weeks} weeks, {cycle} weeks for each loan, {downtime}% downtime.",
     capacityOk: "{needed} schools in {slots} possible loans: {percent}% used, none to spare.",
@@ -259,7 +223,7 @@ const en: Words = {
   sim: {
     title: "Public Value Simulator",
     intro: "Three ways to give schools specialist equipment, with assumptions you can change.",
-    separate: "This model counts resources only. It is separate from the RM50,000 pilot budget. Do not add the two together.",
+    separate: "This model counts resources only. It is separate from the RM45,000 pilot budget. Do not add the two together.",
     models: {
       own: { name: "A. School-owned", text: "Each school buys one set." },
       pool: { name: "B. Shared, government-owned", text: "Government sets, with a logistics service." },
@@ -299,13 +263,13 @@ const en: Words = {
     sets: "Specialist sets",
     slots: "Loan slots a year",
     use: "Requests met",
-    used: "Slots used (target: 70%)",
+    used: "Slots used",
     cost: "Modelled cost per fulfilled use, 5 years",
     ownSet: "Always at the school",
     byContract: "Set by contract",
     notComparable: "Not worked out",
     accessText: "Owning a set means it is there at any time. Borrowing means waiting for a turn. Comparable access has not been shown, so this is only a modelled cost per fulfilled use. It appears only when every request is met.",
-    hypothesis: "The pilot target is a 40% lower cost for each comparable access. The current assumptions give {percent}%. The target is still a hypothesis.",
+    hypothesis: "The original target was a 40% lower cost for each comparable access. The current assumptions give {percent}%. The target is still a hypothesis.",
     excludedTitle: "Not included in the sums",
     excluded: ["Time of teachers, coordinators and officers", "Storage and insurance", "Financing and inflation", "Value left in the equipment", "Major repairs, loss and theft", "Training and evaluation"],
     whyTitle: "Sharing is not automatically cheaper",

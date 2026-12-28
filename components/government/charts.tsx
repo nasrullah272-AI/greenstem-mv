@@ -16,16 +16,16 @@ export function Panel({ title, note, children, className = "", name }: { title: 
 
 /** Teal at the proposed target, orange below it. "plain" is for planned figures, which are not results.
  * A ring from 0 to 100 with a mark at the target. An empty ring means that nothing has been measured. */
-export function Gauge({ value, target, text, label, plain }: { value: number | null; target: number; text: string; label: string; plain?: boolean }) {
+export function Gauge({ value, target, text, label, plain }: { value: number | null; target: number | null; text: string; label: string; plain?: boolean }) {
   const R = 50, C = 2 * Math.PI * R;
-  const angle = (target / 100) * 2 * Math.PI - Math.PI / 2;
+  const angle = ((target ?? 0) / 100) * 2 * Math.PI - Math.PI / 2;
   const p = (r: number) => `${70 + r * Math.cos(angle)},${70 + r * Math.sin(angle)}`;
   const [x1, y1] = p(40).split(","), [x2, y2] = p(63).split(",");
   return (
     <svg viewBox="0 0 140 140" role="img" aria-label={label} className="mx-auto block w-full max-w-36">
       <circle cx="70" cy="70" r={R} fill="none" stroke={TRACK} strokeWidth="14" strokeDasharray={value === null ? "3 5" : undefined} />
-      {value !== null && <circle cx="70" cy="70" r={R} fill="none" stroke={plain || value >= target ? TEAL : "#c77f00"} strokeWidth="14" strokeDasharray={`${(Math.min(value, 100) / 100) * C} ${C}`} transform="rotate(-90 70 70)" data-arc />}
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={INK} strokeWidth="3" />
+      {value !== null && <circle cx="70" cy="70" r={R} fill="none" stroke={plain || target === null || value >= target ? TEAL : "#c77f00"} strokeWidth="14" strokeDasharray={`${(Math.min(value, 100) / 100) * C} ${C}`} transform="rotate(-90 70 70)" data-arc />}
+      {target !== null && <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={INK} strokeWidth="3" />}
       <text x="70" y={text.length > 4 ? 77 : 78} textAnchor="middle" fontSize={text.length > 4 ? 21 : 25} fontWeight="700" fill={value === null ? MUTED : INK}>{text}</text>
     </svg>
   );
@@ -108,9 +108,9 @@ export function Bars({ rows, max, target, targetName }: { rows: { name: string; 
 }
 
 /** One line over four quarters, with the target as a dashed line. */
-export function TrendLine({ values, target, targetName, quarters, label }: { values: readonly number[]; target: number; targetName: string; quarters: string[]; label: string }) {
+export function TrendLine({ values, target, targetName, quarters, label }: { values: readonly number[]; target: number | null; targetName: string; quarters: string[]; label: string }) {
   const W = 640, H = 250, L = 44, R = 20, T = 26, B = 34;
-  const low = Math.max(0, Math.floor((Math.min(...values, target) - 6) / 10) * 10), high = 100;
+  const low = Math.max(0, Math.floor((Math.min(...values, target ?? 100) - 6) / 10) * 10), high = 100;
   const x = (i: number) => L + 36 + (i * (W - L - R - 72)) / 3;
   const y = (v: number) => T + ((high - v) / (high - low)) * (H - T - B);
   const line = values.map((v, i) => `${x(i)},${y(v)}`).join(" ");
@@ -118,7 +118,7 @@ export function TrendLine({ values, target, targetName, quarters, label }: { val
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="w-full">
       {[low, (low + high) / 2, high].map((v) => <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="#d5dde2" /><text x={L - 8} y={y(v) + 5} textAnchor="end" fontSize="15" fill={MUTED}>{v}</text></g>)}
       <polygon points={`${x(0)},${y(low)} ${line} ${x(3)},${y(low)}`} fill={TEAL} opacity="0.1" />
-      <line x1={L} x2={W - R} y1={y(target)} y2={y(target)} stroke={GOLD} strokeWidth="2" strokeDasharray="7 5" />
+      {target !== null && <line x1={L} x2={W - R} y1={y(target)} y2={y(target)} stroke={GOLD} strokeWidth="2" strokeDasharray="7 5" />}
       <polyline points={line} fill="none" stroke={TEAL} strokeWidth="4" />
       {values.map((v, i) => (
         <g key={i}>
@@ -127,7 +127,7 @@ export function TrendLine({ values, target, targetName, quarters, label }: { val
           <text x={x(i)} y={H - 8} textAnchor="middle" fontSize="15" fill={MUTED}>{quarters[i]}</text>
         </g>
       ))}
-      <text x={L + 4} y={y(target) - 8} fontSize="15" fontWeight="700" fill={GOLD} stroke="#ffffff" strokeWidth="5" paintOrder="stroke">{targetName}</text>
+      {target !== null && <text x={L + 4} y={y(target) - 8} fontSize="15" fontWeight="700" fill={GOLD} stroke="#ffffff" strokeWidth="5" paintOrder="stroke">{targetName}</text>}
     </svg>
   );
 }

@@ -1,25 +1,31 @@
 import { CONFIRMED, GATES } from "@/lib/governance";
 import { format, type Lang } from "@/lib/i18n";
 import { SCALE_TEXT } from "@/lib/i18n/scale";
+import { STRATEGY_TEXT } from "@/lib/i18n/strategy";
 import { WORKSPACE_TEXT, type View } from "@/lib/i18n/workspace";
 import { oneDecimal } from "@/lib/pbd";
 import { HORIZON_IDS, INDICATORS } from "@/lib/performance";
 import { AREAS, areaShare, HUBS, KITS, MET, RESULTS, SCHOOLS, SLOTS, STUDENTS, TRENDS, YEAR_ONE } from "@/lib/scenario";
+import { schedule } from "@/lib/schedule";
 import { rm } from "@/lib/value";
+import Finance from "./Finance";
+import Headlines from "./Headlines";
+import Timetable from "./Timetable";
 import { primary, quiet } from "./ui";
 
 const n = (x: number) => x.toLocaleString("en-US");
 
-/** What a decision-maker needs first: where the programme stands, what needs attention, and the defensible decision. */
+/** What a decision-maker needs first: where the pilot stands, five headline indicators, the timetable, the money and the one thing to do next. */
 export default function Overview({ lang, sim, onSim, onView }: { lang: Lang; sim: boolean; onSim: () => void; onView: (v: View) => void }) {
   const w = WORKSPACE_TEXT[lang];
   const t = w.overview;
+  const s = STRATEGY_TEXT[lang];
   return (
     <div className="flex flex-col gap-10" data-overview={sim ? "simulation" : "actual"}>
       {sim ? <Simulation lang={lang} /> : (
         <section aria-labelledby="real-title" className="grid gap-x-12 gap-y-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <h2 id="real-title" className="text-3xl">{w.real.title}</h2>
+            <h2 id="real-title" className="text-3xl" data-pilot-status>{w.real.title}</h2>
             <p className="mt-1 text-lg text-muted">{w.real.text}</p>
             <dl className="mt-5 flex flex-wrap gap-x-12 gap-y-4" data-actual>
               {w.real.facts.map(([value, name]) => (
@@ -34,28 +40,29 @@ export default function Overview({ lang, sim, onSim, onView }: { lang: Lang; sim
         </section>
       )}
       <section aria-labelledby="decision-title" className="on-dark bg-brand p-6 text-white sm:p-8" data-decision>
-        <h2 id="decision-title" className="font-sans text-base font-bold text-sun">{sim ? t.simDecision : t.decision}</h2>
-        <p className="mt-1 max-w-4xl font-display text-3xl font-semibold leading-tight">{sim ? t.simDecisionText : t.decisionText}</p>
-        {sim ? <ul className="mt-3 max-w-4xl list-disc space-y-1 pl-5 text-[#e4ece9]">{t.simWhy.map((x) => <li key={x}>{x}</li>)}</ul> : <p className="mt-3 max-w-4xl text-[#e4ece9]">{t.ask}</p>}
-        {sim && <button type="button" onClick={() => onView("governance")} className="mt-4 min-h-12 bg-white px-5 text-lg font-bold text-brand hover:bg-brand-soft" data-to-recommendation>{SCALE_TEXT[lang].rec.threeTitle} →</button>}
+        <h2 id="decision-title" className="font-sans text-base font-bold text-sun">{sim ? t.simDecision : s.priority.title}</h2>
+        <p className="mt-1 max-w-4xl font-display text-3xl font-semibold leading-tight">{sim ? t.simDecisionText : s.priority.text}</p>
+        {sim ? <ul className="mt-3 max-w-4xl list-disc space-y-1 pl-5 text-[#e4ece9]">{t.simWhy.map((x) => <li key={x}>{x}</li>)}</ul> : <p className="mt-2 max-w-4xl text-[#e4ece9]">{s.priority.why}</p>}
+        <button type="button" onClick={() => onView("governance")} className="mt-4 min-h-12 bg-white px-5 text-lg font-bold text-brand hover:bg-brand-soft" data-to-governance>{sim ? SCALE_TEXT[lang].rec.threeTitle : s.priority.open} →</button>
       </section>
       {!sim && (
-        <section aria-labelledby="attention-title">
-          <h2 id="attention-title" className="mb-3 text-2xl">{t.attention}</h2>
-          <ul className="grid gap-x-10 gap-y-6 md:grid-cols-3" data-attention>
-            {t.items.map((x) => (
-              <li key={x.title} className="flex flex-col border-t-4 border-teal pt-3">
-                <h3 className="font-sans text-lg font-bold leading-snug">{x.title}</h3>
-                <p className="mt-1">{x.text}</p>
-                <button type="button" onClick={() => onView(x.view)} className={`${quiet} mt-auto w-fit pt-1`}>{x.open}</button>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <>
+          <div><Headlines lang={lang} data={null} /><button type="button" onClick={() => onView("performance")} className={`${quiet} mt-2`}>{s.headlines.more}</button></div>
+          <div className="grid gap-x-14 gap-y-9 lg:grid-cols-[1.35fr_1fr] [&>*]:min-w-0">
+            <section aria-labelledby="rotation-title" data-rotation>
+              <h2 id="rotation-title" className="text-2xl">{s.rotation.title}</h2>
+              <p className="mb-3 text-muted">{s.rotation.text}</p>
+              <Timetable lang={lang} loans={schedule(0).loans} />
+              <p className="mt-3 text-sm">{s.rotation.downtime}</p>
+              <button type="button" onClick={() => onView("whatif")} className={quiet}>{t.testDelay}</button>
+            </section>
+            <Finance lang={lang} />
+          </div>
+        </>
       )}
       <section aria-labelledby="horizon-title">
         <h2 id="horizon-title" className="mb-3 text-2xl">{t.horizons}</h2>
-        <ol className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4" data-horizons>
+        <ol className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-5" data-horizons>
           {HORIZON_IDS.map((h) => (
             <li key={h} className="border-t-2 border-ink pt-2.5">
               <p className="text-lg font-bold">{w.horizons[h].when}</p>
@@ -125,7 +132,7 @@ function Hubs({ lang }: { lang: Lang }) {
   );
 }
 
-const SHOWN = ["prepTime", "utilisation", "fulfilment", "onTime", "functional"] as const;
+const SHOWN = ["prepTime", "fulfilment", "access", "onTime", "functional"] as const;
 function Against({ lang }: { lang: Lang }) {
   const w = WORKSPACE_TEXT[lang];
   const t = SCALE_TEXT[lang];

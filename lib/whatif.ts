@@ -1,10 +1,11 @@
 /**
  * What-if (SPEC 18.27): one question, one number to move, one graph, one reading. Every point comes from the simulator's
- * own functions and original assumptions over five years, scaled to the invented 1,500-school scenario. The pilot's own
- * question is in schedule.ts, and growth from the pilot is in growth.ts. Nothing here is a saving.
+ * own functions and unit costs over five years, scaled to the invented 1,500-school scenario. The pilot's own
+ * question is in schedule.ts, and capacity for a larger service is in growth.ts. Nothing here is a saving.
  */
-import { ASSUMPTIONS, HUBS, KITS_PER_HUB, SCHOOLS, STUDENTS, YEAR_ONE } from "./scenario";
-import { BASELINE, breakEven, capacityOf, costOf, costPerUse } from "./value";
+import { ASSUMPTIONS, HUBS, SCHOOLS, STUDENTS, YEAR_ONE } from "./scenario";
+import { EXPANSION as BASELINE, KITS_PER_HUB } from "./growth";
+import { breakEven, capacityOf, costOf, costPerUse } from "./value";
 
 export const YEARS = 5;
 export const SCALE_QUESTIONS = ["schools", "perHub", "kits", "hubService", "hubUses", "students"] as const;
@@ -49,7 +50,7 @@ export const SETUPS: Record<Question, Setup> = {
   },
   /** Cost for each school as a hub serves more or fewer of them. */
   perHub: {
-    min: 6, max: 27, step: 1, start: PER_HUB, unitX: "count", unitY: "rm", top: 24000, tick: 6000, ticks: [6, 10, 15, 20, 27],
+    min: 6, max: 30, step: 1, start: PER_HUB, unitX: "count", unitY: "rm", top: 24000, tick: 6000, ticks: [6, 10, 15, 20, 25, 30],
     threshold: evenSchools,
     at: (x) => ({ x, a: scaleOwn / SCHOOLS, b: costOf("pool", hub(x), YEARS).total / x }),
   },
@@ -66,7 +67,7 @@ export const SETUPS: Record<Question, Setup> = {
   },
   /** Cost of each use as a hub delivers more of them. The hub's cost stays the same. */
   hubUses: {
-    min: 5, max: 27, step: 1, start: 19, unitX: "count", unitY: "rm", top: 6000, tick: 1500, ticks: [5, 10, 15, 20, 27],
+    min: 5, max: 30, step: 1, start: 19, unitX: "count", unitY: "rm", top: 6000, tick: 1500, ticks: [5, 10, 15, 20, 25, 30],
     threshold: hubTotal / YEARS / ownUse,
     at: (x) => ({ x, a: ownUse, b: hubTotal / YEARS / x }),
   },

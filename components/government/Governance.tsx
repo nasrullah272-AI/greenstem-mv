@@ -3,12 +3,14 @@ import { format, type Lang } from "@/lib/i18n";
 import { PILOT_TEXT } from "@/lib/i18n/pilot";
 import { VALUE_TEXT } from "@/lib/i18n/value";
 import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
-import { DECISIONS } from "@/lib/value";
 import ContractView from "../ContractView";
 import PilotView from "../PilotView";
 import Simulator from "../Simulator";
 import { List } from "../results/ui";
+import DecisionRules from "./DecisionRules";
+import Readiness from "./Readiness";
 import Recommendation from "./Recommendation";
+import Stages from "./Stages";
 import { Fold } from "./ui";
 
 /** Who owns, who runs, and what must be true before money is spent. No organisation is named or implied. */
@@ -23,6 +25,7 @@ export default function Governance({ lang, sim, need }: { lang: Lang; sim: boole
         <h2 className="text-3xl">{w.title}</h2>
         <p className="mt-2 max-w-4xl border-l-8 border-teal pl-5 font-display text-2xl leading-snug" data-principle>{w.principle}</p>
       </div>
+      {!sim && <><Readiness lang={lang} /><DecisionRules lang={lang} /><Stages lang={lang} /></>}
       <section aria-labelledby="gate-title" data-gate>
         <div className="flex flex-wrap items-baseline justify-between gap-x-6">
           <h3 id="gate-title" className="font-display text-2xl font-semibold">{w.gate}</h3>
@@ -45,6 +48,8 @@ export default function Governance({ lang, sim, need }: { lang: Lang; sim: boole
         </dl>
         <p className="mt-2 font-semibold">{w.roleNote}</p>
       </section>
+      <div>
+        <Fold title={w.models} name="models"><div className="flex flex-col gap-8">
       <div className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
         <section aria-labelledby="kits-title">
           <h3 id="kits-title" className={h3}>{w.kits}</h3>
@@ -61,10 +66,7 @@ export default function Governance({ lang, sim, need }: { lang: Lang; sim: boole
         <ul className="grid gap-x-8 gap-y-5 md:grid-cols-3">{w.modelItems.map(([k, name, x]) => <li key={k} className="border-t-4 border-teal pt-2"><p className="text-lg font-bold">{k}. {name}</p><p>{x}</p></li>)}</ul>
         <p className="mt-3 font-semibold">{w.modelNote}</p>
       </section>
-      <div>
-        <Fold title={w.options} name="options">
-          <dl data-options>{DECISIONS.map((d) => <div key={d} className="grid gap-x-8 border-b border-line py-2.5 sm:grid-cols-[17rem_1fr]" data-option={d}><dt className="font-bold">{v.decision.options[d].name}</dt><dd>{v.decision.options[d].when}</dd></div>)}</dl>
-        </Fold>
+        </div></Fold>
         <div id="need" className="scroll-mt-4">
           <Fold key={String(need)} title={w.need} name="need" open={need}>
             <p className="max-w-4xl font-semibold">{v.need.text}</p>

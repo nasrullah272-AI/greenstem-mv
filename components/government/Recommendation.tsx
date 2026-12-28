@@ -20,7 +20,7 @@ export default function Recommendation({ lang }: { lang: Lang }) {
   const rows: [string, string, string, string][] = [
     [t.rows.competency, pc(learning.before), pc(learning.after), t.noTarget],
     [t.rows.prep, format(t.minutes, { n: PREP.before }), format(t.minutes, { n: PREP.after }), format(t.yes, { t: `−${INDICATORS.prepTime.target}%` })],
-    [t.rows.use, pc(TRENDS.utilisation[0]!), pc(RESULTS.utilisation!), verdict(RESULTS.utilisation!, INDICATORS.utilisation.target)],
+    [t.rows.use, pc(TRENDS.utilisation[0]!), pc(RESULTS.utilisation!), t.noFixed],
     [t.rows.met, pc(TRENDS.fulfilment[0]!), pc(RESULTS.fulfilment!), verdict(RESULTS.fulfilment!, met)],
     [t.rows.remote, pc(REMOTE_START), pc(remote), verdict(remote, met)],
   ];
