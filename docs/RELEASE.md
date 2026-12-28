@@ -10,7 +10,7 @@ Owner's laptop, phone and projector steps: [DEVICE-TESTS.md](DEVICE-TESTS.md). N
 
 | Area | Result |
 |---|---|
-| Automated tests | 443 of 443. Tests of the retired GSCA rules, form and Excel file were removed with them; new ones cover the PBD–ESD guide, matched evidence, performance, scenario, What-if and governance |
+| Automated tests | 446 of 446. Tests of the retired GSCA rules, form and Excel file were removed with them; new ones cover the PBD–ESD guide, matched evidence, performance, scenario, What-if and governance |
 | **Checkpoint 1 (T24):** pillars, stages and toolkit | 106 of 106 on the website, both languages, online and then with the connection removed: the whole journey by main buttons only, each pillar opened alone, one main button on every stage, substitutes, loan request, 360 pixel width, nothing sent or stored |
 | PBD–ESD Toolkit (T24r) | Six PDFs, three in each language, download online, offline and from the offline copy. No field, score or total on any screen. 33.3%, 80% and +46.7 follow from 10 and 24 of 30. Not printed on paper |
 | Two ways of planning and both Cool School lessons (T19z) | 178 of 178 on the website, in both languages, online and then with the connection removed: all six themes, a teacher's own theme, Yes, No and Not sure, every programme box empty or filled, the form filled in, 360 and 768 pixel widths, nothing sent or stored. 28 of 28 in the offline copy, unzipped and with all networking removed, at laptop and phone size |
@@ -21,7 +21,7 @@ Owner's laptop, phone and projector steps: [DEVICE-TESTS.md](DEVICE-TESTS.md). N
 | Four-week project page, both languages, online and offline | 70 of 70: every week, links to the existing screens, a teacher's own class kept, keyboard, nothing sent or stored |
 | Showcase on the website, both languages | 30 of 30: online, offline, connection lost at the reveal, immediate refresh, restart, remote keys, language change, nothing sent |
 | Standalone copy, all networking removed | 51 of 51: showcase, refresh, browser restart, teacher pages, Government Workspace, first PowerPoint export, folder name with spaces |
-| Government Workspace (T25) | All passed, both languages, online and with the connection removed: real position first, simulation label, trial data, both What-if questions by keyboard, unchanged costs, eight gates, 360 to 1280 pixels |
+| Government Workspace (T25) | All passed, both languages, online and with the connection removed: real position first, simulation label, trial data, the pilot timetable, growth and six scale questions by keyboard, unchanged costs, eight gates, 360 to 1280 pixels |
 | MEASURE page and downloads | All passed, both languages, online and offline |
 | Specialist kit; kits and LocalConnect; readiness | 98, 130 and 78, all passed |
 | Website journeys | 24 of 24 in each language |

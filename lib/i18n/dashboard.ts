@@ -16,7 +16,7 @@ export const DASHBOARD_TEXT: Record<Lang, Words> = {
     cost: { none: "Belanjawan perintis sementara", trial: "Belanjawan perintis sementara", simulation: "Ke mana kos tahun pertama pergi" }, total: "Jumlah", spent: "Dibelanjakan (rekaan): {n}",
     parts: { equipment: "Kit khusus", basic: "Pek asas", maintenance: "Penyelenggaraan", service: "Perkhidmatan hab", consumables: "Bahan habis guna" },
     budget: { equipment: "Alat", operations: "Operasi dan penyelenggaraan", training: "Latihan dan platform", evaluation: "Penilaian", reserve: "Bahan dan luar jangka" },
-    capacity: "Kapasiti dirancang: dua kit, 12 sekolah", used: "Slot digunakan", free: "Slot lebihan", met: "Permintaan dipenuhi", capacityNote: "66.7% bukan kegagalan: semua permintaan dipenuhi.", empty: "Belum diukur", details: "Semua butiran: garis dasar, sasaran, sumber dan pelapor", usage: "Mengapa 66.7% bukan kegagalan",
+    capacity: "Kapasiti dirancang: dua kit, enam sekolah, 12 minggu", used: "Slot digunakan", free: "Slot lebihan", met: "Permintaan dipenuhi", capacityNote: "Cukup-cukup: tiada pinjaman lebihan jika kit rosak.", empty: "Belum diukur", details: "Semua butiran: garis dasar, sasaran, sumber dan pelapor", usage: "Mengapa 100% bermakna tiada ruang kelewatan",
   },
   en: {
     gauges: "Equipment service", targetShort: "Target {n}%", pick: "Choose a gauge to see its trend", below: "Teal: at the proposed target. Orange: not yet there.", trend: "Quarterly trend (%)", quarter: "Q{n}", action: "Action",
@@ -24,6 +24,6 @@ export const DASHBOARD_TEXT: Record<Lang, Words> = {
     cost: { none: "Provisional pilot budget", trial: "Provisional pilot budget", simulation: "Where first-year cost goes" }, total: "Total", spent: "Spent (invented): {n}",
     parts: { equipment: "Specialist kits", basic: "Basic packs", maintenance: "Maintenance", service: "Hub service", consumables: "Consumables" },
     budget: { equipment: "Equipment", operations: "Operations and maintenance", training: "Training and platform", evaluation: "Evaluation", reserve: "Consumables and contingency" },
-    capacity: "Planned capacity: two kits, 12 schools", used: "Slots used", free: "Spare slots", met: "Requests met", capacityNote: "66.7% is not a failure: every request is met.", empty: "Not yet measured", details: "Every detail: baseline, target, source and reporter", usage: "Why 66.7% is not a failure",
+    capacity: "Planned capacity: two kits, six schools, 12 weeks", used: "Slots used", free: "Spare slots", met: "Requests met", capacityNote: "Only just enough: no spare loan if a kit fails.", empty: "Not yet measured", details: "Every detail: baseline, target, source and reporter", usage: "Why 100% means there is no room for delay",
   },
 };

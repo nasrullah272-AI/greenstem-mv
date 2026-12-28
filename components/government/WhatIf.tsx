@@ -2,31 +2,66 @@
 
 import { useState } from "react";
 import { format, type Lang } from "@/lib/i18n";
-import { SCALE_TEXT, type QuestionText } from "@/lib/i18n/scale";
+import { GROWTH_TEXT } from "@/lib/i18n/growth";
+import { PILOT_TEXT } from "@/lib/i18n/pilot";
+import { SCALE_TEXT } from "@/lib/i18n/scale";
 import { VALUE_TEXT } from "@/lib/i18n/value";
 import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
 import { oneDecimal } from "@/lib/pbd";
 import { ASSUMPTIONS } from "@/lib/scenario";
-import { BASELINE, costOf, HORIZONS, MODELS, rm } from "@/lib/value";
-import { PILOT_QUESTIONS, SCALE_QUESTIONS, SETUPS, sideOf, type Question } from "@/lib/whatif";
-import Simulator from "../Simulator";
-import { Fold, quiet } from "./ui";
+import { costOf, HORIZONS, MODELS, rm } from "@/lib/value";
+import { SCALE_QUESTIONS, SETUPS, sideOf, type Question } from "@/lib/whatif";
+import Growth from "./Growth";
+import PilotSchedule from "./PilotSchedule";
+import { quiet } from "./ui";
 
-const textOf = (lang: Lang, q: Question): QuestionText => ({ ...WORKSPACE_TEXT[lang].whatif.questions, ...SCALE_TEXT[lang].whatif.questions })[q];
+const textOf = (lang: Lang, q: Question) => SCALE_TEXT[lang].whatif.questions[q];
+type Choice = "pilot" | "growth" | Question;
 const commas = (n: number) => Math.round(n).toLocaleString("en-US");
 const money = (n: number) => (Math.abs(n) >= 1e6 ? `RM${(n / 1e6).toFixed(2)}m` : rm(n));
 const showX = (q: Question, v: number) => {
   const u = SETUPS[q].unitX;
-  return u === "rm" ? rm(v) : u === "percent" ? `${oneDecimal(v)}%` : Number.isInteger(v) ? commas(v) : oneDecimal(v);
+  return u === "rm" ? rm(v) : Number.isInteger(v) ? commas(v) : oneDecimal(v);
 };
 const showY = (q: Question, v: number) => (SETUPS[q].unitY === "rm" ? money(v) : commas(v));
 
-/** One question, one slider, one graph, one reading. The full simulator folds away below. */
+const PILL = "flex min-h-14 w-full items-center border-2 border-line bg-white px-4 py-2 text-lg font-bold peer-checked:border-teal peer-checked:bg-brand-soft peer-focus-visible:outline-3 peer-focus-visible:outline-teal";
+
+/**
+ * One question, one slider, one graph, one reading. The actual view asks about the pilot and about growth from it; the
+ * scenario asks about growth and six things at 1,500 schools. The twelve-school comparison is a supporting report.
+ */
 export default function WhatIf({ lang, sim }: { lang: Lang; sim: boolean }) {
   const w = WORKSPACE_TEXT[lang].whatif;
   const big = SCALE_TEXT[lang].whatif;
-  const questions: readonly Question[] = sim ? SCALE_QUESTIONS : PILOT_QUESTIONS;
-  const [q, setQ] = useState<Question>(questions[0]!);
+  const choices: [Choice, string][] = [...(sim ? [] : [["pilot", PILOT_TEXT[lang].name] as [Choice, string]]), ["growth", GROWTH_TEXT[lang].name], ...(sim ? SCALE_QUESTIONS.map((id) => [id, big.questions[id].name] as [Choice, string]) : [])];
+  const [choice, setChoice] = useState<Choice>(choices[0]![0]);
+  return (
+    <div className="flex flex-col gap-9" data-whatif={choice}>
+      <div>
+        <h2 className="text-3xl">{w.title}</h2>
+        <p className="mt-1 text-lg text-muted">{sim ? big.intro : w.intro}</p>
+      </div>
+      <fieldset>
+        <legend className="sr-only">{w.pick}</legend>
+        <div className={`grid gap-2 md:gap-3 ${sim ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2"}`}>
+          {choices.map(([id, name]) => (
+            <label key={id} className={`flex cursor-pointer ${sim && id === "growth" ? "sm:col-span-2 lg:col-span-3" : ""}`} data-question={id}>
+              <input type="radio" name="question" checked={choice === id} onChange={() => setChoice(id)} className="peer sr-only" />
+              <span className={PILL}>{name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {choice === "pilot" ? <PilotSchedule lang={lang} /> : choice === "growth" ? <Growth lang={lang} /> : <Scale lang={lang} q={choice} />}
+      {choice !== "pilot" && <p className="border-l-8 border-gold bg-sun-soft px-5 py-3 font-semibold text-sun-ink" data-audit>{w.audit}</p>}
+    </div>
+  );
+}
+
+function Scale({ lang, q }: { lang: Lang; q: Question }) {
+  const w = WORKSPACE_TEXT[lang].whatif;
+  const big = SCALE_TEXT[lang].whatif;
   const [moved, setMoved] = useState<Partial<Record<Question, number>>>({});
   const s = SETUPS[q];
   const t = textOf(lang, q);
@@ -34,7 +69,6 @@ export default function WhatIf({ lang, sim }: { lang: Lang; sim: boolean }) {
   const p = s.at(x);
   const side = sideOf(q, x);
   const show = (v: number) => showX(q, v);
-  const costs = sim ? ASSUMPTIONS : BASELINE;
   const r = t.reading;
   const reading: [string, string][] = [
     [w.heads.changed, format(r.changed, { x: show(x) })],
@@ -43,22 +77,7 @@ export default function WhatIf({ lang, sim }: { lang: Lang; sim: boolean }) {
     [w.heads.action, r.action[side]],
   ];
   return (
-    <div className="flex flex-col gap-9" data-whatif={q}>
-      <div>
-        <h2 className="text-3xl">{w.title}</h2>
-        <p className="mt-1 text-lg text-muted">{sim ? big.intro : w.intro}</p>
-      </div>
-      <fieldset>
-        <legend className="sr-only">{w.pick}</legend>
-        <div className={`grid gap-2 md:gap-3 ${sim ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2"}`}>
-          {questions.map((id) => (
-            <label key={id} className="flex cursor-pointer" data-question={id}>
-              <input type="radio" name="question" checked={q === id} onChange={() => setQ(id)} className="peer sr-only" />
-              <span className="flex min-h-14 w-full items-center border-2 border-line bg-white px-4 py-2 text-lg font-bold peer-checked:border-teal peer-checked:bg-brand-soft peer-focus-visible:outline-3 peer-focus-visible:outline-teal">{textOf(lang, id).name}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+    <div className="flex flex-col gap-9">
       <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[1.35fr_1fr] [&>*]:min-w-0">
         <div>
           <Graph q={q} x={x} lang={lang} />
@@ -74,16 +93,16 @@ export default function WhatIf({ lang, sim }: { lang: Lang; sim: boolean }) {
       </div>
       <div className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
         <section aria-labelledby="costs-title" className="min-w-0">
-          <h3 id="costs-title" className="font-display text-2xl font-semibold">{sim ? big.costs : w.costs}</h3>
-          <p className="text-sm text-muted">{sim ? big.costsText : w.costsText}</p>
-          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={w.costs}>
+          <h3 id="costs-title" className="font-display text-2xl font-semibold">{big.costs}</h3>
+          <p className="text-sm text-muted">{big.costsText}</p>
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={big.costs}>
             <table className="mt-2 w-full border-collapse tabular-nums" data-costs>
               <thead><tr className="border-b-2 border-ink"><th /><>{MODELS.map((m) => <th key={m} scope="col" className="px-2 py-2 text-right align-bottom text-sm">{VALUE_TEXT[lang].sim.models[m].name}</th>)}</></tr></thead>
               <tbody>
                 {HORIZONS.map((y) => (
                   <tr key={y} className="border-b border-line" data-years={y}>
                     <th scope="row" className="whitespace-nowrap py-2 text-left">{format(VALUE_TEXT[lang].sim.years, { n: y }).replace(/^1 years/, "1 year")}</th>
-                    {MODELS.map((m) => <td key={m} className="px-2 py-2 text-right">{rm(costOf(m, costs, y).total)}</td>)}
+                    {MODELS.map((m) => <td key={m} className="px-2 py-2 text-right">{rm(costOf(m, ASSUMPTIONS, y).total)}</td>)}
                   </tr>
                 ))}
               </tbody>
@@ -95,8 +114,6 @@ export default function WhatIf({ lang, sim }: { lang: Lang; sim: boolean }) {
           <dl className="mt-2">{w.differItems.map(([k, v]) => <div key={k} className="border-t border-line py-1.5"><dt className="inline font-bold">{k}: </dt><dd className="inline">{v}</dd></div>)}</dl>
         </section>
       </div>
-      <p className="border-l-8 border-gold bg-sun-soft px-5 py-3 font-semibold text-sun-ink" data-audit>{w.audit}</p>
-      <Fold title={sim ? big.full : w.full} name="full-model"><Simulator lang={lang} /></Fold>
     </div>
   );
 }

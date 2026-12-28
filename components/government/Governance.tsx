@@ -1,10 +1,12 @@
 import { beforeOf, CONFIRMED, GATES, RISKS, ROLES } from "@/lib/governance";
 import { format, type Lang } from "@/lib/i18n";
+import { PILOT_TEXT } from "@/lib/i18n/pilot";
 import { VALUE_TEXT } from "@/lib/i18n/value";
 import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
 import { DECISIONS } from "@/lib/value";
 import ContractView from "../ContractView";
 import PilotView from "../PilotView";
+import Simulator from "../Simulator";
 import { List } from "../results/ui";
 import Recommendation from "./Recommendation";
 import { Fold } from "./ui";
@@ -76,7 +78,10 @@ export default function Governance({ lang, sim, need }: { lang: Lang; sim: boole
           </div>
         </Fold>
         <Fold title={w.budget} name="budget"><PilotView lang={lang} /></Fold>
-        <Fold title={w.contract} name="contract"><ContractView lang={lang} /></Fold>
+        <Fold title={PILOT_TEXT[lang].legacy} name="legacy">
+          <p className="mb-5 w-fit bg-sun-soft px-4 py-2 font-semibold text-sun-ink">{PILOT_TEXT[lang].legacyNote}</p>
+          <div className="flex flex-col gap-12"><Simulator lang={lang} /><ContractView lang={lang} /></div>
+        </Fold>
       </div>
     </div>
   );

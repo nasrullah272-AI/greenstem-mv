@@ -26,13 +26,13 @@ type Words = {
     capacity: string;
     capacityText: string;
     capacityOk: string;
-    belowTarget: string;
-    onTarget: string;
+   
+   
     notTimetable: string;
     separate: string;
-    capacityInvalid: string;
-    capacityShort: string;
-    capacityWarn: string;
+   
+   
+   
   };
   sim: {
     title: string;
@@ -120,29 +120,24 @@ const ms: Words = {
     scalability: "Penilaian kebolehluasan",
   },
   pilot: {
-    title: "Senario perintis 12 bulan",
+    title: "Perintis tiga bulan di enam sekolah",
     intro: "Senario perancangan ilustrasi. Bukan dana yang diluluskan, dan tiada wang telah dibelanjakan.",
     facts: { schools: "sekolah", pupils: "murid dirancang", months: "bulan", ceiling: "siling" },
     budget: "Belanjawan ilustrasi",
     lines: { kitShare: "KitShare: dua kit khusus", kitDirect: "KitDirect", consumables: "Bahan habis guna", platform: "Platform", training: "Latihan guru", operator: "Pengendali", maintenance: "Penyelenggaraan", evaluation: "Penilaian", contingency: "Luar jangka" },
     total: "Jumlah",
     explore: "Bagaimana jika penyertaan atau kos berubah?",
-    exploreText: "Kebanyakan kos ini tidak berkurang apabila murid berkurang, jadi kos bagi setiap murid meningkat.",
+    exploreText: "Kebanyakan kos ini tidak berkurang apabila murid berkurang, jadi kos bagi setiap murid meningkat. Had RM50,000 belum disemak semula selepas perintis dikecilkan.",
     participants: "Murid yang benar-benar menyertai",
     spend: "Jumlah kos (RM)",
     result: "bagi setiap murid yang menyertai",
     planned: "Rancangan: {cost}",
-    invalid: "Masukkan nombor bulat: 1 hingga 360 murid, dan RM0 hingga RM500,000.",
+    invalid: "Masukkan nombor bulat: 1 hingga 180 murid, dan RM0 hingga RM500,000.",
     capacity: "Cukupkah dua kit?",
-    capacityText: "Andaian sementara, belum disahkan: {weeks} minggu boleh guna, {cycle} minggu bagi setiap pinjaman, {downtime}% masa henti. Ubah andaian ini dalam simulator.",
-    capacityOk: "{needed} permintaan dalam {slots} slot pinjaman setahun: {percent}% digunakan.",
-    belowTarget: "Ini di bawah sasaran cadangan 70%.",
-    onTarget: "Ini memenuhi sasaran cadangan 70%.",
-    notTimetable: "Kapasiti tahunan bukan bukti bahawa jadual boleh dilaksanakan. Jadual, logistik, permintaan dan kos perkhidmatan sebenar perlu dikaji.",
-    separate: "Dua kit perintis ini berasingan daripada tiga set dalam simulator. Kawasan perintis dan susunan tiga kluster juga masih perlu dikaji.",
-    capacityInvalid: "Andaian kapasiti dalam simulator belum sah, jadi tiada angka ditunjukkan. Betulkan andaian itu dahulu.",
-    capacityShort: "{slots} slot pinjaman sahaja untuk {needed} sekolah. {short} sekolah tidak mendapat giliran.",
-    capacityWarn: "Jika semua sekolah mengajar haba dalam empat minggu yang sama, dua kit hanya memberi {slots} slot. Jadual mesti disahkan dahulu.",
+    capacityText: "Andaian sementara, belum disahkan: {weeks} minggu, {cycle} minggu bagi setiap pinjaman, {downtime}% masa henti.",
+    capacityOk: "{needed} sekolah dalam {slots} pinjaman yang mungkin: {percent}% digunakan, tiada lebihan.",
+    notTimetable: "Kapasiti bukan bukti bahawa jadual boleh dilaksanakan. Jadual, logistik, permintaan dan kos perkhidmatan sebenar perlu dikaji.",
+    separate: "Cadangan pilihan: dua sekolah bandar, dua luar bandar dan dua pedalaman. Tiada sekolah telah dipilih.",
   },
   sim: {
     title: "Simulator Nilai Awam",
@@ -242,29 +237,24 @@ const en: Words = {
     scalability: "An assessment of whether it can scale",
   },
   pilot: {
-    title: "The 12-month pilot scenario",
+    title: "A three-month pilot in six schools",
     intro: "An illustrative planning scenario. It is not approved funding, and no money has been spent.",
     facts: { schools: "schools", pupils: "planned pupils", months: "months", ceiling: "ceiling" },
     budget: "Illustrative budget",
     lines: { kitShare: "KitShare: two specialist kits", kitDirect: "KitDirect", consumables: "Consumables", platform: "Platform", training: "Teacher training", operator: "Operator", maintenance: "Maintenance", evaluation: "Evaluation", contingency: "Contingency" },
     total: "Total",
     explore: "What if participation or cost changes?",
-    exploreText: "Most of these costs do not fall when fewer pupils take part, so the cost for each pupil rises.",
+    exploreText: "Most of these costs do not fall when fewer pupils take part, so the cost for each pupil rises. The RM50,000 ceiling has not been reviewed since the pilot was made smaller.",
     participants: "Pupils who really take part",
     spend: "Total cost (RM)",
     result: "for each pupil who takes part",
     planned: "Plan: {cost}",
-    invalid: "Enter whole numbers: 1 to 360 pupils, and RM0 to RM500,000.",
+    invalid: "Enter whole numbers: 1 to 180 pupils, and RM0 to RM500,000.",
     capacity: "Are two kits enough?",
-    capacityText: "Provisional and unverified: {weeks} usable weeks, {cycle} weeks for each loan, {downtime}% downtime. Change these in the simulator.",
-    capacityOk: "{needed} requests in {slots} loan slots a year: {percent}% used.",
-    belowTarget: "This is below the proposed 70% target.",
-    onTarget: "This meets the proposed 70% target.",
-    notTimetable: "Annual capacity does not prove that a timetable will work. Actual scheduling, logistics, demand and service costs need a feasibility study.",
-    separate: "These two pilot kits are separate from the three sets in the simulator. The pilot area and the three-cluster arrangement also need a feasibility study.",
-    capacityInvalid: "The capacity assumptions in the simulator are not valid yet, so no figure is shown. Correct them first.",
-    capacityShort: "Only {slots} loan slots for {needed} schools. {short} schools would get no turn.",
-    capacityWarn: "If every school teaches heat in the same four weeks, two kits give only {slots} slots. The timetable must be checked first.",
+    capacityText: "Provisional and unverified: {weeks} weeks, {cycle} weeks for each loan, {downtime}% downtime.",
+    capacityOk: "{needed} schools in {slots} possible loans: {percent}% used, none to spare.",
+    notTimetable: "Capacity does not prove that a timetable will work. Actual scheduling, logistics, demand and service costs need a feasibility study.",
+    separate: "Proposed mix: two urban, two rural and two remote schools. No school has been chosen.",
   },
   sim: {
     title: "Public Value Simulator",

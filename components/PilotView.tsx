@@ -2,27 +2,25 @@
 
 import { format, type Lang } from "@/lib/i18n";
 import { VALUE_TEXT } from "@/lib/i18n/value";
-import { INDICATORS } from "@/lib/performance";
-import { BUDGET_LINES, capacityOf, costPerPupil, invalidFields, PILOT, PILOT_BASE, rm } from "@/lib/value";
+import { PILOT_TEXT } from "@/lib/i18n/pilot";
+import { PILOT_CAPACITY } from "@/lib/performance";
+import { BUDGET_LINES, costPerPupil, PILOT, PILOT_BASE, rm } from "@/lib/value";
 import { useJourney } from "./JourneyState";
 import KindBadge from "./KindBadge";
 import NumberField from "./NumberField";
-import { Card } from "./results/ui";
+import { Card, List } from "./results/ui";
 
 const MAX_SPEND = 500000;
 
-/** The illustrative twelve-month pilot: its budget, what changes with participation, capacity, and a lighter way to assess. */
+/** The proposed three-month pilot: what students do, what it can and cannot answer, its budget and its capacity. */
 export default function PilotView({ lang }: { lang: Lang }) {
   const t = VALUE_TEXT[lang].pilot;
+  const q = PILOT_TEXT[lang];
   const { journey, setValue } = useJourney();
   const p = journey.pilot;
   const okay = Number.isInteger(p.participants) && p.participants >= 1 && p.participants <= PILOT.pupils && Number.isInteger(p.spend) && p.spend >= 0 && p.spend <= MAX_SPEND;
   const cost = okay ? costPerPupil(p) : null;
-  // Loan rules come from the simulator. If one is not valid there, no figure is shown here.
-  const rules = journey.value;
-  const known = !invalidFields(rules).some((f) => f === "weeks" || f === "cycle" || f === "downtime");
-  const c = capacityOf(PILOT.kits, PILOT.schools, rules);
-  const bunched = capacityOf(PILOT.kits, PILOT.schools, { ...rules, weeks: 4 });
+  const c = PILOT_CAPACITY;
   const facts: [string, string][] = [
     [String(PILOT.schools), t.facts.schools],
     [String(PILOT.pupils), t.facts.pupils],
@@ -45,6 +43,13 @@ export default function PilotView({ lang }: { lang: Lang }) {
           </div>
         ))}
       </dl>
+      <section data-pilot-story>
+        <h3 className="mb-2 text-xl font-bold">{q.story}</h3>
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{q.steps.map(([k, v], i) => <li key={k} className="border-t-4 border-teal pt-2"><strong className="block text-lg">{i + 1}. {k}</strong>{v}</li>)}</ol>
+      </section>
+      <div className="grid gap-x-10 gap-y-5 lg:grid-cols-2" data-pilot-questions>
+        {([[q.answers, q.answerItems], [q.cannot, q.cannotItems]] as const).map(([k, v]) => <section key={k}><h3 className="mb-1 text-xl font-bold">{k}</h3><List items={v} /></section>)}
+      </div>
       <div className="grid items-start gap-5 lg:grid-cols-2">
         <Card title={t.budget}>
           <table className="w-full border-collapse text-sm tabular-nums" data-budget>
@@ -92,21 +97,10 @@ export default function PilotView({ lang }: { lang: Lang }) {
           <p className="mt-3 text-sm">{t.exploreText}</p>
         </Card>
         <Card title={t.capacity}>
-          {!known ? (
-            <p className="font-semibold text-red-800" data-capacity-invalid>
-              {t.capacityInvalid}
-            </p>
-          ) : (
-            <>
-              <p className="text-lg font-bold" data-capacity>
-                {format(c.short ? t.capacityShort : t.capacityOk, { slots: c.slots, needed: c.needed, short: c.short, percent: c.utilisation.toFixed(1) })} {!c.short && (c.utilisation < INDICATORS.utilisation.target ? t.belowTarget : t.onTarget)}
-              </p>
-              <p className="mt-1 text-sm">{format(t.capacityText, { weeks: rules.weeks, cycle: rules.cycle, downtime: rules.downtime })}</p>
-              {bunched.short > 0 && <p className="mt-3 rounded-lg bg-sun-soft p-3 text-sm font-semibold text-sun-ink">{format(t.capacityWarn, { slots: bunched.slots })}</p>}
-            </>
-          )}
+          <p className="text-lg font-bold" data-capacity>{format(t.capacityOk, { slots: c.slots, needed: c.needed, percent: c.utilisation.toFixed(0) })}</p>
+          <p className="mt-1 text-sm">{format(t.capacityText, { weeks: PILOT.weeks, cycle: PILOT.loanWeeks, downtime: PILOT.downtime })}</p>
           <p className="mt-3 text-sm font-semibold">{t.notTimetable}</p>
-          <p className="mt-2 text-sm text-muted">{t.separate}</p>
+          <p className="mt-2 text-sm">{t.separate}</p>
         </Card>
       </div>
     </div>

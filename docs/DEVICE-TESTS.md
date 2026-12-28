@@ -8,7 +8,7 @@ Belum dilakukan oleh sesiapa. Tulis tarikh, peranti dan keputusan. / Nobody has 
 3. MEASURE: muat turun ketiga-tiga PDF dalam BM dan EN. Buka setiap satu. Cetak satu muka surat Instrumen PBD.
 4. Tayangan 3 minit: jalankan semua 12 langkah. Semak langkah 8 dan 9.
 5. Ruang Kerja Kerajaan: buka simulasi, pastikan label kekal kelihatan, kemudian kembali kepada keadaan sebenar.
-6. Simulator What-if: gerakkan penggelongsor ke RM13,500. Teks mesti menyatakan kos sama.
+6. Simulator What-if: gerakkan kelewatan ke 4 minggu. Skrin mesti menunjukkan 5/6 sekolah.
 7. Buka pelajaran Cool School, eksport PowerPoint dan buka dalam Microsoft PowerPoint.
 
 ## Telefon (kira-kira 10 minit)
@@ -16,7 +16,7 @@ Belum dilakukan oleh sesiapa. Tulis tarikh, peranti dan keputusan. / Nobody has 
 2. Halaman utama: cuba CREATE, ACCESS, CONNECT dan MEASURE. Tiada halaman patut bergerak ke sisi.
 3. Muat turun Panduan Guru dan buka PDF.
 4. Buka "Kandungan luar talian", muat turun, tunggu sedia. Hidupkan mod kapal terbang dan buka semula MEASURE.
-5. Simulator What-if: gerakkan penggelongsor dengan jari. Bacalah tulisan graf. Jika terlalu kecil, catat.
+5. Simulator What-if: gerakkan penggelongsor dengan jari. Baca tulisan graf. Jika terlalu kecil, catat.
 
 ## Projektor (kira-kira 10 minit)
 1. Sambungkan laptop, pilih Duplicate, tekan F11.

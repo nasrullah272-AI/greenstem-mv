@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.23, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.24, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -858,8 +858,8 @@ One screen, `/decide`, for stages 1 and 8, in three tabs. Simulation only.
 | Decision | Continue (to a conditional pilot only), adapt, pause, stop, consider scaling (not available without an evaluation). Fixed wording; people decide |
 | Four groups | Class 30, records 10, matched 7, criterion 5 of 8 assessed. Never extrapolated, and never used to divide the pilot cost |
 | Need | Stated as the proposal's argument. Survey findings are not published |
-| Pilot scenario | 12 schools, 360 pupils, 12 months, RM50,000 in nine lines; RM138.89 per planned pupil. Not approved. Participation and cost can be varied |
-| Capacity | Whole loan periods after downtime. 20 weeks, 2-week loans, 10% downtime and one loan a year are accepted as **provisional modelling assumptions**, not verified. Annual capacity is kept apart from scheduling. The pilot: 12 requests in 18 slots, 66.7%, below the 70% target; only 2 slots if every school teaches heat in the same four weeks. The two pilot kits and the three simulator sets are separate |
+| Pilot scenario | **Replaced on 29 Dec 2026 by 18.28** (was 12 schools, 360 pupils, 12 months) |
+| Capacity | Whole loan periods after downtime. 30 usable weeks, 3-week loans (owner, 28 Dec 2026, 23:28; before that 20 and 2), 10% downtime and one loan a year are **provisional modelling assumptions**, not verified. Both pairs give nine loans for each kit a year, so no cost changes. Annual capacity is kept apart from scheduling. The pilot: 18.28 |
 | Assessment load | 300 scoring decisions for a class of 30; 120 for a preselected sample of 10 with two moderated. Everyone still takes part in the lesson |
 
 **Life-cycle model (`lib/value.ts`), separate from the pilot.** Undiscounted. Sets are bought at the start and again when their life ends inside the period.
@@ -1033,18 +1033,32 @@ Replaces the screens of 18.17 (Command Centre) and the Government part of 18.19.
 - **Strategic Overview** opens on the real position. Below it: the defensible decision, three points for attention, and four horizons (0–3 months, 4–12 months, 1–5 years, 5–10 years).
 - **The 1,500-school scenario** opens with a button and carries a banner that stays in view: *Illustrative simulation — not actual programme performance.* / *Simulasi ilustrasi — bukan prestasi program sebenar.* `lib/scenario.ts` holds it: 45,000 students, 75 hubs, 225 kits, 2,025 slots, 1,440 of 1,500 requests met. Costs come from the unchanged simulator with the 12-school assumptions scaled up. It has one real problem to discuss: remote schools at 87.1%. It names no school, programme or organisation. A switch, *Actual position | 1,500-school simulation*, stands at the top of all four views, and the banner stays in view on each of them. In the scenario: the Overview shows each hub as a dot and the results against proposed targets; Performance shows a four-quarter trend and an action for each indicator; What-if asks six questions at 1,500 schools (schools, schools for each hub, kits, service cost, uses, students); Governance opens with a recommendation, three actions, a start-and-after table and what is really being asked for. Hub counts, trends and starting values are invented. Equal-cost points come from the unchanged model: 15 schools for each hub, RM25,500 of service for each hub a year, 15.8 uses. The approved mockup's question about basic sets that schools already own was left out, because only an asset audit can answer it; so were the gate tick boxes, because nothing is confirmed.
 - **Sustainability Performance.** Nine indicators first and five more for equipment, across five dimensions. Each has a baseline, proposed target, result, source, reporter and horizon. No overall score, no red or amber limit. The result column is called *Actual*, *Trial (invented)* or *Simulated (invented)*, never mixed.
-- **Shown as a dashboard (owner request, 28 Dec 2026, 23:01).** Six ring gauges with a target mark, quarterly trend, before-and-after bars for each competency, a cost pie, requests met by area and preparation time. Unmeasured gauges stay empty; the only filled rings in the actual view are the planned capacity (12 of 18 slots, 12 of 12 requests). The pie shows the provisional RM50,000 budget, or the scenario's modelled first-year cost. Orange means only "below the proposed target". Baselines, sources, reporters, actions and explanations fold away below. The charts are plain SVG in `components/government/charts.tsx`; no library was added.
+- **Shown as a dashboard (owner request, 28 Dec 2026, 23:01).** Six ring gauges with a target mark, quarterly trend, before-and-after bars for each competency, a cost pie, requests met by area and preparation time. Unmeasured gauges stay empty; the only filled rings in the actual view are the planned capacity (six of six loans, six of six schools). The pie shows the provisional RM50,000 budget, or the scenario's modelled first-year cost. Orange means only "below the proposed target". Baselines, sources, reporters, actions and explanations fold away below. The charts are plain SVG in `components/government/charts.tsx`; no library was added.
 - **Competency:** baseline *Not yet established*, result *Not yet measured*, target *To be agreed following instrument validation and baseline assessment*, approach *Matched PBD learning evidence mapped to selected ESD competencies*.
-- **66.7% use** stands beside 100% of requests met, with four management responses. The workspace never advises creating demand.
+- **The 66.7% finding** belonged to the 12-month pilot and is gone with it. Two kits now give exactly six loans for six schools: 100% used, none to spare. The workspace says what that risks, and never advises creating demand.
 - **Update Pilot Data** is one form of whole-programme counts, tried out with invented figures. It has no field for a name, refuses impossible counts, hides competency figures for fewer than five matched students (a provisional safeguard, not a guarantee), and never touches the simulator. Memory only.
-- **What-if.** One question, one slider, one graph and one reading: what changed, consequence, threshold, action. In the actual view, two questions for twelve schools: yearly service cost of Model B (equal at RM13,500) and extra comparable uses under B (more than 20.8%, not universal). The full simulator folds away below. An asset audit is stated as necessary, and no saving is projected.
+- **What-if.** One question, one slider, one graph and one reading: what changed, consequence, threshold, action. The actual view asks about the pilot (18.28) and about growth: the pilot schools in year one, then 10%, 30%, 60% and 100% of the growth by years two to five, up to a number the visitor chooses (6 to 2,460; 1,500 at first). It is an illustrative path, not an approved target, and uses the simulator's unit costs (`lib/growth.ts`). The scenario asks about growth and six things at 1,500 schools. The 12-school comparison (RM13,500 and 20.8%) moved with the full simulator to a supporting report under Governance. An asset audit is stated as necessary, and no saving is projected.
 - **Decisions and Governance.** Eight readiness gates, none confirmed and no control to confirm one; five separate roles; three ownership models with their risks; location apart from ownership; fallback from B to C to existing equipment and LocalConnect. The RM9,000 operations line cannot fund a full-time operator. Decision options, conditions, pilot budget and the five-year contract fold away.
 - **Benchmarks** are in `docs/BENCHMARKS.md`, with what could not be verified.
+
+### 18.28 The pilot: six schools, three months **[Decided — owner, 29 Dec 2026, 00:58; built, review pending]**
+
+| Part | Rule |
+|---|---|
+| Size | Six schools, about 180 students, three months (12 weeks). Proposed mix: two urban, two rural, two remote. No school chosen |
+| Kits | Two. Three weeks with each school, including delivery and checks. Weeks 1–3 remote, 4–6 rural, 7–9 urban; weeks 10–12 for delays, repairs and evaluation |
+| Capacity | 12 weeks less 10% downtime, in 3-week loans: three loans for each kit, six in all. 100% used, none to spare |
+| Delay | If kit 1 is out of use after its first loan, up to three weeks can be absorbed. Four to six weeks cost one school its turn; seven or more cost two (`lib/schedule.ts`) |
+| Student experience | A real room, a real investigation, questions from an expert, and an answer from the school: do it, change it or decline it, with a reason |
+| It can answer | Preparation time; whether a kit moves complete and on time; ESD evidence in ordinary PBD; real service cost for each loan; how many recommendations get an answer |
+| It cannot prove | Cause (no comparison group), a year's use, how long kits last, lifecycle cost, savings, or a case for national rollout |
+| Budget | RM50,000 ceiling, unchanged until the owner reviews it. KitDirect and consumables are halved with the number of schools (RM3,000 and RM1,200). The RM4,200 freed is held as contingency (RM8,800). RM277.78 for each planned student, against RM138.89 before. Operator, training and evaluation lines were written for 12 months and need a new estimate |
 
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.24 | 29 Dec 2026 | Pilot of six schools for three months (18.28); growth and timetable What-if; 12-school comparison becomes a supporting report. Aligned with BRIEF 2.24, ARCHITECTURE 1.21, TICKETS 3.24 |
 | 2.23 | 28 Dec 2026 | T25: Government Workspace in four views (18.27); benchmark report. Aligned with BRIEF 2.23, ARCHITECTURE 1.20, TICKETS 3.23 |
 | 2.22 | 28 Dec 2026 | T24r: PBD with ESD evidence replaces GSCA everywhere in use (18.26). Aligned with BRIEF 2.22, ARCHITECTURE 1.19, TICKETS 3.22 |
 | 2.21 | 28 Dec 2026 | T24: four pillars, four stages, offline GSCA Toolkit; on-screen student scoring removed (18.25). Aligned with BRIEF 2.21, ARCHITECTURE 1.18, TICKETS 3.21 |

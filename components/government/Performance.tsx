@@ -93,10 +93,10 @@ function Table({ lang, ids, shown }: { lang: Lang; ids: readonly IndicatorId[]; 
 function Usage({ lang }: { lang: Lang }) {
   const t = WORKSPACE_TEXT[lang].perf.usage;
   const c = PILOT_CAPACITY;
-  const facts: [string, string][] = [[String(c.slots), t.slots], [String(c.needed), t.loans], [`${c.utilisation.toFixed(1)}%`, t.use], [`${((c.met / c.needed) * 100).toFixed(0)}%`, t.met]];
+  const facts: [string, string][] = [[String(c.slots), t.slots], [String(c.needed), t.loans], [`${c.utilisation.toFixed(0)}%`, t.use], [`${((c.met / c.needed) * 100).toFixed(0)}%`, t.met]];
   return (
     <section aria-label={t.title} data-usage>
-            <dl className="mt-3 flex flex-wrap gap-x-12 gap-y-4">
+      <dl className="mt-3 flex flex-wrap gap-x-12 gap-y-4">
         {facts.map(([v, k]) => <div key={k} className="flex flex-col-reverse"><dt className="max-w-44">{k}</dt><dd className="text-3xl font-bold tabular-nums">{v}</dd></div>)}
       </dl>
       <div className="mt-4 grid gap-x-12 gap-y-4 lg:grid-cols-2">

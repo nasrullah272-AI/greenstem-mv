@@ -3,7 +3,7 @@
  * assumptions approved by the owner on 27 December 2026. Nothing here is an actual cost, an
  * approved budget or a saving. No AI, no request, nothing stored.
  *
- * Two separate things that must never be added together: the twelve-month pilot budget, and the
+ * Two separate things that must never be added together: the three-month pilot budget, and the
  * resource-only life-cycle comparison.
  */
 
@@ -24,8 +24,8 @@ export const FIELDS = {
   consumables: { base: 200, min: 0, max: 10000, step: 50, group: "more" },
   life: { base: 5, min: 1, max: 20, step: 1, group: "more" },
   maintenance: { base: 10, min: 0, max: 100, step: 1, group: "more" },
-  weeks: { base: 20, min: 1, max: 52, step: 1, group: "builder" },
-  cycle: { base: 2, min: 1, max: 26, step: 1, group: "builder" },
+  weeks: { base: 30, min: 1, max: 52, step: 1, group: "builder" },
+  cycle: { base: 3, min: 1, max: 26, step: 1, group: "builder" },
   downtime: { base: 10, min: 0, max: 90, step: 5, group: "builder" },
   uses: { base: 1, min: 1, max: 20, step: 1, group: "builder" },
   delivery: { base: 0, min: 0, max: 5000, step: 50, group: "builder" },
@@ -86,14 +86,22 @@ export function costPerUse(model: Model, a: Assumptions, years: number): number 
 
 // --- Pilot scenario --------------------------------------------------------------------------
 
+/**
+ * Six schools for three months (owner decision, 29 December 2026). The ceiling is unchanged until the owner reviews it.
+ * The two lines that depend on the number of schools are halved, and the RM4,200 this frees is held as contingency,
+ * because the timetable has no spare loan.
+ */
 export const PILOT = {
-  schools: 12,
-  pupils: 360,
-  months: 12,
+  schools: 6,
+  pupils: 180,
+  months: 3,
+  weeks: 12,
+  loanWeeks: 3,
+  downtime: 10,
   ceiling: 50000,
   kits: 2,
   kitCost: 5000,
-  budget: { kitShare: 10000, kitDirect: 6000, consumables: 2400, platform: 5000, training: 5000, operator: 9000, maintenance: 1000, evaluation: 7000, contingency: 4600 },
+  budget: { kitShare: 10000, kitDirect: 3000, consumables: 1200, platform: 5000, training: 5000, operator: 9000, maintenance: 1000, evaluation: 7000, contingency: 8800 },
 } as const;
 export type BudgetLine = keyof typeof PILOT.budget;
 export const BUDGET_LINES = Object.keys(PILOT.budget) as BudgetLine[];

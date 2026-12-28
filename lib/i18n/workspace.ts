@@ -1,9 +1,7 @@
 import type { Gate, Role } from "../governance";
 import type { Dimension, HorizonId, IndicatorId, PilotField, PilotGroup, Reporter } from "../performance";
 import type { AreaId } from "../scenario";
-import type { PILOT_QUESTIONS } from "../whatif";
 import type { Lang } from "./index";
-import type { QuestionText } from "./scale";
 
 export const VIEWS = ["overview", "performance", "whatif", "governance"] as const;
 export type View = (typeof VIEWS)[number];
@@ -31,15 +29,15 @@ type Words = {
   };
   data: { open: string; title: string; intro: string; groups: Record<PilotGroup, string>; fields: Record<PilotField, string>; fill: string; apply: string; close: string; clear: string; whole: string; over: string; privacy: string };
   whatif: {
-    title: string; intro: string; pick: string; questions: Record<(typeof PILOT_QUESTIONS)[number], QuestionText>;
+    title: string; intro: string; pick: string;
     threshold: string; heads: { changed: string; result: string; threshold: string; action: string }; reset: string;
-    costs: string; costsText: string; differ: string; differItems: [string, string][]; audit: string; full: string;
+    differ: string; differItems: [string, string][]; audit: string;
   };
   gov: {
     title: string; principle: string; rule: string; kits: string; kitItems: [string, string][]; models: string; modelItems: [string, string, string][]; modelNote: string;
     places: string; placeItems: [string, string][]; placeNote: string; roles: string; roleItems: Record<Role, { name: string; text: string }>; roleNote: string;
     gate: string; gateText: string; gates: Record<Gate, string>; open: string; count: string; fallback: string; steps: string[]; fund: string;
-    options: string; need: string; conditions: string; contract: string; budget: string;
+    options: string; need: string; conditions: string; budget: string;
   };
 };
 
@@ -47,7 +45,7 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
   ms: {
     title: "Ruang Kerja Kerajaan", motto: "Pantau. Jangka. Nilai. Putuskan.", promise: "Bukti lebih baik. Keputusan lebih baik. Nilai awam yang lestari.",
     views: { overview: "Gambaran Strategik", performance: "Prestasi Kelestarian", whatif: "Simulator What-if", governance: "Keputusan dan Tadbir Urus" },
-    real: { title: "Perintis yang dicadangkan belum bermula", text: "Prestasi sebenar belum diukur. Peruntukan belum diluluskan.", facts: [["12", "sekolah dicadangkan"], ["360", "murid dirancang"], ["RM50,000", "belanjawan sementara"], ["12 bulan", "tempoh dicadangkan"]] },
+    real: { title: "Perintis yang dicadangkan belum bermula", text: "Prestasi sebenar belum diukur. Peruntukan belum diluluskan.", facts: [["6", "sekolah dicadangkan"], ["180", "murid dirancang"], ["RM50,000", "belanjawan sementara"], ["3 bulan", "tempoh dicadangkan"]] },
     sim: { open: "Buka simulasi 1,500 sekolah", close: "Kembali kepada keadaan sebenar", label: "Simulasi ilustrasi — bukan prestasi program sebenar.", name: "1,500 sekolah — senario skala ilustrasi", text: "Semua angka direka untuk menunjukkan cara ruang kerja ini berfungsi. Ia tidak menggambarkan mana-mana program, sekolah atau organisasi." },
     overview: {
       decision: "Keputusan yang wajar sekarang", decisionText: "Sediakan perintis bersyarat. Peluasan belum wajar.", ask: "Bukti belum mencukupi untuk menuntut kesan. Keputusan dibuat oleh pihak yang bertanggungjawab, bukan sistem ini.",
@@ -55,7 +53,7 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       items: [
         { title: "0 daripada 8 syarat operasi disahkan", text: "Jangan beli alat khusus tambahan sebelum kelapan-lapan syarat jelas.", view: "governance", open: "Lihat syarat" },
         { title: "Garis dasar pembelajaran belum ada", text: "Panduan PBD–ESD perlu disahkan sebelum sasaran ditetapkan.", view: "performance", open: "Lihat penunjuk" },
-        { title: "Dua kit dijangka digunakan 66.7%", text: "Semua 12 permintaan masih boleh dipenuhi. Ini bukan kegagalan.", view: "performance", open: "Lihat maksudnya" },
+        { title: "Dua kit hanya cukup-cukup untuk enam sekolah", text: "Tiada pinjaman lebihan. Kelewatan melebihi tiga minggu bermakna ada sekolah terlepas giliran.", view: "whatif", open: "Uji kelewatan" },
       ],
       horizons: "Empat ufuk masa",
       kpis: { schools: "sekolah", schoolsText: "{students} murid, {hubs} hab, {kits} kit", met: "permintaan dipenuhi", metText: "{met} daripada {all}", use: "slot kit digunakan", useText: "{met} daripada {slots}", cost: "kos tahun pertama", costText: "{each} bagi setiap penggunaan dipenuhi" },
@@ -65,7 +63,7 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
     },
     horizons: {
       short: { name: "Jangka pendek", when: "0–3 bulan", text: "Kesediaan, audit aset, garis dasar dan kebolehlaksanaan operasi." },
-      medium: { name: "Jangka sederhana", when: "4–12 bulan", text: "Perintis, pembelajaran, beban kerja, akses alat dan perbelanjaan." },
+      medium: { name: "Jangka sederhana", when: "4–12 bulan", text: "Perintis tiga bulan di enam sekolah, kemudian penilaian dan keputusan." },
       long: { name: "Jangka panjang", when: "1–5 tahun", text: "Penggunaan berterusan, kos kitar hayat dan keupayaan institusi." },
       strategic: { name: "Ufuk strategik", when: "5–10 tahun", text: "Penggantian, strategi pemilikan, komitmen perkhidmatan dan kemungkinan peluasan." },
     },
@@ -94,7 +92,7 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       approach: "Pendekatan: evidens PBD berpadanan yang dipetakan kepada kompetensi ESD terpilih. TP Sains tidak ditukar menjadi tahap ESD.",
       matched: "{n} murid berpadanan", hidden: "Kurang daripada lima murid berpadanan. Angka kumpulan disembunyikan.", points: "mata peratusan", noCause: "Tanpa kumpulan perbandingan, perubahan tidak membuktikan puncanya.",
       detail: "Prestasi sumber terperinci",
-      usage: { title: "Mengapa 66.7% bukan kegagalan", slots: "slot pinjaman setahun, dua kit", loans: "pinjaman dirancang", use: "slot digunakan", met: "permintaan dipenuhi", text: "Dua penunjuk ini berbeza. Kapasiti lebihan mungkin memberi kelonggaran, tetapi nilainya perlu disahkan dengan corak permintaan, masa henti dan kos sebenar.", do: "Tindakan yang dicadangkan", doItems: ["Semak permintaan sebenar.", "Teliti jadual dan liputan kawasan.", "Pertimbangkan sama ada bilangan kit sesuai.", "Nilai produktiviti aset dan daya tahan perkhidmatan."], never: "Jangan jana permintaan semata-mata untuk mencapai 70%.", separate: "Dua kit perintis ini berasingan daripada perbandingan kitar hayat tiga kit." },
+      usage: { title: "Mengapa 100% bermakna tiada ruang kelewatan", slots: "pinjaman yang mungkin dalam 12 minggu, dua kit", loans: "pinjaman dirancang", use: "slot digunakan", met: "permintaan dipenuhi", text: "Semua permintaan dipenuhi, tetapi setiap pinjaman sudah digunakan. Hanya tiga minggu terakhir dalam kalendar boleh menampung kelewatan.", do: "Tindakan yang dicadangkan", doItems: ["Dahulukan sekolah pedalaman dalam jadual.", "Sediakan alat ganti untuk bahagian yang mudah rosak.", "Rekod masa sebenar untuk hantar, semak dan baiki.", "Atur akses fasiliti melalui LocalConnect sebagai sandaran."], never: "Jika penggunaan rendah pada masa depan, jangan jana permintaan semata-mata untuk mencapai 70%.", separate: "Kapasiti ini dikira dengan 10% masa henti." },
       trialLabel: "Data percubaan rekaan. Bukan prestasi sebenar.",
     },
     data: {
@@ -108,21 +106,11 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       fill: "Isi contoh rekaan", apply: "Papar dalam prestasi", close: "Tutup", clear: "Padam data percubaan", whole: "Masukkan nombor bulat, 0 atau lebih.", over: "Tidak boleh melebihi “{field}”.", privacy: "Jangan masukkan data sebenar, nama sekolah atau maklumat murid. Tiada apa-apa disimpan atau dihantar; angka hilang apabila halaman dimuat semula.",
     },
     whatif: {
-      title: "Simulator What-if", intro: "Satu soalan, satu andaian, satu graf. Dua belas sekolah, lima tahun, angka ilustrasi.", pick: "Soalan",
-      questions: {
-        service: {
-          name: "Pada kos perkhidmatan berapakah berkongsi lebih murah?", axis: "Kos perkhidmatan setahun, Model B", y: "Jumlah kos lima tahun", a: "A. Milik sekolah", b: "B. Dikongsi", now: "Andaian asal {x}",
-          reading: { changed: "Kos perkhidmatan Model B ialah {x} setahun. Andaian lain tetap.", result: { aLower: "Model B {gap} lebih mahal daripada A dalam lima tahun.", equal: "Kedua-dua model sama kosnya dalam lima tahun.", bLower: "Model B {gap} lebih murah daripada A dalam lima tahun. Ini perbezaan ilustrasi, bukan penjimatan." }, threshold: "Titik pulang modal ialah {t} setahun.", action: { aLower: "Dapatkan kos perkhidmatan sebenar daripada pasaran sebelum memilih B. Jangan pilih A atas sebab kos sahaja.", equal: "Kos tidak lagi menentukan. Bandingkan akses, kebolehpercayaan dan risiko aset terbiar.", bLower: "Sahkan bahawa kos ini cukup untuk logistik dan penyelenggaraan yang boleh dipercayai." } },
-        },
-        uses: {
-          name: "Berapa banyak lagi penggunaan supaya berkongsi lebih berbaloi?", axis: "Penggunaan setara tambahan di bawah Model B, berbanding A", y: "Kos setiap penggunaan dipenuhi", a: "A. Milik sekolah", b: "B. Dikongsi", now: "Andaian asal {x}",
-          reading: { changed: "Model B memenuhi {x} lebih banyak penggunaan setara daripada A.", result: { aLower: "Setiap penggunaan masih {gap} lebih mahal di bawah B.", equal: "Kos setiap penggunaan adalah sama.", bLower: "Setiap penggunaan {gap} lebih murah di bawah B. Jumlah perbelanjaan B masih lebih tinggi." }, threshold: "B perlu lebih daripada {t} penggunaan setara tambahan. Had ini bergantung pada andaian penggunaan A; ia bukan had sejagat.", action: { aLower: "Audit penggunaan alat yang sudah ada di sekolah. Uji permintaan sebenar dalam perintis.", equal: "Semak sama ada permintaan sebenar melepasi tahap ini.", bLower: "Sahkan bahawa penggunaan tambahan itu perlu untuk pembelajaran, bukan dijana untuk mencapai KPI." } },
-        },
-      },
+      title: "Simulator What-if", intro: "Satu soalan, satu andaian, satu graf. Semua angka ialah ilustrasi.", pick: "Soalan",
       threshold: "Titik sama", heads: { changed: "Apa yang berubah", result: "Kesan yang diunjurkan", threshold: "Had yang terlibat", action: "Tindakan untuk dipertimbangkan" }, reset: "Kembali kepada andaian asal",
-      costs: "Jumlah kos kitar hayat, andaian asal", costsText: "12 sekolah. Angka ilustrasi, bukan sebut harga.", differ: "Lima perkara yang berbeza",
+      differ: "Lima perkara yang berbeza",
       differItems: [["Jumlah perbelanjaan terendah", "Berapa wang keluar."], ["Kos terendah setiap penggunaan", "Berapa nilai diperoleh daripada setiap penggunaan sebenar."], ["Keberkesanan pendidikan", "Adakah murid belajar. Belum diukur."], ["Akses saksama", "Siapa yang masih tertinggal."], ["Kebolehpercayaan perkhidmatan", "Adakah alat tiba, lengkap dan berfungsi."]],
-      audit: "Penggunaan aset sedia ada di sekolah tidak dapat dikira di sini. Audit aset diperlukan dahulu, jadi tiada unjuran penjimatan diberikan.", full: "Model penuh: semua andaian",
+      audit: "Penggunaan aset sedia ada di sekolah tidak dapat dikira di sini. Audit aset diperlukan dahulu, jadi tiada unjuran penjimatan diberikan.",
     },
     gov: {
       title: "Keputusan dan tadbir urus", principle: "Kerajaan menetapkan hasil. Pengendali menyampaikan perkhidmatan. Guru memberi tumpuan kepada pengajaran.", rule: "Tiada aset tanpa model operasi. Tiada pelaburan tanpa akauntabiliti kitar hayat.",
@@ -131,13 +119,13 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       places: "Lokasi berasingan daripada pemilikan", placeItems: [["Dihoskan kerajaan", "PKG atau Hab STEM sedia ada ialah peluang, bukan kewajipan."], ["Dihoskan penyedia", "Sesuai jika perkhidmatan lebih cekap dan syarat dipenuhi."], ["Hibrid", "Simpanan dan pengedaran dibahagi mengikut kawasan."]], placeNote: "Aset kerajaan yang disimpan di luar masih memerlukan kebenaran, jagaan dan akauntabiliti.",
       roles: "Siapa bertanggungjawab", roleItems: { owner: { name: "Pemilik program", text: "Menetapkan hasil, piawaian dan keputusan." }, funder: { name: "Rakan pembiaya", text: "Membiayai alat atau akses. Tidak menjadi pengendali." }, custodian: { name: "Pemilik aset dan penjaga", text: "Memegang rekod, kebenaran dan pelupusan aset." }, partner: { name: "Rakan pelaksana", text: "Jadual, penyediaan, inventori, penghantaran, ujian, penyelenggaraan, pembaikan dan laporan." }, schools: { name: "Sekolah peserta", text: "Merancang PdP, meminta, menggunakan dan memulangkan alat." } }, roleNote: "Tiada organisasi telah dilantik. Pelaksana mungkin universiti, NGO atau penyedia yang layak, tertakluk pada perolehan. Tugas ini tidak diserahkan kepada pegawai PKG atau guru.",
       gate: "Pintu kesediaan operasi", gateText: "Sahkan semua sebelum membeli alat khusus tambahan.", gates: { location: "Lokasi operasi yang berdaya maju", custody: "Jagaan aset yang dibenarkan", partner: "Rakan pelaksana dikenal pasti", logistics: "Logistik dibiayai", maintenance: "Penyelenggaraan dibiayai", capacity: "Keupayaan operasi", standards: "Piawaian perkhidmatan dipersetujui", approval: "Kelulusan kewangan dan perolehan" }, open: "Belum disahkan", count: "{n} daripada {all} disahkan", fallback: "Jika syarat tidak dipenuhi", steps: ["Model B tidak berdaya maju: nilai Model C.", "Kedua-duanya tidak berdaya maju: guna alat sedia ada dan akses fasiliti melalui LocalConnect."], fund: "Peruntukan operasi RM9,000 adalah sementara dan perlu disahkan dengan pasaran. Ia tidak membiayai pengendali sepenuh masa.",
-      options: "Pilihan keputusan", need: "Keperluan yang ingin dijawab", conditions: "Apa yang masih perlu dibuktikan", contract: "Model C: kontrak ilustrasi lima tahun", budget: "Belanjawan perintis dan soalan penyertaan",
+      options: "Pilihan keputusan", need: "Keperluan yang ingin dijawab", conditions: "Apa yang masih perlu dibuktikan", budget: "Perintis: belanjawan dan soalan yang dijawab",
     },
   },
   en: {
     title: "Government Workspace", motto: "Monitor. Anticipate. Evaluate. Decide.", promise: "Better evidence. Better decisions. Sustainable public value.",
     views: { overview: "Strategic Overview", performance: "Sustainability Performance", whatif: "What-if Simulator", governance: "Decisions and Governance" },
-    real: { title: "The proposed pilot has not commenced", text: "Actual performance has not been measured. Funding has not been approved.", facts: [["12", "proposed schools"], ["360", "planned students"], ["RM50,000", "provisional budget"], ["12 months", "proposed period"]] },
+    real: { title: "The proposed pilot has not commenced", text: "Actual performance has not been measured. Funding has not been approved.", facts: [["6", "proposed schools"], ["180", "planned students"], ["RM50,000", "provisional budget"], ["3 months", "proposed period"]] },
     sim: { open: "Open the 1,500-school simulation", close: "Return to the actual position", label: "Illustrative simulation — not actual programme performance.", name: "1,500 schools — illustrative scale scenario", text: "Every figure is invented to show how this workspace would be used. It describes no programme, school or organisation." },
     overview: {
       decision: "The defensible decision now", decisionText: "Prepare a conditional pilot. Do not scale yet.", ask: "There is not enough evidence to claim an effect. Accountable people decide, not this system.",
@@ -145,7 +133,7 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       items: [
         { title: "0 of 8 operating conditions confirmed", text: "Buy no more specialist equipment until all eight are clear.", view: "governance", open: "See the conditions" },
         { title: "No learning baseline yet", text: "The PBD–ESD guide must be validated before a target is set.", view: "performance", open: "See the indicators" },
-        { title: "Two kits are expected to be 66.7% used", text: "All 12 requests can still be met. This is not a failure.", view: "performance", open: "See what it means" },
+        { title: "Two kits are only just enough for six schools", text: "There is no spare loan. A delay of more than three weeks means a school misses its turn.", view: "whatif", open: "Test a delay" },
       ],
       horizons: "Four time horizons",
       kpis: { schools: "schools", schoolsText: "{students} students, {hubs} hubs, {kits} kits", met: "of requests met", metText: "{met} of {all}", use: "of kit slots used", useText: "{met} of {slots}", cost: "first-year cost", costText: "{each} for each fulfilled use" },
@@ -155,7 +143,7 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
     },
     horizons: {
       short: { name: "Short term", when: "0–3 months", text: "Readiness, asset audit, baseline and operational feasibility." },
-      medium: { name: "Medium term", when: "4–12 months", text: "Pilot, learning, workload, equipment access and spending." },
+      medium: { name: "Medium term", when: "4–12 months", text: "A three-month pilot in six schools, then evaluation and a decision." },
       long: { name: "Long term", when: "1–5 years", text: "Sustained adoption, lifecycle costs and institutional capacity." },
       strategic: { name: "Strategic horizon", when: "5–10 years", text: "Replacement, ownership strategy, service commitments and possible scaling." },
     },
@@ -184,7 +172,7 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       approach: "Approach: matched PBD learning evidence mapped to selected ESD competencies. A Science TP is not converted into an ESD level.",
       matched: "{n} matched students", hidden: "Fewer than five matched students. Group figures are hidden.", points: "percentage points", noCause: "Without a comparison group, a change does not prove its cause.",
       detail: "Detailed resource performance",
-      usage: { title: "Why 66.7% is not a failure", slots: "loan slots a year, two kits", loans: "planned loans", use: "of slots used", met: "of requests met", text: "These are two different indicators. Spare capacity may give flexibility, but its value has to be confirmed against real demand, downtime and cost.", do: "Recommended response", doItems: ["Review genuine demand.", "Examine scheduling and geographic coverage.", "Consider whether the number of kits is right.", "Evaluate asset productivity and service resilience."], never: "Do not generate requests just to reach 70%.", separate: "These two pilot kits are separate from the three-kit lifecycle comparison." },
+      usage: { title: "Why 100% means there is no room for delay", slots: "loans possible in 12 weeks, two kits", loans: "planned loans", use: "of slots used", met: "of requests met", text: "Every request is met, but every loan is taken. Only the last three weeks of the calendar can absorb a delay.", do: "Recommended response", doItems: ["Put remote schools first in the timetable.", "Hold spares for the parts most likely to fail.", "Record the real time for delivery, checks and repairs.", "Arrange facility access through LocalConnect as a fallback."], never: "If use is ever low, do not generate requests just to reach 70%.", separate: "This capacity allows for 10% downtime." },
       trialLabel: "Invented trial data. Not actual performance.",
     },
     data: {
@@ -198,21 +186,11 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       fill: "Fill in the invented example", apply: "Show in performance", close: "Close", clear: "Remove the trial data", whole: "Enter a whole number, 0 or more.", over: "Cannot be more than “{field}”.", privacy: "Do not enter real data, school names or student information. Nothing is saved or sent; the figures disappear when the page is reloaded.",
     },
     whatif: {
-      title: "What-if Simulator", intro: "One question, one assumption, one graph. Twelve schools, five years, illustrative figures.", pick: "Question",
-      questions: {
-        service: {
-          name: "At what service cost does sharing become cheaper?", axis: "Service cost a year, Model B", y: "Total cost over five years", a: "A. School-owned", b: "B. Shared", now: "Original assumption {x}",
-          reading: { changed: "Model B's service costs {x} a year. Everything else stays the same.", result: { aLower: "Model B costs {gap} more than A over five years.", equal: "Both models cost the same over five years.", bLower: "Model B costs {gap} less than A over five years. This is an illustrative difference, not a saving." }, threshold: "Break-even is {t} a year.", action: { aLower: "Get a real service cost from the market before choosing B. Do not choose A on cost alone.", equal: "Cost no longer decides. Compare access, reliability and the risk of idle assets.", bLower: "Confirm that this amount can pay for dependable logistics and maintenance." } },
-        },
-        uses: {
-          name: "How much more use makes sharing worthwhile?", axis: "Extra comparable uses under Model B, compared with A", y: "Cost for each fulfilled use", a: "A. School-owned", b: "B. Shared", now: "Original assumption {x}",
-          reading: { changed: "Model B fulfils {x} more comparable uses than A.", result: { aLower: "Each use still costs {gap} more under B.", equal: "Each use costs the same.", bLower: "Each use costs {gap} less under B. B's total spending is still higher." }, threshold: "B needs more than {t} extra comparable uses. This depends on how often A is assumed to be used; it is not a universal limit.", action: { aLower: "Audit how often schools use the equipment they have. Test real demand in the pilot.", equal: "Check whether real demand goes beyond this level.", bLower: "Confirm that the extra use serves learning, and is not created to reach a KPI." } },
-        },
-      },
+      title: "What-if Simulator", intro: "One question, one assumption, one graph. Every figure is illustrative.", pick: "Question",
       threshold: "Equal cost", heads: { changed: "What changed", result: "Projected consequence", threshold: "Threshold affected", action: "Action to consider" }, reset: "Return to the original assumption",
-      costs: "Total lifecycle cost, original assumptions", costsText: "12 schools. Illustrative figures, not quotations.", differ: "Five different things",
+      differ: "Five different things",
       differItems: [["Lowest total spending", "How much money goes out."], ["Lowest cost for each use", "What each real use costs."], ["Educational effectiveness", "Whether students learn. Not yet measured."], ["Equitable access", "Who is still left out."], ["Service reliability", "Whether equipment arrives complete and working."]],
-      audit: "How much schools use the equipment they already own cannot be worked out here. An asset audit is needed first, so no savings projection is given.", full: "Full model: every assumption",
+      audit: "How much schools use the equipment they already own cannot be worked out here. An asset audit is needed first, so no savings projection is given.",
     },
     gov: {
       title: "Decisions and governance", principle: "Government specifies the outcomes. The operator delivers the service. Teachers focus on teaching.", rule: "No asset without an operating model. No investment without lifecycle accountability.",
@@ -221,7 +199,7 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
       places: "Location is separate from ownership", placeItems: [["Government-hosted", "Existing PKG or Hab STEM facilities are an opportunity, not a requirement."], ["Provider-hosted", "Suitable if service is more efficient and requirements are met."], ["Hybrid", "Storage and distribution shared between areas."]], placeNote: "Government assets kept elsewhere still need authorisation, custody and accountability.",
       roles: "Who is responsible", roleItems: { owner: { name: "Programme owner", text: "Sets outcomes and standards, and decides." }, funder: { name: "Funding partner", text: "Pays for equipment or access. Does not become the operator." }, custodian: { name: "Asset owner and custodian", text: "Holds records, authorisation and disposal." }, partner: { name: "Implementation partner", text: "Scheduling, preparation, inventory, delivery, testing, maintenance, repair and reporting." }, schools: { name: "Participating schools", text: "Plan lessons, then request, use and return equipment." } }, roleNote: "No organisation has been appointed. The partner could be a university, NGO or qualified provider, subject to procurement. This work does not pass to PKG officers or teachers.",
       gate: "Operational readiness gate", gateText: "Confirm every item before buying more specialist equipment.", gates: { location: "Viable operating location", custody: "Authorised asset custody", partner: "Identified implementation partner", logistics: "Funded logistics", maintenance: "Funded maintenance", capacity: "Operational capacity", standards: "Agreed service standards", approval: "Financial and procurement approval" }, open: "Not confirmed", count: "{n} of {all} confirmed", fallback: "If the gate is not met", steps: ["Model B is not viable: evaluate Model C.", "Neither is viable: use existing equipment and facility access through LocalConnect."], fund: "The RM9,000 operations allocation is provisional and needs market validation. It cannot fund a full-time operator.",
-      options: "Decision options", need: "The need this answers", conditions: "What still has to be shown", contract: "Model C: an illustrative five-year contract", budget: "Pilot budget and participation questions",
+      options: "Decision options", need: "The need this answers", conditions: "What still has to be shown", budget: "The pilot: budget and the questions it answers",
     },
   },
 };

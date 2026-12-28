@@ -5,7 +5,7 @@
  */
 import { z } from "zod";
 import { changeOf, SELECTED, SMALLEST_GROUP } from "./pbd";
-import { BASELINE, capacityOf, PILOT } from "./value";
+import { capacityOf, PILOT } from "./value";
 
 export const DIMENSIONS = ["effectiveness", "economic", "environment", "equity", "institution"] as const;
 export type Dimension = (typeof DIMENSIONS)[number];
@@ -45,8 +45,8 @@ export function reached(id: IndicatorId, value: number): boolean | null {
   return target === null ? null : sense === "atLeast" ? value >= target : value <= target;
 }
 
-/** Two kits, twelve schools: use and fulfilment are different questions. */
-export const PILOT_CAPACITY = capacityOf(PILOT.kits, PILOT.schools, BASELINE);
+/** Two kits, six schools, twelve weeks: exactly enough, with no spare loan. */
+export const PILOT_CAPACITY = capacityOf(PILOT.kits, PILOT.schools, { weeks: PILOT.weeks, cycle: PILOT.loanWeeks, downtime: PILOT.downtime });
 
 // --- "Update Pilot Data": whole-programme counts, tried out with invented figures ----------------
 
@@ -83,12 +83,12 @@ export type PilotGroup = (typeof PILOT_GROUPS)[number]["id"];
 
 /** Invented figures for trying the workflow. Slots follow the pilot's own capacity rule. */
 export const TRIAL: PilotData = {
-  schools: 12, supported: 12, students: 352, activities: 12,
-  sampled: 120, matched: 108,
-  systemsBefore: 34, systemsAfter: 71, criticalBefore: 41, criticalAfter: 69, integratedBefore: 29, integratedAfter: 58,
+  schools: 6, supported: 6, students: 176, activities: 6,
+  sampled: 90, matched: 84,
+  systemsBefore: 26, systemsAfter: 55, criticalBefore: 32, criticalAfter: 53, integratedBefore: 22, integratedAfter: 45,
   prepBefore: 120, prepAfter: 90,
-  slots: PILOT_CAPACITY.slots, requests: 12, fulfilled: 12, onTime: 11, functional: 12,
-  listed: 160, found: 158, spend: 47200,
+  slots: PILOT_CAPACITY.slots, requests: 6, fulfilled: 6, onTime: 5, functional: 6,
+  listed: 80, found: 79, spend: 47200,
 };
 
 /** First problem for each field: "number" when it is not a whole number, or the field it may not exceed. */

@@ -42,11 +42,11 @@ describe("F18: the owner's expected values", () => {
     expect(total("provider", 5, { ...BASELINE, providerFee: 1500 })).toBe(total("own", 5));
   });
 
-  it("pilot: the lines add to RM50,000, twelve classes of thirty, RM138.89 per planned pupil", () => {
+  it("pilot: the lines add to RM50,000, six classes of thirty, RM277.78 per planned pupil", () => {
     expect(BUDGET_LINES.reduce((n, l) => n + PILOT.budget[l], 0)).toBe(50000);
     expect(PILOT.pupils / PILOT.schools).toBe(30);
     expect(PILOT.kits * PILOT.kitCost).toBe(PILOT.budget.kitShare);
-    expect(rm(costPerPupil(PILOT_BASE)!, true)).toBe("RM138.89");
+    expect(rm(costPerPupil(PILOT_BASE)!, true)).toBe("RM277.78");
     expect(rm(costPerPupil({ participants: 300, spend: 50000 })!, true)).toBe("RM166.67");
     expect(costPerPupil({ participants: 0, spend: 50000 })).toBeNull();
   });

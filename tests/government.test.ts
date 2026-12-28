@@ -4,14 +4,18 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import Dashboard from "../components/government/Dashboard";
 import { beforeOf, CONFIRMED, GATES, RISKS, ROLES } from "../lib/governance";
+import { growthPath } from "../lib/growth";
 import type { Lang } from "../lib/i18n";
+import { GROWTH_TEXT } from "../lib/i18n/growth";
+import { PILOT_TEXT } from "../lib/i18n/pilot";
 import { SCALE_TEXT } from "../lib/i18n/scale";
 import { VALUE_TEXT } from "../lib/i18n/value";
 import { VIEWS, WORKSPACE_TEXT } from "../lib/i18n/workspace";
 import { DETAIL, DIMENSIONS, INDICATOR_IDS, INDICATORS, learningOf, MAIN, PILOT_CAPACITY, PILOT_GROUPS, pilotSchema, problemsIn, reached, resultsOf, TRIAL } from "../lib/performance";
+import { DELAY, LONGEST, schedule } from "../lib/schedule";
 import * as sim from "../lib/scenario";
 import { SCALE_QUESTIONS, SETUPS, sideOf } from "../lib/whatif";
-import { BASELINE, breakEven, costOf, costPerUse, PILOT } from "../lib/value";
+import { BASELINE, breakEven, costOf, PILOT } from "../lib/value";
 
 const LANGS: Lang[] = ["ms", "en"];
 const SCREENS = ["components/Decide.tsx", ...readdirSync("components/government").map((f) => `components/government/${f}`)];
@@ -50,11 +54,10 @@ describe("Government Workspace (SPEC 18.27): the real position", () => {
   it("no overall score, no red or amber limit, nothing sent or stored", () => {
     expect(code).not.toMatch(/composite|overallScore|amber|bg-red|fetch\(|localStorage|sessionStorage|indexedDB|<form|sendBeacon/i);
   });
-  it("two kits: 66.7% used while every request is met, and no advice to create demand", () => {
-    expect(PILOT_CAPACITY).toMatchObject({ slots: 18, needed: 12, met: 12, short: 0 });
-    expect(PILOT_CAPACITY.utilisation.toFixed(1)).toBe("66.7");
-    expect(WORKSPACE_TEXT.en.perf.usage.never).toMatch(/Do not generate requests/);
-    expect(WORKSPACE_TEXT.ms.perf.usage.never).toMatch(/Jangan jana permintaan/);
+  it("two kits: all six possible loans are taken, with none to spare, and no advice to create demand", () => {
+    expect(PILOT_CAPACITY).toEqual({ slots: 6, needed: 6, met: 6, short: 0, utilisation: 100 });
+    expect(WORKSPACE_TEXT.en.perf.usage.never).toMatch(/do not generate requests/);
+    expect(WORKSPACE_TEXT.ms.perf.usage.never).toMatch(/jangan jana permintaan/);
     for (const l of LANGS) expect(WORKSPACE_TEXT[l].perf.usage.doItems).toHaveLength(4);
   });
 });
@@ -82,14 +85,14 @@ describe("Update Pilot Data", () => {
   it("the invented example is valid and gives these results", () => {
     expect(problemsIn(TRIAL)).toEqual({});
     const r = resultsOf(TRIAL);
-    expect([r.prepTime, r.utilisation!.toFixed(1), r.fulfilment, r.onTime!.toFixed(1), r.functional, r.inventory, r.spend]).toEqual([25, "66.7", 100, "91.7", 100, 98.75, 47200]);
+    expect([r.prepTime, r.utilisation!.toFixed(1), r.fulfilment, r.onTime!.toFixed(1), r.functional, r.inventory, r.spend]).toEqual([25, "100.0", 100, "83.3", 100, 98.75, 47200]);
     expect(r.competency).toBeUndefined();
     expect([reached("prepTime", 25), reached("spend", 47200), reached("spend", 50001), reached("onTime", 95)]).toEqual([false, true, false, true]);
-    expect(learningOf(TRIAL).rows.map((x) => x.points.toFixed(1))).toEqual(["34.3", "25.9", "26.9"]);
+    expect(learningOf(TRIAL).rows.map((x) => x.points.toFixed(1))).toEqual(["34.5", "25.0", "27.4"]);
   });
   it("refuses impossible counts and has no place for a name", () => {
-    expect(problemsIn({ ...TRIAL, matched: 121 }).matched).toBe("sampled");
-    expect(problemsIn({ ...TRIAL, fulfilled: 13 }).fulfilled).toBe("requests");
+    expect(problemsIn({ ...TRIAL, matched: 91 }).matched).toBe("sampled");
+    expect(problemsIn({ ...TRIAL, fulfilled: 7 }).fulfilled).toBe("requests");
     expect(problemsIn({ ...TRIAL, spend: NaN }).spend).toBe("number");
     expect(pilotSchema.safeParse({ ...TRIAL, school: "x" }).success).toBe(false);
     expect(PILOT_GROUPS.flatMap((g) => [...g.fields]).sort()).toEqual(Object.keys(TRIAL).sort());
@@ -106,21 +109,33 @@ describe("Update Pilot Data", () => {
 });
 
 describe("What-if", () => {
-  it("service cost: equal at RM13,500, from the unchanged model", () => {
-    const s = SETUPS.service;
-    expect(s.threshold).toBe(breakEven("pool", BASELINE, 5));
-    expect(s.at(18000)).toEqual({ x: 18000, a: 108000, b: 130500 });
-    expect([13000, 13500, 14000].map((x) => sideOf("service", x))).toEqual(["bLower", "equal", "aLower"]);
+  it("growth: six schools held still match the simulator, and the path starts with the pilot", () => {
+    const still = growthPath(6).at(-1)!;
+    const six = { ...BASELINE, schools: 6 };
+    expect([still.totalOwn, still.totalShared]).toEqual([costOf("own", six, 5).total, costOf("pool", six, 5).total]);
+    const p = growthPath(1500);
+    expect(p.map((y) => [y.schools, y.hubs, y.kits])).toEqual([[6, 1, 3], [155, 8, 24], [454, 23, 69], [902, 46, 138], [1500, 75, 225]]);
+    // By hand: 1,500 schools x RM5,500 to equip, plus RM700 for each of 3,017 school-years.
+    expect(p[4]!.totalOwn).toBe(1500 * 5500 + 3017 * 700);
+    expect(p[4]!.totalShared).toBe(1500 * 500 + 3017 * 200 + 225 * 5000 + 153 * (3 * 500 + 18000));
+    for (const l of LANGS) expect(GROWTH_TEXT[l].label).toMatch(/Bukan sasaran|Not an approved target/);
   });
-  it("use: B needs more than 20.8% extra comparable uses, and the text says that it is not universal", () => {
-    const s = SETUPS.uses;
-    expect(s.threshold!.toFixed(1)).toBe("20.8");
-    expect(s.at(0)).toEqual({ x: 0, a: costPerUse("own", BASELINE, 5), b: costPerUse("pool", BASELINE, 5) });
-    expect([20, 21].map((x) => sideOf("uses", x))).toEqual(["aLower", "bLower"]);
-    // Two ways to reach the same number.
-    expect(s.at(21).b).toBeCloseTo(costOf("pool", BASELINE, 5).total / (60 * 1.21), 6);
-    expect(WORKSPACE_TEXT.en.whatif.questions.uses.reading.threshold).toMatch(/not a universal limit/);
-    expect(WORKSPACE_TEXT.ms.whatif.questions.uses.reading.threshold).toMatch(/bukan had sejagat/);
+  it("pilot: two kits reach six schools in twelve weeks, and a breakdown longer than three weeks costs a school its turn", () => {
+    expect([PILOT.schools, PILOT.pupils, PILOT.months, PILOT.weeks, PILOT.loanWeeks]).toEqual([6, 180, 3, 12, 3]);
+    expect(schedule(0)).toMatchObject({ served: 6, lastWeek: 9, spare: 3 });
+    expect([0, 3, 4, 6, 7, 9].map((d) => schedule(d).served)).toEqual([6, 6, 5, 5, 4, 4]);
+    expect(LONGEST).toBe(3);
+    // Remote schools come first, so no delay in this range reaches them.
+    for (let d = 0; d <= DELAY.max; d++) expect(schedule(d).loans.filter((l) => l.area === "remote").every((l) => l.served)).toBe(true);
+    // One kit is never in two schools at once.
+    for (let d = 0; d <= DELAY.max; d++) for (const k of [1, 2]) schedule(d).loans.filter((l) => l.kit === k).reduce((end, l) => (expect(l.from).toBeGreaterThan(end), l.to), 0);
+    expect(PILOT_TEXT.en.cannotItems.join(" ")).toMatch(/no comparison group.*lifecycle cost.*Savings.*national rollout/);
+  });
+  it("the twelve-school comparison is kept only as a supporting report, with its figures unchanged", () => {
+    expect(readFileSync("components/government/WhatIf.tsx", "utf8")).not.toMatch(/<Simulator/);
+    expect(readFileSync("components/government/Governance.tsx", "utf8")).toMatch(/name="legacy"[\s\S]*<Simulator/);
+    expect([costOf("own", BASELINE, 5).total, costOf("pool", BASELINE, 5).total, breakEven("pool", BASELINE, 5)]).toEqual([108000, 130500, 13500]);
+    expect(PILOT_TEXT.en.legacyNote).toMatch(/not the pilot, and not a five-year target/);
   });
   it("1,500 schools: six questions, all from the unchanged cost model, with hand-worked meeting points", () => {
     expect(SCALE_QUESTIONS).toHaveLength(6);
