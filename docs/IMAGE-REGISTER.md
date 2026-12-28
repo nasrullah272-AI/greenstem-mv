@@ -47,7 +47,9 @@ The files are byte for byte as supplied: not retouched, resized or stretched. Th
 - **Science.** The pictures are not instructions. The lesson, its diagrams and its safety notes remain the only guide for the experiment.
 - **Resolution.** Most pictures are 1536 pixels wide, not the 1800 requested; `hero` is 1774, not 2400. They were sharp in Chrome at 1366 × 768. They have not been seen on the projector.
 
-## If only two are replaced
+## Two to be replaced
+
+The owner agreed on 28 December to replace these. The other pictures stay for now, subject to teacher review.
 
 1. `connect-3`: the engineer in shirt and lanyard, no helmet or vest; two closed models of the same size.
 2. `measure-3`: no knife on the bench; one change only, a raised card shade above the roof; no dark panels.

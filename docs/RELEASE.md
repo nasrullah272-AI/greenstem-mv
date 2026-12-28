@@ -26,7 +26,7 @@ Date: 28 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from th
 
 The browser tests were changed to follow the new navigation. Their checks of rules, figures and privacy are the same. The eleven-step V3.0 demo tests were replaced by the showcase tests. Unit tests rewritten: the demo test, two homepage wording tests and one list of labels.
 
-**The other browser rows in this table are from before the wording change (T19y).** They were not repeated, because only showcase wording changed.
+**All rows were repeated after the wording change (T19y) on 28 December 2026.** No failures.
 
 **Unchanged from V3.0:** financial calculations, GSCA scoring, readiness and allocation rules, curriculum safeguards, service worker, limits and privacy controls.
 
