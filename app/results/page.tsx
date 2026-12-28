@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import ResultsView from "@/components/results/ResultsView";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
-import PlanSteps from "@/components/teacher/PlanSteps";
 import { dictionary, parseLang } from "@/lib/i18n";
 
 export const metadata: Metadata = { title: "Rancangan pengajaran · GreenSTEM" };
@@ -16,7 +15,6 @@ export default async function ResultsPage({ searchParams }: Props) {
       <SiteHeader lang={lang} path="/results" t={t.common} />
       <main id="main" tabIndex={-1} className="page-bg flex-1">
         <div className="mx-auto w-full max-w-6xl px-6 py-8">
-          <PlanSteps lang={lang} current={2} />
           <ResultsView lang={lang} />
         </div>
       </main>

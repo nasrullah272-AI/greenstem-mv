@@ -33,7 +33,7 @@ function filesIn(dir: string, urlPrefix: string): OfflinePack["files"] {
 }
 
 export function GET() {
-  const files = [...filesIn(".next/static", "/_next/static"), ...filesIn("public/images", "/images"), ...filesIn("public/icons", "/icons")];
+  const files = [...filesIn(".next/static", "/_next/static"), ...filesIn("public/images", "/images"), ...filesIn("public/icons", "/icons"), ...filesIn("public/toolkit", "/toolkit")];
   const lessons = packLessons(exemplarsJson, { production: isProductionDeployment() });
   const curriculum = allLists();
   const commit = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local";

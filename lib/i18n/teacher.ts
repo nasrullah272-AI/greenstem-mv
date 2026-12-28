@@ -6,18 +6,18 @@ type Shot = { caption: string; alt: string };
 /** Teacher Workspace: the homepage, the menu and the photographs (V3.1). */
 type Words = {
   nav: string;
-  /** `tab` is the short name in the menu. The four pillar words stay on the homepage. */
-  actions: Record<ActionId, { word: string; tab: string; name: string; text: string }>;
-  programme: { name: string; text: string };
-  home: string;
+  /** The four pillar words are the brand, so they are the same in both languages. `tab` is the short name in the menu. */
+  actions: Record<ActionId, { word: string; tab: string; name: string; text: string; service: string }>;
+  /** The two ways into CREATE. */
+  starts: { curriculum: { name: string; text: string }; programme: { name: string; text: string } };
+  stages: { label: string; names: [string, string, string, string] };
+  access: { direct: string; own: string; exampleNote: string; missing: string; none: string; instead: string; share: string; shareNote: string; optional: string; anyway: string; next: string; planFirst: string; details: string; experts: string };
+  teach: { start: string; startNote: string; running: string; minutes: string; again: string; finish: string; prepare: string };
+  readiness: string;
   hello: string;
   ask: string;
-  together: string;
-  startWith: string;
-  support: string;
   notReal: string;
-  ready: string;
-  readyText: string;
+  examples: string;
   openProject: string;
   openEco: string;
   open: string;
@@ -31,7 +31,6 @@ type Words = {
   illustration: string;
   illustrationExpert: string;
   devices: string;
-  plan: { label: string; steps: [string, string, string]; optional: string };
   more: string;
   focus: string;
   focusNone: string;
@@ -44,24 +43,23 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
   ms: {
     nav: "Ruang Kerja Guru",
     actions: {
-      create: { word: "CIPTA", tab: "Rancang", name: "Rancang PdP", text: "Hubungkan topik kurikulum dengan pembelajaran kelestarian yang bermakna." },
-      access: { word: "AKSES", tab: "Peralatan", name: "Dapatkan Peralatan STEM", text: "Gunakan peralatan sedia ada, bahan pembelajaran dan sumber STEM yang dikongsi." },
-      connect: { word: "HUBUNG", tab: "Pakar", name: "Dapatkan Khidmat Pakar", text: "Terokai bimbingan profesional, lawatan pendidikan, bengkel dan pembelajaran bersama." },
-      measure: { word: "UKUR", tab: "Taksir", name: "Taksir Kompetensi Murid", text: "Taksir kompetensi kelestarian murid melalui bukti pembelajaran." },
+      create: { word: "CREATE", tab: "Rancang", name: "Rancang PdP", text: "Hubungkan topik kurikulum dengan pembelajaran kelestarian yang bermakna.", service: "Project & Lesson Builder" },
+      access: { word: "ACCESS", tab: "Peralatan", name: "Dapatkan Peralatan STEM", text: "Gunakan peralatan sedia ada, bahan pembelajaran dan sumber STEM yang dikongsi.", service: "KitShare · KitDirect" },
+      connect: { word: "CONNECT", tab: "Pakar", name: "Dapatkan Khidmat Pakar", text: "Terokai bimbingan profesional, lawatan pendidikan, bengkel dan pembelajaran bersama.", service: "LocalConnect" },
+      measure: { word: "MEASURE", tab: "Taksir", name: "Taksir Kompetensi Murid", text: "Taksir kompetensi kelestarian murid melalui bukti pembelajaran.", service: "GSCA Toolkit" },
     },
-    programme: { name: "Integrasikan Program Kelestarian", text: "Hubungkan program kelestarian sedia ada di sekolah dengan PdP." },
-    home: "Utama",
+    starts: { curriculum: { name: "Mulakan dengan kurikulum", text: "Pilih topik yang akan diajar" }, programme: { name: "Integrasikan Program Kelestarian", text: "Guna program yang sudah ada di sekolah" } },
+    stages: { label: "Perjalanan PdP", names: ["Rancang", "Sediakan", "Laksanakan", "Taksir"] },
+    access: { direct: "Dapatkan peralatan asas.", own: "Buang tanda pada apa yang sekolah tiada", exampleNote: "Senarai contoh: Cool School. Rancang PdP untuk melihat senarai pelajaran cikgu.", missing: "{n} perkara belum ada", none: "Semua sudah ada", instead: "Boleh ganti dengan", share: "Pinjam peralatan khusus.", shareNote: "Belum beroperasi. Tiada apa-apa ditempah atau dihantar.", optional: "Pilihan. Pelajaran boleh dibuat tanpa kit ini.", anyway: "Boleh diteruskan walaupun belum lengkap.", next: "Buka Bahan PdP", planFirst: "Rancang PdP", details: "Butiran kit, cara meminjam dan panduan alat", experts: "Perlukan pakar atau lawatan?" },
+    teach: { start: "Mula Mengajar", startNote: "Slaid pertama dibuka.", running: "Pelajaran sedang berjalan", minutes: "{n} minit", again: "Buka slaid semula", finish: "Selesai Mengajar: Taksir Murid", prepare: "Semak peralatan" },
+    readiness: "Semak kesediaan kelas dahulu (pilihan)",
     hello: "Hai, Cikgu!",
     ask: "Apa yang cikgu ingin lakukan hari ini?",
-    together: "Bersama membina generasi yang celik kelestarian.",
-    startWith: "Mulakan di sini",
-    support: "Sokongan untuk cikgu",
+    examples: "Contoh sedia guna",
     notReal: "Prototaip: permohonan peralatan, tempahan dan penglibatan pakar belum beroperasi.",
-    ready: "Contoh sedia guna: Cool School, Zero Energy",
-    readyText: "Dua versi pelajaran Sains 120 minit: untuk sekolah tanpa program, dan untuk sekolah yang ada program. Draf AI, perlu disemak guru.",
-    openEco: "Buka edisi Eco-Schools Energy",
-    openProject: "Lihat projek empat minggu",
-    open: "Buka pelajaran",
+    openEco: "Cool School: edisi Eco-Schools Energy",
+    openProject: "Projek empat minggu",
+    open: "Cool School",
     unavailable: "Pelajaran ini tidak tersedia di sini sekarang.",
     saved: "Semua pelajaran luar talian",
     prepared: "Boleh digunakan tanpa internet",
@@ -72,7 +70,6 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
     illustration: "Ilustrasi janaan AI. Bukan peristiwa sebenar.",
     illustrationExpert: "Ilustrasi janaan AI. Bukan peristiwa atau organisasi sebenar.",
     devices: "Boleh dibuka dengan telefon, tablet atau komputer.",
-    plan: { label: "Langkah merancang", steps: ["Kelas anda", "Pelajaran", "Bahan mengajar"], optional: "pilihan" },
     more: "Lagi pilihan dan butiran",
     focus: "Fokus pengajaran seterusnya",
     focusNone: "Lengkapkan bukti dahulu.",
@@ -109,24 +106,23 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
   en: {
     nav: "Teacher Workspace",
     actions: {
-      create: { word: "CREATE", tab: "Plan", name: "Plan Learning", text: "Connect curriculum topics with meaningful sustainability learning." },
-      access: { word: "ACCESS", tab: "Equipment", name: "Access STEM Equipment", text: "Use existing equipment, learning materials and shared STEM resources." },
-      connect: { word: "CONNECT", tab: "Experts", name: "Access Expertise", text: "Explore professional guidance, educational visits, workshops and learning together." },
-      measure: { word: "MEASURE", tab: "Assess", name: "Assess Student Competencies", text: "Assess students' sustainability competencies through learning evidence." },
+      create: { word: "CREATE", tab: "Plan", name: "Plan Learning", text: "Connect curriculum topics with meaningful sustainability learning.", service: "Project & Lesson Builder" },
+      access: { word: "ACCESS", tab: "Equipment", name: "Access STEM Equipment", text: "Use existing equipment, learning materials and shared STEM resources.", service: "KitShare · KitDirect" },
+      connect: { word: "CONNECT", tab: "Experts", name: "Access Expertise", text: "Explore professional guidance, educational visits, workshops and learning together.", service: "LocalConnect" },
+      measure: { word: "MEASURE", tab: "Assess", name: "Assess Student Competencies", text: "Assess students' sustainability competencies through learning evidence.", service: "GSCA Toolkit" },
     },
-    programme: { name: "Integrate Sustainability Initiatives", text: "Connect existing school sustainability programmes with classroom learning." },
-    home: "Home",
+    starts: { curriculum: { name: "Start with the curriculum", text: "Choose the topic you will teach" }, programme: { name: "Integrate Sustainability Initiatives", text: "Use a programme your school already runs" } },
+    stages: { label: "Lesson journey", names: ["Plan", "Prepare", "Teach", "Assess"] },
+    access: { direct: "Get essential equipment.", own: "Untick what your school does not have", exampleNote: "Example list: Cool School. Plan a lesson to see the list for your own.", missing: "{n} items missing", none: "You have everything", instead: "Use instead", share: "Borrow specialist equipment.", shareNote: "Not operating yet. Nothing is booked or sent.", optional: "Optional. The lesson works without this kit.", anyway: "You can go on even if the list is not complete.", next: "Open the teaching materials", planFirst: "Plan a lesson", details: "Kit details, how to borrow and equipment guides", experts: "Need an expert or a visit?" },
+    teach: { start: "Start Teaching", startNote: "Opens the first slide.", running: "The lesson is under way", minutes: "{n} minutes", again: "Open the slides again", finish: "Finish Teaching: Assess Students", prepare: "Check the equipment" },
+    readiness: "Check your class's readiness first (optional)",
     hello: "Hello, Teacher!",
     ask: "What would you like to do today?",
-    together: "Together, let's nurture a sustainability-literate generation.",
-    startWith: "Start here",
-    support: "Support for you",
+    examples: "Ready-made examples",
     notReal: "Prototype: equipment requests, bookings and expert engagements are not operating yet.",
-    ready: "Ready to use: Cool School, Zero Energy",
-    readyText: "Two versions of a 120-minute Science lesson: for a school without a programme, and for a school with one. AI drafts that a teacher must review.",
-    openEco: "Open the Eco-Schools Energy edition",
-    openProject: "See the four-week project",
-    open: "Open the lesson",
+    openEco: "Cool School: Eco-Schools Energy edition",
+    openProject: "Four-week project",
+    open: "Cool School",
     unavailable: "This lesson is not available here at the moment.",
     saved: "All offline lessons",
     prepared: "Works without the internet",
@@ -137,7 +133,6 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
     illustration: "AI-generated illustration. Not a real event.",
     illustrationExpert: "AI-generated illustration. Not a real event or organisation.",
     devices: "Opens on a phone, tablet or computer.",
-    plan: { label: "Planning steps", steps: ["Your class", "Your lesson", "Teaching materials"], optional: "optional" },
     more: "More options and details",
     focus: "Next focus for teaching",
     focusNone: "Complete the evidence first.",

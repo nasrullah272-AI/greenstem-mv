@@ -30,7 +30,7 @@ type Words = {
   localTitle: string; localItems: string[];
   activities: string; asLesson: string; asProject: string; evidence: string; evidenceNote: string; gsca: string;
   approach: string; lesson: string; project: string; prepared: { plain: string; programme: string }; preparedNote: { plain: string; programme: string };
-  fillForm: string; formOnly: string; projectOpen: string; projectOnly: string; unavailable: string;
+  toPrepare: string; fillForm: string; formOnly: string; projectOpen: string; projectOnly: string; unavailable: string;
   support: string; carryTitle: string; carryNote: string; edit: string;
   contexts: Record<ContextId, Context>;
 };
@@ -60,7 +60,7 @@ export const BRIDGE_TEXT: Record<Lang, Words> = {
     approach: "Pilih pendekatan", lesson: "Pelajaran ESD-STEM Berfokus", project: "Pembelajaran Berasaskan Projek ESD Berpandu",
     prepared: { plain: "Buka pelajaran Cool School", programme: "Buka Cool School: Edisi Eco-Schools Energy" },
     preparedNote: { plain: "Pelajaran 120 minit yang sudah disediakan, dalam Bahasa Melayu. Boleh dibuka di luar talian.", programme: "Pelajaran 120 minit yang menggunakan rekod program sekolah, dalam Bahasa Melayu. Contoh rujukan Eco-Schools; boleh disesuaikan untuk program lain." },
-    fillForm: "Isi borang pelajaran", formOnly: "Tiada pelajaran siap untuk pilihan ini. Borang dibuka dengan pilihan cikgu; draf baharu memerlukan internet dan AI.",
+    toPrepare: "Semak Persediaan PdP", fillForm: "Isi borang pelajaran", formOnly: "Tiada pelajaran siap untuk pilihan ini. Borang dibuka dengan pilihan cikgu; draf baharu memerlukan internet dan AI.",
     projectOpen: "Lihat projek berpandu", projectOnly: "Hanya projek Cool School telah disediakan. Gunakannya sebagai contoh.", unavailable: "Pelajaran ini tidak tersedia di sini sekarang.",
     support: "Perlukan bantuan?", carryTitle: "Daripada program sekolah", carryNote: "Cadangan ini mengiringi pelajaran. Draf AI tidak menerima maklumat program cikgu.", edit: "Ubah",
     contexts: {
@@ -138,7 +138,7 @@ export const BRIDGE_TEXT: Record<Lang, Words> = {
     approach: "Choose an approach", lesson: "Focused ESD-STEM Lesson", project: "Guided ESD Project-Based Learning",
     prepared: { plain: "Open the Cool School lesson", programme: "Open Cool School: Eco-Schools Energy Edition" },
     preparedNote: { plain: "A prepared 120-minute lesson, in Bahasa Melayu. It opens offline.", programme: "A prepared 120-minute lesson that uses the school's programme records, in Bahasa Melayu. Eco-Schools is the example; it can be adapted for other programmes." },
-    fillForm: "Fill in the lesson form", formOnly: "No finished lesson exists for this choice. The form opens with your choices; a new draft needs the internet and AI.",
+    toPrepare: "Check What You Need", fillForm: "Fill in the lesson form", formOnly: "No finished lesson exists for this choice. The form opens with your choices; a new draft needs the internet and AI.",
     projectOpen: "See the guided project", projectOnly: "Only the Cool School project has been prepared. Use it as an example.", unavailable: "This lesson is not available here at the moment.",
     support: "Need support?", carryTitle: "From the school's programme", carryNote: "These suggestions go with the lesson. The AI draft does not receive your programme information.", edit: "Change",
     contexts: {

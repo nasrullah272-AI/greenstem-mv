@@ -3,7 +3,6 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import type { Bridge } from "@/lib/bridge";
 import type { FormValues } from "@/lib/form";
-import type { StudentRecord } from "@/lib/gsca";
 import { EMPTY_JOURNEY, type Journey } from "@/lib/journey";
 import type { Answers, Overrides } from "@/lib/readiness";
 
@@ -19,7 +18,6 @@ type JourneyState = {
   /** The simulated kit and partner choices. */
   setMobilise: (value: Partial<Pick<Journey, "support" | "step" | "arrangement" | "partnerId" | "justification">>) => void;
   setValue: (value: Partial<Pick<Journey, "value" | "pilot">>) => void;
-  setGsca: (value: StudentRecord[]) => void;
   start: (value: Journey) => void;
   /** Where planning started (SPEC 18.24). Kept apart, so loading the example class never clears it. */
   bridge: Bridge | null;
@@ -38,8 +36,7 @@ export function JourneyStateProvider({ children }: { children: ReactNode }) {
       setOverrides: (overrides) => setJourney((j) => ({ ...j, overrides, step: 0 })),
       setMobilise: (value) => setJourney((j) => ({ ...j, ...value })),
       setValue: (value) => setJourney((j) => ({ ...j, ...value })),
-      setGsca: (gsca) => setJourney((j) => ({ ...j, gsca })),
-      start: setJourney,
+          start: setJourney,
       bridge,
       setBridge,
     }),

@@ -17,7 +17,7 @@ export default async function OfflinePage({ searchParams }: Props) {
       <SiteHeader lang={lang} path="/offline" t={t.common} />
       <main id="main" tabIndex={-1} className="page-bg flex-1">
         <div className="mx-auto w-full max-w-6xl px-6 py-8">
-          <h1 className="text-4xl font-bold">{o.title}</h1>
+          <h1 className="text-4xl">{o.title}</h1>
           <p className="mt-2 max-w-3xl text-lg text-muted">{o.intro}</p>
           <OfflineCentre lang={lang} />
         </div>

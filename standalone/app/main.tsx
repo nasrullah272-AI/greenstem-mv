@@ -12,13 +12,13 @@ import { LessonStateProvider } from "@/components/LessonState";
 import Measure from "@/components/Measure";
 import Mobilise from "@/components/Mobilise";
 import ReadinessForm from "@/components/ReadinessForm";
+import ReadinessLink from "@/components/teacher/ReadinessLink";
 import ResultsView from "@/components/results/ResultsView";
 import Showcase from "@/components/showcase/Showcase";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
 import ConnectWorkspace from "@/components/teacher/ConnectWorkspace";
 import ModeChoice from "@/components/teacher/ModeChoice";
 import PlanBridge from "@/components/teacher/PlanBridge";
-import PlanSteps from "@/components/teacher/PlanSteps";
 import ProjectRoadmap from "@/components/teacher/ProjectRoadmap";
 import TeacherHome from "@/components/teacher/TeacherHome";
 import { CONFIG } from "@/lib/config";
@@ -62,8 +62,7 @@ function Page({ path, lang }: { path: string; lang: Lang }): ReactNode {
   if (path === "/readiness")
     return (
       <>
-        <PlanSteps lang={lang} current={0} />
-        <h1 className="mt-6 text-4xl font-bold">{j.title}</h1>
+        <h1 className="text-4xl">{j.title}</h1>
         <p className="mt-2 max-w-3xl text-lg text-muted">{j.intro}</p>
         <ReadinessForm lang={lang} limits={limits} curriculumAvailable />
       </>
@@ -81,20 +80,14 @@ function Page({ path, lang }: { path: string; lang: Lang }): ReactNode {
     return (
       <>
         <ModeChoice lang={lang} current="lesson" />
-        <PlanSteps lang={lang} current={1} />
-        <h1 className="mt-6 text-4xl font-bold">{dictionary(lang).create.title}</h1>
+        <h1 className="text-4xl">{dictionary(lang).create.title}</h1>
+        <ReadinessLink lang={lang} />
         <div className="mt-6">
           <LessonForm lang={lang} limits={limits} curriculumAvailable />
         </div>
       </>
     );
-  if (path === "/results")
-    return (
-      <>
-        <PlanSteps lang={lang} current={2} />
-        <ResultsView lang={lang} />
-      </>
-    );
+  if (path === "/results") return <ResultsView lang={lang} />;
   if (path === "/kit") return <Mobilise lang={lang} />;
   if (path === "/connect") return <ConnectWorkspace lang={lang} />;
   if (path === "/measure") return <Measure lang={lang} />;

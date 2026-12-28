@@ -126,7 +126,7 @@ describe("privacy", () => {
     expect(recordSchema.safeParse({ ...r, synthetic: false }).success).toBe(false);
   });
   it("the screens have no text box, request or storage", () => {
-    for (const f of ["Measure", "StudentAssessment", "ActivityCard", "DotRow"])
+    for (const f of ["Measure", "toolkit/PaperForm", "ActivityCard", "DotRow"])
       expect(readFileSync(`components/${f}.tsx`, "utf8")).not.toMatch(/fetch\(|localStorage|sessionStorage|indexedDB|<textarea|type="text"|<form|sendBeacon/);
   });
 });

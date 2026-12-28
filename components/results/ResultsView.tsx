@@ -12,6 +12,7 @@ import { dictionary, format, type Lang } from "@/lib/i18n";
 import { lessonLabelText } from "@/lib/labels";
 import { totalMinutes } from "@/lib/results";
 import { TAB_SECTIONS } from "@/lib/sections";
+import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import AssessmentTab from "./AssessmentTab";
 import DecisionWorksheetTab from "./DecisionWorksheetTab";
 import GuideTab from "./GuideTab";
@@ -34,6 +35,9 @@ export default function ResultsView({ lang }: { lang: Lang }) {
   const tabRefs = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({});
   const { part: printPart, print } = usePrint();
   const [slidesOpen, setSlidesOpen] = useState(false);
+  /** True once the slides have been opened: the next action is then to finish. Kept on this screen only. */
+  const [taught, setTaught] = useState(false);
+  const w = TEACHER_TEXT[lang].teach;
   const [conflicts, setConflicts] = useState<Conflict[]>([]);
   const t = dictionary(lang);
   const offline = useOffline().connection === "offline";
@@ -115,19 +119,42 @@ export default function ResultsView({ lang }: { lang: Lang }) {
           <Badge tone="sample">{r.records[lesson.curriculum.validationStatus].badge}</Badge>
         </p>
         <h1 className="text-3xl font-bold leading-tight md:text-4xl">{lesson.title}</h1>
-        <p>
+        {taught && (
+          <div data-teaching>
+            <p className="text-lg font-bold text-sun">{w.running}</p>
+            <ol className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1">
+              {lesson.teachingSequence.map((s) => (
+                <li key={s.id}>
+                  <strong>{s.name}</strong> {format(w.minutes, { n: s.minutes })}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          {taught && (
+            <Link href={lang === "en" ? "/measure?lang=en" : "/measure"} className="inline-flex min-h-14 items-center bg-sun px-6 text-lg font-bold text-ink no-underline hover:bg-[#efd7a6]" data-primary data-finish>
+              {w.finish}
+            </Link>
+          )}
           <button
             type="button"
-            onClick={() => setSlidesOpen(true)}
-            className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-sun px-5 py-3 font-bold text-ink hover:bg-[#efd7a6]"
+            data-start-teaching
+            data-primary={taught ? undefined : true}
+            onClick={() => {
+              setTaught(true);
+              setSlidesOpen(true);
+            }}
+            className={taught ? "inline-flex min-h-12 items-center gap-2 font-semibold text-white underline" : "inline-flex min-h-14 items-center gap-2 bg-sun px-6 text-lg font-bold text-ink hover:bg-[#efd7a6]"}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="12" rx="2" />
               <path d="M12 16v4M8 20h8" />
             </svg>
-            {r.slides.open}
+            {taught ? w.again : w.start}
           </button>
-        </p>
+          {!taught && <span className="text-[#c9d8d3]">{w.startNote}</span>}
+        </div>
         {lesson.warnings.length > 0 && (
           <ul className="text-sm text-[#c9d8d3]">
             {lesson.warnings.map((w, wIndex) => (

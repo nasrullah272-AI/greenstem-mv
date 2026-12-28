@@ -50,7 +50,7 @@ export function Image({ src, alt, fill, className, title, width, height }: Compo
 export function goTo(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  if (el instanceof HTMLDetailsElement) el.open = true;
+  for (let d = el.closest("details"); d; d = d.parentElement?.closest("details") ?? null) d.open = true;
   el.scrollIntoView({ block: "start" });
   if (el.tabIndex === -1) el.focus({ preventScroll: true });
 }

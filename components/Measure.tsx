@@ -1,103 +1,80 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
-import { DOMAINS, EVIDENCE, OCCASIONS, resultOf, changeOf, directionOf, sameScoreGroups, summarise, SYNTHETIC_RECORDS, type Direction, type Domain, type StudentRecord } from "@/lib/gsca";
+import { DOMAINS, EVIDENCE, OCCASIONS, sameScoreGroups, summarise, SYNTHETIC_RECORDS, type Direction, type Domain, type StudentRecord } from "@/lib/gsca";
 import { format, type Lang } from "@/lib/i18n";
 import { GSCA_TEXT } from "@/lib/i18n/gsca";
-import { JOURNEY_TEXT } from "@/lib/i18n/journey";
-import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
-import { COOL_SCHOOL_JOURNEY, readinessOf } from "@/lib/journey";
+import { TOOLKIT_TEXT } from "@/lib/i18n/toolkit";
 import { impactInputs, MEASURES, type ImpactInputs, type Measure as MeasureId } from "@/lib/measures";
 import { PARTNERS } from "@/lib/mobilise";
-import { useJourney } from "./JourneyState";
-import Photo from "./Photo";
-import { Badge, Card, List } from "./results/ui";
-import StudentAssessment from "./StudentAssessment";
 import DotRow, { Legend, signed } from "./DotRow";
+import { useJourney } from "./JourneyState";
+import { Badge, Card, List } from "./results/ui";
+import Downloads from "./toolkit/Downloads";
+import PaperForm from "./toolkit/PaperForm";
 
-const primary = "inline-flex min-h-12 items-center rounded-lg bg-teal px-5 py-2.5 font-bold text-white hover:bg-teal-deep";
 const plain = (n: number) => n.toFixed(1).replace(/\.0$/, "");
 const ARROW: Record<Direction, string> = { improved: "▲", same: "■", declined: "▼", incomplete: "–" };
 
-/** Stage 7 (T18): what each student could show, before and after. Invented records, nothing sent or stored. */
+/**
+ * MEASURE (SPEC 18.25): the offline toolkit. A teacher assesses on paper and keeps the scores; this page has no field
+ * for one. The invented class below only shows how the Excel file works out its averages.
+ */
 export default function Measure({ lang }: { lang: Lang }) {
   const t = GSCA_TEXT[lang];
-  const { journey, setGsca, start } = useJourney();
-  const [selected, setSelected] = useState("S-01");
+  const k = TOOLKIT_TEXT[lang];
+  const { journey } = useJourney();
   const inputs = impactInputs(journey);
-  const ready = readinessOf(journey)?.arrangement != null;
-  const records = journey.gsca;
-  const student = records.find((r) => r.id === selected) ?? records[0];
-
+  const fold = "min-h-12 cursor-pointer py-3 text-lg font-bold text-leaf underline print:hidden";
   return (
-    <div className="flex flex-col gap-8">
-      <div className="grid items-center gap-x-10 gap-y-5 lg:grid-cols-[1fr_20rem]">
+    <div className="flex flex-col gap-9">
+      <div className="grid items-start gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_30rem]">
         <div>
-          <h1 className="text-4xl font-bold">{t.title}</h1>
-          <p className="mt-2 max-w-3xl text-lg text-muted">{t.intro}</p>
+          <h1 className="text-4xl">{k.title}</h1>
+          <p className="mb-5 mt-2 text-lg text-muted">{k.intro}</p>
+          <Downloads lang={lang} />
         </div>
-        <Photo lang={lang} id="measure-2" className="hidden max-w-md sm:block" />
+        <figure className="m-0 hidden border-t-4 border-teal bg-white p-5 sm:block" data-form-preview>
+          <figcaption className="mb-3 text-sm font-bold text-muted">{k.preview}</figcaption>
+          <div className="w-[41rem] [zoom:0.67]"><PaperForm lang={lang} notes={false} /></div>
+        </figure>
       </div>
-      <div role="note" className="flex flex-col gap-2 rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sun-ink">
-        <p className="flex items-start gap-3">
-          <span className="shrink-0 rounded bg-sun px-2 py-0.5 text-xs font-bold text-ink">{t.label}</span>
-          <span className="font-semibold">{t.synthetic}</span>
-        </p>
-        <p className="text-sm">{t.status}</p>
-      </div>
-
-      {!ready || !student ? (
-        <section className="rounded-lg border-[1.5px] border-[#7fb5b9] bg-white p-6" data-start>
-          <h2 className="text-2xl font-bold">{t.start.title}</h2>
-          <p className="mt-2 max-w-3xl text-muted">{t.start.text}</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            {ready ? (
-              <button type="button" onClick={() => setGsca(SYNTHETIC_RECORDS)} className={primary} data-load>
-                {t.start.load}
-              </button>
-            ) : (
-              <button type="button" onClick={() => start(COOL_SCHOOL_JOURNEY)} className={primary} data-example>
-                {MOBILISE_TEXT[lang].start.example}
-              </button>
-            )}
+      <section aria-labelledby="flow-title" data-flow>
+        <h2 id="flow-title" className="text-2xl">{k.flowTitle}</h2>
+        <ol className="mt-3 grid gap-x-8 gap-y-4 md:grid-cols-3">
+          {k.flow.map(([name, what], i) => (
+            <li key={name} className="border-t-4 border-teal pt-2.5">
+              <p className="text-lg font-bold">{i + 1}. {name}</p>
+              <p>{what}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 text-muted">{k.flowNote}</p>
+      </section>
+      <p className="border-l-[6px] border-gold bg-sun-soft px-4 py-3 text-sun-ink" data-status>{k.status}</p>
+      <div>
+        <details className="border-t border-line pt-1" data-example-class>
+          <summary className={fold}>{k.example}</summary>
+          <p className="mb-4">{k.exampleText}</p>
+          <ClassSummary lang={lang} records={SYNTHETIC_RECORDS} />
+        </details>
+        <details className="border-t border-line pt-1" data-more>
+          <summary className={fold}>{k.method}</summary>
+          <div className="flex flex-col gap-8 pt-3">
+            <Tasks lang={lang} />
+            <div className="grid items-start gap-4 lg:grid-cols-2">
+              <Card title={t.rules.title}>
+                <List items={t.rules.items} className="text-sm" />
+              </Card>
+              <Card title={t.pathways.title} className="min-w-0">
+                <p className="mb-2 text-sm">{t.pathways.intro} {t.context.fair}</p>
+                <Table name={t.pathways.title} head={t.pathways.head} rows={t.pathways.rows} />
+              </Card>
+            </div>
+            <Measures lang={lang} inputs={inputs} />
           </div>
-        </section>
-      ) : (
-        <>
-          <Context lang={lang} inputs={inputs} />
-          <nav aria-label={t.title} className="flex flex-wrap gap-x-6 print:hidden">
-            {(["summary", "student"] as const).map((id) => (
-              <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center font-semibold text-leaf underline">
-                {t.jump[id]}
-              </a>
-            ))}
-          </nav>
-          <ClassSummary lang={lang} records={records} />
-          <section id="student" className="grid scroll-mt-4 items-start gap-4 lg:grid-cols-[23rem_1fr]">
-            <StudentTable lang={lang} records={records} selected={student.id} onSelect={setSelected} onReset={() => setGsca(SYNTHETIC_RECORDS)} />
-            <StudentAssessment key={student.id} lang={lang} record={student} records={records} onChange={setGsca} />
-          </section>
-        </>
-      )}
-      {/* The method, in full. A teacher opens it when it is needed. */}
-      <details className="border-t border-line pt-1" data-more>
-        <summary className="min-h-12 cursor-pointer py-3 text-lg font-bold text-leaf underline print:hidden">{TEACHER_TEXT[lang].more}</summary>
-        <div className="flex flex-col gap-8 pt-3">
-      <Tasks lang={lang} />
-      <div className="grid items-start gap-4 lg:grid-cols-2">
-        <Card title={t.rules.title}>
-          <List items={t.rules.items} className="text-sm" />
-        </Card>
-        <Card title={t.pathways.title} className="min-w-0">
-          <p className="mb-2 text-sm">{t.pathways.intro}</p>
-          <Table name={t.pathways.title} head={t.pathways.head} rows={t.pathways.rows} />
-        </Card>
+        </details>
       </div>
-      <Measures lang={lang} inputs={inputs} />
-        </div>
-      </details>
     </div>
   );
 }
@@ -131,41 +108,6 @@ function Table({ name, head, rows }: { name: string; head: readonly string[]; ro
         </tbody>
       </table>
     </div>
-  );
-}
-
-/** Everything here was chosen at an earlier stage. */
-function Context({ lang, inputs }: { lang: Lang; inputs: ImpactInputs }) {
-  const t = GSCA_TEXT[lang].context;
-  const j = JOURNEY_TEXT[lang];
-  const names = MOBILISE_TEXT[lang].needs.items;
-  const partner = PARTNERS.find((p) => p.id === inputs.partnerId);
-  const items: [string, string][] = [
-    [t.lesson, t.lessonName],
-    [t.pathway, j.recommendations.pathway.options[inputs.pathway!]!],
-    [t.equipment, inputs.specialistWanted.length ? inputs.specialistWanted.map((i) => names[i]).join(", ") : t.basic],
-    [t.partner, partner ? `${partner.name[lang]} · ${MOBILISE_TEXT[lang].connect.arrangements[partner.arrangement].name}` : t.none],
-  ];
-  return (
-    <section aria-labelledby="context-title" className="rounded-lg border-[1.5px] border-[#7fb5b9] bg-white p-5" data-context>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="context-title" className="font-sans text-sm font-bold uppercase tracking-wide text-leaf">
-          {t.title}
-        </h2>
-        <Link href={lang === "en" ? "/kit?lang=en" : "/kit"} className="inline-flex min-h-11 items-center font-semibold text-leaf underline">
-          {t.change}
-        </Link>
-      </div>
-      <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
-        {items.map(([k, v]) => (
-          <div key={k}>
-            <dt className="text-xs font-semibold text-muted">{k}</dt>
-            <dd className="font-semibold">{v}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-3 text-sm">{t.fair}</p>
-    </section>
   );
 }
 
@@ -239,60 +181,6 @@ function ClassSummary({ lang, records }: { lang: Lang; records: StudentRecord[] 
       )}
       <p className="rounded-lg border border-line bg-white p-3 text-sm">{t.caution}</p>
     </section>
-  );
-}
-
-function StudentTable({ lang, records, selected, onSelect, onReset }: { lang: Lang; records: StudentRecord[]; selected: string; onSelect: (id: string) => void; onReset: () => void }) {
-  const g = GSCA_TEXT[lang];
-  const t = g.table;
-  const cell = (r: StudentRecord, o: "pre" | "post") => {
-    const p = resultOf(r[o]).percent;
-    return p === null ? "–" : `${plain(p)}%`;
-  };
-  return (
-    <Card title={t.title} className="min-w-0">
-      <p className="mb-2 text-sm text-muted">{t.hint}</p>
-      <table className="w-full border-collapse text-sm tabular-nums" data-students>
-        <thead>
-          <tr className="text-left">
-            <th scope="col" className="border-b border-line py-2">{t.student}</th>
-            <th scope="col" className="border-b border-line py-2 pl-2 text-right">{g.occasions.pre}</th>
-            <th scope="col" className="border-b border-line py-2 pl-2 text-right">{g.occasions.post}</th>
-            <th scope="col" className="border-b border-line py-2 pl-2 text-right">±</th>
-          </tr>
-        </thead>
-        <tbody>
-          {records.map((r) => {
-            const d = directionOf(r);
-            const c = changeOf(r);
-            return (
-              <tr key={r.id} className={r.id === selected ? "bg-brand-soft" : ""} data-student={r.id} data-direction={d}>
-                <th scope="row" className="border-b border-line text-left">
-                  <button type="button" aria-pressed={r.id === selected} onClick={() => onSelect(r.id)} className="min-h-11 px-1 font-bold text-leaf underline">
-                    {r.id}
-                    <span className="sr-only"> {t.open}</span>
-                  </button>
-                  <span className="text-xs font-normal text-muted">
-                    {" "}
-                    {t.group} {r.group}
-                  </span>
-                </th>
-                <td className="border-b border-line text-right">{cell(r, "pre")}</td>
-                <td className="border-b border-line text-right">{cell(r, "post")}</td>
-                <td className="border-b border-line pr-1 text-right font-semibold">
-                  <span aria-hidden="true">{ARROW[d]} </span>
-                  <span className="sr-only">{g.directions[d]} </span>
-                  {c === null ? <span className="text-xs font-normal">{t.incomplete}</span> : signed(c)}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <button type="button" onClick={onReset} className="mt-3 min-h-11 font-semibold text-leaf underline print:hidden" data-reset>
-        {t.reset}
-      </button>
-    </Card>
   );
 }
 

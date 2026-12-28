@@ -6,3 +6,7 @@ declare module "virtual:greenstem-images" {
   const images: Record<string, string>;
   export default images;
 }
+declare module "virtual:greenstem-files" {
+  const files: Record<string, string>;
+  export default files;
+}

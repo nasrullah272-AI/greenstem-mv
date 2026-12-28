@@ -32,6 +32,7 @@ export default function ConnectWorkspace({ lang }: { lang: Lang }) {
         <h1 className="text-4xl">{t.title}</h1>
         <p className="mt-2 max-w-3xl text-lg text-muted">{t.intro}</p>
       </div>
+      <Pathways lang={lang} value={mode} onChange={(m) => { setMode(m); reset(); }} />
       <fieldset>
         <legend className="mb-2 text-lg font-bold">{t.needTitle}</legend>
         <div className="flex flex-wrap gap-2">
@@ -44,7 +45,6 @@ export default function ConnectWorkspace({ lang }: { lang: Lang }) {
         </div>
         <p className="mt-2 text-sm text-muted">{need === null ? t.pickNeed : chosen === null ? t.fromClass : null}</p>
       </fieldset>
-      <Pathways lang={lang} value={mode} onChange={(m) => { setMode(m); reset(); }} />
       {need && (
         <ConnectPanel
           mode={mode}

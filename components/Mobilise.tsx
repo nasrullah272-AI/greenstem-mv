@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { format, type Lang } from "@/lib/i18n";
 import { JOURNEY_TEXT } from "@/lib/i18n/journey";
 import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
 import { BORROW_TEXT } from "@/lib/i18n/borrow";
-import { CONNECT_TEXT } from "@/lib/i18n/connect";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { SPECIALIST_TEXT } from "@/lib/i18n/specialist";
 import { COOL_SCHOOL_JOURNEY, readinessOf, SHORTAGE_JOURNEY } from "@/lib/journey";
@@ -20,7 +20,8 @@ import EquipmentGuide from "./EquipmentGuide";
 import { chipClass } from "./fields";
 import GapList from "./GapList";
 import { useJourney } from "./JourneyState";
-import Photo from "./Photo";
+import { useLessonState } from "./LessonState";
+import AccessStart from "./teacher/AccessStart";
 import { Card, List } from "./results/ui";
 import SpecialistKit, { Factors, OwnedQuestion } from "./SpecialistKit";
 
@@ -35,18 +36,33 @@ export default function Mobilise({ lang }: { lang: Lang }) {
   const t = MOBILISE_TEXT[lang];
   const j = JOURNEY_TEXT[lang];
   const { journey, start } = useJourney();
+  const { current } = useLessonState();
   const result = readinessOf(journey);
   const readinessHref = lang === "en" ? "/readiness?lang=en" : "/readiness";
 
+  const fold = useRef<HTMLDetailsElement>(null);
+  // A link such as "/kit#borrow" or a scanned label points into the details: unfold them first.
+  useEffect(() => {
+    const open = () => {
+      const el = fold.current?.querySelector(`[id="${decodeURIComponent(window.location.hash.slice(1))}"]`);
+      if (!el || !fold.current) return;
+      fold.current.open = true;
+      if (el instanceof HTMLDetailsElement) el.open = true;
+      setTimeout(() => el.scrollIntoView(), 50);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
+
   return (
-    <div className="flex flex-col gap-8">
-      <div className="grid items-center gap-x-10 gap-y-5 lg:grid-cols-[1fr_20rem] print:hidden">
-        <div>
-          <h1 className="text-4xl font-bold">{t.title}</h1>
-          <p className="mt-2 max-w-3xl text-lg text-muted">{t.intro}</p>
-        </div>
-        <Photo lang={lang} id="access-1" className="hidden max-w-md sm:block" />
-      </div>
+    <div className="flex flex-col gap-10">
+      <h1 className="text-4xl print:hidden">{t.title}</h1>
+      <div className="print:hidden"><AccessStart key={current?.reference ?? "example"} lang={lang} /></div>
+      <details ref={fold} open={result ? true : undefined} className="border-t border-line pt-1" data-kit-details>
+        <summary className="min-h-12 cursor-pointer py-3 text-lg font-bold text-leaf underline print:hidden">{TEACHER_TEXT[lang].access.details}</summary>
+        <div className="flex flex-col gap-8 pt-3">
+      <p className="max-w-3xl text-lg text-muted print:hidden">{t.intro}</p>
       <p role="note" className="flex items-start gap-3 rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sun-ink print:hidden">
         <span className="shrink-0 rounded bg-sun px-2 py-0.5 text-xs font-bold text-ink">{t.demoLabel}</span>
         <span>{t.demo}</span>
@@ -82,9 +98,6 @@ export default function Mobilise({ lang }: { lang: Lang }) {
           <p className="mt-3 text-sm text-muted">{j.exampleNote} {SPECIALIST_TEXT[lang].shortage.note}</p>
         </section>
       )}
-      <Link href={lang === "en" ? "/connect?lang=en" : "/connect"} className={`${primary} w-fit print:hidden`} data-to-connect>
-        {CONNECT_TEXT[lang].title}
-      </Link>
       <EquipmentGuide lang={lang} />
       {/* Useful, but not needed for the first decision. */}
       <details className="border-t border-line pt-1" data-more>
@@ -93,6 +106,8 @@ export default function Mobilise({ lang }: { lang: Lang }) {
           {result && <Story lang={lang} r={result} />}
           {result?.arrangement && <ActivityCard lang={lang} />}
           <Catalogue lang={lang} />
+        </div>
+      </details>
         </div>
       </details>
     </div>

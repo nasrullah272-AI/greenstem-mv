@@ -3,7 +3,7 @@ import Measure from "@/components/Measure";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
 import { dictionary, parseLang } from "@/lib/i18n";
 
-// Measure (T18): GSCA with invented records only. It sends and stores nothing.
+// Measure (T18, SPEC 18.25): the offline GSCA Toolkit. It takes in no score, and sends and stores nothing.
 export const metadata: Metadata = { title: "GSCA · GreenSTEM" };
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };

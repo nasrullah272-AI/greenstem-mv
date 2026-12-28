@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.20, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.21, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -994,10 +994,27 @@ The owner used the Teacher Workspace and found it overwhelming. Part 1 changes p
 
 **New lesson fields, for prepared lessons only:** `programme` and `worksheet.sections[].records`. Neither is in the schema, the example or any request sent to the AI for a new lesson.
 
+### 18.25 Four pillars, four stages and an offline assessment toolkit **[Decided — owner, 28 Dec 2026; built as T24, review pending]**
+
+Replaces the homepage, menu and on-screen scoring described in 18.16, 18.19 and 18.24. No figure, score, formula or allocation rule changes.
+
+- **The brand.** CREATE, ACCESS, CONNECT and MEASURE are the same words in both languages. They head the homepage, the menu and every teacher page, each with its service: Project & Lesson Builder, KitShare · KitDirect, LocalConnect, GSCA Toolkit.
+- **CREATE comes first**, with two ways in: *Mulakan dengan kurikulum* and *Integrasikan Program Kelestarian*. The other three can be opened at any time.
+- **Four stages:** Rancang, Sediakan, Laksanakan, Taksir (Plan, Prepare, Teach, Assess), as a bar on teacher pages. Each stage has one main button: *Semak Persediaan PdP*, *Buka Bahan PdP*, *Mula Mengajar* then *Selesai Mengajar*, *Muat Turun Borang Murid*. No stage needs another to be finished, and equipment and experts are always optional.
+- **ACCESS** opens with two services. KitDirect lists what the open lesson needs; unticking an item shows its substitute. KitShare offers three instruments and a request to copy; nothing is sent. Ownership models, operators and costs stay in the Government Workspace. The earlier kit details, borrowing steps and equipment guides fold away below.
+- **CONNECT** starts with three ways: an expert comes to school, an educational visit, virtual collaboration.
+- **MEASURE is on paper.** `/measure` has no field for a score. It gives four working files in each language: teacher guide (PDF), student form (PDF, one page), class summary (Excel) and two comparable tasks with a scored example (PDF). They are in the offline pack and in the standalone copy.
+- **The rules of 18.16 stay.** On the form and in Excel, a total needs five scores and evidence. In Excel the teacher enters five scores and one Yes or No for evidence, before and after. Averages use complete pairs only. A test compares the Excel example with `lib/gsca.ts`.
+- **Pilot report.** One sheet holds class figures only. It hides them when fewer than five students are complete; five is a proposal, not an agreed limit. The full file holds student codes and stays in the school.
+- **Showcase steps 8 and 9** show the paper form with one score that has no evidence, then the class summary. Nobody enters a score on screen.
+
+**Not reviewed:** the two tasks, their data and the scored example are drafts. No Science teacher or assessment expert has checked them, and nobody has tested whether they are equally hard.
+
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.21 | 28 Dec 2026 | T24: four pillars, four stages, offline GSCA Toolkit; on-screen student scoring removed (18.25). Aligned with BRIEF 2.21, ARCHITECTURE 1.18, TICKETS 3.21 |
 | 2.20 | 28 Dec 2026 | T19z Part 2: two-way integration and the Eco-Schools Energy edition (18.24). Aligned with BRIEF 2.20, ARCHITECTURE 1.17, TICKETS 3.20 |
 | 2.19 | 28 Dec 2026 | T19z Part 1: friendly homepage, five actions, plain menu, less at once (18.24). Aligned with BRIEF 2.19, ARCHITECTURE 1.16, TICKETS 3.19 |
 | 2.18 | 28 Dec 2026 | How a teacher could borrow (18.23), found in acceptance testing. Aligned with BRIEF 2.18, ARCHITECTURE 1.16 (unchanged), TICKETS 3.18 |

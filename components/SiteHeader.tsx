@@ -6,6 +6,7 @@ import { ACTIONS } from "@/lib/teacher";
 import JourneyBar from "./JourneyBar";
 import LanguageSwitch from "./LanguageSwitch";
 import StatusBar from "./offline/StatusBar";
+import StageBar from "./teacher/StageBar";
 
 /** Leaf mark: decorative, the brand name beside it is the accessible label. */
 export function LeafMark() {
@@ -22,7 +23,7 @@ export function LeafMark() {
 const UNDER: Record<string, string> = Object.fromEntries(["/project", "/programme", "/create", "/readiness", "/results"].map((p) => [p, ACTIONS[0].path]));
 
 /**
- * One header for both workspaces (V3.1). A teacher sees plain names for the four pillars. The eight-stage journey is
+ * One header for both workspaces (V3.1). A teacher sees the four pillars and the four stages of teaching. The eight-stage journey is
  * shown only in the Government Workspace.
  */
 export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string; t: Dictionary["common"] }) {
@@ -55,14 +56,15 @@ export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string
         ) : (
           <nav aria-label={w.nav} className="order-last text-[0.94rem] sm:text-base w-full lg:order-none lg:w-auto lg:flex-1" data-workspace-nav>
             <ul className="flex justify-between gap-x-3 lg:justify-start lg:gap-x-6">
-              {[{ path: "/", tab: w.home }, ...ACTIONS.map((a) => ({ path: a.path, tab: w.actions[a.id].tab }))].map((a) => (
+              {ACTIONS.map((a) => ({ path: a.path, word: w.actions[a.id].word, tab: w.actions[a.id].tab })).map((a) => (
                 <li key={a.path}>
                   <Link
                     href={to(a.path)}
                     aria-current={here === a.path ? "page" : undefined}
-                    className={`flex min-h-11 items-center border-b-[3px] font-semibold no-underline ${here === a.path ? "border-teal text-ink" : "border-transparent text-muted hover:text-ink"}`}
+                    className={`flex min-h-12 flex-col justify-center border-b-[3px] leading-tight no-underline ${here === a.path ? "border-teal" : "border-transparent hover:border-line"}`}
                   >
-                    {a.tab}
+                    <span className={`font-bold tracking-wide ${here === a.path ? "text-leaf" : "text-ink"}`}>{a.word}</span>
+                    <span className="text-xs font-medium text-muted">{a.tab}</span>
                   </Link>
                 </li>
               ))}
@@ -76,7 +78,7 @@ export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string
           <StatusBar lang={lang} />
         </div>
       </div>
-      {government && <JourneyBar lang={lang} path={path} />}
+      {government ? <JourneyBar lang={lang} path={path} /> : <StageBar lang={lang} path={path} />}
     </header>
   );
 }

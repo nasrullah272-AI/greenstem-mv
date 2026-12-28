@@ -66,7 +66,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(stored(url.pathname).then((hit) => hit ?? fetch(request)));
   } else if (url.pathname === "/_next/image") {
     event.respondWith(networkFirst(request, url.searchParams.get("url") ?? "/", () => Response.error()));
-  } else if (url.pathname.startsWith("/images/") || url.pathname.startsWith("/icons/")) {
+  } else if (url.pathname.startsWith("/images/") || url.pathname.startsWith("/icons/") || url.pathname.startsWith("/toolkit/")) {
     event.respondWith(networkFirst(request, url.pathname, () => Response.error()));
   }
 });

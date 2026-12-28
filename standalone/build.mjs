@@ -5,6 +5,7 @@
  *   index.html                     the whole journey in one file; opens by double-click, no server
  *   1 Pelajaran - Lesson/          the Cool School lesson alone, with its PowerPoint and PDF handouts:
  *                                  a second, simpler way in if index.html ever fails
+ *   3 Kit Taksir - GSCA Toolkit/   the assessment forms, guide, tasks and Excel class summary
  *   2 Sandaran - Fallback/         the same files for the original heat lesson
  *   BACA DAHULU - READ FIRST.txt
  *
@@ -42,6 +43,7 @@ const { allLists } = await import("../lib/curriculum.ts");
 const { buildSlides } = await import("../lib/slides.ts");
 const { IDENTITY } = await import("../lib/identity.ts");
 const { srcOf, SCENES } = await import("../lib/scenes.ts");
+const { TOOLS, toolName, toolPath } = await import("../lib/toolkit.ts");
 const { default: Pptx } = await import("pptxgenjs");
 
 let commit = "local";
@@ -157,7 +159,10 @@ async function buildJourney() {
   // Every photograph a screen can show, so that no picture is ever missing offline.
   const sources = new Set(["/images/kit-urusetia.jpg", ...SCENES.map(srcOf)]);
   const pictures = Object.fromEntries([...sources].map((src) => [src, `data:image/jpeg;base64,${readFileSync(join(ROOT, "public", src)).toString("base64")}`]));
-  const DATA = { "virtual:greenstem-pack": pack, "virtual:greenstem-images": pictures };
+  // The assessment toolkit: the same files the website serves.
+  const type = (path) => (path.endsWith(".pdf") ? "application/pdf" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+  const files = Object.fromEntries(["ms", "en"].flatMap((lang) => TOOLS.map((id) => [toolPath(id, lang), `data:${type(toolPath(id, lang))};base64,${readFileSync(join(ROOT, "public", toolPath(id, lang))).toString("base64")}`])));
+  const DATA = { "virtual:greenstem-pack": pack, "virtual:greenstem-images": pictures, "virtual:greenstem-files": files };
   const swapped = new Set();
   const result = await vite({
     configFile: false,
@@ -183,11 +188,11 @@ async function buildJourney() {
     ],
     build: { write: false, minify: true, target: "es2022", reportCompressedSize: false, chunkSizeWarningLimit: 5000, lib: { entry: app("main.tsx"), formats: ["iife"], name: "GreenSTEM" }, rolldownOptions: { output: { codeSplitting: false } } },
   });
-  const files = [result].flat().flatMap((r) => r.output);
-  if (files.length !== 1) throw new Error(`Expected one script, got ${files.map((f) => f.fileName).join(", ")}`);
+  const scripts = [result].flat().flatMap((r) => r.output);
+  if (scripts.length !== 1) throw new Error(`Expected one script, got ${scripts.map((f) => f.fileName).join(", ")}`);
   const missed = Object.keys(FILES).filter((f) => !swapped.has(f));
   if (missed.length) throw new Error(`Not replaced: ${missed.join(", ")}`);
-  const script = files[0].code.replaceAll("</script", "<\\/script").replaceAll("<!--", "<\\!--");
+  const script = scripts[0].code.replaceAll("</script", "<\\/script").replaceAll("<!--", "<\\!--");
   const html = `<!doctype html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:">
@@ -205,6 +210,10 @@ rmSync(OUT, { recursive: true, force: true });
 await build(STANDALONE_ID, join(OUT, "1 Pelajaran - Lesson"));
 await build(FALLBACK_ID, join(OUT, "2 Sandaran - Fallback"));
 await buildJourney();
+// The toolkit as ordinary files too, for printing without opening the page.
+const kit = join(OUT, "3 Kit Taksir - GSCA Toolkit");
+mkdirSync(kit);
+for (const lang of ["ms", "en"]) for (const id of TOOLS) writeFileSync(join(kit, toolName(id, lang)), readFileSync(join(ROOT, "public", toolPath(id, lang))));
 writeFileSync(
   join(OUT, "BACA DAHULU - READ FIRST.txt"),
   [
@@ -221,6 +230,9 @@ writeFileSync(
     "",
     "Jika halaman dimuat semula semasa tayangan, ia bersambung pada langkah yang sama.",
     "If the page is reloaded during the showcase, it continues at the same step.",
+    "",
+    "Borang dan Excel pentaksiran / Assessment forms and Excel:",
+    "  3 Kit Taksir - GSCA Toolkit",
     "",
     "Jika index.html gagal / If index.html fails:",
     "  1 Pelajaran - Lesson\\index.html, PowerPoint, PDF",

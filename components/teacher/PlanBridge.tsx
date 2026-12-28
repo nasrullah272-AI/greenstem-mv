@@ -282,7 +282,8 @@ function Plan({ lang, b, limits }: { lang: Lang; b: Bridge; limits: FormLimits }
           <h4 className="font-bold">{t.lesson}</h4>
           {ready ? (
             <>
-              <button type="button" onClick={() => void prepared.open(ready)} className={primary} data-prepared={ready}>{t.prepared[kind]}</button>
+              <button type="button" onClick={async () => { if (await prepared.load(ready)) go("/kit"); }} className={primary} data-to-prepare data-primary>{t.toPrepare}</button>
+              <button type="button" onClick={() => void prepared.open(ready)} className="min-h-11 text-left font-semibold text-leaf underline" data-prepared={ready}>{t.prepared[kind]}</button>
               <p className="text-sm text-muted">{t.preparedNote[kind]}</p>
               {prepared.failed && <p role="alert" className="font-semibold text-red-800">{t.unavailable}</p>}
               <button type="button" onClick={fill} className="min-h-11 font-semibold text-leaf underline" data-fill>{t.fillForm}</button>

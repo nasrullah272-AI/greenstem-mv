@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { friendlyError } from "@/lib/client-errors";
-import { changeOf, DOMAINS, nextFocus, resultOf, stateOf } from "@/lib/gsca";
+import { DOMAINS, nextFocus, resultOf, stateOf, summarise } from "@/lib/gsca";
 import { dictionary, format, type Lang } from "@/lib/i18n";
 import { GSCA_TEXT } from "@/lib/i18n/gsca";
 import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
@@ -18,16 +18,16 @@ import { READY_WEEK, WEEKS } from "@/lib/project";
 import { studentWorksheet } from "@/lib/results";
 import { STANDALONE } from "@/lib/runtime";
 import type { Lesson } from "@/lib/schema";
-import { GAP, STUDENT, withEvidence } from "@/lib/showcase";
+import { GAP, STUDENT } from "@/lib/showcase";
 import { buildSlides } from "@/lib/slides";
 import { INSTRUMENTS, type Instrument } from "@/lib/specialist";
-import DotRow, { Legend } from "../DotRow";
 import { useJourney } from "../JourneyState";
 import { InstrumentPhoto } from "../Photo";
 import { useLessonState, type CurrentLesson } from "../LessonState";
 import { useOffline } from "../offline/useOffline";
 import { SlideFrame } from "../results/SlideMode";
 import Visual from "../results/Visual";
+import PaperForm from "../toolkit/PaperForm";
 
 export const primary = "min-h-12 bg-teal px-6 text-lg font-bold text-white hover:bg-teal-deep";
 const secondary = "min-h-12 border border-brand px-5 font-semibold text-brand hover:bg-brand-soft";
@@ -362,59 +362,69 @@ export function AccessPanel({ lang, requested, onRequest, onBorrow }: { lang: La
 }
 
 const plain = (n: number) => n.toFixed(0);
-/** Measure: one real entry in one invented record, scored by the GSCA rules. */
+/** Measure: the paper form of one invented student, then the class in the Excel file. No score is entered on screen. */
 export function MeasurePanel({ lang, onRecord }: { lang: Lang; onRecord: (on: boolean) => void }) {
   const t = SHOWCASE_TEXT[lang].measure;
   const g = GSCA_TEXT[lang];
   const w = TEACHER_TEXT[lang];
-  const { journey, setGsca } = useJourney();
+  const { journey } = useJourney();
   const record = journey.gsca.find((r) => r.id === STUDENT);
   if (!record) return null;
-  const mark = record[GAP.occasion][GAP.domain];
-  const on = stateOf(mark) === "assessed";
+  const on = stateOf(record[GAP.occasion][GAP.domain]) === "assessed";
   const [pre, post] = [resultOf(record.pre), resultOf(record.post)];
-  const focus = nextFocus(record.post);
-  return (
-    <div data-panel="measure" data-recorded={on}>
-      <p className="mb-2 flex flex-wrap items-baseline gap-x-4">
-        <strong className="text-2xl">{STUDENT}</strong>
-        <span className="font-bold text-ochre">{t.invented}</span>
-      </p>
-      <fieldset className="mb-4 bg-paper px-5 py-3">
-        <legend className="float-left w-full text-lg font-bold">{format(t.ask, { domain: g.domains[GAP.domain].short, score: mark.score! })}</legend>
-        <label className="clear-both flex min-h-12 cursor-pointer items-center gap-3 text-lg">
-          <input
-            type="checkbox"
-            checked={on}
-            onChange={() => {
-              setGsca(withEvidence(journey.gsca, !on));
-              onRecord(!on);
-            }}
-            className="h-6 w-6 accent-teal"
-            data-evidence
-          />
-          {t.evidence}
-        </label>
-      </fieldset>
-      <Legend lang={lang} />
-      <div className="flex flex-col gap-2.5">
-        {DOMAINS.map((d) => {
-          const v = (o: "pre" | "post") => (stateOf(record[o][d]) === "assessed" ? record[o][d].score : null);
-          return <DotRow key={d} name={g.domains[d].short} pre={v("pre")} post={v("post")} text={g.occasions} missing={t.missing} />;
-        })}
+  if (!on)
+    return (
+      <div className="min-w-0" data-panel="measure" data-recorded={false}>
+        <p className="mb-2 font-bold text-ochre">{t.invented}</p>
+        <div className="overflow-x-auto border border-line p-3 shadow-[0_6px_24px_rgba(23,43,54,0.10)]">
+          <div className="min-w-[44rem] [zoom:0.72] xl:[zoom:0.76]"><PaperForm lang={lang} record={record} notes={false} /></div>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div role="status" className="min-w-52 flex-1" data-result>
+            <p className="text-2xl font-bold">{t.none}</p>
+            <p>{format(t.noneText, { domain: g.domains[GAP.domain].short })}</p>
+          </div>
+          <button type="button" onClick={() => onRecord(true)} className={primary} data-evidence>{t.evidence}</button>
+        </div>
       </div>
-      <div className="mt-4 grid gap-5 border-t-2 border-ink pt-3 sm:grid-cols-2">
+    );
+  const s = summarise(journey.gsca);
+  const cell = "border border-line px-3 py-1.5";
+  return (
+    <div data-panel="measure" data-recorded>
+      <div className="grid gap-5 border-b-2 border-ink pb-3 sm:grid-cols-2">
         <div role="status" data-result>
-          <p className={note}>{t.result}</p>
-          <p className="text-3xl font-bold tabular-nums">{changeOf(record) === null ? t.none : format(t.change, { pre: plain(pre.percent!), post: plain(post.percent!) })}</p>
-          <p>{changeOf(record) === null ? t.noneText : format(t.detail, { a: pre.total!, b: post.total! })}</p>
+          <p className={note}>{STUDENT} · {t.result}</p>
+          <p className="text-3xl font-bold tabular-nums">{format(t.change, { pre: plain(pre.percent!), post: plain(post.percent!) })}</p>
+          <p>{format(t.detail, { a: pre.total!, b: post.total! })}</p>
         </div>
         <div data-focus>
           <p className={note}>{w.focus}</p>
-          <p className="text-xl font-bold">{on ? focus.map((d) => g.domains[d].short).join(", ") : w.focusNone}</p>
+          <p className="text-xl font-bold">{nextFocus(record.post).map((d) => g.domains[d].short).join(", ")}</p>
         </div>
       </div>
-      <p className={`${note} mt-3`}>{t.unvalidated}</p>
+      <h2 className="mt-4 font-sans text-lg font-bold">{t.excel}</h2>
+      <p className={note}>{t.invented}</p>
+      <table className="mt-2 w-full border-collapse bg-white text-lg tabular-nums" data-class-table>
+        <thead>
+          <tr className="bg-brand-soft text-left text-base">
+            <th scope="col" className={cell}>{g.summary.domains}</th>
+            <th scope="col" className={`${cell} text-right`}>{g.occasions.pre}</th>
+            <th scope="col" className={`${cell} text-right`}>{g.occasions.post}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {DOMAINS.map((d) => (
+            <tr key={d}>
+              <th scope="row" className={`${cell} text-left font-normal`}>{g.domains[d].short}</th>
+              <td className={`${cell} text-right`}>{s.domains[d].pre!.toFixed(1)}</td>
+              <td className={`${cell} text-right font-bold`}>{s.domains[d].post!.toFixed(1)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-3 text-lg"><strong>{format(t.matched, { n: s.matched, all: s.students })}</strong> {t.report}</p>
+      <p className={`${note} mt-2`}>{t.unvalidated}</p>
     </div>
   );
 }

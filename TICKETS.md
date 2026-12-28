@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM
 
-Version 3.20, 28 December 2026. Aligned with BRIEF.md v2.20, SPEC.md v2.20, ARCHITECTURE.md v1.17 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
+Version 3.21, 28 December 2026. Aligned with BRIEF.md v2.21, SPEC.md v2.21, ARCHITECTURE.md v1.18 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -244,6 +244,10 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 
 **If the schedule slips again, cut in this order:** T15c; the photograph; the blank-label diagram; the annotated answer diagram; the simulator's editable assumptions. Never cut: concept diagram, model set-up, data table, blank graph, sketch space, T15a, T18 and T19.
 
+**T24 · Checkpoint 1: four pillars, guided teaching and the offline GSCA Toolkit (owner approved, 28 Dec 2026).** Built; review pending. SPEC 18.25. The PDFs and Excel files are made by `scripts/toolkit.mjs` and `scripts/toolkit_xlsx.py`, run by hand, with results committed.
+
+**T25 · Checkpoint 2: Government Workspace (owner approved, 28 Dec 2026).** Starts only after T24 passes regression testing. Four views; at least one working what-if graph with a threshold and an interpretation; the 67% use finding stays; no invented thresholds; no advice to create demand to reach 70%. If time is short, fewer scenarios, never none.
+
 **Proposed for after the defence:** AI-generated illustrations; visual templates for other topics; Transform generation; Engineer exemplars for other themes; private loading of research figures in the app (F21; show them only in the private defence slides); a separate ecosystem home page (T14), because the journey bar does that job.
 
 **After T14b (owner, 26 Dec 2026):** the integrated journey comes first: Classroom Readiness, STEM kits, LocalConnect, GSCA and the public value decision. The Lesson Builder is one pillar, not the whole intervention. No more time goes into the offline app beyond blocking faults.
@@ -273,6 +277,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 3.21 | 28 Dec 2026 | T24 built; T25 approved and next |
 | 3.20 | 28 Dec 2026 | T19z Part 2 built and tested; awaiting owner and teacher review |
 | 3.19 | 28 Dec 2026 | T19z added in two parts; Part 1 built |
 | 3.18 | 28 Dec 2026 | From acceptance testing: simulated request made visible; proposed way to borrow added |

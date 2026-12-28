@@ -8,7 +8,9 @@ Date: 28 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from th
 
 | Area | Result |
 |---|---|
-| Automated tests | 441 of 441, including 11 new ones for the two ways of planning and the new lesson |
+| Automated tests | 453 of 453, including 12 new ones for the toolkit, the four pillars and the four stages |
+| **Checkpoint 1 (T24):** pillars, stages and toolkit | 106 of 106 on the website, both languages, online and then with the connection removed: the whole journey by main buttons only, each pillar opened alone, one main button on every stage, substitutes, loan request, 360 pixel width, nothing sent or stored |
+| Assessment files | All eight download online, offline and from the offline copy. The Excel example equals the app's own rules. Three invented classes of 45, 30 and 6 students gave the right totals, and the report hid the class with three complete students. Recalculated with LibreOffice, not Microsoft Excel |
 | Two ways of planning and both Cool School lessons (T19z) | 178 of 178 on the website, in both languages, online and then with the connection removed: all six themes, a teacher's own theme, Yes, No and Not sure, every programme box empty or filled, the form filled in, 360 and 768 pixel widths, nothing sent or stored. 28 of 28 in the offline copy, unzipped and with all networking removed, at laptop and phone size |
 | New lesson, printed and as slides | Every part prints to the same number of pages as the original, except the teaching guide (14 pages, original 12). PowerPoint made with 27 slides; both invented records carry their label |
 | Sustainability wording (T19y), offline copy | 256 of 256: all 12 showcase steps, both languages, four emulated screen sizes. New opening and closing shown; the fairness message appears in the offline step only; no sideways scroll; every step fits 1366 × 768; nothing sent. The website was also checked once in each language, losing its connection at step 10 |
@@ -18,7 +20,7 @@ Date: 28 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from th
 | Showcase on the website, both languages | 30 of 30: online, offline, connection lost at the reveal, immediate refresh, restart, remote keys, language change, nothing sent |
 | Standalone copy, all networking removed | 51 of 51: showcase, refresh, browser restart, teacher pages, Government Workspace, first PowerPoint export, folder name with spaces |
 | Government Workspace and simulator | 190 of 190 |
-| GSCA | 91 of 91 |
+| GSCA page and downloads | All passed, both languages, online and offline |
 | Specialist kit; kits and LocalConnect; readiness | 98, 130 and 78, all passed |
 | Website journeys | 24 of 24 in each language |
 | Website offline | 41 of 41 in each language |
@@ -51,7 +53,13 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 
 **Checkpoints.** V3.0: `4f5de11`. V3.1 before this change: `d9d3c01`. Part 1 only (homepage, menu, labels): `0c1440d`. All three stay in the history.
 
+**Checkpoint 1 (T24), 28 December 2026.** The website suites were run again after this change, and all passed. Browser tests for the old on-screen scoring were replaced, because that screen is gone; the scoring rules and their unit tests are unchanged. Found and fixed: the form preview made the assessment page too wide on a phone, and showcase step 8 was too tall for 1366 × 768.
+
 ## 2. Known limitations
+
+- **The assessment tasks are drafts.** No Science teacher or assessment expert has checked the two tasks, their invented data or the scored example. Whether the tasks are equally hard is untested.
+- **The Excel file has not been opened in Microsoft Excel**, and no form has been printed on paper.
+- **The pilot reporting arrangement is a proposal.** Nobody has agreed who receives the class figures. Hiding classes with fewer than five complete students is also a proposal.
 
 - **Working now:** both ways of planning, optional programme details, the plan, the two Cool School lessons, and all of it offline. **Proposed for a pilot, not built:** verified DSKP links, finished lessons for the other five themes, sending programme details to the AI with a teacher's consent, real equipment requests and expert bookings.
 - **The planner is fixed rules, not AI.** It has six themes, ten topic links and Science only. Its suggestions, objectives and activities were drafted during development and no teacher has reviewed them.
