@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Lang } from "@/lib/i18n";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
-import { IDENTITY } from "@/lib/identity";
 import { srcOf } from "@/lib/scenes";
 import { DEMO_LESSON } from "@/lib/showcase";
 import { ACTIONS } from "@/lib/teacher";
 import { Frame32 } from "../Photo";
+import Tagline from "../Tagline";
 import { usePreparedLesson } from "../usePreparedLesson";
 
 /** The default page: what a teacher can do today. No strategy, no stages, no figures. */
@@ -22,7 +22,7 @@ export default function TeacherHome({ lang }: { lang: Lang }) {
         <div className="flex flex-col justify-center gap-5 px-6 py-12 lg:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] lg:pr-10">
           <h1 className="text-4xl leading-[1.08] md:text-5xl">{t.headline}</h1>
           <p className="max-w-md text-lg leading-relaxed text-[#e4ece9]">{t.intro}</p>
-          <p className="text-lg font-bold text-sun">{IDENTITY.tagline}</p>
+          <Tagline className="text-lg" />
         </div>
         <div className="relative aspect-[3/2] overflow-hidden lg:aspect-auto">
           <Image src={srcOf("hero")} alt={t.scenes.hero.alt} fill priority sizes="(min-width: 64rem) 60vw, 100vw" className="film-0 object-cover object-[80%_center]" />

@@ -36,7 +36,7 @@ describe("interface text", () => {
     expect(ms.create.submit).toBe("Jana Rancangan Pengajaran");
     const en = TEACHER_TEXT.en.actions;
     expect(Object.values(en).map((a) => a.word)).toEqual(["CREATE", "ACCESS", "CONNECT", "MEASURE"]);
-    expect(IDENTITY.tagline).toBe("AI-enabled. Human-led. Offline-first.");
+    expect(IDENTITY.tagline).toBe("Sustainability-driven. Human-led. AI-enabled. Offline-first.");
   });
 
   it("claims no time saving, endorsement or proven effect to teachers or an audience", () => {

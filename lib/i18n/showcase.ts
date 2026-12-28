@@ -32,7 +32,7 @@ type Words = {
 
 export const SHOWCASE_TEXT: Record<Lang, Words> = {
   ms: {
-    title: "Daripada dasar kelestarian kepada tindakan bermakna di bilik darjah.",
+    title: "Daripada dasar kepada pembelajaran bermakna.",
     subtitle: "Seorang guru. Satu kelas. Satu cabaran kelestarian.",
     start: "Mulakan tayangan 3 minit", next: "Seterusnya", previous: "Sebelumnya", restart: "Mula semula", exit: "Keluar", end: "Tamat", step: "{n} / {all}", time: "Masa",
     unavailable: "Tayangan tidak dapat dibuka: pelajaran contoh tidak tersedia di sini.",
@@ -62,7 +62,7 @@ export const SHOWCASE_TEXT: Record<Lang, Words> = {
     close: "Setiap anak berhak mendapat peluang untuk belajar, berfikir dan bertindak demi masa depan yang lestari.",
   },
   en: {
-    title: "From sustainability policy to meaningful classroom action.",
+    title: "From policy to meaningful learning.",
     subtitle: "One teacher. One class. One sustainability challenge.",
     start: "Start the 3-minute showcase", next: "Next", previous: "Back", restart: "Restart", exit: "Exit", end: "End", step: "{n} / {all}", time: "Time",
     unavailable: "The showcase cannot open: the example lesson is not available here.",

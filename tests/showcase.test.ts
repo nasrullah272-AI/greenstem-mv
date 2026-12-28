@@ -83,12 +83,12 @@ describe("Product Showcase (V3.1)", () => {
 
   it("opens and closes on sustainability, and keeps the fairness message in the offline step", () => {
     expect(SHOWCASE_TEXT.en).toMatchObject({
-      title: "From sustainability policy to meaningful classroom action.",
+      title: "From policy to meaningful learning.",
       subtitle: "One teacher. One class. One sustainability challenge.",
       close: "Every child deserves the opportunity to learn, think and act for a sustainable future.",
     });
     expect(SHOWCASE_TEXT.ms).toMatchObject({
-      title: "Daripada dasar kelestarian kepada tindakan bermakna di bilik darjah.",
+      title: "Daripada dasar kepada pembelajaran bermakna.",
       subtitle: "Seorang guru. Satu kelas. Satu cabaran kelestarian.",
       close: "Setiap anak berhak mendapat peluang untuk belajar, berfikir dan bertindak demi masa depan yang lestari.",
     });

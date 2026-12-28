@@ -1,6 +1,6 @@
 # GreenSTEM V3.1: three-minute showcase guide
 
-For the defence on 7 January 2027, 2:32 PM (Malaysia time). The story is **From sustainability policy to meaningful classroom action.** One teacher. One class. One sustainability challenge. Management figures are for the question period, in the Government Workspace.
+For the defence on 7 January 2027, 2:32 PM (Malaysia time). The story is **From policy to meaningful learning.** One teacher. One class. One sustainability challenge. Management figures are for the question period, in the Government Workspace.
 
 **If V3.0 is chosen on 2 January,** use `DEMO-GUIDE-V3.0.md` with the V3.0 ZIP. Do not mix the two.
 
@@ -28,7 +28,7 @@ Use B only after five clean rehearsals on the presentation laptop. Before B: ope
 
 | Step | Start | Say (English) | Sebut (BM) |
 |---|---|---|---|
-| 1 Opening | 0:00 | From sustainability policy to meaningful classroom action. GreenSTEM is Education for Sustainable Development: STEM is the learning approach, projects are the method, and AI only supports. One teacher. One class. One sustainability challenge. | Daripada dasar kelestarian kepada tindakan bermakna di bilik darjah. GreenSTEM ialah Pendidikan Pembangunan Lestari: STEM pendekatannya, projek kaedahnya, dan AI hanya menyokong. Seorang guru. Satu kelas. Satu cabaran kelestarian. |
+| 1 Opening | 0:00 | From policy to meaningful learning. GreenSTEM is Education for Sustainable Development: STEM is the learning approach, projects are the method, and AI only supports. One teacher. One class. One sustainability challenge. | Daripada dasar kepada pembelajaran bermakna. GreenSTEM ialah Pendidikan Pembangunan Lestari: STEM pendekatannya, projek kaedahnya, dan AI hanya menyokong. Seorang guru. Satu kelas. Satu cabaran kelestarian. |
 | 2 Four weeks | 0:15 | Their classroom is hot. How can they cool it without more electricity? They discover, investigate, innovate, then communicate and act. This is a proposed plan: six teaching hours. The guidance appears week by week, when the teacher needs it. | Kelas mereka panas. Bagaimana menyejukkannya tanpa tambahan elektrik? Mereka meneroka, menyiasat, berinovasi, kemudian berkongsi dan bertindak. Ini pelan cadangan: enam jam mengajar. Panduan muncul minggu demi minggu, apabila guru memerlukannya. |
 | 3 Week 2 lesson | 0:37 | Week 2 is ready to open: lesson, slides, worksheet and rubric. It was drafted earlier with AI. The teacher reviews it and decides. | Minggu 2 sedia dibuka: pelajaran, slaid, lembaran kerja dan rubrik. Ia didraf lebih awal dengan AI. Guru menyemak dan memutuskan. |
 | 4 Equipment | 0:55 | Students ask where the heat enters. The teacher first checks what the school already has. | Murid bertanya di mana haba masuk. Guru menyemak dahulu alat yang ada di sekolah. |

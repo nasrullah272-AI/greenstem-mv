@@ -22,6 +22,7 @@ import { useOffline } from "../offline/useOffline";
 import { LeafMark } from "../SiteHeader";
 import ConnectPanel from "../teacher/ConnectPanel";
 import { usePreparedLesson } from "../usePreparedLesson";
+import Tagline from "../Tagline";
 import Film from "./Film";
 import { AccessPanel, CreatePanel, FairnessPanel, MeasurePanel } from "./Panels";
 
@@ -251,7 +252,7 @@ function Cover({ lang, title, children }: { lang: Lang; title?: string; children
       <div className="flex flex-col justify-center gap-5 px-6 py-10 lg:px-12">
         <h1 className="text-[2.75rem] leading-[1.08]">{title ?? t.title}</h1>
         {!title && <p className="text-2xl text-[#e4ece9]">{t.subtitle}</p>}
-        <p className="text-xl font-bold text-sun">{IDENTITY.tagline}</p>
+        <Tagline className="text-xl" />
         {children}
       </div>
       <div className="relative min-h-72 overflow-hidden">
