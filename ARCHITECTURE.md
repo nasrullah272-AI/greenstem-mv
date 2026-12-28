@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.15, 28 December 2026. Reads with BRIEF.md v2.15 (what and why), SPEC.md v2.15 (full detail), TICKETS.md v3.15 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.16, 28 December 2026. Reads with BRIEF.md v2.16 (what and why), SPEC.md v2.16 (full detail), TICKETS.md v3.16 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -327,6 +327,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.16 | 28 Dec 2026 | No design change; showcase wording only (SPEC 18.22) |
 | 1.15 | 28 Dec 2026 | Photographs (`components/Photo.tsx`, `public/images/scenes`), three pathways in LocalConnect. Aligned with BRIEF 2.15, SPEC 2.15, TICKETS 3.15 |
 | 1.14 | 27 Dec 2026 | `/project` (5.5). Aligned with BRIEF 2.14, SPEC 2.14, TICKETS 3.14 |
 | 1.13 | 27 Dec 2026 | V3.1 pages and parts (5.5): `/connect`, `/showcase`, photographs, address without a page move. Aligned with BRIEF 2.13, SPEC 2.13, TICKETS 3.13 |

@@ -2,13 +2,14 @@
 
 Date: 28 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from the V3.0 release candidate (`4f5de11`). Not merged to `main`; production is unchanged. V3.0 is kept unchanged on `release/v3.0-rc1` and in its own ZIP ([its report](RELEASE-V3.0.md)).
 
-**Status: preview, with photographs, awaiting review. Not ready for schools.** "Pass" means that the software behaves as written in one Linux workspace with Google Chrome. It does not mean that the science, the assessment or the cost assumptions are right.
+**Status: provisionally accepted by the owner as the preferred defence release candidate (28 Dec 2026). Not ready for schools.** The choice between V3.1 and V3.0 is still made on 2 January. "Pass" means that the software behaves as written in one Linux workspace with Google Chrome. It does not mean that the science, the assessment or the cost assumptions are right.
 
 ## 1. Test report
 
 | Area | Result |
 |---|---|
-| Automated tests | 427 of 427 |
+| Automated tests | 428 of 428 |
+| Sustainability wording (T19y), offline copy | 256 of 256: all 12 showcase steps, both languages, four emulated screen sizes. New opening and closing shown; the fairness message appears in the offline step only; no sideways scroll; every step fits 1366 × 768; nothing sent. The website was also checked once in each language, losing its connection at step 10 |
 | Phone and tablet sizes | Five emulated screens (360 and 390 pixel phones, a phone on its side, 768 and 1024 pixel tablets), both languages, by touch: 9 pages, the lesson, a visit enquiry and all 12 showcase steps. All passed after the fixes below |
 | Visit pathways and photo sequences | 30 of 30: each way shows only its own opportunities, keyboard, skip, replay, reduced motion, no stretching, nothing sent |
 | Four-week project page, both languages, online and offline | 70 of 70: every week, links to the existing screens, a teacher's own class kept, keyboard, nothing sent or stored |
@@ -24,6 +25,8 @@ Date: 28 December 2026. Branch: `feature/greenstem-v3.1-visual`, started from th
 | Screen fit | 12 showcase steps fit 1366 × 768 with no scrolling; 11 pages have no sideways scroll at 1366 and 390 pixels |
 
 The browser tests were changed to follow the new navigation. Their checks of rules, figures and privacy are the same. The eleven-step V3.0 demo tests were replaced by the showcase tests. Unit tests rewritten: the demo test, two homepage wording tests and one list of labels.
+
+**The other browser rows in this table are from before the wording change (T19y).** They were not repeated, because only showcase wording changed.
 
 **Unchanged from V3.0:** financial calculations, GSCA scoring, readiness and allocation rules, curriculum safeguards, service worker, limits and privacy controls.
 
@@ -64,9 +67,10 @@ The presentation laptop, projector and remote with V3.1; any real phone or table
 
 None of these has been reported as done:
 
-- [ ] Decision on the ten photographs marked in the image register
+- [ ] Replacement `connect-3.jpg` and `measure-3.jpg` supplied (replacement agreed 28 Dec)
+- [ ] Teacher's decision on the eight other photographs marked in the image register; kept provisionally
 - [ ] Uniform and science review of the photographs by a teacher (by 30 December)
-- [ ] The website opened once on a real phone, with the offline download
+- [ ] The website opened on a real phone, with the offline download (owner will test)
 - [ ] Teacher review of the four-week plan: hours, order and guidance (by 30 December)
 - [ ] Curriculum check of the project against the official DSKP
 - [ ] Teacher review of the lesson, shared control, GSCA rubric and activity card (by 30 December)

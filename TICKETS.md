@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM
 
-Version 3.15, 28 December 2026. Aligned with BRIEF.md v2.15, SPEC.md v2.15, ARCHITECTURE.md v1.15 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
+Version 3.16, 28 December 2026. Aligned with BRIEF.md v2.16, SPEC.md v2.16, ARCHITECTURE.md v1.16 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -237,6 +237,7 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 | 10 | **T19v Teacher-first V3.1** *(built; photographs, laptop test and review pending)* | A teacher meets four simple actions; the presenter tells one teacher's day in three minutes | SPEC 18.19. V3.0 kept unchanged as the fallback. Photographs integrated by 30 Dec; laptop, projector and remote on 1 Jan; V3.1 or V3.0 chosen on 2 Jan | 1 Jan |
 | 11 | **T19w Guided ESD Project-Based Learning** *(built, awaiting review)* | A teacher sees how one lesson becomes a proposed four-week project | SPEC 18.20. Existing lesson, rules and figures unchanged; unwritten materials labelled. Last change before the freeze | 28 Dec |
 | 12 | **T19x Photographs, visit pathway and devices** *(built, awaiting review)* | The story is told with one consistent class; a teacher can choose how to work with an expert | SPEC 18.21. No change to rules, figures, privacy or offline design. Register lists every fault found | 29 Dec |
+| 13 | **T19y Sustainability narrative** *(built, awaiting review)* | The showcase opens and closes on sustainability | SPEC 18.22. Wording only, both languages; the fairness message moves to the offline step | 28 Dec |
 | — | **Freeze** | Only blocking fixes after this | Full regression (F20), Wi-Fi off | 2 Jan |
 | — | T20 LocalConnect module; T21 full Public Value Simulator; T22 Kit operations and Hab STEM workflow | *Stretch* | F17; F18; F15 | — |
 
@@ -271,6 +272,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 3.16 | 28 Dec 2026 | T19y built; V3.1 provisionally preferred for the defence; two photographs to be replaced |
 | 3.15 | 28 Dec 2026 | T19w provisionally accepted for teacher review; T19x built |
 | 3.14 | 27 Dec 2026 | V3.1 foundation provisionally accepted; T19w built. No further feature is authorised |
 | 3.13 | 27 Dec 2026 | T19 conditionally accepted; T19v approved and built on `feature/greenstem-v3.1-visual` |

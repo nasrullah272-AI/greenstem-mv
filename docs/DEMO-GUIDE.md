@@ -1,6 +1,6 @@
 # GreenSTEM V3.1: three-minute showcase guide
 
-For the defence on 7 January 2027, 2:32 PM (Malaysia time). The story is **From one curriculum topic to four weeks of meaningful learning**: one teacher and one class. Management figures are for the question period, in the Government Workspace.
+For the defence on 7 January 2027, 2:32 PM (Malaysia time). The story is **From sustainability policy to meaningful classroom action.** One teacher. One class. One sustainability challenge. Management figures are for the question period, in the Government Workspace.
 
 **If V3.0 is chosen on 2 January,** use `DEMO-GUIDE-V3.0.md` with the V3.0 ZIP. Do not mix the two.
 
@@ -28,7 +28,7 @@ Use B only after five clean rehearsals on the presentation laptop. Before B: ope
 
 | Step | Start | Say (English) | Sebut (BM) |
 |---|---|---|---|
-| 1 Opening | 0:00 | One curriculum topic can become four weeks of meaningful learning. We follow one teacher, one class and one real problem at school. | Satu topik kurikulum boleh menjadi empat minggu pembelajaran bermakna. Kita ikuti seorang guru, satu kelas dan satu masalah sebenar di sekolah. |
+| 1 Opening | 0:00 | From sustainability policy to meaningful classroom action. GreenSTEM is Education for Sustainable Development: STEM is the learning approach, projects are the method, and AI only supports. One teacher. One class. One sustainability challenge. | Daripada dasar kelestarian kepada tindakan bermakna di bilik darjah. GreenSTEM ialah Pendidikan Pembangunan Lestari: STEM pendekatannya, projek kaedahnya, dan AI hanya menyokong. Seorang guru. Satu kelas. Satu cabaran kelestarian. |
 | 2 Four weeks | 0:15 | Their classroom is hot. How can they cool it without more electricity? They discover, investigate, innovate, then communicate and act. This is a proposed plan: six teaching hours. The guidance appears week by week, when the teacher needs it. | Kelas mereka panas. Bagaimana menyejukkannya tanpa tambahan elektrik? Mereka meneroka, menyiasat, berinovasi, kemudian berkongsi dan bertindak. Ini pelan cadangan: enam jam mengajar. Panduan muncul minggu demi minggu, apabila guru memerlukannya. |
 | 3 Week 2 lesson | 0:37 | Week 2 is ready to open: lesson, slides, worksheet and rubric. It was drafted earlier with AI. The teacher reviews it and decides. | Minggu 2 sedia dibuka: pelajaran, slaid, lembaran kerja dan rubrik. Ia didraf lebih awal dengan AI. Guru menyemak dan memutuskan. |
 | 4 Equipment | 0:55 | Students ask where the heat enters. The teacher first checks what the school already has. | Murid bertanya di mana haba masuk. Guru menyemak dahulu alat yang ada di sekolah. |
@@ -38,8 +38,8 @@ Use B only after five clean rehearsals on the presentation laptop. Before B: ope
 | 8 A score without evidence | 1:55 | In Week 4, each student is assessed individually. A good score, but no evidence. So, no total. | Pada Minggu 4, setiap murid ditaksir. Skor baik, tetapi tiada bukti. Jadi tiada jumlah. |
 | 9 Evidence | 2:03 | The teacher records what she saw. The picture is complete, and it shows what to teach next. This student is invented. | Guru merekod apa yang dilihat. Gambarannya lengkap, dan menunjukkan apa yang perlu diajar seterusnya. Murid ini rekaan. |
 | 10 Internet | 2:15 | Every school is different. What happens when the internet is weak or unavailable? **(B: turn Wi-Fi off now)** | Setiap sekolah berbeza. Apa berlaku apabila internet lemah atau tiada? **(B: matikan Wi-Fi sekarang)** |
-| 11 Still here | 2:30 | Intelligent when connected. Useful even when disconnected. The project and the lesson are still here. Live AI, external websites, updated information and online messages still need a connection. | Pintar apabila bersambung. Berguna walaupun terputus. Projek dan pelajaran masih di sini. AI langsung, laman web luar, maklumat terkini dan mesej dalam talian masih perlu sambungan. |
-| 12 Close | 2:50 | A child's opportunity to learn should not depend on the strength of their school's internet connection. | Peluang seorang murid untuk belajar tidak sepatutnya bergantung pada kekuatan internet sekolahnya. |
+| 11 Still here | 2:30 | Intelligent when connected. Useful even when disconnected. The lesson is still here; live AI and online services are not. A child's opportunity to learn should not depend on the strength of their school's internet connection. | Pintar apabila bersambung. Berguna walaupun terputus. Pelajaran masih di sini; AI langsung dan perkhidmatan dalam talian tidak. Peluang seorang murid untuk belajar tidak sepatutnya bergantung pada kekuatan internet sekolahnya. |
+| 12 Close | 2:50 | Every child deserves the opportunity to learn, think and act for a sustainable future. | Setiap anak berhak mendapat peluang untuk belajar, berfikir dan bertindak demi masa depan yang lestari. |
 
 ## Do not say
 
@@ -76,6 +76,7 @@ Open **Government Workspace** at the bottom of any page.
 |---|---|---|
 | Why share if it costs more? | The case is reach, dearer instruments, maintenance and calibration, not cost at 12 schools. On these assumptions sharing costs RM22,500 more over five years at 12 schools, and equals ownership at 15 | Public Value Simulator |
 | Can teachers find six hours? | We do not know yet. Two hours are the existing lesson and four are proposed. Teachers and curriculum officers must confirm the time. The pilot starts with one project | Create |
+| Is this an AI product? | No. It is primarily Education for Sustainable Development. STEM is the learning approach, Project-Based Learning is the method, and AI is an enabling technology. The lesson can be taught without it | |
 | Is this a fifth pillar? | No. Project-Based Learning is how the four pillars work together | |
 | Do you want a five-year contract? | No. We ask for a decision on a conditional 12-month pilot, with a RM50,000 ceiling. Five years at 12 schools would commit RM120,000, so it needs evidence first | Five-year contract |
 | Are two kits enough? | On paper: 12 requests in 18 loan slots a year, 66.7% used, below the 70% target. If every school teaches heat in the same four weeks, there are only 2 slots | Pilot scenario |

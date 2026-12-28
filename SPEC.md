@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.15, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.16, 28 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -937,12 +937,26 @@ Five-year break-even: B at RM13,500 a year for the service; C at RM1,500 a year 
 
 **Devices.** The same pages adjust to phone, tablet and laptop. There is no separate mobile app. This is checked in Chrome at emulated screen sizes; real phones and tablets are not tested.
 
+### 18.22 Sustainability narrative **[Decided — owner, 28 Dec 2026; built in T19y]**
+
+Wording only. ESD is the purpose; STEM is the learning approach; Project-Based Learning is the methodology; AI is an enabling technology.
+
+| Place | English | Bahasa Melayu |
+|---|---|---|
+| Showcase title | From sustainability policy to meaningful classroom action. | Daripada dasar kelestarian kepada tindakan bermakna di bilik darjah. |
+| Supporting line | One teacher. One class. One sustainability challenge. | Seorang guru. Satu kelas. Satu cabaran kelestarian. |
+| Step 11, offline | A child's opportunity to learn should not depend on the strength of their school's internet connection. | Peluang seorang murid untuk belajar tidak sepatutnya bergantung pada kekuatan internet sekolahnya. |
+| Step 12, closing | Every child deserves the opportunity to learn, think and act for a sustainable future. | Setiap anak berhak mendapat peluang untuk belajar, berfikir dan bertindak demi masa depan yang lestari. |
+
+The 12 steps, 180 seconds, four pillars, Government Workspace, simulator and assessment rules do not change.
+
 ---
 
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.16 | 28 Dec 2026 | T19y: sustainability narrative in the showcase (18.22), wording only. Aligned with BRIEF 2.16, ARCHITECTURE 1.16, TICKETS 3.16 |
 | 2.15 | 28 Dec 2026 | T19x: photographs, visit pathway, device checks (18.21). Aligned with BRIEF 2.15, ARCHITECTURE 1.15, TICKETS 3.15 |
 | 2.14 | 27 Dec 2026 | T19w: Guided ESD Project-Based Learning (18.20); showcase retold across four weeks. Aligned with BRIEF 2.14, ARCHITECTURE 1.14, TICKETS 3.14 |
 | 2.13 | 27 Dec 2026 | T19v: teacher-first V3.1 (18.19). Aligned with BRIEF 2.13, ARCHITECTURE 1.13, TICKETS 3.13 |
