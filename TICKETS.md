@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM
 
-Version 3.26, 29 December 2026. Aligned with BRIEF.md v2.26, SPEC.md v2.26, ARCHITECTURE.md v1.23 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
+Version 3.27, 29 December 2026. Aligned with BRIEF.md v2.27, SPEC.md v2.27, ARCHITECTURE.md v1.24 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -252,6 +252,8 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 
 **T26 · Final strategic refinement (owner approved, 29 Dec 2026, 01:50).** Built; review pending. SPEC 18.29. A: simpler teacher pages and homepage motion. B: pilot, indicators and decision rules. C: budget, audit and stage gates. D: showcase, documents, regression and packaging. If motion adds risk, keep the still photograph. An amount that cannot be reconciled leaves the active screens. Freeze stays 2 January 2027.
 
+**T28 · Simple teacher screens (owner approved, 29 Dec 2026, 10:45).** Built; review pending. SPEC 18.31. One menu, one question at a time, one main button. Checkpoint before it: `191a3f0`.
+
 **T27 · One plan, adapted; Ruang KPM (owner approved, 29 Dec 2026, 09:30).** Built; review pending. SPEC 18.30. Reproduce the fault first. Out: AI adaptation, templates for other lessons, saving the project, new PDFs, any change to finances.
 
 **Proposed for after the defence:** AI-generated illustrations; visual templates for other topics; Transform generation; Engineer exemplars for other themes; private loading of research figures in the app (F21; show them only in the private defence slides); a separate ecosystem home page (T14), because the journey bar does that job.
@@ -283,6 +285,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 3.27 | 29 Dec 2026 | T28 built |
 | 3.26 | 29 Dec 2026 | T27 built |
 | 3.25 | 29 Dec 2026 | T26 built |
 | 3.24 | 29 Dec 2026 | T25 changed: pilot of six schools for three months; growth and timetable What-if |

@@ -12,20 +12,16 @@ import { LOOSE, PROJECT_KEY, useLessonState, type PlanKind } from "./LessonState
  * ACCESS and CONNECT write choices here; the lesson, the project and MEASURE read them.
  */
 export function usePlan(lang: Lang) {
-  const { current, plan, exploring, setExploring, choicesOf, setChoices, markUnsaved } = useLessonState();
+  const { current, plan, choicesOf, setChoices, markUnsaved } = useLessonState();
   const kind: PlanKind | null = plan === "project" ? "project" : current ? "lesson" : null;
   const key = kind === "project" ? PROJECT_KEY : kind === "lesson" ? current!.reference : LOOSE;
   const own = choicesOf(key);
-  const free = kind === null || exploring;
-  const choices: Choices = free ? choicesOf(LOOSE) : own;
+  // With no plan open, key is LOOSE: choices a teacher can bring into a plan later.
+  const choices: Choices = own;
   const to = (path: string) => (lang === "en" ? `${path}?lang=en` : path);
   const title = kind === "project" ? PROJECT_TEXT[lang].title : (current?.lesson.title ?? null);
   return {
     kind,
-    /** No plan, or a look around apart from it. */
-    free,
-    exploring: exploring && kind !== null,
-    setExploring,
     title,
     subtitle: kind === "project" ? PLAN_TEXT[lang].project : null,
     href: to(kind === "project" ? "/project" : "/results"),
@@ -35,10 +31,10 @@ export function usePlan(lang: Lang) {
     supported: kind === "project" || (current !== null && isSupported(current.reference)),
     theme: kind === "project" ? "energy" : (current?.input.theme ?? ""),
     topicId: kind === "project" ? "f2-haba-suhu" : (current?.input.topicId ?? ""),
-    pending: !free && isPending(own),
+    pending: kind !== null && isPending(own),
     /** The teacher accepted an adapted plan, or chose to keep the original. */
     decided: !isPending(own) && (own.applied !== null || own.kept),
-    pick: (change: Partial<Picks>) => setChoices(free ? LOOSE : key, { picks: { ...choices.picks, ...change }, kept: false }),
+    pick: (change: Partial<Picks>) => setChoices(key, { picks: { ...choices.picks, ...change }, kept: false }),
     accept: () => {
       setChoices(key, { applied: own.picks, kept: false });
       if (kind === "lesson") markUnsaved();

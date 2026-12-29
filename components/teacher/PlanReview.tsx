@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { adaptLesson, changesOf, KITS, manualGuide, weekAdds } from "@/lib/adapt";
+import { adaptLesson, isEmpty, manualGuide, weekAdds } from "@/lib/adapt";
 import { format, type Lang } from "@/lib/i18n";
-import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
 import { PLAN_TEXT } from "@/lib/i18n/plan";
 import { PROJECT_TEXT } from "@/lib/i18n/project";
 import { WEEKS } from "@/lib/project";
 import { useLessonState } from "../LessonState";
 import { List } from "../results/ui";
 import { usePlan } from "../usePlan";
+import PlanLine from "./PlanLine";
 
 /** The one decision after ACCESS and CONNECT: use the adapted plan, or keep the original. Sits on the plan itself, not on a page of its own. */
 export default function PlanReview({ lang }: { lang: Lang }) {
@@ -19,46 +19,26 @@ export default function PlanReview({ lang }: { lang: Lang }) {
   const plan = usePlan(lang);
   if (!plan.pending) return null;
   const { picks } = plan.choices;
-  const kits = KITS.filter((k) => picks.kits[k]);
-  const names = MOBILISE_TEXT[lang].needs.items;
-  const direct = Object.keys(picks.direct).length;
-  const changes = changesOf(picks, lang, plan.kind!, plan.supported);
+  const empty = isEmpty(picks);
   const manual = plan.supported ? [] : manualGuide(picks, lang);
   const link = "inline-flex min-h-11 items-center font-semibold text-white underline";
-  const rows: [string, string][] = [
-    [r.direct, direct ? format(r.directText, { n: direct }) : r.directNone],
-    [r.share, kits.length ? kits.map((k) => names[k]).join(", ") : r.shareNone],
-    [r.local, picks.connect ? t.connect.modes[picks.connect][0] : r.localNone],
-  ];
   return (
     <section aria-labelledby="review-title" className="on-dark mb-6 bg-brand p-6 text-white sm:p-8 print:hidden" data-review={plan.supported ? "template" : "manual"}>
-      <p className="font-bold text-sun">{r.proposed}</p>
-      <h2 id="review-title" className="text-3xl font-semibold">{r.title}</h2>
-      <p className="mt-1 text-lg">{plan.title}</p>
-      <dl className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-3" data-review-summary>
-        {rows.map(([k, v]) => <div key={k} className="border-t-2 border-white/60 pt-2"><dt className="font-display text-xl font-semibold">{k}</dt><dd>{v}</dd></div>)}
-      </dl>
-      {changes.length > 0 && (
-        <div className="mt-5" data-changes>
-          <h3 className="font-bold text-sun">{r.changes}</h3>
-          <ul className="mt-1 list-disc space-y-1 pl-5 text-lg">{changes.map((c) => <li key={c.id} data-change={c.id}>{c.text}</li>)}</ul>
-        </div>
-      )}
+      <p className="text-lg text-sun">{plan.title}</p>
+      <h2 id="review-title" className="mb-5 text-3xl font-semibold">{manual.length ? r.manualTitle : empty ? r.undone : r.title}</h2>
+      {manual.length === 0 && <PlanLine lang={lang} picks={picks} />}
       {manual.length > 0 && (
         <div className="mt-5" data-manual-preview>
-          <h3 className="font-bold text-sun">{r.manualTitle}</h3>
           <p>{r.manualText}</p>
           <ul className="mt-1 list-disc space-y-1 pl-5">{manual.map((x) => <li key={x}>{x}</li>)}</ul>
         </div>
       )}
-      {changes.length + manual.length === 0 && <p className="mt-5 text-lg">{r.undone}</p>}
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
         <button type="button" onClick={plan.accept} className="min-h-14 w-full bg-sun px-7 text-lg font-bold text-ink hover:bg-[#efd7a6] sm:w-auto" data-primary data-use-plan>{plan.supported || manual.length === 0 ? r.use : r.manualUse}</button>
         <button type="button" onClick={plan.keepOriginal} className={link} data-keep-original>{r.keep}</button>
-        <Link href={plan.to("/kit")} className={link}>{r.kits}</Link>
-        <Link href={plan.to("/connect")} className={link}>{r.experts}</Link>
+        <Link href={plan.to("/kit")} className={link} data-change-choices>{r.change}</Link>
       </div>
-      {plan.supported && changes.length > 0 && <Compare lang={lang} />}
+      {plan.supported && !empty && <Compare lang={lang} />}
     </section>
   );
 }

@@ -3,14 +3,14 @@
 Belum dilakukan oleh sesiapa. Tulis tarikh, peranti dan keputusan. / Nobody has done these yet. Note the date, device and result.
 
 ## Laptop (kira-kira 15 minit)
-1. Nyahzip `GreenSTEM-V3.1-Integrated-Journey-standalone.zip` ke cakera laptop. Jangan buka terus dari dalam ZIP.
+1. Nyahzip `GreenSTEM-V3.1-Simple-standalone.zip` ke cakera laptop. Jangan buka terus dari dalam ZIP.
 2. Matikan Wi-Fi. Buka `index.html` dengan Chrome, kemudian ulang dengan Edge.
 3. MEASURE: muat turun ketiga-tiga PDF dalam BM dan EN. Buka setiap satu. Cetak satu muka surat Instrumen PBD.
 4. Tayangan 3 minit: jalankan semua 12 langkah. Semak langkah 8 dan 9.
 5. Ruang KPM: buka simulasi, pastikan label kekal kelihatan, kemudian kembali kepada keadaan sebenar.
 6. Simulator What-if: pilih “Jika satu kit rosak atau lewat”, gerakkan kelewatan ke 4 minggu. Skrin mesti menunjukkan 5/6 sekolah. Halaman utama: gambar bertukar setiap 7 saat, butang jeda berfungsi, dan tulisan tidak bergerak.
 7. Buka pelajaran Cool School, eksport PowerPoint dan buka dalam Microsoft PowerPoint.
-8. Cool School → Semak Persediaan PdP → pinjam kamera → Jemput Pakar → Sesuaikan → Gunakan. Buka Panduan Mengajar, cetak Ringkasan (mesti satu muka) dan muat turun PowerPoint. Baris KitShare dan LocalConnect mesti ada dalam ketiga-tiganya.
+8. Cool School → Sesuaikan ikut kelas saya → kamera terma → Seterusnya → Jemput Pakar → Gunakan. Buka Bahan penuh, Panduan Mengajar, cetak Ringkasan (mesti satu muka) dan muat turun PowerPoint. Baris KitShare dan LocalConnect mesti ada dalam ketiga-tiganya.
 
 ## Telefon (kira-kira 10 minit)
 1. Buka pautan pratonton dalam Chrome atau Safari. Log masuk Vercel jika diminta.

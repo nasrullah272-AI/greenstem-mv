@@ -23,6 +23,7 @@ import { useJourney } from "./JourneyState";
 import { useLessonState } from "./LessonState";
 import AccessStart from "./teacher/AccessStart";
 import { Card, List } from "./results/ui";
+import { usePlan } from "./usePlan";
 import SpecialistKit, { Factors, OwnedQuestion } from "./SpecialistKit";
 
 const primary = "inline-flex min-h-12 items-center rounded-lg bg-teal px-5 py-2.5 font-bold text-white hover:bg-teal-deep";
@@ -37,6 +38,7 @@ export default function Mobilise({ lang }: { lang: Lang }) {
   const j = JOURNEY_TEXT[lang];
   const { journey, start } = useJourney();
   const { current } = useLessonState();
+  const plan = usePlan(lang);
   const result = readinessOf(journey);
   const readinessHref = lang === "en" ? "/readiness?lang=en" : "/readiness";
 
@@ -58,7 +60,8 @@ export default function Mobilise({ lang }: { lang: Lang }) {
   return (
     <div className="flex flex-col gap-10">
       <div className="print:hidden"><AccessStart lang={lang} /></div>
-      <details ref={fold} open={result && !current ? true : undefined} className="border-t border-line pt-1" data-kit-details>
+      {/* The full loan demonstration serves a class from Classroom Readiness, or a visitor. An open plan does not need it. */}
+      <details ref={fold} hidden={plan.kind !== null && !result} open={result && !current ? true : undefined} className="border-t border-line pt-1" data-kit-details>
         <summary className="min-h-12 cursor-pointer py-3 text-lg font-bold text-leaf underline print:hidden">{TEACHER_TEXT[lang].access.details}</summary>
         <div className="flex flex-col gap-8 pt-3">
       <p className="max-w-3xl text-lg text-muted print:hidden">{t.intro}</p>

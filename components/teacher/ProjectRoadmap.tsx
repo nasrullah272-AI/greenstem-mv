@@ -47,16 +47,14 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
     <>
     <div className="print:hidden" data-project data-plan-state={applied ? "adapted" : decided ? "kept" : "original"}>
       {active && <PlanReview lang={lang} />}
-      <p className="font-bold text-leaf">{decided ? pt.final.badge : pt.final.original}</p>
+      {!(active && plan.pending) && <>
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <h1 className="text-4xl">{t.title}</h1>
-        {!(active && plan.pending) && (
           <p className="flex flex-wrap items-center gap-x-5 gap-y-1">
             {decided && <button type="button" onClick={() => window.print()} className="min-h-11 font-semibold text-leaf underline" data-print-project>{pt.final.print}</button>}
             <Link href={plan.to("/kit")} className={decided ? "inline-flex min-h-11 items-center font-semibold text-leaf underline" : "inline-flex min-h-14 items-center bg-teal px-7 text-lg font-bold text-white no-underline hover:bg-teal-deep"} {...(decided ? { "data-change-plan": true } : { "data-primary": true, "data-check-preparation": true })}>{decided ? pt.ubah : pt.semak}</Link>
-            {decided && <button type="button" onClick={() => open("lesson")} className="min-h-14 bg-teal px-7 text-lg font-bold text-white hover:bg-teal-deep" data-primary data-teach-project>{pt.laksana}</button>}
+            {decided && <button type="button" onClick={() => open("lesson")} className="min-h-14 bg-teal px-7 text-lg font-bold text-white hover:bg-teal-deep" data-primary data-teach-project>{pt.start}</button>}
           </p>
-        )}
       </div>
       {applied?.connect === "schoolToExpert" && <p className="mt-2 font-semibold text-ochre" data-extra-time>{pt.final.extraTime}</p>}
       <div className="on-dark mt-4 bg-brand px-6 py-5 text-white">
@@ -73,14 +71,11 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
               </span>
               <span className="text-xl font-bold">{t.weeks[x.id].name}</span>
               <span className="text-muted">{t.weeks[x.id].line}</span>
-              <span className={`mt-1 text-sm font-semibold ${x.kit === "here" ? "text-ink" : "text-muted"}`} data-kit-week={x.kit}>{x.kit === "here" ? "■" : "□"} {t.kit[x.kit]}</span>
               {Object.values(weekAdds(applied, x.id, lang)).some((a) => a.length > 0) && <span className="text-sm font-bold text-leaf" data-week-adapted>✓ {pt.review.adapted}</span>}
-              <span className={`mt-auto pt-2 text-sm font-semibold ${x.id === READY_WEEK ? "text-leaf" : "text-ochre"}`}>{x.id === READY_WEEK ? t.isReady : t.isPart}</span>
             </button>
           </li>
         ))}
       </ol>
-      <p className="mt-2 text-sm text-muted" data-kit-note>{t.kitNote}</p>
       <section aria-label={`${format(t.week, { n: n + 1 })}: ${w.name}`} aria-live="polite" className="mt-3 bg-white p-6" data-week-detail={at}>
         <div className="grid gap-x-10 gap-y-6 lg:grid-cols-[1.25fr_1fr]">
           <div>
@@ -176,6 +171,7 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
           ))}
         </ul>
       </details>
+      </>}
     </div>
     <ProjectPrint lang={lang} applied={applied} />
     </>

@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.23, 29 December 2026. Reads with BRIEF.md v2.26 (what and why), SPEC.md v2.26 (full detail), TICKETS.md v3.26 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.24, 29 December 2026. Reads with BRIEF.md v2.27 (what and why), SPEC.md v2.27 (full detail), TICKETS.md v3.27 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -334,6 +334,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.24 | 29 Dec 2026 | Simple teacher screens: PlanLine and WorkspaceNav added; StageBar and LocalConnect removed. Aligned with BRIEF 2.27, SPEC 2.27, TICKETS 3.27 |
 | 1.23 | 29 Dec 2026 | The open plan and its adaptation (5.7). Aligned with BRIEF 2.26, SPEC 2.26, TICKETS 3.26 |
 | 1.22 | 29 Dec 2026 | Decision rules, stage gates, financial audit and homepage motion. Aligned with BRIEF 2.25, SPEC 2.25, TICKETS 3.25 |
 | 1.21 | 29 Dec 2026 | Growth and pilot timetable rules. Aligned with BRIEF 2.24, SPEC 2.24, TICKETS 3.24 |

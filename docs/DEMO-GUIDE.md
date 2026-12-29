@@ -98,10 +98,10 @@ Both lessons also open directly from the bottom of the homepage.
 
 Outside the three-minute showcase. It works offline. Do not refresh the page: the plan is held in the open tab.
 
-1. Homepage → **Cool School** lesson → **Semak Persediaan PdP / Check Lesson Preparation**.
-2. Thermal camera: **Pinjam / Borrow** → **Teruskan ke LocalConnect / Continue to LocalConnect**.
-3. **Jemput Pakar ke Sekolah / Invite an Expert to School** → **Sesuaikan Rancangan PdP / Adapt Learning Plan**.
-4. Open **Semak perubahan / Review the changes**: original beside adapted. Then **Gunakan Rancangan Ini / Use This Learning Plan**.
+1. Homepage → **Cool School** → **Sesuaikan ikut kelas saya / Adapt it to my class**.
+2. Press the thermal camera → **Seterusnya / Next**.
+3. Press the photograph **Jemput Pakar ke Sekolah / Invite an Expert to School**. The timeline shows both choices in place.
+4. **Gunakan Rancangan Ini / Use This Learning Plan** → **Mula mengajar / Start teaching**.
 
 Say: "GreenSTEM recommends. The teacher decides. The learning plan adapts." Do not say that AI adapted it: these are prepared templates for this lesson. Nothing has been booked.
 

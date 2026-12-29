@@ -2,7 +2,7 @@ import type { Lang } from "@/lib/i18n";
 import { PLAN_TEXT } from "@/lib/i18n/plan";
 import type { ArrangementId } from "@/lib/mobilise";
 import type { SceneId } from "@/lib/scenes";
-import { Frame32, noteOf } from "../Photo";
+import { Frame32 } from "../Photo";
 
 export const PATHWAYS = [
   { id: "expertToSchool", scene: "connect-3" },
@@ -30,7 +30,6 @@ export default function Pathways({ lang, value, onChange }: { lang: Lang; value:
       <button type="button" aria-pressed={value === null} onClick={() => onChange(null)} className={`mt-4 flex min-h-14 w-full flex-wrap items-center gap-x-3 border-l-[6px] px-4 py-2 text-left ${value === null ? "border-teal bg-brand-soft" : "border-edge bg-white hover:border-teal"}`} data-pathway="none">
         <strong>{value === null && "✓ "}{t.none}</strong> {t.noneText}
       </button>
-      <p className="mt-2 text-sm text-muted">{noteOf(lang, ["connect-3"])}</p>
     </div>
   );
 }

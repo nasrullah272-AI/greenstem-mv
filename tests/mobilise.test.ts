@@ -170,7 +170,7 @@ describe("Hab STEM workflow", () => {
   });
 
   it("the screens make no request, store nothing and ask for no location", () => {
-    for (const f of ["Mobilise", "LocalConnect", "EquipmentGuide", "GapList", "SpecialistKit", "Catalogue", "KitArt"])
+    for (const f of ["Mobilise", "EquipmentGuide", "GapList", "SpecialistKit", "Catalogue", "KitArt"])
       expect(readFileSync(`components/${f}.tsx`, "utf8")).not.toMatch(/fetch\(|localStorage|sessionStorage|indexedDB|geolocation|mailto:|<form|sendBeacon/);
   });
 });

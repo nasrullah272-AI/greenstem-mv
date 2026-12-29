@@ -9,7 +9,7 @@ import type { Lang } from "../lib/i18n";
 import { PBD_TEXT } from "../lib/i18n/pbd";
 import { TEACHER_TEXT } from "../lib/i18n/teacher";
 import { changeOf, COMPETENCIES, ILLUSTRATION, matchedSchema, oneDecimal, SELECTED, signed, TASK_DATA, TPS } from "../lib/pbd";
-import { ACTIONS, placeOf, STAGE_PATHS } from "../lib/teacher";
+import { ACTIONS } from "../lib/teacher";
 import { toolName, toolPath, TOOLS } from "../lib/toolkit";
 
 const LANGS: Lang[] = ["ms", "en"];
@@ -87,19 +87,13 @@ describe("matched evidence (SPEC 18.26)", () => {
   });
 });
 
-describe("four pillars and four stages (SPEC 18.25)", () => {
+describe("four pillars, one menu (SPEC 18.25, 18.31)", () => {
   it("the pillar words and services are the same brand in both languages", () => {
     for (const l of LANGS) {
       expect(ACTIONS.map((a) => TEACHER_TEXT[l].actions[a.id].word)).toEqual(["CREATE", "ACCESS", "CONNECT", "MEASURE"]);
       expect(ACTIONS.map((a) => TEACHER_TEXT[l].actions[a.id].service)).toEqual(["Project & Lesson Builder", "KitDirect · KitShare", "LocalConnect", "PBD–ESD Toolkit"]);
     }
-    expect(TEACHER_TEXT.ms.stages.names).toEqual(["Rancang", "Sediakan", "Laksanakan", "Taksir"]);
     expect([TEACHER_TEXT.ms.starts.curriculum.name, TEACHER_TEXT.ms.starts.programme.name]).toEqual(["Mulakan dengan kurikulum", "Integrasikan Program Kelestarian"]);
-  });
-  it("every stage has a page and every teacher page a place; the Government Workspace has none", () => {
-    expect(STAGE_PATHS.map((p) => placeOf(p)?.stage)).toEqual([0, 1, 2, 3]);
-    for (const a of ACTIONS) expect(placeOf(a.path)?.pillar).toBe(a.id);
-    expect([placeOf("/decide"), placeOf("/")]).toEqual([null, null]);
   });
   it("equipment screens for teachers never explain who owns the kits", () => {
     expect(readFileSync("components/teacher/AccessStart.tsx", "utf8")).not.toMatch(/public value|command|provider|Model [ABC]/);

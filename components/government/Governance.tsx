@@ -1,5 +1,6 @@
 import { beforeOf, CONFIRMED, GATES, RISKS, ROLES } from "@/lib/governance";
 import { format, type Lang } from "@/lib/i18n";
+import { MOBILISE_TEXT } from "@/lib/i18n/mobilise";
 import { PILOT_TEXT } from "@/lib/i18n/pilot";
 import { VALUE_TEXT } from "@/lib/i18n/value";
 import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
@@ -17,6 +18,7 @@ import { Fold } from "./ui";
 export default function Governance({ lang, sim, need }: { lang: Lang; sim: boolean; need: boolean }) {
   const w = WORKSPACE_TEXT[lang].gov;
   const v = VALUE_TEXT[lang];
+  const m = MOBILISE_TEXT[lang].connect;
   const h3 = "mb-2 font-display text-2xl font-semibold";
   return (
     <div className="flex flex-col gap-10" data-governance>
@@ -74,6 +76,12 @@ export default function Governance({ lang, sim, need }: { lang: Lang; sim: boole
             <p className="mt-2 text-sm text-muted">{v.need.evidence}</p>
           </Fold>
         </div>
+        <Fold title={`LocalConnect: ${m.guardTitle}`} name="localconnect">
+          <div className="grid gap-x-12 gap-y-4 md:grid-cols-2">
+            <List items={m.guard} />
+            <div><h4 className="mb-1 font-sans font-bold">{m.costTitle}</h4><List items={m.costs} /></div>
+          </div>
+        </Fold>
         <Fold title={w.conditions} name="conditions">
           <div className="grid gap-x-12 gap-y-4 md:grid-cols-2">
             {(["pilot", "scale"] as const).map((b) => <div key={b} data-risks={b}><h4 className="mb-1 font-sans font-bold">{v.risksBefore[b]}</h4><List items={RISKS.filter((r) => beforeOf(r) === b).map((r) => v.risks[r])} /></div>)}

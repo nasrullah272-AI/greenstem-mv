@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.26, 29 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.27, 29 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -1095,10 +1095,24 @@ Replaces the parts of 18.19, 18.24 and 18.25 that describe the ACCESS and CONNEC
 - **Ruang KPM / KPM Workspace**, *Sustainability Command Centre*. Address `/decide`, figures and rules unchanged. A line under the title says it is a consultancy prototype, not a KPM system, without endorsement or funding.
 - **Showcase:** steps 5 and 7 say in one line what joins the plan. Still 12 steps and three minutes.
 
+### 18.31 Simple teacher screens **[Decided — owner, 29 Dec 2026, 10:45; built as T28, review pending]**
+
+Replaces the screen layouts of 18.30, the stage bar of 18.25, and repeated notices on teacher screens. The adaptation rules, files, printing, slides and offline copy of 18.30 are unchanged.
+
+- **One menu.** The second bar (Rancang, Sediakan, Laksanakan, Taksir) is removed. With a plan open, CREATE leads to it.
+- **A lesson is one screen:** title, five-phase timeline, one main button. Everything else (guide, worksheet, assessment, editing, saving, printing, notices) is in one fold, "Bahan penuh".
+- **ACCESS asks two questions:** are the basics at school (one press; the list opens only if something is missing), and is a specialist instrument wanted (one press each). The anemometer is offered only when no plan is open.
+- **CONNECT asks one question:** who will question the students' ideas? Pressing a photograph answers it and returns to the plan. Organisations to contact are listed only when no plan is open.
+- **Review** shows the timeline with each choice in its place. The lesson waits until the teacher answers.
+- **MEASURE:** evidence for the plan, three files, two folds.
+- **Moved to Ruang KPM:** LocalConnect safeguarding and cost notes. **Removed:** the older LocalConnect screen with invented partners, its six-step journey, and "explore without this plan".
+- **Measured on the Cool School journey** (things to press, header and footer included): lesson 38 to 13, ACCESS 35 to 18, CONNECT 22 to 15, review 43 to 14. Words on the lesson screen: 863 to 75.
+
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.27 | 29 Dec 2026 | T28: simple teacher screens (18.31). Aligned with BRIEF 2.27, ARCHITECTURE 1.24, TICKETS 3.27 |
 | 2.26 | 29 Dec 2026 | T27: one plan from CREATE to MEASURE, adaptation from templates, Ruang KPM (18.30). Aligned with BRIEF 2.26, ARCHITECTURE 1.23, TICKETS 3.26 |
 | 2.25 | 29 Dec 2026 | T26: feasibility pilot, five headlines, decision rules, stage gates, financial audit, visual lesson plan, homepage motion (18.29). Aligned with BRIEF 2.25, ARCHITECTURE 1.22, TICKETS 3.25 |
 | 2.24 | 29 Dec 2026 | Pilot of six schools for three months (18.28); growth and timetable What-if; 12-school comparison becomes a supporting report. Aligned with BRIEF 2.24, ARCHITECTURE 1.21, TICKETS 3.24 |

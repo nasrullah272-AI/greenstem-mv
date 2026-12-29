@@ -81,12 +81,8 @@ export default function TeacherHome({ lang }: { lang: Lang }) {
           <button type="button" onClick={() => void prepared.open(DEMO_LESSON)} className={link} data-home-lesson>{t.open}</button>
           <button type="button" onClick={() => void prepared.open(COOL_SCHOOL.programme)} className={`${link} text-left`} data-home-lesson-eco>{t.openEco}</button>
           <Link href={to("/project")} className={link} data-home-project>{t.openProject}</Link>
-          <Link href={to("/offline")} className={link}>{t.saved}</Link>
         </div>
         {prepared.failed && <p role="alert" className="mt-2 font-semibold text-red-800">{t.unavailable}</p>}
-        <p className="mt-2 text-sm text-muted" data-not-real>
-          {t.notReal} {t.illustrationExpert}
-        </p>
       </div>
       <div className="on-dark bg-brand px-6 py-4 text-center">
         <Tagline />

@@ -41,8 +41,6 @@ type LessonState = {
   plan: PlanKind | null;
   setPlan: (value: PlanKind) => void;
   /** True while the teacher looks at a service apart from the plan. */
-  exploring: boolean;
-  setExploring: (value: boolean) => void;
   /** Choices for each plan. Memory only: a reload clears them. */
   choicesOf: (key: string) => Choices;
   setChoices: (key: string, value: Partial<Choices>) => void;
@@ -57,19 +55,16 @@ const Context = createContext<LessonState | null>(null);
 export function LessonStateProvider({ children }: { children: ReactNode }) {
   const [current, setCurrentLesson] = useState<CurrentLesson | null>(null);
   const [plan, setPlanKind] = useState<PlanKind | null>(null);
-  const [exploring, setExploring] = useState(false);
   const [all, setAll] = useState<Record<string, Choices>>({});
 
   const setCurrent = useCallback<LessonState["setCurrent"]>((value, within = "lesson", applied) => {
     setCurrentLesson(value);
     setPlanKind((k) => (value ? within : k === "lesson" ? null : k));
-    setExploring(false);
     // A saved lesson brings its accepted choices. A new draft starts with none, even if its number was used before.
     if (value && (applied !== undefined || !value.fromPack)) setAll((x) => ({ ...x, [value.reference]: applied ? { picks: applied, applied, kept: false } : NO_CHOICES }));
   }, []);
   const setPlan = useCallback((value: PlanKind) => {
     setPlanKind(value);
-    setExploring(false);
   }, []);
   const choicesOf = useCallback((key: string) => all[key] ?? NO_CHOICES, [all]);
   const setChoices = useCallback<LessonState["setChoices"]>((key, value) => setAll((x) => ({ ...x, [key]: { ...(x[key] ?? NO_CHOICES), ...value } })), []);
@@ -90,7 +85,7 @@ export function LessonStateProvider({ children }: { children: ReactNode }) {
 
   const markUnsaved = useCallback(() => setCurrentLesson((prev) => prev && { ...prev, unsaved: true }), []);
 
-  return <Context.Provider value={{ current, setCurrent, plan, setPlan, exploring, setExploring, choicesOf, setChoices, markSaved, markUnsaved, replaceSection }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ current, setCurrent, plan, setPlan, choicesOf, setChoices, markSaved, markUnsaved, replaceSection }}>{children}</Context.Provider>;
 }
 
 export function useLessonState(): LessonState {

@@ -2,11 +2,10 @@ import Link from "next/link";
 import type { Dictionary, Lang } from "@/lib/i18n";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { IDENTITY } from "@/lib/identity";
-import { ACTIONS } from "@/lib/teacher";
 import JourneyBar from "./JourneyBar";
 import LanguageSwitch from "./LanguageSwitch";
 import StatusBar from "./offline/StatusBar";
-import StageBar from "./teacher/StageBar";
+import WorkspaceNav from "./teacher/WorkspaceNav";
 
 /** Leaf mark: decorative, the brand name beside it is the accessible label. */
 export function LeafMark() {
@@ -19,18 +18,14 @@ export function LeafMark() {
   );
 }
 
-/** Pages that belong to a step of a teacher's work, so that the menu shows where they are. */
-const UNDER: Record<string, string> = Object.fromEntries(["/project", "/programme", "/create", "/readiness", "/results"].map((p) => [p, ACTIONS[0].path]));
-
 /**
- * One header for both workspaces (V3.1). A teacher sees the four pillars and the four stages of teaching. The eight-stage journey is
+ * One header for both workspaces (V3.1). A teacher sees one menu: the four pillars. The eight-stage journey is
  * shown only in the KPM Workspace.
  */
 export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string; t: Dictionary["common"] }) {
   const w = TEACHER_TEXT[lang];
   const government = path === "/decide";
   const to = (p: string) => (lang === "en" ? `${p}?lang=en` : p);
-  const here = UNDER[path] ?? path;
   return (
     <header className="border-b border-line bg-white print:hidden">
       <a
@@ -54,22 +49,7 @@ export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string
             </Link>
           </p>
         ) : (
-          <nav aria-label={w.nav} className="order-last text-[0.94rem] sm:text-base w-full lg:order-none lg:w-auto lg:flex-1" data-workspace-nav>
-            <ul className="flex justify-between gap-x-3 lg:justify-start lg:gap-x-6">
-              {ACTIONS.map((a) => ({ path: a.path, word: w.actions[a.id].word, tab: w.actions[a.id].tab })).map((a) => (
-                <li key={a.path}>
-                  <Link
-                    href={to(a.path)}
-                    aria-current={here === a.path ? "page" : undefined}
-                    className={`flex min-h-12 flex-col justify-center border-b-[3px] leading-tight no-underline ${here === a.path ? "border-teal" : "border-transparent hover:border-line"}`}
-                  >
-                    <span className={`font-bold tracking-wide ${here === a.path ? "text-leaf" : "text-ink"}`}>{a.word}</span>
-                    <span className="text-xs font-medium text-muted">{a.tab}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <WorkspaceNav lang={lang} path={path} />
         )}
         <div className="ml-auto lg:order-last">
           <LanguageSwitch lang={lang} path={path} label={t.languageSwitch} />
@@ -78,7 +58,7 @@ export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string
           <StatusBar lang={lang} />
         </div>
       </div>
-      {government ? <JourneyBar lang={lang} path={path} /> : <StageBar lang={lang} path={path} />}
+      {government && <JourneyBar lang={lang} path={path} />}
     </header>
   );
 }

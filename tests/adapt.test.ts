@@ -160,7 +160,6 @@ describe("recommendations and review", () => {
     for (const l of LANGS) {
       expect(evidenceOf(FULL, l).map((e) => e.id)).toEqual(["camera", "loggers", "expertToSchool"]);
       expect(JSON.stringify(ADAPT_TEXT[l].evidence)).not.toMatch(/GSCA|skor|score|TP\d/);
-      expect(PLAN_TEXT[l].measure.note).toMatch(/PDF/);
     }
     expect(changesOf(FULL, "ms", "lesson").map((c) => c.id)).toEqual(["camera", "loggers", "expertToSchool", "evidence"]);
   });

@@ -10,7 +10,6 @@ type Words = {
   actions: Record<ActionId, { word: string; tab: string; name: string; text: string; service: string }>;
   /** The two ways into CREATE. */
   starts: { curriculum: { name: string; text: string }; programme: { name: string; text: string } };
-  stages: { label: string; names: [string, string, string, string] };
   access: { direct: string; own: string; exampleNote: string; missing: string; none: string; instead: string; share: string; shareNote: string; optional: string; anyway: string; next: string; planFirst: string; details: string; experts: string };
   teach: { start: string; startNote: string; running: string; minutes: string; again: string; finish: string; prepare: string };
   readiness: string;
@@ -46,7 +45,6 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
       measure: { word: "MEASURE", tab: "Taksir", name: "Taksir Pembelajaran Murid", text: "Satu pentaksiran. Penguasaan kurikulum dan kompetensi kelestarian.", service: "PBD–ESD Toolkit" },
     },
     starts: { curriculum: { name: "Mulakan dengan kurikulum", text: "Pilih topik yang akan diajar" }, programme: { name: "Integrasikan Program Kelestarian", text: "Guna program yang sudah ada di sekolah" } },
-    stages: { label: "Perjalanan PdP", names: ["Rancang", "Sediakan", "Laksanakan", "Taksir"] },
     access: { direct: "Dapatkan peralatan asas.", own: "Buang tanda pada apa yang sekolah tiada", exampleNote: "Senarai contoh: Cool School. Rancang PdP untuk melihat senarai pelajaran cikgu.", missing: "{n} perkara belum ada", none: "Semua sudah ada", instead: "Boleh ganti dengan", share: "Pinjam peralatan khusus.", shareNote: "Belum beroperasi. Tiada apa-apa ditempah atau dihantar.", optional: "Pilihan. Pelajaran boleh dibuat tanpa kit ini.", anyway: "Boleh diteruskan walaupun belum lengkap.", next: "Buka Bahan PdP", planFirst: "Rancang PdP", details: "Butiran kit, cara meminjam dan panduan alat", experts: "Perlukan pakar atau lawatan?" },
     teach: { start: "Mula Mengajar", startNote: "Slaid pertama dibuka.", running: "Pelajaran sedang berjalan", minutes: "{n} minit", again: "Buka slaid semula", finish: "Selesai Mengajar: Taksir Murid", prepare: "Semak peralatan" },
     readiness: "Semak kesediaan kelas dahulu (pilihan)",
@@ -106,7 +104,6 @@ export const TEACHER_TEXT: Record<Lang, Words> = {
       measure: { word: "MEASURE", tab: "Assess", name: "Assess Student Learning", text: "One assessment. Curriculum mastery and sustainability competencies.", service: "PBD–ESD Toolkit" },
     },
     starts: { curriculum: { name: "Start with the curriculum", text: "Choose the topic you will teach" }, programme: { name: "Integrate Sustainability Initiatives", text: "Use a programme your school already runs" } },
-    stages: { label: "Lesson journey", names: ["Plan", "Prepare", "Teach", "Assess"] },
     access: { direct: "Get essential equipment.", own: "Untick what your school does not have", exampleNote: "Example list: Cool School. Plan a lesson to see the list for your own.", missing: "{n} items missing", none: "You have everything", instead: "Use instead", share: "Borrow specialist equipment.", shareNote: "Not operating yet. Nothing is booked or sent.", optional: "Optional. The lesson works without this kit.", anyway: "You can go on even if the list is not complete.", next: "Open the teaching materials", planFirst: "Plan a lesson", details: "Kit details, how to borrow and equipment guides", experts: "Need an expert or a visit?" },
     teach: { start: "Start Teaching", startNote: "Opens the first slide.", running: "The lesson is under way", minutes: "{n} minutes", again: "Open the slides again", finish: "Finish Teaching: Assess Students", prepare: "Check the equipment" },
     readiness: "Check your class's readiness first (optional)",

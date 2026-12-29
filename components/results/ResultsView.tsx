@@ -6,6 +6,7 @@ import ReadinessCarry from "@/components/ReadinessCarry";
 import { BridgeCarry } from "@/components/teacher/PlanBridge";
 import { useLessonState } from "@/components/LessonState";
 import { useAdapted, usePlan } from "@/components/usePlan";
+import PlanLine from "../teacher/PlanLine";
 import PlanReview from "@/components/teacher/PlanReview";
 import { usePreparedLesson } from "@/components/usePreparedLesson";
 import { COOL_SCHOOL } from "@/lib/bridge";
@@ -30,7 +31,6 @@ import SectionTools, { type Conflict } from "./SectionTools";
 import { topicRule } from "@/lib/readiness";
 import { ProgrammeCycle } from "./ProgrammeCard";
 import SummaryTab from "./SummaryTab";
-import { Badge } from "./ui";
 
 const TABS = ["summary", "guide", "decision", "assessment"] as const;
 type Tab = (typeof TABS)[number];
@@ -93,6 +93,8 @@ export default function ResultsView({ lang }: { lang: Lang }) {
   const labelText = lessonLabelText(label, r);
   /** Nothing chosen and nothing decided: the first thing to do is to look at what the lesson needs. */
   const first = !inProject && !plan.pending && !plan.decided;
+  const main = "inline-flex min-h-14 items-center bg-sun px-7 text-lg font-bold text-ink no-underline hover:bg-[#efd7a6]";
+  const other = "inline-flex min-h-12 items-center font-semibold text-white underline";
   const total = totalMinutes(lesson);
   const minutesClash = total !== input.durationMinutes;
   const kitHref = topicRule(input.topicId) ? (lang === "en" ? "/kit?lang=en" : "/kit") : null;
@@ -119,80 +121,33 @@ export default function ResultsView({ lang }: { lang: Lang }) {
     <>
     <div className="flex flex-col gap-5 print:hidden">
       {!inProject && <PlanReview lang={lang} />}
+      {/* One decision at a time: while the changes wait for an answer, the lesson itself waits too. */}
+      {!(plan.pending && !inProject) && <>
       {/* Round 2 lesson banner: title, choices and the main actions. */}
-      <header className="on-dark flex flex-col gap-4 rounded-lg bg-brand p-6 text-white sm:p-8" data-lesson-banner>
-        <p className="flex flex-wrap gap-2">
-          <Badge tone="onDark">
-            {r.form} {input.form}
-          </Badge>
-          <Badge tone="onDark">
-            {input.durationMinutes} {r.minutes}
-          </Badge>
-          <Badge tone="onDark">
-            {r.theme}: {t.create.themeOptions[input.theme]}
-          </Badge>
-          <Badge tone="onDark">
-            {r.ability}: {t.create.proficiencyOptions[input.proficiency]}
-          </Badge>
-          <Badge tone="onDark">{t.create.languageOptions[input.language]}</Badge>
-          <Badge tone="sample">{labelText.badge}</Badge>
-          <Badge tone="sample">{r.records[lesson.curriculum.validationStatus].badge}</Badge>
-        </p>
+      <header className="on-dark flex flex-col gap-5 bg-brand p-6 text-white sm:p-8" data-lesson-banner>
         <div>
-          <p className="font-bold text-sun" data-plan-state={inProject ? "project" : lesson.manual ? "manual" : lesson.adapted ? "adapted" : plan.decided ? "kept" : "original"}>{inProject ? `${pt.project} · ${PROJECT_TEXT[lang].weeks.investigate.name}` : lesson.manual ? pt.final.withGuide : plan.decided ? pt.final.badge : pt.final.original}</p>
-          <h1 className="text-3xl font-bold leading-tight md:text-4xl">{lesson.title}</h1>
-          {(lesson.adapted || plan.decided) && <p className="mt-1">{lesson.manual ? pt.final.manual : lesson.adapted ? pt.final.ready : pt.final.keptNote}</p>}
+          <p className="text-lg text-sun" data-plan-state={inProject ? "project" : lesson.manual ? "manual" : lesson.adapted ? "adapted" : plan.decided ? "kept" : "original"}>{r.form} {input.form} · {input.durationMinutes} {r.minutes}{inProject && ` · ${pt.project}, ${PROJECT_TEXT[lang].weeks.investigate.name}`}</p>
+          <h1 className="text-3xl font-semibold leading-tight md:text-4xl">{lesson.title}</h1>
         </div>
-        {taught && (
-          <div data-teaching>
-            <p className="text-lg font-bold text-sun">{w.running}</p>
-            <ol className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1">
-              {lesson.teachingSequence.map((s) => (
-                <li key={s.id}>
-                  <strong>{s.name}</strong> {format(w.minutes, { n: s.minutes })}
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
+        <PlanLine lang={lang} picks={plan.choices.applied} />
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          {taught && (
-            <Link href={plan.to("/measure")} className="inline-flex min-h-14 items-center bg-sun px-6 text-lg font-bold text-ink no-underline hover:bg-[#efd7a6]" data-primary data-finish>
-              {w.finish}
-            </Link>
-          )}
-          {!taught && first && (
-            <Link href={plan.to("/kit")} className="inline-flex min-h-14 items-center bg-sun px-6 text-lg font-bold text-ink no-underline hover:bg-[#efd7a6]" data-primary data-check-preparation>
-              {pt.semak}
-            </Link>
-          )}
-          <button
-            type="button"
-            data-start-teaching
-            data-primary={taught || first || plan.pending ? undefined : true}
-            onClick={() => {
-              setTaught(true);
-              setSlidesOpen(true);
-            }}
-            className={taught || first || plan.pending ? "inline-flex min-h-12 items-center font-semibold text-white underline" : "inline-flex min-h-14 items-center bg-sun px-6 text-lg font-bold text-ink hover:bg-[#efd7a6]"}
-          >
-            {taught ? w.again : first || plan.pending ? pt.bahan : pt.laksana}
+          {taught ? (
+            <Link href={plan.to("/measure")} className={main} data-primary data-finish>{w.finish}</Link>
+          ) : first ? (
+            <Link href={plan.to("/kit")} className={main} data-primary data-check-preparation>{pt.semak}</Link>
+          ) : null}
+          <button type="button" data-start-teaching data-primary={taught || first ? undefined : true} onClick={() => { setTaught(true); setSlidesOpen(true); }} className={taught || first ? other : main}>
+            {taught ? w.again : pt.start}
           </button>
-          {!taught && !first && !inProject && <Link href={plan.to("/kit")} className="inline-flex min-h-12 items-center font-semibold text-white underline" data-change-plan>{pt.ubah}</Link>}
-          {inProject && <Link href={plan.to("/project")} className="inline-flex min-h-12 items-center font-semibold text-white underline" data-back-to-project>{pt.back}: {pt.project}</Link>}
+          {!taught && !first && !inProject && <Link href={plan.to("/kit")} className={other} data-change-plan>{pt.ubah}</Link>}
+          {inProject && <Link href={plan.to("/project")} className={other} data-back-to-project>← {pt.project}</Link>}
         </div>
-        {lesson.warnings.length > 0 && (
-          <ul className="text-sm text-[#c9d8d3]">
-            {lesson.warnings.map((w, wIndex) => (
-              <li key={wIndex}>
-                {r.warnings}: {w}
-              </li>
-            ))}
-          </ul>
-        )}
       </header>
-
-      <AdaptedCard lesson={lesson} lang={lang} />
+      {lesson.manual && <AdaptedCard lesson={lesson} lang={lang} />}
+      <details className="border-y border-line" data-full>
+        <summary className="min-h-14 cursor-pointer py-4 text-lg font-bold text-leaf underline">{pt.full}</summary>
+        <div className="flex flex-col gap-5 pb-4 pt-2">
+          {!lesson.manual && <AdaptedCard lesson={lesson} lang={lang} />}
       <ProgrammeCycle lesson={lesson} lang={lang} />
       <BridgeCarry lang={lang} topicId={input.topicId} />
       <ReadinessCarry lang={lang} topicId={input.topicId} where="lesson" />
@@ -201,7 +156,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7f5a16" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" className="shrink-0">
           <path d="M12 3l10 18H2zM12 10v5M12 18v.5" />
         </svg>
-        <span>{labelText.notice}</span>
+        <span><strong className="block">{labelText.badge} · {r.records[lesson.curriculum.validationStatus].badge}</strong>{labelText.notice}{lesson.warnings.map((x) => <span key={x} className="block">{x}</span>)}</span>
       </p>
 
       <SavePanel lang={lang} />
@@ -277,6 +232,9 @@ export default function ResultsView({ lang }: { lang: Lang }) {
       <Link href={createHref} className="w-fit text-muted underline">
         {r.newLesson}
       </Link>
+        </div>
+      </details>
+      </>}
     </div>
     {slidesOpen && (
       <SlideMode

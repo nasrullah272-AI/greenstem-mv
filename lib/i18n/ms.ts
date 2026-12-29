@@ -3,7 +3,7 @@
 const ms = {
   common: {
     languageSwitch: "Bahasa antara muka",
-    sampleNote: "Data dalam prototaip ini ialah SAMPEL",
+    sampleNote: "Prototaip: semua data, pelajaran dan gambar ialah contoh",
     back: "Kembali ke Laman Utama",
     skip: "Langkau ke kandungan utama",
   },

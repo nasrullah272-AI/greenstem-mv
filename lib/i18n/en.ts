@@ -4,7 +4,7 @@ import type { Dictionary } from "./ms";
 const en: Dictionary = {
   common: {
     languageSwitch: "Interface language",
-    sampleNote: "Data in this prototype is SAMPLE data",
+    sampleNote: "Prototype: all data, lessons and pictures are samples",
     back: "Back to Home",
     skip: "Skip to main content",
   },
