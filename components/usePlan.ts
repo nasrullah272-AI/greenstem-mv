@@ -1,6 +1,6 @@
 "use client";
 
-import { adaptLesson, isSupported, lessonPartOf, withProgramme, type Picks } from "@/lib/adapt";
+import { adaptLesson, isEmpty, isSupported, lessonPartOf, withProgramme, type Picks } from "@/lib/adapt";
 import { programmeLines } from "@/lib/bridge";
 import type { Lang } from "@/lib/i18n";
 import { PROJECT_TEXT } from "@/lib/i18n/project";
@@ -15,7 +15,7 @@ export const PROJECT_TOPIC = "f2-haba-suhu";
  * ACCESS and CONNECT write choices here; the lesson, the project and MEASURE read them. A choice is part of the plan at once.
  */
 export function usePlan(lang: Lang) {
-  const { current, plan, choicesOf, setChoices, markUnsaved } = useLessonState();
+  const { current, plan, choicesOf, setChoices, resourced, setResourced, markUnsaved } = useLessonState();
   const kind: PlanKind | null = plan === "project" ? "project" : current ? "lesson" : null;
   const key = kind === "project" ? PROJECT_KEY : kind === "lesson" ? current!.reference : LOOSE;
   const to = (path: string) => (lang === "en" ? `${path}?lang=en` : path);
@@ -25,6 +25,9 @@ export function usePlan(lang: Lang) {
     href: to(kind === "project" ? "/project" : "/results"),
     to,
     picks: choicesOf(key),
+    /** True once equipment and experts are settled: the plan then leads to assessment. */
+    ready: resourced[key] === true || !isEmpty(choicesOf(key)),
+    settle: () => setResourced(key, true),
     supported: kind === "project" || (current !== null && isSupported(current.reference)),
     theme: kind === "project" ? "energy" : (current?.input.theme ?? ""),
     topicId: kind === "project" ? PROJECT_TOPIC : (current?.input.topicId ?? ""),

@@ -92,7 +92,7 @@ export default function LessonForm({ lang, limits, curriculumAvailable }: Props)
       if (res.ok && body && "lesson" in body) {
         reportAi(body.origin === "mock" ? "mock" : "worked");
         setCurrent({ lesson: body.lesson, input, reference: body.reference, label: { origin: body.origin }, unsaved: true });
-        router.push(lang === "en" ? "/kit?lang=en" : "/kit");
+        router.push(lang === "en" ? "/results?lang=en" : "/results");
         return; // stay in the waiting state while the next page opens
       }
       if (res.status >= 500) reportAi("failed");

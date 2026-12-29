@@ -13,7 +13,7 @@ import { DEMO_LESSON } from "@/lib/showcase";
 import { buildSlides } from "@/lib/slides";
 import { useJourney } from "../JourneyState";
 import { useLessonState, type CurrentLesson } from "../LessonState";
-import { Expert, Lines, MaterialsPart, Part, planButton, Safety } from "../results/CompleteLesson";
+import { Expert, Lines, MaterialsPart, NotesButton, Part, planButton, Safety } from "../results/CompleteLesson";
 import PlanHead from "../results/PlanHead";
 import { PrintArea, usePrint } from "../results/PrintCenter";
 import SlideMode from "../results/SlideMode";
@@ -36,6 +36,7 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
   const { find } = usePreparedLesson(lang);
   const [source, setSource] = useState<CurrentLesson | null>(null);
   const [slides, setSlides] = useState(false);
+  const [notes, setNotes] = useState(false);
   const { part, print } = usePrint();
   // Opening this page makes the project the plan that ACCESS, CONNECT and MEASURE work for.
   useEffect(() => setPlan("project"), [setPlan]);
@@ -65,28 +66,29 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
           title={t.title}
           meta={t.facts.slice(0, 3).map((f) => f.value).join(" · ")}
           programme={programmeName(bridge, PROJECT_TOPIC, lang)}
+          note={picks.connect || Object.keys(picks.kits).length ? c.updated : null}
           state={picks.connect || Object.keys(picks.kits).length ? "adapted" : "original"}
         >
           <p className="mt-5 border-t border-white/40 pt-4 font-bold text-sun print:border-line print:text-leaf">{t.questionTitle}</p>
           <p className="mt-1 max-w-4xl font-display text-2xl font-semibold leading-snug" data-question>{t.question}</p>
         </PlanHead>
         <Part title={c.objectives} id="objectives"><Lines items={[c.science, ...context.objectives]} className="text-lg" /></Part>
-        <Part title={c.weeks} id="activities">
+        <Part title={c.weeks} id="activities" action={<NotesButton lang={lang} on={notes} onChange={setNotes} />}>
           {visit && <p className="mb-3 font-semibold text-ochre" data-extra-time>{p.final.extraTime}</p>}
           <ol>
             {weeks.map((w) => (
-              <li key={w.id} className="grid gap-x-8 gap-y-3 border-t border-line py-5 first:border-t-0 first:pt-0 md:grid-cols-[9rem_1.2fr_1fr] print:break-inside-avoid print:grid-cols-[6.5rem_1.2fr_1fr] print:gap-x-5 print:py-3" data-week={w.id}>
+              <li key={w.id} className={`grid gap-x-8 gap-y-3 border-t border-line py-5 first:border-t-0 first:pt-0 ${notes ? "md:grid-cols-[9rem_1.2fr_1fr]" : "md:grid-cols-[9rem_1fr]"} print:break-inside-avoid print:grid-cols-[6.5rem_1.2fr_1fr] print:gap-x-5 print:py-3`} data-week={w.id}>
                 <div>
                   <p className="font-bold text-leaf">{format(t.week, { n: w.n })}</p>
                   <h3 className="font-display text-2xl font-semibold leading-tight">{w.w.name}</h3>
                   <p className="text-muted">{format(t.minutes, { n: w.minutes })}</p>
                 </div>
                 <div>
-                  <h4 className="font-sans text-sm font-bold text-muted">{c.students}</h4>
+                  <h4 className={`font-sans text-sm font-bold text-muted ${notes ? "" : "hidden print:block"}`}>{c.students}</h4>
                   <Lines items={w.students} />
                   <p className="mt-3 border-l-4 border-teal pl-3"><strong>{c.deliverable}:</strong> {w.w.evidence}</p>
                 </div>
-                <div>
+                <div className={notes ? "" : "hidden print:block"}>
                   <h4 className="font-sans text-sm font-bold text-muted">{c.teacher}</h4>
                   <Lines items={w.teacher} />
                 </div>
@@ -94,15 +96,15 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
             ))}
           </ol>
         </Part>
-        <Part title={c.equipment} id="equipment" change={{ href: plan.to("/kit"), label: c.change }}>
+        <Part title={c.equipment} id="equipment" change={plan.ready ? { href: plan.to("/kit"), label: c.change } : undefined}>
           <dl className="grid gap-x-8 gap-y-3 md:grid-cols-2">
             {weeks.map((w) => <div key={w.id}><dt className="font-bold">{title(w)}</dt><dd><Lines items={w.equipment} /></dd></div>)}
           </dl>
           {lesson && <Safety title={c.safety} items={lesson.materialsPreparation.safety} />}
         </Part>
-        <Part title={c.experts} id="experts" change={{ href: plan.to("/connect"), label: c.change }}>
+        {plan.ready && <Part title={c.experts} id="experts" change={{ href: plan.to("/connect"), label: c.change }}>
           <Expert lang={lang} mode={picks.connect} organisation={picks.organisation} />
-        </Part>
+        </Part>}
         {source && <MaterialsPart lang={lang} on={{ slides: () => setSlides(true), print }} note={lang === "en" ? c.bm : undefined} />}
         <Part title={c.assess} id="assessment">
           <dl className="grid gap-x-8 gap-y-3 md:grid-cols-2">
@@ -113,7 +115,9 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
           <button type="button" onClick={() => window.print()} className={planButton} data-print-project>{c.print}</button>
           <Link href={plan.to(bridge?.start === "programme" ? "/programme" : "/plan")} className="inline-flex min-h-11 items-center font-semibold text-muted underline" data-change-approach>{c.other}</Link>
         </div>
-        <PlanEnd href={plan.to("/measure")} label={c.next} />
+        {plan.ready
+        ? <PlanEnd href={plan.to("/measure")} label={c.next} />
+        : <PlanEnd href={plan.to("/kit")} label={c.toKit}><Link href={plan.to("/measure")} className="inline-flex min-h-11 items-center font-semibold text-leaf underline" data-skip>{c.skipKit}</Link></PlanEnd>}
       </div>
       {source && lesson && (
         <>

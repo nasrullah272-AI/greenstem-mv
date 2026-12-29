@@ -370,6 +370,114 @@
     ]
   },
   {
+    "id": "green-centre",
+    "kind": "invented",
+    "name": {
+      "ms": "Pusat Bangunan Hijau Contoh",
+      "en": "Example Green Building Centre"
+    },
+    "needs": [
+      "cooling",
+      "energy"
+    ],
+    "why": {
+      "ms": "Bangunan dengan teduhan, penebat dan pengudaraan",
+      "en": "A building with shading, insulation and ventilation"
+    },
+    "contact": null,
+    "note": null,
+    "partnerId": "SYN-01",
+    "opportunities": [
+      {
+        "id": "green-visit",
+        "category": "visit",
+        "provenance": "invented",
+        "mode": "schoolToExpert",
+        "needs": [
+          "cooling",
+          "energy"
+        ],
+        "what": {
+          "ms": "Lihat teduhan dan penebat pada bangunan sebenar.",
+          "en": "See shading and insulation on a real building."
+        },
+        "purpose": {
+          "ms": "Bandingkan bangunan sebenar dengan model murid.",
+          "en": "Compare a real building with the students' models."
+        },
+        "outcomes": [
+          {
+            "ms": "Mengenal pasti ciri penyejukan pasif",
+            "en": "Identify passive cooling features"
+          }
+        ],
+        "duration": {
+          "text": {
+            "ms": "Setengah hari, contoh rekaan",
+            "en": "Half a day, invented example"
+          },
+          "basis": "estimated"
+        },
+        "evidence": "systems-thinking",
+        "contact": null
+      }
+    ]
+  },
+  {
+    "id": "museum",
+    "kind": "invented",
+    "name": {
+      "ms": "Muzium Tenaga Contoh",
+      "en": "Example Energy Museum"
+    },
+    "needs": [
+      "cooling",
+      "energy"
+    ],
+    "why": {
+      "ms": "Pendidik muzium yang membawa demonstrasi haba",
+      "en": "A museum educator with heat demonstrations"
+    },
+    "contact": null,
+    "note": null,
+    "partnerId": "SYN-02",
+    "opportunities": [
+      {
+        "id": "museum-school",
+        "category": "workshop",
+        "provenance": "invented",
+        "mode": "expertToSchool",
+        "needs": [
+          "cooling",
+          "energy"
+        ],
+        "what": {
+          "ms": "Pendidik muzium menunjukkan cara haba bergerak.",
+          "en": "A museum educator shows how heat moves."
+        },
+        "purpose": {
+          "ms": "Murid mengaitkan demonstrasi dengan data mereka.",
+          "en": "Students connect the demonstration with their data."
+        },
+        "outcomes": [
+          {
+            "ms": "Menerangkan pemindahan haba",
+            "en": "Explain heat transfer"
+          }
+        ],
+        "duration": {
+          "text": {
+            "ms": "Satu waktu, contoh rekaan",
+            "en": "One lesson, invented example"
+          },
+          "basis": "estimated"
+        },
+        "evidence": "systems-thinking",
+        "contact": null
+      }
+    ]
+  },
+  {
     "id": "water",
     "kind": "invented",
     "name": {

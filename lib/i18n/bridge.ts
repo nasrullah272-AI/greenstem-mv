@@ -40,9 +40,9 @@ type Words = {
 export const BRIDGE_TEXT: Record<Lang, Words> = {
   ms: {
     titles: { curriculum: "Rancang PdP", programme: "Integrasikan Program Kelestarian" },
-    intros: { curriculum: "Mulakan dengan topik yang cikgu akan ajar.", programme: "Mulakan dengan program yang sudah ada di sekolah cikgu." },
+    intros: { curriculum: "Pilih tingkatan dan topik.", programme: "Pilih program yang sudah ada di sekolah." },
     subject: "Mata pelajaran", science: "Sains", scienceOnly: "Prototaip ini menyediakan Sains sahaja.", level: "Tingkatan", form: "Tingkatan {n}", topic: "Topik", sample: "Rekod sampel, bukan DSKP rasmi.", loading: "Topik tidak dapat dimuatkan sekarang.",
-    contextTitle: "Konteks yang mungkin sesuai", suggested: "CADANGAN", suggestedNote: "Belum disahkan dengan DSKP rasmi. Semak sebelum mengajar.",
+    contextTitle: "Pilih isu kelestarian", suggested: "CADANGAN", suggestedNote: "Semak dengan DSKP sebelum mengajar.",
     hasTitle: "Ada program kelestarian berkaitan di sekolah?", has: { yes: "Ya", no: "Tiada", unsure: "Tidak pasti" },
     noProblem: "Tiada masalah, cikgu! Mulakan dengan satu masalah sebenar di sekolah.",
     themeTitle: "Program itu tentang apa?", otherTheme: "Tema lain", otherNote: "Pilih topik yang cikgu rasa paling dekat. GreenSTEM tiada cadangan kaitan untuk tema ini.",
@@ -51,7 +51,7 @@ export const BRIDGE_TEXT: Record<Lang, Words> = {
     activity: "Aktiviti yang dijalankan", activityHint: "Jangan tulis nama murid.",
     resources: "Apa yang sudah ada?", resourceNames: { materials: "Bahan", activities: "Aktiviti", records: "Data", facilities: "Peralatan", partners: "Pakar" },
     memory: "Tidak disimpan dan tidak dihantar kepada AI.",
-    linkTitle: "Topik yang mungkin berkaitan", otherLink: "Pilih topik lain",
+    linkTitle: "Pilih topik", otherLink: "Pilih topik lain",
     planTitle: "Cadangan PdP", scienceForm: "Sains Tingkatan {n} · {topic}", focus: "Fokus kelestarian", esdTitle: "Kompetensi ESD", programme: "Program sekolah", programmeUse: "Gunakan data dan aktiviti program sedia ada.", outcome: "Hasil pembelajaran", outcomeText: "Cadangan penyelesaian berdasarkan bukti.", objectivesMore: "Lihat objektif dan padanan kurikulum", match: "Padanan kurikulum", temperature: "Suhu model yang lebih rendah bukan bukti penjimatan elektrik.", usesMore: "Lihat cara program digunakan", question: "Soalan utama", concepts: "Konsep STEM", dimensions: ["Alam sekitar", "Sosial", "Ekonomi"], ownObjective: "Tulis objektif sendiri bagi alam sekitar, sosial dan ekonomi.",
     usesTitle: "Cara program sekolah digunakan dalam PdP", usesActivity: "Titik mula: {activity}",
     stages: { engage: "Libat", explore: "Teroka", explain: "Terang", elaborate: "Kembang", evaluate: "Nilai" }, usesNone: "Tandakan sumber yang sudah ada di atas untuk melihat cara menggunakannya.",

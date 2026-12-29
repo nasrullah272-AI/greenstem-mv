@@ -61,8 +61,8 @@ export const ADAPT_TEXT: Record<Lang, Words> = {
         preparation: ["Cas dan cuba kamera terma. Tampal pita kertas kecil di tempat yang sama pada bumbung A dan B. Baca suhu pada pita, kerana kerajang berkilat memberi bacaan yang salah."],
         safety: ["Jangan halakan kamera terma ke arah matahari atau terus ke lampu haba."],
         stages: [
-          { id: "elaborate", afterTeacher: /^Minit 8/, afterStudent: /^Ujian 2/, teacher: ["Selepas bacaan minit 12, bantu sekurang-kurangnya dua kumpulan dengan perubahan berbeza merakam bumbung A dan B dari jarak dan sudut yang sama."], students: ["Rakam suhu permukaan bumbung A dan B pada pita kertas. Banding dengan suhu udara di dalam kotak."] },
-          { id: "evaluate", afterStudent: /^Bandingkan keputusan/, students: ["Terangkan mengapa permukaan yang panas tidak semestinya bermaksud udara di dalam sama panas."] },
+          { id: "elaborate", afterTeacher: /^Minit 8/, afterStudent: /^Ujian 2/, teacher: ["Selepas bacaan minit 12, bantu sekurang-kurangnya dua kumpulan dengan perubahan berbeza merakam bumbung A dan B dari jarak dan sudut yang sama."], students: ["Ukur suhu bumbung A dan B pada pita kertas. Bandingkan dengan suhu udara di dalam kotak."] },
+          { id: "evaluate", afterStudent: /^Bandingkan keputusan/, students: ["Bincangkan: jika bumbung panas, adakah udara di dalam pasti sama panas?"] },
         ],
         testSteps: ["Pada minit 12, rakam permukaan bumbung A dan B dengan kamera terma. Jangan buka atau alihkan kotak."],
         limits: ["Kamera terma mengukur suhu permukaan. Ia tidak mengukur suhu udara, penggunaan tenaga atau penjimatan elektrik."],
@@ -73,8 +73,8 @@ export const ADAPT_TEXT: Record<Lang, Words> = {
         materials: ["1 pencatat data suhu dengan dua saluran, untuk sepasang model A dan B. Jika tiada, baca termometer setiap 2 minit."],
         preparation: ["Tetapkan pencatat data supaya merekod setiap 30 saat. Pastikan dua penderia memberi bacaan hampir sama sebelum ujian."],
         stages: [
-          { id: "elaborate", afterTeacher: /^Minit 8/, afterStudent: /^Ujian 2/, teacher: ["Letakkan penderia pada kedudukan yang sama dengan termometer bagi satu pasangan model. Kumpulan lain mengukur seperti biasa."], students: ["Banding graf pencatat data dengan graf bacaan setiap 2 minit. Cari satu corak yang tidak kelihatan dalam bacaan 2 minit."] },
-          { id: "evaluate", afterStudent: /^Bandingkan keputusan/, students: ["Gunakan trend suhu, bukan satu bacaan sahaja, untuk menyokong cadangan."] },
+          { id: "elaborate", afterTeacher: /^Minit 8/, afterStudent: /^Ujian 2/, teacher: ["Letakkan penderia pada kedudukan yang sama dengan termometer bagi satu pasangan model. Kumpulan lain mengukur seperti biasa."], students: ["Bandingkan graf pencatat data dengan graf anda. Cari satu corak baharu."] },
+          { id: "evaluate", afterStudent: /^Bandingkan keputusan/, students: ["Gunakan corak suhu, bukan satu bacaan sahaja, sebagai bukti."] },
         ],
         testSteps: ["Mulakan pencatat data pada minit 0, bersama dengan jam randik, dan hentikan selepas minit 12."],
         limits: ["Pencatat data memberi lebih banyak bacaan daripada ujian yang sama. Ia tidak membuktikan kesan pada kelas sebenar."],
@@ -90,8 +90,8 @@ export const ADAPT_TEXT: Record<Lang, Words> = {
         materials: ["Ringkasan satu halaman untuk pakar: soalan kelas, data Ujian 1 dan lakaran reka bentuk"],
         preparation: ["Sahkan tarikh pakar mengikut prosedur sekolah. Hantar soalan murid lebih awal, tanpa nama murid.", "Jika pakar tidak dapat hadir, kumpulan menyemak reka bentuk kumpulan lain dengan soalan yang sama."],
         stages: [
-          { id: "explain", afterStudent: /^Terangkan laluan|^Semak semula/, students: ["Tulis satu soalan tentang reka bentuk anda untuk ditanya kepada pakar."] },
-          { id: "elaborate", afterTeacher: /^Minit 30/, afterStudent: /^Bandingkan perbezaan/, teacher: ["Dalam minit 30–40 yang sama, pakar mendengar dapatan awal dan menyoal sebab saintifik, kos, keselesaan dan kekangan bangunan. Pakar tidak memberi jawapan akhir."], students: ["Bentangkan dapatan awal kepada pakar dan catat satu soalan yang mencabar penaakulan anda.", "Tambah baik reka bentuk selepas maklum balas, dan nyatakan sebabnya."] },
+          { id: "explain", afterStudent: /^Terangkan laluan|^Semak semula/, students: ["Tulis satu soalan untuk pakar."] },
+          { id: "elaborate", afterTeacher: /^Minit 30/, afterStudent: /^Bandingkan perbezaan/, teacher: ["Dalam minit 30–40 yang sama, pakar mendengar dapatan awal dan menyoal sebab saintifik, kos, keselesaan dan kekangan bangunan. Pakar tidak memberi jawapan akhir."], students: ["Tunjukkan data kepada pakar. Catat satu soalannya.", "Baiki reka bentuk dan beri sebabnya."] },
         ],
         worksheet: [{ heading: "Maklum balas pakar", prompts: ["Catat soalan pakar. Apakah yang anda ubah atau kekalkan, dan apakah buktinya?"], responseLines: 4 }],
         assess: { stageId: "elaborate", method: "Respons kepada maklum balas pakar", lookFor: "Murid mempertahankan atau memperbaiki cadangan dengan bukti, bukan sekadar menerima pandangan pakar." },
@@ -101,7 +101,7 @@ export const ADAPT_TEXT: Record<Lang, Words> = {
         preparation: ["Uji sambungan dahulu. Hantar tiga soalan murid dan data tanpa nama kepada pakar sebelum sesi.", "Jika internet atau pakar tidak tersedia, gunakan jawapan bertulis pakar, atau minta kumpulan lain bertanya soalan yang sama."],
         stages: [
           { id: "explain", afterStudent: /^Terangkan laluan|^Semak semula/, students: ["Tulis satu soalan untuk pakar. Kelas memilih tiga soalan terbaik."] },
-          { id: "elaborate", afterTeacher: /^Minit 30/, afterStudent: /^Bandingkan perbezaan/, teacher: ["Dalam minit 30–40 yang sama, jalankan sesi maya kira-kira 10 minit. Dua kumpulan menunjukkan data, dan pakar bertanya soalan."], students: ["Tunjukkan bukti awal kepada pakar dan catat maklum balasnya.", "Tambah baik reka bentuk selepas sesi, dan nyatakan sebabnya."] },
+          { id: "elaborate", afterTeacher: /^Minit 30/, afterStudent: /^Bandingkan perbezaan/, teacher: ["Dalam minit 30–40 yang sama, jalankan sesi maya kira-kira 10 minit. Dua kumpulan menunjukkan data, dan pakar bertanya soalan."], students: ["Tunjukkan data kepada pakar. Catat maklum balasnya.", "Baiki reka bentuk dan beri sebabnya."] },
         ],
         worksheet: [{ heading: "Sesi maya dengan pakar", prompts: ["Soalan kami, jawapan pakar dan satu perkara yang kami perbaiki."], responseLines: 4 }],
         assess: { stageId: "elaborate", method: "Soalan dan penambahbaikan selepas sesi maya", lookFor: "Soalan berpunca daripada data murid, dan penambahbaikan disertakan sebab." },
@@ -148,7 +148,7 @@ export const ADAPT_TEXT: Record<Lang, Words> = {
       schoolToExpert: { name: "Lawatan pendidikan", look: "Murid membandingkan pemerhatian dengan bukti eksperimen, kemudian memperbaiki reka bentuk.", competency: "systems-thinking" },
     },
     expertise: {
-      building: { name: "Pakar bangunan lestari atau jurutera perkhidmatan bangunan", help: ["Strategi penyejukan pasif", "Tafsiran bukti eksperimen", "Kekangan bangunan sebenar", "Kos dan kesan alam sekitar"] },
+      building: { name: "Pakar bangunan lestari", help: ["Strategi penyejukan pasif", "Tafsiran bukti eksperimen", "Kekangan bangunan sebenar", "Kos dan kesan alam sekitar"] },
       energy: { name: "Pakar tenaga", help: ["Cara tenaga digunakan di sekolah", "Pilihan yang boleh diukur", "Kos dan kesan"] },
       water: { name: "Pakar pengurusan air", help: ["Punca pembaziran air", "Cara menguji penyelesaian", "Kos dan penjagaan"] },
       ecology: { name: "Ahli ekologi", help: ["Hidupan dan habitat setempat", "Kaedah pemerhatian", "Kesan perubahan kepada ekosistem"] },

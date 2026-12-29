@@ -33,7 +33,7 @@ import SummaryTab from "./SummaryTab";
 const TABS = ["summary", "guide", "decision", "assessment"] as const;
 type Tab = (typeof TABS)[number];
 
-/** The complete Lesson Plan, and one fold for editing, saving and downloading it. */
+/** The Daily Lesson Plan, and one fold for editing, saving and downloading it. */
 export default function ResultsView({ lang }: { lang: Lang }) {
   const { current } = useLessonState();
   const adapted = useAdapted();
@@ -114,6 +114,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
         title={lesson.title}
         meta={`${r.form} ${input.form} · ${input.durationMinutes} ${r.minutes}`}
         programme={programmeName(bridge, input.topicId, lang) ?? lesson.programme?.name ?? null}
+        note={lesson.manual || lesson.adapted ? ct.updated : null}
         state={lesson.manual ? "manual" : lesson.adapted ? "adapted" : "original"}
       />
       <CompleteLesson
@@ -121,6 +122,7 @@ export default function ResultsView({ lang }: { lang: Lang }) {
         lang={lang}
         to={plan.to}
         picks={plan.picks}
+        ready={plan.ready}
         materials={{ slides: () => setSlidesOpen(true), print }}
       />
       <details className="border-y border-line" data-full>
@@ -208,7 +210,9 @@ export default function ResultsView({ lang }: { lang: Lang }) {
         </div>
       </details>
       <p><Link href={plan.to(bridge?.start === "programme" ? "/programme" : "/plan")} className="inline-flex min-h-11 items-center font-semibold text-muted underline" data-change-approach>{ct.other}</Link></p>
-      <PlanEnd href={plan.to("/measure")} label={ct.next} />
+      {plan.ready
+        ? <PlanEnd href={plan.to("/measure")} label={ct.next} />
+        : <PlanEnd href={plan.to("/kit")} label={ct.toKit}><Link href={plan.to("/measure")} className="inline-flex min-h-11 items-center font-semibold text-leaf underline" data-skip>{ct.skipKit}</Link></PlanEnd>}
     </div>
     {slidesOpen && (
       <SlideMode

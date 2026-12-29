@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { Picks } from "@/lib/adapt";
 import type { Lang } from "@/lib/i18n";
 import { PLAN_TEXT } from "@/lib/i18n/plan";
@@ -12,16 +12,23 @@ import { Line, List } from "./ui";
 export const planButton = "min-h-12 border-2 border-brand bg-white px-5 font-bold text-brand hover:bg-brand-soft";
 
 /** One part of the complete plan. The plan is read from top to bottom; nothing here opens another page of the plan. */
-export function Part({ title, id, change, children }: { title: string; id: string; change?: { href: string; label: string }; children: ReactNode }) {
+export function Part({ title, id, change, action, children }: { title: string; id: string; action?: ReactNode; change?: { href: string; label: string }; children: ReactNode }) {
   return (
     <section aria-labelledby={`part-${id}`} className={`bg-white p-5 sm:p-7 print:p-0 ${id === "materials" ? "print:hidden" : ""}`} data-plan-part={id}>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-6">
         <h2 id={`part-${id}`} className="text-2xl">{title}</h2>
+        {action}
         {change && <Link href={change.href} className="inline-flex min-h-11 items-center font-semibold text-leaf underline print:hidden" data-change={id}>{change.label}<span className="sr-only">: {title}</span></Link>}
       </div>
       {children}
     </section>
   );
+}
+
+/** The plan shows what students do. The teacher's notes are one press away, and always printed. */
+export function NotesButton({ lang, on, onChange }: { lang: Lang; on: boolean; onChange: (on: boolean) => void }) {
+  const t = PLAN_TEXT[lang].complete;
+  return <button type="button" aria-pressed={on} onClick={() => onChange(!on)} className="min-h-11 font-semibold text-leaf underline print:hidden" data-notes>{on ? t.noNotes : t.notes}</button>;
 }
 
 /** Safety is never folded away. */
@@ -62,26 +69,27 @@ export function Expert({ lang, mode, organisation }: { lang: Lang; mode: Picks["
   );
 }
 
-/** The complete Lesson Plan on one page: objectives, activities by time, equipment, expert, materials, assessment. */
-export default function CompleteLesson({ lesson, lang, to, materials, picks }: { lesson: Lesson; lang: Lang; to: (path: string) => string; materials: Materials; picks: Picks }) {
+/** The Daily Lesson Plan on one page: objectives, activities by time, equipment, expert, materials, assessment. */
+export default function CompleteLesson({ lesson, lang, to, materials, picks, ready }: { lesson: Lesson; lang: Lang; to: (path: string) => string; materials: Materials; picks: Picks; ready: boolean }) {
   const p = PLAN_TEXT[lang];
   const t = p.complete;
   const c = lesson.curriculum;
   const m = lesson.materialsPreparation;
+  const [notes, setNotes] = useState(false);
   return (
     <>
       <Part title={t.objectives} id="objectives">
         <List items={lesson.objectives} className="text-lg" />
         <p className="mt-4 border-t border-line pt-3"><strong>{t.curriculum}:</strong> {c.learningStandardCode} {c.learningStandardText}{c.validationStatus === "sample" && <span className="text-muted"> ({t.sample})</span>}</p>
       </Part>
-      <Part title={t.activities} id="activities">
+      <Part title={t.activities} id="activities" action={<NotesButton lang={lang} on={notes} onChange={setNotes} />}>
         <ol>
           {lesson.teachingSequence.map((s) => (
-            <li key={s.id} className="grid gap-x-8 gap-y-3 border-t border-line py-4 first:border-t-0 first:pt-0 md:grid-cols-[8rem_1.2fr_1fr]" data-stage={s.id}>
+            <li key={s.id} className={`grid gap-x-8 gap-y-3 border-t border-line py-4 first:border-t-0 first:pt-0 ${notes ? "md:grid-cols-[8rem_1.2fr_1fr]" : "md:grid-cols-[8rem_1fr] print:grid-cols-[8rem_1.2fr_1fr]"}`} data-stage={s.id}>
               <p><strong className="block font-display text-2xl font-semibold text-leaf">{s.name}</strong><span className="font-bold">{s.minutes}′</span></p>
               {([[t.students, s.studentActions], [t.teacher, s.teacherActions]] as const).map(([k, xs]) => (
-                <div key={k}>
-                  <h3 className="font-sans text-sm font-bold text-muted">{k}</h3>
+                <div key={k} className={k === t.teacher && !notes ? "hidden print:block" : ""}>
+                  <h3 className={`font-sans text-sm font-bold text-muted ${notes ? "" : "hidden print:block"}`}>{k}</h3>
                   <Lines items={xs} />
                 </div>
               ))}
@@ -89,7 +97,7 @@ export default function CompleteLesson({ lesson, lang, to, materials, picks }: {
           ))}
         </ol>
       </Part>
-      <Part title={t.equipment} id="equipment" change={{ href: to("/kit"), label: t.change }}>
+      <Part title={t.equipment} id="equipment" change={ready ? { href: to("/kit"), label: t.change } : undefined}>
         <Lines items={m.materials} className="gap-x-10 md:columns-2" />
         <Safety title={t.safety} items={m.safety} />
         <details className="mt-3">
@@ -97,11 +105,11 @@ export default function CompleteLesson({ lesson, lang, to, materials, picks }: {
           <Lines items={m.preparation} />
         </details>
       </Part>
-      <Part title={t.experts} id="experts" change={{ href: to("/connect"), label: t.change }}>
+      {ready && <Part title={t.experts} id="experts" change={{ href: to("/connect"), label: t.change }}>
         <Expert lang={lang} mode={picks.connect} organisation={picks.organisation} />
         {lesson.enrichment && <div className="mt-3"><EnrichmentCard x={lesson.enrichment} lang={lang} /></div>}
         {lesson.manual && <div className="mt-3" data-manual><h3 className="font-bold">{p.final.manual}</h3><Lines items={lesson.manual} /></div>}
-      </Part>
+      </Part>}
       <MaterialsPart lang={lang} on={materials} note={lang !== lesson.language && lesson.language === "ms" ? t.bm : undefined} />
       <Part title={t.assess} id="assessment">
         <dl className="grid gap-x-8 gap-y-3 md:grid-cols-2">

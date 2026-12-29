@@ -305,10 +305,10 @@
         "validationStatus": "sample"
       },
       "objectives": [
-        "Membina hipotesis tentang cara satu perubahan pasif mempengaruhi kenaikan suhu udara dalam model kelas.",
-        "Mereka bentuk, membina dan menguji satu perubahan pasif secara adil dengan model kawalan.",
-        "Menganalisis data suhu dan menerangkannya menggunakan konduksi, perolakan dan sinaran.",
-        "Mencadangkan satu pilihan berdasarkan data kelas, kos dan kesan alam sekitar, serta menyatakan had bukti."
+        "Menulis hipotesis tentang kesan satu perubahan terhadap suhu udara dalam model kelas.",
+        "Membina dan menguji satu perubahan secara adil.",
+        "Menerangkan data suhu menggunakan konduksi, perolakan dan sinaran.",
+        "Mencadangkan satu pilihan berdasarkan data, kos dan kesan alam sekitar."
       ],
       "successCriteria": [
         "Saya boleh menulis hipotesis yang boleh diuji, dengan sebab saintifik.",
@@ -357,8 +357,8 @@
             "Terima semua ramalan. Jangan beritahu pilihan yang dijangka paling berkesan."
           ],
           "studentActions": [
-            "Kenal pasti laluan haba masuk ke dalam kelas.",
-            "Tulis ramalan awal dan satu sebab saintifik."
+            "Cari dari mana haba masuk ke dalam kelas.",
+            "Tulis satu ramalan dan sebabnya."
           ]
         },
         {
@@ -372,9 +372,9 @@
           ],
           "studentActions": [
             "Sediakan dua model kelas yang sama, A dan B.",
-            "Ujian 1 (padanan): rekod suhu udara A dan B setiap 2 minit selama 12 minit.",
-            "Pilih atau reka satu perubahan untuk model B. Lakar dan namakan bahan.",
-            "Tulis hipotesis kumpulan sebelum menguji perubahan itu."
+            "Ujian 1: catat suhu udara A dan B setiap 2 minit selama 12 minit.",
+            "Pilih satu perubahan untuk model B. Lakar dan namakan bahan.",
+            "Tulis hipotesis sebelum menguji."
           ]
         },
         {
@@ -387,8 +387,8 @@
             "Tanya: Mengapakah A dan B mungkin sedikit berbeza walaupun belum diubah?"
           ],
           "studentActions": [
-            "Tandakan laluan sinaran, konduksi dan perolakan pada lakaran model.",
-            "Terangkan laluan haba yang cuba dikurangkan oleh reka bentuk anda.",
+            "Tandakan sinaran, konduksi dan perolakan pada lakaran.",
+            "Terangkan laluan haba yang anda cuba kurangkan.",
             "Semak semula hipotesis dan reka bentuk jika perlu."
           ]
         },
@@ -404,9 +404,9 @@
           ],
           "studentActions": [
             "Pasang satu perubahan pada model B sahaja.",
-            "Ujian 2: rekod suhu udara A dan B setiap 2 minit selama 12 minit, dengan cara yang sama.",
+            "Ujian 2: catat suhu udara A dan B sekali lagi dengan cara yang sama.",
             "Lukis graf dan kira kenaikan suhu A dan B.",
-            "Bandingkan perbezaan dalam Ujian 1 dan Ujian 2.",
+            "Bandingkan perbezaan Ujian 1 dan Ujian 2.",
             "Lakar satu penambahbaikan dan nyatakan sebabnya."
           ]
         },
@@ -421,8 +421,8 @@
           ],
           "studentActions": [
             "Bandingkan keputusan semua kumpulan.",
-            "Timbang prestasi yang diukur, kos bahan dan kesan alam sekitar.",
-            "Bentangkan satu cadangan, bukti dan had bukti itu."
+            "Timbang keputusan, kos dan kesan alam sekitar.",
+            "Bentangkan satu cadangan dan buktinya. Nyatakan apa yang belum pasti."
           ]
         }
       ],
@@ -996,10 +996,10 @@
         "validationStatus": "sample"
       },
       "objectives": [
-        "Mentafsir rekod program tenaga sekolah dan menyatakan hadnya.",
-        "Mereka bentuk, membina dan menguji satu perubahan pasif secara adil dengan model kawalan.",
-        "Menganalisis data suhu dan menerangkannya menggunakan konduksi, perolakan dan sinaran.",
-        "Mencadangkan satu tindakan untuk pelan tindakan program, berdasarkan bukti, alam sekitar, sosial dan ekonomi."
+        "Membaca rekod tenaga sekolah dan menyatakan hadnya.",
+        "Membina dan menguji satu perubahan secara adil.",
+        "Menerangkan data suhu menggunakan konduksi, perolakan dan sinaran.",
+        "Mencadangkan satu tindakan untuk program sekolah berdasarkan bukti, alam sekitar, sosial dan ekonomi."
       ],
       "successCriteria": [
         "Saya boleh menyatakan apa yang ditunjukkan dan tidak ditunjukkan oleh rekod program.",
@@ -1049,8 +1049,8 @@
           ],
           "studentActions": [
             "Pilih satu bilik daripada rekod audit dan beri satu sebab.",
-            "Namakan satu perkara yang tidak dapat dipastikan daripada rekod elektrik.",
-            "Tulis ramalan awal dan satu sebab saintifik."
+            "Sebut satu perkara yang rekod elektrik tidak dapat beritahu kita.",
+            "Tulis satu ramalan dan sebabnya."
           ]
         },
         {
@@ -1064,9 +1064,9 @@
           ],
           "studentActions": [
             "Sediakan dua model kelas yang sama, A dan B.",
-            "Ujian 1 (padanan): rekod suhu udara A dan B setiap 2 minit selama 12 minit.",
-            "Pilih atau reka satu perubahan untuk model B yang sesuai dengan bilik yang dipilih. Lakar dan namakan bahan.",
-            "Tulis hipotesis kumpulan sebelum menguji perubahan itu."
+            "Ujian 1: catat suhu udara A dan B setiap 2 minit selama 12 minit.",
+            "Pilih satu perubahan untuk model B yang sesuai dengan bilik itu. Lakar dan namakan bahan.",
+            "Tulis hipotesis sebelum menguji."
           ]
         },
         {
@@ -1079,8 +1079,8 @@
             "Kembali kepada rekod audit. Tanya: Laluan haba manakah yang mungkin paling penting di bilik itu? Mengapa kita masih perlu menguji?"
           ],
           "studentActions": [
-            "Tandakan laluan sinaran, konduksi dan perolakan pada lakaran model.",
-            "Terangkan laluan haba yang cuba dikurangkan, dan padankannya dengan catatan audit.",
+            "Tandakan sinaran, konduksi dan perolakan pada lakaran.",
+            "Terangkan laluan haba yang anda cuba kurangkan. Kaitkan dengan catatan audit.",
             "Semak semula hipotesis dan reka bentuk jika perlu."
           ]
         },
@@ -1096,9 +1096,9 @@
           ],
           "studentActions": [
             "Pasang satu perubahan pada model B sahaja.",
-            "Ujian 2: rekod suhu udara A dan B setiap 2 minit selama 12 minit, dengan cara yang sama.",
+            "Ujian 2: catat suhu udara A dan B sekali lagi dengan cara yang sama.",
             "Lukis graf dan kira kenaikan suhu A dan B.",
-            "Bandingkan perbezaan dalam Ujian 1 dan Ujian 2.",
+            "Bandingkan perbezaan Ujian 1 dan Ujian 2.",
             "Lakar satu penambahbaikan dan nyatakan sebabnya."
           ]
         },
@@ -1113,9 +1113,9 @@
           ],
           "studentActions": [
             "Bandingkan keputusan semua kumpulan.",
-            "Timbang prestasi yang diukur, kesan kepada pengguna bilik, kos bahan dan kesan alam sekitar.",
-            "Bentangkan satu cadangan, bukti dan had bukti itu.",
-            "Lengkapkan satu baris pelan tindakan secara individu."
+            "Timbang keputusan, kos, kesan kepada pengguna bilik dan alam sekitar.",
+            "Bentangkan satu cadangan dan buktinya. Nyatakan apa yang belum pasti.",
+            "Lengkapkan satu baris pelan tindakan sendiri."
           ]
         }
       ],

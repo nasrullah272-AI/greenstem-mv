@@ -193,12 +193,12 @@ const TOPIC_NAMES: Record<Lang, Record<TopicId, string>> = {
   en: { "f1-air-larutan": "Water and solutions", "f1-sel-organisma": "Cells and organisms", "f2-haba-suhu": "Heat and temperature", "f2-ekosistem": "Ecosystems and biodiversity", "f3-elektrik-tenaga": "Electricity and energy", "f3-bahan-kitar-semula": "Materials and recycling" },
 };
 
-/** Where both ways meet: one question, two approaches. The one that is pressed becomes the plan and leads to ACCESS. */
+/** Where both ways meet: one question, two approaches. The one that is pressed becomes the plan and is shown at once. */
 function Approach({ lang, b, limits }: { lang: Lang; b: Bridge; limits: FormLimits }) {
   const t = BRIDGE_TEXT[lang];
   const p = PLAN_TEXT[lang].approach;
   const { journey, setClass } = useJourney();
-  const { setPlan, setChoices } = useLessonState();
+  const { setPlan, setChoices, setResourced } = useLessonState();
   const router = useRouter();
   const prepared = usePreparedLesson(lang);
   const context = contextOf(b.context);
@@ -208,7 +208,8 @@ function Approach({ lang, b, limits }: { lang: Lang; b: Bridge; limits: FormLimi
     if (ready) {
       // A plan prepared here starts with no choices. "Continue your plan" on the homepage keeps the earlier ones.
       setChoices(ready, NO_PICKS);
-      if (await prepared.load(ready)) go("/kit");
+      setResourced(ready, false);
+      if (await prepared.load(ready)) go("/results");
       return;
     }
     const now = journey.classInfo ?? initialValues(lang, limits);
@@ -218,8 +219,9 @@ function Approach({ lang, b, limits }: { lang: Lang; b: Bridge; limits: FormLimi
   };
   const project = () => {
     setChoices(PROJECT_KEY, NO_PICKS);
+    setResourced(PROJECT_KEY, false);
     setPlan("project");
-    go("/kit");
+    go("/project");
   };
   return (
     <section aria-labelledby="approach-title" className="border-t-[6px] border-teal pt-6" data-plan>
@@ -241,7 +243,7 @@ function Card({ lang, id, scene, words, note, choose, onPick }: { lang: Lang; id
       <span className="flex flex-1 items-center justify-between gap-4 px-5 py-4">
         <span>
           <span className="block font-display text-2xl font-semibold text-leaf">{words[0]}</span>
-          <span className="block text-lg font-bold">{words[1]}</span>
+          {words[1] && <span className="block text-lg font-bold">{words[1]}</span>}
           <span className="block text-muted">{words[2]}</span>
           {note && <span className="mt-1 block text-sm font-semibold text-ochre">{note}</span>}
         </span>

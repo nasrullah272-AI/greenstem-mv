@@ -98,12 +98,12 @@ Both lessons also open directly from the bottom of the homepage.
 
 Works offline. Do not refresh: an unsaved plan is held in the open tab.
 
-1. Homepage → **Mulakan dengan kurikulum** → Tingkatan 2 → Haba dan suhu → **Lesson Plan: Pilih**.
-2. Thermal camera → **Teruskan ke LocalConnect** → **Jemput Pakar ke Sekolah** → **Lihat Rancangan PdP Lengkap**. Point to the coloured lines in Kembang.
-3. **Teruskan ke Pentaksiran Murid** → **Gunakan Kelas Contoh**. Change one student's TP; the summary changes.
-4. **Lihat Laporan Prestasi Murid** → **Cetak**.
+1. Homepage → **Mulakan dengan kurikulum** → Tingkatan 2 → Haba dan suhu → **Rancangan Pengajaran Harian: Pilih**. The plan opens.
+2. **Seterusnya: Peralatan** → thermal camera → **Seterusnya: Pakar** → **Jemput Pakar ke Sekolah** → pick one from the list → **Lihat Rancangan Dikemas Kini**. Point to the coloured lines in Kembang.
+3. **Seterusnya: Taksir Murid** → **Gunakan Kelas Contoh**. Change one student's TP; the summary changes.
+4. **Seterusnya: Laporan** → **Cetak Laporan**.
 
-For PBL, choose **PBL** in step 1 and **Lawatan Pendidikan** in step 2; point to weeks 2 to 4.
+For PBL, choose **Projek (PBL)** in step 1 and **Lawatan Pendidikan** in step 2; point to weeks 2 to 4.
 Do not say that AI adapted the plan: these are prepared templates. The class and the results are invented.
 
 ## Questions to expect

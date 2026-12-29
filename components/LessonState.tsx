@@ -50,6 +50,9 @@ type LessonState = {
   /** Choices for each plan. Memory only: a reload clears them. */
   choicesOf: (key: string) => Picks;
   setChoices: (key: string, value: Partial<Picks>) => void;
+  /** Plans whose teacher has finished, or skipped, equipment and experts. Their next step is assessment. */
+  resourced: Record<string, boolean>;
+  setResourced: (key: string, value: boolean) => void;
   markSaved: (id: string) => void;
   markUnsaved: () => void;
   /** Replaces one section and leaves everything else, including other edits, as it is. */
@@ -62,6 +65,8 @@ export function LessonStateProvider({ children }: { children: ReactNode }) {
   const [current, setCurrentLesson] = useState<CurrentLesson | null>(null);
   const [plan, setPlanKind] = useState<PlanKind | null>(null);
   const [all, setAll] = useState<Record<string, Picks>>({});
+  const [resourced, setDone] = useState<Record<string, boolean>>({});
+  const setResourced = useCallback((key: string, value: boolean) => setDone((x) => ({ ...x, [key]: value })), []);
 
   const setCurrent = useCallback<LessonState["setCurrent"]>((value, picks) => {
     setCurrentLesson(value);
@@ -93,7 +98,7 @@ export function LessonStateProvider({ children }: { children: ReactNode }) {
 
   const markUnsaved = useCallback(() => setCurrentLesson((prev) => prev && { ...prev, unsaved: true }), []);
 
-  return <Context.Provider value={{ current, setCurrent, plan, setPlan, choicesOf, setChoices, markSaved, markUnsaved, replaceSection }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ current, setCurrent, plan, setPlan, choicesOf, setChoices, resourced, setResourced, markSaved, markUnsaved, replaceSection }}>{children}</Context.Provider>;
 }
 
 export function useLessonState(): LessonState {

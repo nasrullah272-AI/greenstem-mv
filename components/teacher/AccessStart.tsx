@@ -90,7 +90,7 @@ export default function AccessStart({ lang }: { lang: Lang }) {
           </details>
         )}
       </section>
-      <NextBar href={plan.to("/connect")} label={a.next} skip={plan.kind ? { href: plan.href, label: a.skip } : undefined} />
+      <NextBar href={plan.to("/connect")} label={a.next} skip={plan.kind ? { href: plan.href, label: a.skip, onClick: () => { plan.pick({ connect: null, organisation: null }); plan.settle(); } } : undefined} />
     </div>
   );
 }

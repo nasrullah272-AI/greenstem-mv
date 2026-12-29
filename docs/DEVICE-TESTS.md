@@ -10,7 +10,7 @@ Belum dilakukan oleh sesiapa. Tulis tarikh, peranti dan keputusan. / Nobody has 
 5. Ruang KPM: buka simulasi, pastikan label kekal kelihatan, kemudian kembali kepada keadaan sebenar.
 6. Simulator What-if: pilih “Jika satu kit rosak atau lewat”, gerakkan kelewatan ke 4 minggu. Skrin mesti menunjukkan 5/6 sekolah. Halaman utama: gambar bertukar setiap 7 saat, butang jeda berfungsi, dan tulisan tidak bergerak.
 7. Buka pelajaran Cool School, eksport PowerPoint dan buka dalam Microsoft PowerPoint.
-8. Mulakan dengan kurikulum → Tingkatan 2 → Haba dan suhu → Lesson Plan → kamera terma → Teruskan → Jemput Pakar → Lihat Rancangan Lengkap → Pentaksiran → Kelas Contoh → tukar satu TP → Laporan → Cetak. Laporan mesti satu muka A4 dan TP yang ditukar mesti betul.
+8. Mulakan dengan kurikulum → Tingkatan 2 → Haba dan suhu → Rancangan Pengajaran Harian → Seterusnya: Peralatan → kamera terma → Seterusnya: Pakar → Jemput Pakar → Lihat Rancangan Dikemas Kini → Pentaksiran → Kelas Contoh → tukar satu TP → Laporan → Cetak. Laporan mesti satu muka A4 dan TP yang ditukar mesti betul.
 
 ## Telefon (kira-kira 10 minit)
 1. Buka pautan pratonton dalam Chrome atau Safari. Log masuk Vercel jika diminta.

@@ -53,7 +53,7 @@ describe("LocalConnect opportunities (V3.1)", () => {
       const kinds = found.map((o) => o.kind);
       expect(kinds).toEqual([...kinds].sort().reverse());
     }
-    expect(matchOrganisations("cooling").map((o) => o.id)).toEqual(["st", "utm", "engineers", "university"]);
+    expect(matchOrganisations("cooling").map((o) => o.id)).toEqual(["st", "utm", "engineers", "university", "green-centre", "museum"]);
     expect(matchOrganisations("cooling")[0]!.opportunities[0]!.id).toBe("st-visit");
     expect(matchOrganisations("water").map((o) => o.id)).toEqual(["water"]);
     expect([needOf("f2-haba-suhu"), needOf("other"), needOf(undefined)]).toEqual(["cooling", null, null]);

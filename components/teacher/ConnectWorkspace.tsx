@@ -15,13 +15,13 @@ import { usePlan } from "../usePlan";
 import NextBar from "./NextBar";
 import Pathways from "./Pathways";
 import ServiceHead from "./ServiceHead";
-import Suggestion, { suggestionFor } from "./Suggestion";
+import Suggestions, { suggestionsFor } from "./Suggestion";
 
 const EXPERT_OF_NEED = { cooling: "building", energy: "energy", water: "water" } as const;
 const NEED_OF_THEME: Record<string, Need | undefined> = { energy: "energy", water: "water" };
 
 /**
- * CONNECT: three photographs, one suggestion for the one that is chosen, and on to the complete plan. It contacts nobody.
+ * CONNECT: three photographs, a short list for the one that is chosen, and on to the updated plan. It contacts nobody.
  */
 export default function ConnectWorkspace({ lang }: { lang: Lang }) {
   const t = CONNECT_TEXT[lang];
@@ -35,7 +35,7 @@ export default function ConnectWorkspace({ lang }: { lang: Lang }) {
   const need = plan.kind ? (needOf(plan.topicId) ?? NEED_OF_THEME[plan.theme] ?? null) : asked;
   const expertise = ADAPT_TEXT[lang].expertise[plan.kind ? expertiseFor(plan.theme, plan.topicId) : EXPERT_OF_NEED[asked]].name;
   const form = plan.kind === "lesson" ? current!.input.form : plan.kind === "project" ? 2 : (journey.classInfo?.form ?? null);
-  const choose = (mode: ArrangementId | null) => plan.pick({ connect: mode, organisation: mode && (suggestionFor(need, mode)?.o.id ?? null) });
+  const choose = (mode: ArrangementId | null) => plan.pick({ connect: mode, organisation: mode && (suggestionsFor(need, mode)[0]?.o.id ?? null) });
   return (
     <div className="flex flex-col gap-6">
       <ServiceHead lang={lang} pillar="connect" brand="LocalConnect" />
@@ -54,9 +54,9 @@ export default function ConnectWorkspace({ lang }: { lang: Lang }) {
       )}
       <p className="text-lg" data-expertise>{p.suggested}: <strong>{expertise}</strong></p>
       <Pathways lang={lang} value={connect} onChange={choose} />
-      {connect && <Suggestion lang={lang} need={need} mode={connect} expertise={expertise} classInfo={form ? { form } : null} />}
+      {connect && <Suggestions lang={lang} need={need} mode={connect} value={plan.picks.organisation} onChange={(organisation) => plan.pick({ organisation })} expertise={expertise} classInfo={form ? { form } : null} />}
       {plan.kind
-        ? <NextBar href={plan.href} label={p.next} skip={{ href: plan.href, label: p.skip, onClick: () => choose(null) }} />
+        ? <NextBar href={plan.href} label={p.next} onNext={plan.settle} skip={{ href: plan.href, label: p.skip, onClick: () => { choose(null); plan.settle(); } }} />
         : <NextBar href={plan.to("/plan")} label={p.planFirst} />}
     </div>
   );

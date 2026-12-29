@@ -27,9 +27,9 @@ describe("one plan, adapted by the teacher's choices (SPEC 18.30)", () => {
   it.each(SUPPORTED)("%s: equipment and the expert reach the real activities, worksheet and assessment", (id) => {
     const l = adaptLesson(lesson(id), id, FULL);
     const elaborate = l.teachingSequence[3];
-    expect(elaborate.studentActions.join()).toMatch(/KitShare: Rakam suhu permukaan.*KitShare: Banding graf pencatat data.*LocalConnect: Bentangkan dapatan awal/);
+    expect(elaborate.studentActions.join()).toMatch(/KitShare: Ukur suhu bumbung.*KitShare: Bandingkan graf pencatat data.*LocalConnect: Tunjukkan data/);
     // Straight after the test it belongs to, not at the end of the list.
-    expect(elaborate.studentActions.findIndex((x) => x.includes("Rakam suhu permukaan"))).toBe(elaborate.studentActions.findIndex((x) => x.startsWith("Ujian 2")) + 1);
+    expect(elaborate.studentActions.findIndex((x) => x.includes("Ukur suhu bumbung"))).toBe(elaborate.studentActions.findIndex((x) => x.startsWith("Ujian 2")) + 1);
     expect(l.materialsPreparation.materials.join()).toMatch(/kamera terma.*pencatat data suhu.*milik sekolah/);
     expect(l.challenge!.testSteps.filter((x) => ADDED.test(x))).toHaveLength(2);
     expect(l.worksheet.sections.slice(lesson(id).worksheet.sections.length).map((s) => s.heading.split(":")[0])).toEqual(["KitShare", "KitShare", "LocalConnect"]);
@@ -62,7 +62,7 @@ describe("one plan, adapted by the teacher's choices (SPEC 18.30)", () => {
     const without = JSON.stringify(adaptLesson(lesson("E-04"), "E-04", { ...FULL, kits: { loggers: "own" } }));
     expect(without).not.toMatch(/kamera terma/i);
     expect(without).toMatch(/pencatat data/);
-    expect(without).toMatch(/LocalConnect: Bentangkan/);
+    expect(without).toMatch(/LocalConnect: Tunjukkan/);
     expect(added(adaptLesson(lesson("E-04"), "E-04", NO_PICKS))).toBe(0);
   });
   it("a teacher's own edit stays, even when the line a template follows was rewritten", () => {
@@ -70,7 +70,7 @@ describe("one plan, adapted by the teacher's choices (SPEC 18.30)", () => {
     mine.teachingSequence[3].studentActions[1] = "Ayat guru sendiri.";
     const l = adaptLesson(mine, "E-04", FULL);
     expect(l.teachingSequence[3].studentActions).toContain("Ayat guru sendiri.");
-    expect(l.teachingSequence[3].studentActions.join()).toMatch(/Rakam suhu permukaan/);
+    expect(l.teachingSequence[3].studentActions.join()).toMatch(/Ukur suhu bumbung/);
   });
   it("KitDirect: a substitute replaces the item, a missing one is marked, an unused option is explained", () => {
     const m = adaptLesson(lesson("E-04"), "E-04", picks({ direct: { thermometers: "instead", boxes: "need", foil: "skip" } })).materialsPreparation;
@@ -97,7 +97,7 @@ describe("one plan, adapted by the teacher's choices (SPEC 18.30)", () => {
     const t = dictionary("ms");
     const label = { origin: "mock" } as const;
     const text = Object.fromEntries(PRINT_PARTS.map((p) => [p, partText(l, p, t.results, "ms", label)]));
-    expect(text.guide).toMatch(/KitShare: Rakam suhu permukaan/);
+    expect(text.guide).toMatch(/KitShare: Ukur suhu bumbung/);
     expect(text.guide).toMatch(/LOCALCONNECT · Sesi pengayaan/);
     expect(text.summary).toMatch(/YANG DISESUAIKAN/);
     expect(text.worksheet).toMatch(/KitShare: Suhu permukaan[\s\S]*LocalConnect: Pemerhatian semasa lawatan/);
