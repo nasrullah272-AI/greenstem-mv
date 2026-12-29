@@ -1,6 +1,6 @@
 # GreenSTEM V3.1: three-minute showcase guide
 
-For the defence on 7 January 2027, 2:32 PM (Malaysia time). The story is **From policy to meaningful learning.** One teacher. One class. One sustainability challenge. Management figures are for the question period, in the Government Workspace.
+For the defence on 7 January 2027, 2:32 PM (Malaysia time). The story is **From policy to meaningful learning.** One teacher. One class. One sustainability challenge. Management figures are for the question period, in the KPM Workspace.
 
 **If V3.0 is chosen on 2 January,** use `DEMO-GUIDE-V3.0.md` with the V3.0 ZIP. Do not mix the two.
 
@@ -94,9 +94,20 @@ Say: "GreenSTEM is not another sustainability programme. It connects what school
 
 Both lessons also open directly from the bottom of the homepage.
 
+## Optional: show the plan adapting (about 90 seconds)
+
+Outside the three-minute showcase. It works offline. Do not refresh the page: the plan is held in the open tab.
+
+1. Homepage → **Cool School** lesson → **Semak Persediaan PdP / Check Lesson Preparation**.
+2. Thermal camera: **Pinjam / Borrow** → **Teruskan ke LocalConnect / Continue to LocalConnect**.
+3. **Jemput Pakar ke Sekolah / Invite an Expert to School** → **Sesuaikan Rancangan PdP / Adapt Learning Plan**.
+4. Open **Semak perubahan / Review the changes**: original beside adapted. Then **Gunakan Rancangan Ini / Use This Learning Plan**.
+
+Say: "GreenSTEM recommends. The teacher decides. The learning plan adapts." Do not say that AI adapted it: these are prepared templates for this lesson. Nothing has been booked.
+
 ## Questions to expect
 
-Open **Government Workspace** at the bottom of any page.
+Open **Ruang KPM / KPM Workspace** at the bottom of any page.
 
 | Question | Short answer | Where |
 |---|---|---|
@@ -116,6 +127,6 @@ Open **Government Workspace** at the bottom of any page.
 | How do you get from six schools to 1,500? | We do not propose to. The next step is 18–24 schools, and only if the evidence supports it. 1,500 is a modelling option | Decisions and Governance |
 | 10 students in each school is a small sample. | Yes. It tests whether the evidence can be collected. It cannot prove that GreenSTEM caused a change | Sustainability Performance |
 | Are you adding to teachers' assessment work? | No. Teachers do their usual PBD. There is no ESD score, form or report. Comparing evidence before and after is the job of an appointed evaluator, with its own budget | MEASURE, *Siapa buat apa* |
-| How will you know that ESD improved? | We do not know yet. An evaluator agrees a criterion for each competency, then compares the same students' work before and after. The guide needs expert and teacher validation first. The target is agreed after the baseline | MEASURE; Government Workspace |
+| How will you know that ESD improved? | We do not know yet. An evaluator agrees a criterion for each competency, then compares the same students' work before and after. The guide needs expert and teacher validation first. The target is agreed after the baseline | MEASURE; KPM Workspace |
 | Does the student's rise from 45% to 60% show impact? | No. The student is invented | |
 | Who does the coordinator's work? | Support staff with allotted time, or an appointed operator. If it only adds to teachers' load, the design has failed | |

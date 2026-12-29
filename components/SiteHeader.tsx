@@ -24,7 +24,7 @@ const UNDER: Record<string, string> = Object.fromEntries(["/project", "/programm
 
 /**
  * One header for both workspaces (V3.1). A teacher sees the four pillars and the four stages of teaching. The eight-stage journey is
- * shown only in the Government Workspace.
+ * shown only in the KPM Workspace.
  */
 export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string; t: Dictionary["common"] }) {
   const w = TEACHER_TEXT[lang];

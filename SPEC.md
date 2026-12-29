@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.25, 29 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.26, 29 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -1073,10 +1073,33 @@ Where this section and 18.27 or 18.28 differ, this section wins.
 - **Homepage motion** (`HeroFilm`): four approved local photographs, seven seconds each, a slow zoom and a cross-fade. Words and buttons do not move. It can be paused, stays still when the device asks for less motion or less data, and shows a picture only after it has loaded. No new library or image.
 - **Showcase:** one line on step 9 says that the school answers its students, planned and not yet happened.
 
+### 18.30 One plan from CREATE to MEASURE **[Decided — owner, 29 Dec 2026, 09:30; built as T27, review pending]**
+
+Replaces the parts of 18.19, 18.24 and 18.25 that describe the ACCESS and CONNECT screens, and the name used in 18.27.
+
+- **The fault.** With a plan open, ACCESS led to a creation form, LocalConnect had no way back, and no choice reached the lesson. Reproduced on `70d881d` before the change.
+- **One open plan:** a lesson or the four-week project. The stage bar, menu, buttons and MEASURE all lead to it. Opening the same prepared lesson again keeps its edits and choices.
+- **Recommendations** come from the activity. Heat lesson: thermal camera and data logger. An anemometer is offered under other instruments, with its reason, because the lesson asks no airflow question. Expertise follows the topic; the heat lesson suggests a building specialist.
+- **KitDirect:** have, need, use a substitute, not required. The substitute changes the materials list; a missing item is marked; an unused option is explained.
+- **Review.** "Sesuaikan Rancangan PdP" lists the changes and shows original beside adapted. Nothing changes until the teacher accepts. "Kekalkan rancangan asal" keeps the choices but does not apply them.
+- **Rules** (`lib/adapt.ts`): the adapted lesson is worked out each time from the original and the choices. It is never written over the original, so nothing doubles, one choice can be removed alone, and removing all gives the original back word for word. Added lines start with KitDirect, KitShare or LocalConnect.
+- **Not changed by any choice:** curriculum, objectives, success criteria, fair test, rubric, answers and the 120 minutes.
+- **Expert at school or online:** 10 minutes inside Elaborate. **Visit:** a separate session of about 90 minutes on site, without travel, with before, during, after and a replacement if it cannot happen. In the project it goes into Week 3, prepared in Week 2 and used in Week 4. Kits are used only in Weeks 2 and 3; Week 4 uses the data.
+- **Week 2's lesson inside the project** takes the project's equipment, not its expert.
+- **Carried by** screen, print, copied text, slides, PowerPoint and a lesson saved on the device.
+- **MEASURE** adds what to look for in ordinary PBD. The PDFs are fixed files and do not change; the screen says so.
+- **No template:** a generated lesson keeps its activities. The guidance is attached, labelled manual, and the plan is not called complete.
+- **Independent use:** ACCESS and CONNECT open without a plan; those choices can be brought into a plan by one button. "Teroka tanpa rancangan ini" explores without changing the plan.
+- **Memory:** the plan lives in the open tab. A refresh or closing the tab clears it, except a lesson the teacher saved. The project cannot be saved. After a refresh `/results` offers the prepared plans, not a form.
+- **Summary on paper:** one A4 page also when adapted. To make room, an adapted summary leaves out the success criteria, the science bridge line and the three dimension names; they stay on screen and in the copied text.
+- **Ruang KPM / KPM Workspace**, *Sustainability Command Centre*. Address `/decide`, figures and rules unchanged. A line under the title says it is a consultancy prototype, not a KPM system, without endorsement or funding.
+- **Showcase:** steps 5 and 7 say in one line what joins the plan. Still 12 steps and three minutes.
+
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.26 | 29 Dec 2026 | T27: one plan from CREATE to MEASURE, adaptation from templates, Ruang KPM (18.30). Aligned with BRIEF 2.26, ARCHITECTURE 1.23, TICKETS 3.26 |
 | 2.25 | 29 Dec 2026 | T26: feasibility pilot, five headlines, decision rules, stage gates, financial audit, visual lesson plan, homepage motion (18.29). Aligned with BRIEF 2.25, ARCHITECTURE 1.22, TICKETS 3.25 |
 | 2.24 | 29 Dec 2026 | Pilot of six schools for three months (18.28); growth and timetable What-if; 12-school comparison becomes a supporting report. Aligned with BRIEF 2.24, ARCHITECTURE 1.21, TICKETS 3.24 |
 | 2.23 | 28 Dec 2026 | T25: Government Workspace in four views (18.27); benchmark report. Aligned with BRIEF 2.23, ARCHITECTURE 1.20, TICKETS 3.23 |

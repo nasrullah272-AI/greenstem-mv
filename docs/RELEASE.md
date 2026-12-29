@@ -10,7 +10,8 @@ Owner's laptop, phone and projector steps: [DEVICE-TESTS.md](DEVICE-TESTS.md). N
 
 | Area | Result |
 |---|---|
-| Automated tests | 466 of 466. Tests of the retired GSCA rules, form and Excel file were removed with them; new ones cover the PBD–ESD guide, matched evidence, performance, scenario, What-if and governance |
+| **One plan, adapted (T27):** the owner's Tests A to J | 327 of 327 on the website: Bahasa Melayu and English, desktop and 390-pixel phone, online and with the connection removed. 108 of 108 in the offline copy with all networking removed. 34 of 34 for a lesson without a template, a teacher's own edit, saving, reloading, reopening and printing |
+| Automated tests | 489 of 489. Tests of the retired GSCA rules, form and Excel file were removed with them; new ones cover the PBD–ESD guide, matched evidence, performance, scenario, What-if and governance |
 | **Checkpoint 1 (T24):** pillars, stages and toolkit | 106 of 106 on the website, both languages, online and then with the connection removed: the whole journey by main buttons only, each pillar opened alone, one main button on every stage, substitutes, loan request, 360 pixel width, nothing sent or stored |
 | PBD–ESD Toolkit (T24r) | Six PDFs, three in each language, download online, offline and from the offline copy. No field, score or total on any screen. 33.3%, 80% and +46.7 follow from 10 and 24 of 30. Not printed on paper |
 | Two ways of planning and both Cool School lessons (T19z) | 178 of 178 on the website, in both languages, online and then with the connection removed: all six themes, a teacher's own theme, Yes, No and Not sure, every programme box empty or filled, the form filled in, 360 and 768 pixel widths, nothing sent or stored. 28 of 28 in the offline copy, unzipped and with all networking removed, at laptop and phone size |
@@ -20,8 +21,8 @@ Owner's laptop, phone and projector steps: [DEVICE-TESTS.md](DEVICE-TESTS.md). N
 | Visit pathways and photo sequences | 30 of 30: each way shows only its own opportunities, keyboard, skip, replay, reduced motion, no stretching, nothing sent |
 | Four-week project page, both languages, online and offline | 70 of 70: every week, links to the existing screens, a teacher's own class kept, keyboard, nothing sent or stored |
 | Showcase on the website, both languages | 30 of 30: online, offline, connection lost at the reveal, immediate refresh, restart, remote keys, language change, nothing sent |
-| Standalone copy, all networking removed | 51 of 51: showcase, refresh, browser restart, teacher pages, Government Workspace, first PowerPoint export, folder name with spaces |
-| Government Workspace (T25) | All passed, both languages, online and with the connection removed: real position first, simulation label, five headlines, decision rules, trial data with gaps, pilot cost, timetable, capacity, five-year audit and six scale questions by keyboard, unchanged costs, eight gates, 360 to 1280 pixels |
+| Standalone copy, all networking removed | 51 of 51: showcase, refresh, browser restart, teacher pages, KPM Workspace, first PowerPoint export, folder name with spaces |
+| KPM Workspace (T25) | All passed, both languages, online and with the connection removed: real position first, simulation label, five headlines, decision rules, trial data with gaps, pilot cost, timetable, capacity, five-year audit and six scale questions by keyboard, unchanged costs, eight gates, 360 to 1280 pixels |
 | Homepage motion (T26) | Passed: order, pause, no layout shift, still when less motion is asked for, first photograph stays when others cannot load |
 | MEASURE page and downloads | All passed, both languages, online and offline |
 | Specialist kit; kits and LocalConnect; readiness | 98, 130 and 78, all passed |
@@ -70,7 +71,12 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 - **The programme details do not change an AI draft.** They are shown beside it. Only the prepared Eco-Schools Energy lesson is written around them.
 - **The Eco-Schools Energy lesson is an AI draft and has never been taught.** The opening now includes reading two records in ten minutes, which may be too short. The invented audit has one reading for each room. Eco-Schools has not reviewed it.
 - The Eco-Schools reference comes from its public pages, read on 28 December 2026. The formal programme handbook was not checked.
-- The printed one-page summary of both lessons runs two or three lines onto a second page in this check.
+- **Adaptation is by fixed templates, not AI.** Templates exist for the two prepared lessons and the four-week project only. Any other lesson gets manual guidance and its activities stay as they were. No teacher, scientist or safety officer has reviewed the templates.
+- **The plan is lost on refresh**, unless the lesson was saved on the device. The project cannot be saved.
+- **The lesson templates are in Bahasa Melayu**, like the two lessons. The project has both languages.
+- **The PBD–ESD PDFs do not change with the choices.** The screen adds guidance beside them.
+- Suggested organisations exist for cooling, energy and water only. None has been contacted.
+- An adapted one-page summary leaves out the success criteria, the science bridge and the dimension names, so that equipment and safety fit on the page.
 
 - **Only Week 2 of the four-week project has complete teaching materials.** Weeks 1, 3 and 4 have guidance. Eight materials are named as not written: observation sheet, question sorting, starting task, feedback record, second-test sheet, presentation guide, final task and reflection sheet.
 - **The six hours are not validated.** The split of 60, 120, 120 and 60 minutes is the builder's proposal. Two hours are the existing lesson; four hours are extra teaching time that nobody has checked against a school timetable.

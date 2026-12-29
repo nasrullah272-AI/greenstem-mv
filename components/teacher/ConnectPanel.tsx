@@ -18,6 +18,8 @@ type Props = {
   onOpportunity: (p: Opportunity) => void;
   /** The showcase leaves out what a teacher needs only when planning for real. */
   brief?: boolean;
+  /** Showcase only: what this choice changes in the plan. */
+  note?: { title: string; expert: string };
   /** Only this way of working together. */
   mode?: ArrangementId | null;
 };
@@ -42,7 +44,7 @@ export async function copyText(text: string): Promise<boolean> {
 const row = (on: boolean) => `block w-full cursor-pointer border-l-[6px] px-4 py-2.5 text-left ${on ? "border-teal bg-brand-soft" : "border-line bg-white hover:bg-brand-soft"}`;
 
 /** Who can help, what to do together, and how to ask. The same panel serves the workspace and the showcase. */
-export default function ConnectPanel({ lang, need, classInfo, organisation, opportunity, onOrganisation, onOpportunity, brief = false, mode = null }: Props) {
+export default function ConnectPanel({ lang, need, classInfo, organisation, opportunity, onOrganisation, onOpportunity, brief = false, note, mode = null }: Props) {
   const t = CONNECT_TEXT[lang];
   const all = matchOrganisations(need)
     .map((o) => ({ ...o, opportunities: o.opportunities.filter((p) => mode === null || p.mode === mode) }))
@@ -68,6 +70,11 @@ export default function ConnectPanel({ lang, need, classInfo, organisation, oppo
               </li>
             ))}
           </ul>
+          {note && (
+            <p className="mt-3 text-sm" data-plan-adapts>
+              <strong className="text-leaf">{note.title}</strong> {note.expert}
+            </p>
+          )}
         </div>
         <div>
           <h2 className="mb-2 font-sans text-lg font-bold">{t.together}</h2>

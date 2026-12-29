@@ -13,7 +13,7 @@ import { SimulationBanner } from "./government/ui";
 import WhatIf from "./government/WhatIf";
 
 /**
- * Government Workspace (SPEC 18.27): four views. It opens on the real position, which is that nothing has started. The
+ * Ruang KPM / KPM Workspace (SPEC 18.27, 18.30): four views. It opens on the real position, which is that nothing has started. The
  * invented scenario and the invented trial data are separate, never shown together, and always labelled. Memory only.
  */
 export default function Decide({ lang }: { lang: Lang }) {

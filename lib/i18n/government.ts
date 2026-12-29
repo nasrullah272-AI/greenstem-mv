@@ -1,6 +1,6 @@
 import type { Lang } from "./index";
 
-/** Government Workspace (V3.1): the illustrative service contract. The four views are in workspace.ts. */
+/** KPM Workspace (V3.1): the illustrative service contract. The four views are in workspace.ts. */
 type Words = {
   contract: {
     title: string;

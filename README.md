@@ -6,7 +6,7 @@ PRESTIJ CPS-SC capstone · Pusat Pendidikan STEM (PPSTEM), KPM.
 
 **Status (26 Dec 2026):** the Lesson Builder is built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13; results in [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)). `main` is still at T07. Real Gemini lessons were tested on a Preview on 4 Dec (8/8, median 33 s); without a key, the free **mock** is used. **All curriculum content is SAMPLE, not official DSKP.** Not yet for use by teachers.
 
-V3.0 adds a labelled demonstration of the proposed delivery model around the Lesson Builder (SPEC 18). V3.1 (branch `feature/greenstem-v3.1-visual`) puts the teacher first: a Teacher Workspace, a separate Government Workspace and a three-minute showcase (SPEC 18.19), with one proposed four-week guided project around the Cool School lesson (SPEC 18.20). GreenSTEM is a proposal, not an approved KPM programme.
+V3.0 adds a labelled demonstration of the proposed delivery model around the Lesson Builder (SPEC 18). V3.1 (branch `feature/greenstem-v3.1-visual`) puts the teacher first: a Teacher Workspace, a separate KPM Workspace (Ruang KPM) and a three-minute showcase (SPEC 18.19), with one proposed four-week guided project around the Cool School lesson (SPEC 18.20). GreenSTEM is a proposal, not an approved KPM programme.
 
 **This repository is public.** Never commit API keys, `.env` files, personal data, unpublished KPM documents, or DSKP text before reproduction permission is confirmed.
 

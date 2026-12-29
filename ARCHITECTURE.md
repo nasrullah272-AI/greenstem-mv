@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.22, 29 December 2026. Reads with BRIEF.md v2.25 (what and why), SPEC.md v2.25 (full detail), TICKETS.md v3.25 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.23, 29 December 2026. Reads with BRIEF.md v2.26 (what and why), SPEC.md v2.26 (full detail), TICKETS.md v3.26 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -228,6 +228,10 @@ Why not a Vercel environment variable or a private server file: both would place
 - **Outside resources later (SPEC 18.12):** a catalogue entry may carry a source (title, author, address, licence), which every output already prints. Photographs would need one more kind of entry.
 - **No new library or service.**
 
+### 5.7 The open plan and its adaptation **[Built in T27; SPEC 18.30]**
+
+`components/LessonState.tsx` holds which plan is open (lesson or project), the original lesson, and for each plan the choices: `picks` (now on screen), `applied` (accepted) and `kept`. `components/usePlan.ts` is the only way screens read or change them. `lib/adapt.ts` is pure: original + choices → adapted copy. Screens, print, slides and exports receive the copy; editing and regeneration work on the original. The copy has type-only fields (`adapted`, `enrichment`, `manual`) that the Zod schema refuses, so a copy can never be saved or accepted from the AI as a lesson. Saved lessons store the original and the choices. Template wording is in `lib/i18n/adapt.ts`, journey wording in `lib/i18n/plan.ts`. Nothing is sent and no library was added.
+
 ---
 
 ## 6. How a lesson is generated
@@ -330,6 +334,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.23 | 29 Dec 2026 | The open plan and its adaptation (5.7). Aligned with BRIEF 2.26, SPEC 2.26, TICKETS 3.26 |
 | 1.22 | 29 Dec 2026 | Decision rules, stage gates, financial audit and homepage motion. Aligned with BRIEF 2.25, SPEC 2.25, TICKETS 3.25 |
 | 1.21 | 29 Dec 2026 | Growth and pilot timetable rules. Aligned with BRIEF 2.24, SPEC 2.24, TICKETS 3.24 |
 | 1.20 | 28 Dec 2026 | Government Workspace files (5.5); `lib/command.ts` and `lib/measures.ts` removed. Aligned with BRIEF 2.23, SPEC 2.23, TICKETS 3.23 |
