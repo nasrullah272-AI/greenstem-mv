@@ -7,7 +7,7 @@ export const VIEWS = ["overview", "performance", "whatif", "governance"] as cons
 export type View = (typeof VIEWS)[number];
 /** Wording of the four Government views (SPEC 18.27). */
 type Words = {
-  title: string; motto: string; promise: string; views: Record<View, string>;
+  title: string; subtitle: string; prototype: string; motto: string; promise: string; views: Record<View, string>;
   real: { title: string; text: string; facts: [string, string][] };
   sim: { open: string; close: string; label: string; name: string; text: string };
   overview: {
@@ -43,7 +43,7 @@ type Words = {
 
 export const WORKSPACE_TEXT: Record<Lang, Words> = {
   ms: {
-    title: "Ruang Kerja Kerajaan", motto: "Pantau. Jangka. Nilai. Putuskan.", promise: "Bukti lebih baik. Keputusan lebih baik. Nilai awam yang lestari.",
+    title: "Ruang KPM", subtitle: "Sustainability Command Centre", prototype: "Prototaip demonstrasi perundingan. Bukan sistem rasmi KPM, dan tiada pengesahan atau dana KPM diberikan.", motto: "Pantau. Jangka. Nilai. Putuskan.", promise: "Bukti lebih baik. Keputusan lebih baik. Nilai awam yang lestari.",
     views: { overview: "Gambaran Strategik", performance: "Prestasi Kelestarian", whatif: "Simulator What-if", governance: "Keputusan dan Tadbir Urus" },
     real: { title: "Perintis belum bermula", text: "Perintis Kebolehlaksanaan dan Pelaksanaan yang dicadangkan. Prestasi sebenar belum diukur, dan dana belum diluluskan.", facts: [["6", "sekolah dicadangkan"], ["±180", "murid dirancang"], ["2", "kit khusus dikongsi"], ["12 minggu", "pelaksanaan"]] },
     sim: { open: "Buka simulasi 1,500 sekolah", close: "Kembali kepada keadaan sebenar", label: "Simulasi ilustrasi — bukan prestasi program sebenar.", name: "1,500 sekolah — senario skala ilustrasi", text: "Semua angka direka untuk menunjukkan cara ruang kerja ini berfungsi. Ia tidak menggambarkan mana-mana program, sekolah atau organisasi." },
@@ -121,7 +121,7 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
     },
   },
   en: {
-    title: "Government Workspace", motto: "Monitor. Anticipate. Evaluate. Decide.", promise: "Better evidence. Better decisions. Sustainable public value.",
+    title: "KPM Workspace", subtitle: "Sustainability Command Centre", prototype: "Consultancy demonstration prototype. Not an official KPM system, and KPM has given no endorsement or funding.", motto: "Monitor. Anticipate. Evaluate. Decide.", promise: "Better evidence. Better decisions. Sustainable public value.",
     views: { overview: "Strategic Overview", performance: "Sustainability Performance", whatif: "What-if Simulator", governance: "Decisions and Governance" },
     real: { title: "Pilot not commenced", text: "The proposed Feasibility and Implementation Pilot. Actual performance has not been measured, and funding has not been approved.", facts: [["6", "proposed schools"], ["±180", "planned students"], ["2", "shared specialist kits"], ["12 weeks", "of delivery"]] },
     sim: { open: "Open the 1,500-school simulation", close: "Return to the actual position", label: "Illustrative simulation — not actual programme performance.", name: "1,500 schools — illustrative scale scenario", text: "Every figure is invented to show how this workspace would be used. It describes no programme, school or organisation." },

@@ -6,7 +6,9 @@
  * descriptors, the challenge's teacher guidance or the option-by-option analysis
  * (weighing the options is the students' task). Teacher actions go in the notes, which students do not see.
  */
+import { ADDED } from "./adapt";
 import type { Dictionary, Lang } from "./i18n";
+import { PLAN_TEXT } from "./i18n/plan";
 import { labelLine, lessonLabelText, type LessonLabel } from "./labels";
 import { optionStatus, studentWorksheet } from "./results";
 import type { AnswerSpace, Lesson, LessonInput } from "./schema";
@@ -86,6 +88,19 @@ export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary, l
     notes: [],
   }));
 
+  /** What the teacher's equipment and expert choices add to a stage, on a slide of its own so that nothing is crowded out. */
+  const chosenFor = (stage: Lesson["teachingSequence"][number]): Omit<Slide, "label">[] => {
+    const added = stage.studentActions.filter((a) => ADDED.test(a));
+    return added.length ? [{ id: `added-${stage.id}`, title: stage.name, subtitle: [...new Set(added.map((a) => ADDED.exec(a)![1]!))].join(" · "), bullets: added, notes: stage.teacherActions.filter((a) => ADDED.test(a)) }] : [];
+  };
+  const e = lesson.enrichment;
+  const f = PLAN_TEXT[lang].final;
+  const visit: Omit<Slide, "label">[] = e ? [
+    { id: "visit-before", title: f.before, subtitle: e.title, bullets: e.before, notes: [e.time] },
+    { id: "visit-during", title: f.during, subtitle: e.title, bullets: e.during, notes: [e.instead] },
+    { id: "visit-after", title: f.after, subtitle: e.title, bullets: e.after, notes: [] },
+  ] : [];
+
   const slides: Omit<Slide, "label">[] = [
     {
       id: "title",
@@ -106,10 +121,10 @@ export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary, l
       id: `stage-${stage.id}`,
       title: stage.name,
       subtitle: `${stage.minutes} ${r.minutes}`,
-      bullets: stage.studentActions,
+      bullets: stage.studentActions.filter((a) => !ADDED.test(a)),
       notes: stage.teacherActions,
       ...visual(`stage-${stage.id}`),
-    }, ...(stage.id === "engage" ? given : stage.id === "explore" ? howTo : stage.id === "explain" ? drawn("concept") : [])]),
+    }, ...chosenFor(stage), ...(stage.id === "engage" ? given : stage.id === "explore" ? howTo : stage.id === "explain" ? drawn("concept") : [])]),
     ...(ch ? [{ id: "limits", title: x.limits, bullets: ch.limits, notes: [] }] : []),
     {
       id: "decision",
@@ -142,6 +157,7 @@ export function buildSlides(lesson: Lesson, input: LessonInput, t: Dictionary, l
       bullets: [...lesson.homeworkExtension.homework, ...lesson.homeworkExtension.extension],
       notes: [],
     },
+    ...visit,
   ];
   const line = labelLine(label, lesson, r);
   return slides.map((slide) => ({ ...slide, label: line }));

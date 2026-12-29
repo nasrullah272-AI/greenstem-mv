@@ -2,6 +2,8 @@ import type { Dictionary } from "@/lib/i18n";
 import { totalMinutes } from "@/lib/results";
 import type { Lesson } from "@/lib/schema";
 import { youtubeSearchUrl } from "@/lib/video";
+import { PLAN_TEXT } from "@/lib/i18n/plan";
+import { EnrichmentCard } from "./AdaptedCard";
 import ProgrammeCard from "./ProgrammeCard";
 import ChallengeCard from "./ChallengeCard";
 import VisualGuide from "./VisualGuide";
@@ -51,6 +53,9 @@ export default function GuideTab({
           </li>
         ))}
       </ol>
+
+      {lesson.enrichment && <EnrichmentCard x={lesson.enrichment} lang={t.lang} />}
+      {lesson.manual && <Card title={PLAN_TEXT[t.lang].final.manual}><List items={lesson.manual} className="text-sm" /></Card>}
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card title={t.materials}>

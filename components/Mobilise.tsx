@@ -57,9 +57,8 @@ export default function Mobilise({ lang }: { lang: Lang }) {
 
   return (
     <div className="flex flex-col gap-10">
-      <h1 className="text-4xl print:hidden">{t.title}</h1>
-      <div className="print:hidden"><AccessStart key={current?.reference ?? "example"} lang={lang} /></div>
-      <details ref={fold} open={result ? true : undefined} className="border-t border-line pt-1" data-kit-details>
+      <div className="print:hidden"><AccessStart lang={lang} /></div>
+      <details ref={fold} open={result && !current ? true : undefined} className="border-t border-line pt-1" data-kit-details>
         <summary className="min-h-12 cursor-pointer py-3 text-lg font-bold text-leaf underline print:hidden">{TEACHER_TEXT[lang].access.details}</summary>
         <div className="flex flex-col gap-8 pt-3">
       <p className="max-w-3xl text-lg text-muted print:hidden">{t.intro}</p>

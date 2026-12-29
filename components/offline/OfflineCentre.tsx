@@ -28,8 +28,8 @@ export default function OfflineCentre({ lang }: { lang: Lang }) {
   const load = useCallback(() => listLessons().then(setSaved, () => setSaved("error")), []);
   useEffect(() => void load(), [load]);
 
-  const open = (lesson: CurrentLesson) => {
-    setCurrent(lesson);
+  const open = (lesson: CurrentLesson, applied?: SavedLesson["applied"]) => {
+    setCurrent(lesson, "lesson", applied);
     router.push(lang === "en" ? "/results?lang=en" : "/results");
   };
   const remove = async (id: string | "all") => {
@@ -169,7 +169,7 @@ export default function OfflineCentre({ lang }: { lang: Lang }) {
                         type="button"
                         className={primary}
                         aria-label={`${t.open}: ${s.lesson.title}`}
-                        onClick={() => open({ lesson: s.lesson, input: s.input, reference: s.reference, label: labelWhenReopened(s.label), edited: s.edited, savedId: s.id, unsaved: false })}
+                        onClick={() => open({ lesson: s.lesson, input: s.input, reference: s.reference, label: labelWhenReopened(s.label), edited: s.edited, savedId: s.id, unsaved: false }, s.applied ?? null)}
                       >
                         {t.open}
                       </button>

@@ -3,8 +3,8 @@ import Decide from "@/components/Decide";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
 import { dictionary, parseLang } from "@/lib/i18n";
 
-// Government Workspace (SPEC 18.27): four views. It sends and stores nothing.
-export const metadata: Metadata = { title: "Ruang Kerja Kerajaan · GreenSTEM" };
+// KPM Workspace (SPEC 18.27): four views. It sends and stores nothing.
+export const metadata: Metadata = { title: "Ruang KPM · GreenSTEM" };
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 

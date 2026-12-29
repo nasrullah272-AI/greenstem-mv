@@ -6,6 +6,7 @@
  * is read, because data on a device can be old or damaged.
  */
 import { z } from "zod";
+import { picksSchema } from "../adapt";
 import type { LessonLabel } from "../labels";
 import { EDITABLE_SECTIONS, lessonInputSchema, lessonSchema } from "../schema";
 
@@ -23,6 +24,8 @@ export const savedLessonSchema = z
     reference: z.string().max(40),
     label: labelSchema,
     edited: z.array(z.enum(EDITABLE_SECTIONS)),
+    /** The accepted equipment and expert choices. The lesson above stays the original; the adapted plan is worked out again. */
+    applied: picksSchema.nullable().optional(),
   })
   .strict();
 export type SavedLesson = z.infer<typeof savedLessonSchema>;

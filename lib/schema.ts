@@ -339,7 +339,19 @@ export const lessonSchema = z
   })
   .strict();
 
-export type Lesson = z.infer<typeof lessonSchema>;
+/** A visit takes more time than the lesson has, so it is a separate session (SPEC 18.30). */
+export type Enrichment = { title: string; time: string; before: string[]; during: string[]; after: string[]; instead: string };
+/**
+ * A lesson, and what only an adapted copy adds (lib/adapt.ts). These parts are worked out when the lesson is shown.
+ * They are not in the schema: they are never saved, sent to the AI or accepted from it.
+ */
+export type Lesson = z.infer<typeof lessonSchema> & {
+  enrichment?: Enrichment;
+  /** One line for each change. */
+  adapted?: string[];
+  /** Guidance for a lesson that has no template. */
+  manual?: string[];
+};
 
 /** Sections a teacher may regenerate one at a time (T10). Curriculum and sources are server-owned. */
 export const REGENERABLE_SECTIONS = [

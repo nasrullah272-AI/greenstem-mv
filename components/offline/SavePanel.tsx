@@ -9,7 +9,7 @@ import { saveLesson } from "@/lib/offline/saved";
 /** "Save on this device": nothing is kept until the teacher has seen the warning and confirmed. */
 export default function SavePanel({ lang }: { lang: Lang }) {
   const t = OFFLINE_TEXT[lang];
-  const { current, markSaved } = useLessonState();
+  const { current, markSaved, choicesOf } = useLessonState();
   const [asking, setAsking] = useState(false);
   const [failed, setFailed] = useState(false);
   if (!current) return null;
@@ -18,7 +18,7 @@ export default function SavePanel({ lang }: { lang: Lang }) {
   const save = async () => {
     const id = savedId ?? crypto.randomUUID();
     try {
-      await saveLesson({ id, savedAt: new Date().toISOString(), lesson, input, reference, label, edited: edited ?? [] });
+      await saveLesson({ id, savedAt: new Date().toISOString(), lesson, input, reference, label, edited: edited ?? [], applied: choicesOf(reference).applied });
       markSaved(id);
       setAsking(false);
       setFailed(false);

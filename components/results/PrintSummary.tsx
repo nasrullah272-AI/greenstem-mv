@@ -1,5 +1,6 @@
 import type { Dictionary, Lang } from "@/lib/i18n";
 import { competencyName } from "@/lib/esd";
+import { PLAN_TEXT } from "@/lib/i18n/plan";
 import { labelLine, type LessonLabel } from "@/lib/labels";
 import { optionStatus, stageName, totalMinutes } from "@/lib/results";
 import type { Lesson, LessonInput } from "@/lib/schema";
@@ -47,11 +48,16 @@ export default function PrintSummary({
           <p>
             <strong>{c.learningStandardCode}</strong> {c.learningStandardText}
           </p>
-          {lesson.successCriteria.map((s, sIndex) => (
-            <p key={sIndex} className="mt-0.5 italic">
-              {s}
-            </p>
-          ))}
+          <h2 className={`mt-2 ${h}`}>{t.decisionTask}</h2>
+          <p className="font-semibold">{lesson.decisionMaking.question}</p>
+          <p>
+            {lesson.decisionMaking.options
+              .map((o) => `${o.name}${optionStatus(lesson, o) === "not_tested" ? ` (${t.challenge.status.not_tested})` : ""}`)
+              .join(" · ")}
+          </p>
+          {!lesson.adapted && <p className="text-[8.5pt] text-muted">
+            {t.dimensions.environmental} · {t.dimensions.social} · {t.dimensions.economic}
+          </p>}
         </section>
 
         <section>
@@ -62,6 +68,9 @@ export default function PrintSummary({
             ))}
           </ul>
         </section>
+
+        {/* An adapted lesson has more to prepare: that and safety stay on this page; these stay on screen and in the copied text. */}
+        {!lesson.adapted && <p className="col-span-2 italic">{lesson.successCriteria.join(" ")}</p>}
 
         <section className="col-span-2">
           <h2 className={h}>
@@ -79,61 +88,34 @@ export default function PrintSummary({
               ))}
             </tbody>
           </table>
+          {lesson.adapted && lesson.adapted.length > 0 && <p className="mt-1" data-adapted-print><strong>{PLAN_TEXT[lang].final.added}:</strong> {lesson.adapted.join(" ")}</p>}
         </section>
 
-        <section>
-          <h2 className={h}>{t.decisionTask}</h2>
-          <p className="font-semibold">{lesson.decisionMaking.question}</p>
-          <p>
-            {lesson.decisionMaking.options
-              .map((o) => `${o.name}${optionStatus(lesson, o) === "not_tested" ? ` (${t.challenge.status.not_tested})` : ""}`)
-              .join(" · ")}
-          </p>
-          <p className="text-[8.5pt] text-muted">
-            {t.dimensions.environmental} · {t.dimensions.social} · {t.dimensions.economic}
-          </p>
-        </section>
-
-        <section>
+        <section className="col-span-2">
           <h2 className={h}>{t.esd}</h2>
-          <ul className="list-disc pl-4">
-            {lesson.esdCompetencies.map((e) => (
-              <li key={e.id + e.stageId}>
-                {competencyName(e.id, lang)} ({stageName(lesson, e.stageId)})
-              </li>
-            ))}
-          </ul>
           <p>
-            {lesson.esdSdgAlignment.sdgs.map((s) => `SDG ${s.target}`).join(" · ")}
+            {[
+              ...lesson.esdCompetencies.map((e) => `${competencyName(e.id, lang)} (${stageName(lesson, e.stageId)})`),
+              ...lesson.esdSdgAlignment.sdgs.map((x) => `SDG ${x.target}`),
+            ].join(" · ")}
           </p>
-          <p className="italic">{lesson.scienceBridge}</p>
+          {!lesson.adapted && <p className="italic">{lesson.scienceBridge}</p>}
         </section>
 
-        <section>
+        <section className="col-span-2">
           <h2 className={h}>{t.materials}</h2>
-          <ul className="list-disc pl-4">
+          <ul className="list-disc columns-2 gap-x-5 pl-4">
             {lesson.materialsPreparation.materials.map((m, mIndex) => (
               <li key={mIndex}>{m}</li>
             ))}
           </ul>
         </section>
 
-        <section>
+        <section className="col-span-2">
           <h2 className={h}>{t.assessmentOverview}</h2>
-          <ul className="list-disc pl-4">
-            {lesson.formativeAssessment.map((f, fIndex) => (
-              <li key={fIndex}>
-                {stageName(lesson, f.stageId)}: {f.method}
-              </li>
-            ))}
-            {lesson.rubric.criteria.map((cr, crIndex) => (
-              <li key={crIndex}>
-                {t.rubric}: {cr.criterion}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-0.5">
-            {t.prepTime}: {lesson.estimatedPreparationMinutes} {t.minutes} ({t.estimate})
+          <p>{lesson.formativeAssessment.map((f) => `${stageName(lesson, f.stageId)}: ${f.method}`).join(" · ")}</p>
+          <p>
+            {t.rubric}: {lesson.rubric.criteria.map((c) => c.criterion).join(" · ")}. {t.prepTime}: {lesson.estimatedPreparationMinutes} {t.minutes} ({t.estimate})
           </p>
         </section>
 

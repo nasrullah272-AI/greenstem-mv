@@ -1,16 +1,21 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { weekAdds, type Picks } from "@/lib/adapt";
 import { format, type Lang } from "@/lib/i18n";
 import { PROJECT_TEXT } from "@/lib/i18n/project";
+import { PLAN_TEXT } from "@/lib/i18n/plan";
 import { STRATEGY_TEXT } from "@/lib/i18n/strategy";
-import { COOL_SCHOOL_JOURNEY } from "@/lib/journey";
 import { OPEN_PATH, READY_WEEK, WEEKS, type OpenId, type WeekId } from "@/lib/project";
 import { DEMO_LESSON } from "@/lib/showcase";
-import { useJourney } from "../JourneyState";
+import { useLessonState } from "../LessonState";
 import Photo from "../Photo";
+import { Line, List } from "../results/ui";
+import { usePlan } from "../usePlan";
 import { usePreparedLesson } from "../usePreparedLesson";
+import PlanReview from "./PlanReview";
 
 const list = "mt-1 list-disc space-y-1 pl-5";
 
@@ -19,21 +24,41 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
   const t = PROJECT_TEXT[lang];
   const { cycle } = STRATEGY_TEXT[lang];
   const [at, setAt] = useState<WeekId>("discover");
-  const { journey, start } = useJourney();
   const prepared = usePreparedLesson(lang);
   const router = useRouter();
+  const { setPlan } = useLessonState();
+  const plan = usePlan(lang);
+  const pt = PLAN_TEXT[lang];
+  // Opening this page makes the project the plan that ACCESS, CONNECT and MEASURE work for.
+  useEffect(() => setPlan("project"), [setPlan]);
+  const active = plan.kind === "project";
+  const applied = active ? plan.choices.applied : null;
+  const adds = weekAdds(applied, at, lang);
+  const decided = active && plan.decided;
   const n = WEEKS.findIndex((w) => w.id === at);
   const week = WEEKS[n]!;
   const w = t.weeks[at];
   const open = (id: OpenId) => {
-    if (id === "lesson") return void prepared.open(DEMO_LESSON);
-    // A teacher's own class is never replaced.
-    if (!journey.classInfo) start(COOL_SCHOOL_JOURNEY);
+    // Week 2 is the 120-minute lesson, opened as part of this project.
+    if (id === "lesson") return void prepared.open(DEMO_LESSON, "project");
     router.push(lang === "en" ? `${OPEN_PATH[id]}?lang=en` : OPEN_PATH[id]);
   };
   return (
-    <div data-project>
-      <h1 className="mt-1 text-4xl">{t.title}</h1>
+    <>
+    <div className="print:hidden" data-project data-plan-state={applied ? "adapted" : decided ? "kept" : "original"}>
+      {active && <PlanReview lang={lang} />}
+      <p className="font-bold text-leaf">{decided ? pt.final.badge : pt.final.original}</p>
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+        <h1 className="text-4xl">{t.title}</h1>
+        {!(active && plan.pending) && (
+          <p className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            {decided && <button type="button" onClick={() => window.print()} className="min-h-11 font-semibold text-leaf underline" data-print-project>{pt.final.print}</button>}
+            <Link href={plan.to("/kit")} className={decided ? "inline-flex min-h-11 items-center font-semibold text-leaf underline" : "inline-flex min-h-14 items-center bg-teal px-7 text-lg font-bold text-white no-underline hover:bg-teal-deep"} {...(decided ? { "data-change-plan": true } : { "data-primary": true, "data-check-preparation": true })}>{decided ? pt.ubah : pt.semak}</Link>
+            {decided && <button type="button" onClick={() => open("lesson")} className="min-h-14 bg-teal px-7 text-lg font-bold text-white hover:bg-teal-deep" data-primary data-teach-project>{pt.laksana}</button>}
+          </p>
+        )}
+      </div>
+      {applied?.connect === "schoolToExpert" && <p className="mt-2 font-semibold text-ochre" data-extra-time>{pt.final.extraTime}</p>}
       <div className="on-dark mt-4 bg-brand px-6 py-5 text-white">
         <p className="font-bold text-sun">{t.questionTitle}</p>
         <p className="mt-1 max-w-4xl font-display text-2xl font-semibold leading-snug">{t.question}</p>
@@ -49,6 +74,7 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
               <span className="text-xl font-bold">{t.weeks[x.id].name}</span>
               <span className="text-muted">{t.weeks[x.id].line}</span>
               <span className={`mt-1 text-sm font-semibold ${x.kit === "here" ? "text-ink" : "text-muted"}`} data-kit-week={x.kit}>{x.kit === "here" ? "■" : "□"} {t.kit[x.kit]}</span>
+              {Object.values(weekAdds(applied, x.id, lang)).some((a) => a.length > 0) && <span className="text-sm font-bold text-leaf" data-week-adapted>✓ {pt.review.adapted}</span>}
               <span className={`mt-auto pt-2 text-sm font-semibold ${x.id === READY_WEEK ? "text-leaf" : "text-ochre"}`}>{x.id === READY_WEEK ? t.isReady : t.isPart}</span>
             </button>
           </li>
@@ -60,10 +86,16 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
           <div>
             <h3 className="text-lg font-bold">{t.guide}</h3>
             <ol className="mt-1 list-decimal space-y-1 pl-5 text-lg">
-              {w.guide.map((x) => (
-                <li key={x}>{x}</li>
+              {[...w.guide, ...adds.teacher].map((x) => (
+                <li key={x}><Line text={x} /></li>
               ))}
             </ol>
+            {adds.students.length > 0 && (
+              <div className="mt-5" data-week-adds>
+                <h3 className="text-lg font-bold">{pt.final.thisWeek}</h3>
+                <List items={[...w.students, ...adds.students]} className="mt-1 text-lg" />
+              </div>
+            )}
           </div>
           <div>
             <h3 className="text-lg font-bold">{t.ready}</h3>
@@ -74,6 +106,7 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
                 </button>
               ))}
             </div>
+            {adds.connect.length > 0 && <List items={adds.connect} className="mt-4" />}
             {prepared.failed && <p role="alert" className="mt-2 font-semibold text-red-800">{t.unavailable}</p>}
           </div>
         </div>
@@ -89,14 +122,12 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
           <summary className="min-h-12 cursor-pointer py-3 text-lg font-bold text-leaf underline">{t.moreWeek}</summary>
           <div className="grid gap-x-10 gap-y-6 pt-2 lg:grid-cols-[1.25fr_1fr]">
             <div className="flex flex-col gap-5">
-              <div>
-                <h3 className="text-lg font-bold">{t.students}</h3>
-                <ul className={list}>
-                  {w.students.map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ul>
-              </div>
+              {adds.students.length === 0 && (
+                <div>
+                  <h3 className="text-lg font-bold">{t.students}</h3>
+                  <List items={w.students} className="mt-1" />
+                </div>
+              )}
               <div data-ready-list>
                 <h3 className="text-lg font-bold">{t.materials}</h3>
                 <ul className={list}>{w.ready.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -115,10 +146,11 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
                 </div>
               )}
               <dl className="grid gap-3">
-                {([[t.equipment, w.equipment], [t.connect, w.connect], [t.evidence, w.evidence]] as const).map(([k, v]) => (
+                {([[t.equipment, w.equipment, adds.equipment], [t.connect, w.connect, adds.connect], [t.evidence, w.evidence, adds.evidence]] as const).map(([k, v, more]) => (
                   <div key={k}>
                     <dt className="font-bold">{k}</dt>
-                    <dd>{v}</dd>
+                    {/* An accepted expert or visit replaces "not needed". */}
+                    <dd>{k === t.connect && more.length ? null : v}<List items={[...more]} /></dd>
                   </div>
                 ))}
               </dl>
@@ -144,6 +176,38 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
           ))}
         </ul>
       </details>
+    </div>
+    <ProjectPrint lang={lang} applied={applied} />
+    </>
+  );
+}
+
+/** All four weeks on paper, with the accepted choices inside each week. */
+function ProjectPrint({ lang, applied }: { lang: Lang; applied: Picks | null }) {
+  const t = PROJECT_TEXT[lang];
+  const pt = PLAN_TEXT[lang];
+  return (
+    <div className="hidden print:block" data-print-plan>
+      <h1 className="text-2xl font-bold">{t.title}: {pt.final.weeks}</h1>
+      <p className="mt-1">{t.question}</p>
+      {applied?.connect === "schoolToExpert" && <p className="mt-1 font-semibold">{pt.final.extraTime}</p>}
+      {WEEKS.map((x, i) => {
+        const w = t.weeks[x.id];
+        const a = weekAdds(applied, x.id, lang);
+        return (
+          <section key={x.id} className="mt-4 text-sm print:break-inside-avoid">
+            <h2 className="text-lg font-bold">{format(t.week, { n: i + 1 })} · {w.name} · {format(t.minutes, { n: x.minutes })} · {x.id === READY_WEEK ? t.isReady : t.isPart}</h2>
+            <div className="grid grid-cols-2 gap-x-6">
+              <div><h3 className="font-bold">{t.guide}</h3><List items={[...w.guide, ...a.teacher]} /></div>
+              <div><h3 className="font-bold">{t.students}</h3><List items={[...w.students, ...a.students]} /></div>
+              <div><h3 className="font-bold">{t.equipment}</h3><List items={[w.equipment, ...a.equipment]} /></div>
+              <div><h3 className="font-bold">{t.evidence}</h3><List items={[w.evidence, ...a.evidence]} /></div>
+            </div>
+            <h3 className="font-bold">{t.connect}</h3><List items={a.connect.length ? a.connect : [w.connect]} />
+          </section>
+        );
+      })}
+      <p className="mt-4 text-xs">{t.about[0]}</p>
     </div>
   );
 }

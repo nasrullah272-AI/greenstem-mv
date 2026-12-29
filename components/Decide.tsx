@@ -54,8 +54,10 @@ export default function Decide({ lang }: { lang: Lang }) {
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
         <div>
           <h1 className="text-4xl">{w.title}</h1>
+          <p className="text-lg font-bold" data-subtitle>{w.subtitle}</p>
           <p className="mt-1 text-lg font-semibold text-leaf">{w.motto}</p>
           <p className="text-muted">{w.promise}</p>
+          <p className="text-sm font-semibold text-ochre" data-prototype>{w.prototype}</p>
         </div>
         <fieldset data-mode={sim ? "simulation" : "actual"}>
           <legend className="sr-only">{mode.label}</legend>

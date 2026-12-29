@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { format, type Lang } from "@/lib/i18n";
 import { PROJECT_TEXT } from "@/lib/i18n/project";
+import { ADAPT_TEXT } from "@/lib/i18n/adapt";
 import { SHOWCASE_TEXT } from "@/lib/i18n/showcase";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { IDENTITY } from "@/lib/identity";
@@ -294,6 +295,7 @@ function Connect({ lang, told, onTold }: { lang: Lang; told: boolean; onTold: ()
   const [organisation, setOrganisation] = useState<string | null>(told ? STORY.organisation : null);
   const [opportunity, setOpportunity] = useState<string | null>(told ? STORY.opportunity : null);
   return (
+    <>
     <ConnectPanel
       brief
       lang={lang}
@@ -310,5 +312,7 @@ function Connect({ lang, told, onTold }: { lang: Lang; told: boolean; onTold: ()
         else setOpportunity(p.id);
       }}
     />
+    {told && <p className="mt-3 border-l-[6px] border-teal pl-4" data-plan-adapts><strong>{SHOWCASE_TEXT[lang].adapts}</strong> {ADAPT_TEXT[lang].changes.project.expertToSchool}</p>}
+    </>
   );
 }

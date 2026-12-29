@@ -1,10 +1,16 @@
+"use client";
+
+import Link from "next/link";
+import { evidenceOf } from "@/lib/adapt";
 import type { Lang } from "@/lib/i18n";
 import { PBD_TEXT } from "@/lib/i18n/pbd";
-import { TEACHER_TEXT } from "@/lib/i18n/teacher";
+import { PLAN_TEXT } from "@/lib/i18n/plan";
 import { List } from "./results/ui";
 import Answers from "./toolkit/Answers";
 import Downloads from "./toolkit/Downloads";
 import IntegratedRubric from "./toolkit/IntegratedRubric";
+import ServiceHead from "./teacher/ServiceHead";
+import { usePlan } from "./usePlan";
 
 /**
  * MEASURE (SPEC 18.26): sustainability evidence inside the PBD a teacher already does. Three guides to download, and
@@ -12,15 +18,31 @@ import IntegratedRubric from "./toolkit/IntegratedRubric";
  */
 export default function Measure({ lang }: { lang: Lang }) {
   const t = PBD_TEXT[lang];
+  const p = PLAN_TEXT[lang];
+  const plan = usePlan(lang);
+  const evidence = plan.free ? [] : evidenceOf(plan.choices.applied, lang);
   const fold = "min-h-12 cursor-pointer py-3 text-lg font-bold text-leaf underline";
   return (
     <div className="flex flex-col gap-9">
+      <ServiceHead lang={lang} pillar="measure" brand="PBD–ESD Toolkit" note={t.intro} free={t.intro} />
+      {evidence.length > 0 && (
+        <section aria-labelledby="plan-evidence" className="border-l-[6px] border-teal bg-white px-5 py-4" data-plan-evidence>
+          <h2 id="plan-evidence" className="text-2xl">{p.measure.title}</h2>
+          <dl className="mt-2">
+            {evidence.map((e) => (
+              <div key={e.id} className="grid gap-x-6 border-t border-line py-2 md:grid-cols-[12rem_1fr_14rem]" data-evidence-for={e.id}>
+                <dt className="font-bold">{e.name}</dt><dd>{e.look}</dd><dd className="font-semibold text-leaf">{t.competencies[e.competency]}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-1 text-sm font-semibold text-ochre">{p.measure.note}</p>
+        </section>
+      )}
       <div className="grid items-start gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div>
-          <h1 className="text-4xl">{TEACHER_TEXT[lang].actions.measure.name}</h1>
-          <p className="mt-2 text-lg font-bold text-leaf" data-message>{t.message}</p>
-          <p className="mb-5 mt-1 text-lg text-muted">{t.intro}</p>
-          <Downloads lang={lang} />
+          <p className="text-lg font-bold text-leaf" data-message>{t.message}</p>
+          <div className="mt-4"><Downloads lang={lang} /></div>
+          {plan.kind && <Link href={plan.href} className="mt-3 inline-flex min-h-11 items-center font-semibold text-leaf underline" data-measure-back>{p.measure.back}</Link>}
         </div>
         <section aria-labelledby="example-title">
           <h2 id="example-title" className="mb-3 text-2xl">{t.tools.evidence.text}</h2>

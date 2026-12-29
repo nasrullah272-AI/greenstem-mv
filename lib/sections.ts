@@ -9,7 +9,8 @@
 import { EDITABLE_SECTIONS, lessonSchema, REGENERABLE_SECTIONS, type Lesson } from "./schema";
 
 export type SectionId = (typeof EDITABLE_SECTIONS)[number];
-export type LessonKey = keyof Lesson;
+/** What an adapted copy adds is never a section: it is worked out, not written. */
+export type LessonKey = Exclude<keyof Lesson, "enrichment" | "adapted" | "manual">;
 
 export const SECTION_IDS: readonly SectionId[] = EDITABLE_SECTIONS;
 

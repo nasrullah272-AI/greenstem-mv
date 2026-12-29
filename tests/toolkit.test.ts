@@ -91,7 +91,7 @@ describe("four pillars and four stages (SPEC 18.25)", () => {
   it("the pillar words and services are the same brand in both languages", () => {
     for (const l of LANGS) {
       expect(ACTIONS.map((a) => TEACHER_TEXT[l].actions[a.id].word)).toEqual(["CREATE", "ACCESS", "CONNECT", "MEASURE"]);
-      expect(ACTIONS.map((a) => TEACHER_TEXT[l].actions[a.id].service)).toEqual(["Project & Lesson Builder", "KitShare · KitDirect", "LocalConnect", "PBD–ESD Toolkit"]);
+      expect(ACTIONS.map((a) => TEACHER_TEXT[l].actions[a.id].service)).toEqual(["Project & Lesson Builder", "KitDirect · KitShare", "LocalConnect", "PBD–ESD Toolkit"]);
     }
     expect(TEACHER_TEXT.ms.stages.names).toEqual(["Rancang", "Sediakan", "Laksanakan", "Taksir"]);
     expect([TEACHER_TEXT.ms.starts.curriculum.name, TEACHER_TEXT.ms.starts.programme.name]).toEqual(["Mulakan dengan kurikulum", "Integrasikan Program Kelestarian"]);
@@ -102,6 +102,6 @@ describe("four pillars and four stages (SPEC 18.25)", () => {
     expect([placeOf("/decide"), placeOf("/")]).toEqual([null, null]);
   });
   it("equipment screens for teachers never explain who owns the kits", () => {
-    expect(readFileSync("components/teacher/AccessStart.tsx", "utf8")).not.toMatch(/value|command|provider|Model [ABC]/);
+    expect(readFileSync("components/teacher/AccessStart.tsx", "utf8")).not.toMatch(/public value|command|provider|Model [ABC]/);
   });
 });

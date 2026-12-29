@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import { PBD_TEXT } from "@/lib/i18n/pbd";
 import { fileBlob } from "@/lib/runtime";
+import { PLAN_TEXT } from "@/lib/i18n/plan";
 import { toolName, toolPath, TOOLS, type ToolId } from "@/lib/toolkit";
 
 const FAILED = { ms: "Fail tidak dapat dimuat turun. Semak sambungan, atau muat turun kandungan luar talian dahulu.", en: "The file could not be downloaded. Check the connection, or download the offline content first." };
@@ -53,8 +54,8 @@ export default function Downloads({ lang }: { lang: Lang }) {
           </li>
         ))}
       </ul>
-      <button type="button" onClick={() => void save("guide")} className="mt-5 min-h-14 w-full bg-teal px-7 text-lg font-bold text-white hover:bg-teal-deep sm:w-auto" data-primary data-tool-main>
-        {t.tools.guide.button}
+      <button type="button" onClick={() => void save("instruments")} className="mt-5 min-h-14 w-full bg-teal px-7 text-lg font-bold text-white hover:bg-teal-deep sm:w-auto" data-primary data-tool-main>
+        {PLAN_TEXT[lang].measure.open}
       </button>
       {message && <p role="alert" className="mt-3 font-semibold text-red-800">{message}</p>}
     </div>

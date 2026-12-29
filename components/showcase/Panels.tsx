@@ -8,6 +8,7 @@ import { BORROW_TEXT } from "@/lib/i18n/borrow";
 import { PBD_TEXT } from "@/lib/i18n/pbd";
 import { PROJECT_TEXT } from "@/lib/i18n/project";
 import { STRATEGY_TEXT } from "@/lib/i18n/strategy";
+import { ADAPT_TEXT } from "@/lib/i18n/adapt";
 import { SHOWCASE_TEXT } from "@/lib/i18n/showcase";
 import { SPECIALIST_TEXT } from "@/lib/i18n/specialist";
 import { readinessOf } from "@/lib/journey";
@@ -349,6 +350,7 @@ export function AccessPanel({ lang, requested, onRequest, onBorrow }: { lang: La
         </button>
         <RequestProgress key={`${requested}-${presses}`} states={t.states} running={requested} follow={presses > 0} />
       </div>
+      {requested && <p className="mt-3 border-l-[6px] border-teal pl-4" data-plan-adapts><strong>{SHOWCASE_TEXT[lang].adapts}</strong> {ADAPT_TEXT[lang].changes.project.camera}</p>}
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
         <p className="text-sm font-semibold text-ochre">{t.simulated}</p>
         {requested && (

@@ -26,10 +26,17 @@ export function List({ items, className = "" }: { items: string[]; className?: s
     <ul className={`flex list-disc flex-col gap-1 pl-5 ${className}`}>
       {items.map((x, i) => (
         // Index keys: a teacher's edits can make two items read the same.
-        <li key={i}>{x}</li>
+        <li key={i}><Line text={x} /></li>
       ))}
     </ul>
   );
+}
+
+const SERVICE = /^(KitDirect|KitShare|LocalConnect): (.*)$/s;
+/** A line that came from the teacher's equipment or expert choices is marked with its service, on screen and on paper. */
+export function Line({ text }: { text: string }) {
+  const m = SERVICE.exec(text);
+  return m ? <span data-added={m[1]}><strong className="text-leaf">{m[1]}:</strong> {m[2]}</span> : text;
 }
 
 export function Badge({

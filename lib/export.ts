@@ -3,8 +3,10 @@
  * (F09). Built from the same lesson object as the screens. The worksheet text
  * comes only from studentWorksheet(), so answers cannot be copied onto it.
  */
+import { ADDED } from "./adapt";
 import { competencyName } from "./esd";
 import type { Dictionary, Lang } from "./i18n";
+import { PLAN_TEXT } from "./i18n/plan";
 import { optionStatus, stageName, studentWorksheet, totalMinutes } from "./results";
 import { lessonLabelText, labelLine, type LessonLabel } from "./labels";
 import type { Lesson } from "./schema";
@@ -43,6 +45,7 @@ export function partText(lesson: Lesson, part: PrintPart, t: Dictionary["results
     push(t.objectives.toUpperCase(), ...bullets(lesson.objectives), ...bullets(lesson.successCriteria), "");
     push(`${t.sequence.toUpperCase()} · ${totalMinutes(lesson)} ${t.minutes}`);
     push(...lesson.teachingSequence.map((s) => `• ${s.name}: ${s.minutes} ${t.minutes}`), "");
+    if (lesson.adapted?.length) push(PLAN_TEXT[lang].final.added.toUpperCase(), ...bullets(lesson.adapted), "");
     push(t.decisionTask.toUpperCase(), lesson.decisionMaking.question);
     if (lesson.challenge) push(...lesson.decisionMaking.options.map((o) => `• ${o.name}: ${t.challenge.status[optionStatus(lesson, o)!]}`), t.challenge.evidenceNote);
     push("");
@@ -74,11 +77,15 @@ export function partText(lesson: Lesson, part: PrintPart, t: Dictionary["results
     for (const s of lesson.teachingSequence) {
       push("", `${s.name} · ${s.minutes} ${t.minutes}`, `${t.teacher}:`, ...bullets(s.teacherActions), `${t.students}:`, ...bullets(s.studentActions));
     }
+    const e = lesson.enrichment;
+    const f = PLAN_TEXT[lang].final;
+    if (e) push("", `LOCALCONNECT · ${e.title}`, e.time, `${f.before}:`, ...bullets(e.before), `${f.during}:`, ...bullets(e.during), `${f.after}:`, ...bullets(e.after), `${f.instead}: ${e.instead}`);
+    if (lesson.manual) push("", f.manual, ...bullets(lesson.manual));
     push("", t.materials.toUpperCase(), ...bullets(lesson.materialsPreparation.materials));
     push(`${t.preparation}:`, ...bullets(lesson.materialsPreparation.preparation));
     push(`${t.safety}:`, ...bullets(lesson.materialsPreparation.safety));
     push("", t.differentiation.toUpperCase(), `${t.support}:`, ...bullets(lesson.differentiation.support), `${t.extension}:`, ...bullets(lesson.differentiation.extension));
-    push("", t.homework.toUpperCase(), ...bullets(lesson.homeworkExtension.homework));
+    push("", t.homework.toUpperCase(), ...bullets(lesson.homeworkExtension.homework), ...bullets(lesson.homeworkExtension.extension.filter((x) => ADDED.test(x))));
   }
 
   if (part === "rubric") {

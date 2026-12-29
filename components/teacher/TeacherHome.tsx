@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { COOL_SCHOOL } from "@/lib/bridge";
 import type { Lang } from "@/lib/i18n";
+import { PLAN_TEXT } from "@/lib/i18n/plan";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { DEMO_LESSON } from "@/lib/showcase";
 import { ACTIONS, PROGRAMME } from "@/lib/teacher";
 import Tagline from "../Tagline";
+import { usePlan } from "../usePlan";
 import { usePreparedLesson } from "../usePreparedLesson";
 import HeroFilm from "./HeroFilm";
 
@@ -21,6 +23,7 @@ const Arrow = () => (
 export default function TeacherHome({ lang }: { lang: Lang }) {
   const t = TEACHER_TEXT[lang];
   const prepared = usePreparedLesson(lang);
+  const plan = usePlan(lang);
   const to = (path: string) => (lang === "en" ? `${path}?lang=en` : path);
   const [create, ...support] = ACTIONS;
   const link = "inline-flex min-h-11 items-center font-semibold text-leaf underline";
@@ -31,6 +34,11 @@ export default function TeacherHome({ lang }: { lang: Lang }) {
         <div className="px-6 py-7 lg:py-12 lg:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] lg:pr-14">
           <h1 className="text-4xl leading-[1.08] md:text-6xl">{t.hello}</h1>
           <p className="mt-2 text-xl leading-snug md:text-2xl">{t.ask}</p>
+          {plan.kind && (
+            <Link href={plan.href} className="mt-5 flex min-h-14 items-center justify-between gap-4 border-l-[6px] border-teal bg-brand-soft px-5 py-2 text-ink no-underline hover:underline" data-resume>
+              <span><span className="block text-sm text-muted">{PLAN_TEXT[lang].resume}</span><strong>{plan.title}</strong></span><Arrow />
+            </Link>
+          )}
           <section aria-labelledby="create-word" className="mt-7 border-t-4 border-teal pt-3">
             <h2 id="create-word" className={`${word} text-3xl text-leaf md:text-4xl`} data-word="create">{t.actions.create.word}</h2>
             <p className="text-lg">
