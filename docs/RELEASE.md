@@ -10,7 +10,7 @@ Owner's laptop, phone and projector steps: [DEVICE-TESTS.md](DEVICE-TESTS.md). N
 
 | Area | Result |
 |---|---|
-| **One continuous journey (T29):** the owner's Journeys A to E | 766 of 766 on the website: Bahasa Melayu and English, laptop and 390-pixel phone, online and with the connection removed. 250 of 250 in the offline copy with all networking removed. Edits, saving, printing and changing the approach: 40 of 40 and 30 of 30 |
+| **One continuous journey (T29, T30):** the owner's Journeys A to E | 916 of 916 on the website: Bahasa Melayu and English, laptop and 390-pixel phone, online and with the connection removed. 300 of 300 in the offline copy with all networking removed. Edits, saving, printing and changing the approach: 40 of 40 and 30 of 30 |
 | Automated tests | 499 of 499. Tests of the retired GSCA rules, form and Excel file were removed with them; new ones cover the PBD–ESD guide, matched evidence, performance, scenario, What-if and governance |
 | **Checkpoint 1 (T24):** pillars, stages and toolkit | 106 of 106 on the website, both languages, online and then with the connection removed: the whole journey by main buttons only, each pillar opened alone, one main button on every stage, substitutes, loan request, 360 pixel width, nothing sent or stored |
 | PBD–ESD Toolkit (T24r) | Six PDFs, three in each language, download online, offline and from the offline copy. No field, score or total on any screen. 33.3%, 80% and +46.7 follow from 10 and 24 of 30. Not printed on paper |
