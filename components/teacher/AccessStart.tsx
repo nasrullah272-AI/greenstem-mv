@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { directItems, KITS, RECOMMENDED, type Having, type Kit } from "@/lib/adapt";
 import type { Lang } from "@/lib/i18n";
@@ -11,20 +10,20 @@ import { useLessonState } from "../LessonState";
 import { InstrumentPhoto } from "../Photo";
 import { usePlan } from "../usePlan";
 import LoanRequest from "./LoanRequest";
+import NextBar from "./NextBar";
 import ServiceHead from "./ServiceHead";
 
 const brand = "font-display text-3xl font-semibold text-leaf";
 
 /**
  * ACCESS asks two questions: are the basics at school, and would a specialist instrument help? The plan's activities
- * decide what to suggest. Doing nothing is a complete answer. Nothing here is booked.
+ * decide what to suggest. Doing nothing is a complete answer. A choice is in the plan at once. Nothing here is booked.
  */
 export default function AccessStart({ lang }: { lang: Lang }) {
-  const t = PLAN_TEXT[lang];
-  const a = t.access;
+  const a = PLAN_TEXT[lang].access;
   const plan = usePlan(lang);
   const { current } = useLessonState();
-  const { picks } = plan.choices;
+  const { picks } = plan;
   // With no plan, and for the prepared investigation, the list is the short one with a purpose for each item.
   const items = directItems(!plan.kind || plan.supported ? null : current!.lesson, lang);
   const heat = !plan.kind || plan.topicId === "f2-haba-suhu";
@@ -45,11 +44,9 @@ export default function AccessStart({ lang }: { lang: Lang }) {
   };
   // A plan sees what its activity needs. Anything else can be explored when no plan is open.
   const kits = plan.kind ? KITS.filter((k) => (heat && RECOMMENDED.includes(k)) || picks.kits[k]) : KITS;
-  const looseReady = plan.kind !== null && (Object.keys(plan.loose.picks.kits).length > 0 || plan.loose.picks.connect !== null) && Object.keys(picks.kits).length === 0 && picks.connect === null;
   return (
     <div className="flex flex-col gap-8" data-access>
       <ServiceHead lang={lang} pillar="access" brand="KitDirect & KitShare" />
-      {looseReady && <button type="button" onClick={plan.carry} className="min-h-12 w-fit border-2 border-brand px-5 font-bold text-brand hover:bg-brand-soft" data-carry-picks>{t.carry}</button>}
       <section aria-labelledby="kitdirect" data-kitdirect>
         <h2 id="kitdirect" className={brand}>KitDirect</h2>
         <p className="text-xl font-bold">{a.basics}</p>
@@ -86,12 +83,14 @@ export default function AccessStart({ lang }: { lang: Lang }) {
             <ul className={`mt-3 grid gap-4 ${kits.length > 2 ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>{kits.map((k) => <KitCard key={k} lang={lang} kit={k} how={picks.kits[k] ?? null} onChange={(h) => setKit(k, h)} />)}</ul>
           </>
         )}
-        {!plan.kind && <LoanRequest lang={lang} />}
+        {kits.length > 0 && (
+          <details className="mt-3 bg-white" data-how-to-borrow>
+            <summary className="min-h-12 cursor-pointer px-4 py-3 text-lg font-bold text-leaf underline">{a.how}</summary>
+            <div className="px-4 pb-4"><LoanRequest lang={lang} /></div>
+          </details>
+        )}
       </section>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t-2 border-ink pt-5">
-        <Link href={plan.to("/connect")} className="inline-flex min-h-14 w-full items-center justify-center bg-teal px-8 text-lg font-bold text-white no-underline hover:bg-teal-deep sm:w-auto" data-primary data-next-stage>{a.next}</Link>
-        <Link href={plan.kind ? plan.href : plan.to("/plan")} className="inline-flex min-h-12 items-center text-lg font-semibold text-leaf underline" data-skip-connect>{plan.kind ? a.skip : t.connect.planFirst}</Link>
-      </div>
+      <NextBar href={plan.to("/connect")} label={a.next} skip={plan.kind ? { href: plan.href, label: a.skip } : undefined} />
     </div>
   );
 }

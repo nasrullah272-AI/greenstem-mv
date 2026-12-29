@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import ReadinessCarry from "@/components/ReadinessCarry";
-import { BridgeCarry } from "@/components/teacher/PlanBridge";
 import { useLessonState } from "@/components/LessonState";
 import { useAdapted, usePlan } from "@/components/usePlan";
-import PlanLine from "../teacher/PlanLine";
-import PlanReview from "@/components/teacher/PlanReview";
 import { usePreparedLesson } from "@/components/usePreparedLesson";
-import { COOL_SCHOOL } from "@/lib/bridge";
+import { useJourney } from "@/components/JourneyState";
+import PlanEnd from "@/components/teacher/PlanEnd";
+import { COOL_SCHOOL, programmeName } from "@/lib/bridge";
 import { PLAN_TEXT } from "@/lib/i18n/plan";
 import SavePanel from "@/components/offline/SavePanel";
 import { useOffline } from "@/components/offline/useOffline";
@@ -18,10 +16,10 @@ import { dictionary, format, type Lang } from "@/lib/i18n";
 import { lessonLabelText } from "@/lib/labels";
 import { totalMinutes } from "@/lib/results";
 import { TAB_SECTIONS } from "@/lib/sections";
-import { PROJECT_TEXT } from "@/lib/i18n/project";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
-import AdaptedCard from "./AdaptedCard";
 import AssessmentTab from "./AssessmentTab";
+import CompleteLesson from "./CompleteLesson";
+import PlanHead from "./PlanHead";
 import DecisionWorksheetTab from "./DecisionWorksheetTab";
 import GuideTab from "./GuideTab";
 import { PrintArea, PrintPanel, usePrint } from "./PrintCenter";
@@ -35,20 +33,19 @@ import SummaryTab from "./SummaryTab";
 const TABS = ["summary", "guide", "decision", "assessment"] as const;
 type Tab = (typeof TABS)[number];
 
-/** Results: four tabs from the mockups, built from the one lesson held in memory. */
+/** The complete Lesson Plan, and one fold for editing, saving and downloading it. */
 export default function ResultsView({ lang }: { lang: Lang }) {
   const { current } = useLessonState();
   const adapted = useAdapted();
   const plan = usePlan(lang);
   const prepared = usePreparedLesson(lang);
   const pt = PLAN_TEXT[lang];
+  const ct = pt.complete;
+  const { bridge } = useJourney();
   const [tab, setTab] = useState<Tab>("summary");
   const tabRefs = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({});
   const { part: printPart, print } = usePrint();
   const [slidesOpen, setSlidesOpen] = useState(false);
-  /** True once the slides have been opened: the next action is then to finish. Kept on this screen only. */
-  const [taught, setTaught] = useState(false);
-  const w = TEACHER_TEXT[lang].teach;
   const [conflicts, setConflicts] = useState<Conflict[]>([]);
   const t = dictionary(lang);
   const offline = useOffline().connection === "offline";
@@ -66,35 +63,27 @@ export default function ResultsView({ lang }: { lang: Lang }) {
     return () => window.removeEventListener("beforeunload", beforeUnload);
   }, [wouldLose]);
   const r = t.results;
-  const createHref = lang === "en" ? "/create?lang=en" : "/create";
 
   if (!current || !adapted) {
+    const other = "inline-flex min-h-12 items-center border-2 border-brand px-5 font-bold text-brand no-underline hover:bg-brand-soft";
     return (
-      <div className="mt-6 flex flex-col items-start gap-3 bg-white p-8" data-no-plan>
+      <div className="mt-6 flex flex-col items-start gap-4 bg-white p-8" data-no-plan>
         <h1 className="text-3xl">{pt.empty.title}</h1>
         <p className="max-w-3xl text-muted">{pt.empty.text}</p>
         <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={() => void prepared.open(COOL_SCHOOL.plain)} className="min-h-12 bg-teal px-5 font-bold text-white hover:bg-teal-deep" data-primary data-open-prepared>{pt.empty.lesson}</button>
-          <button type="button" onClick={() => void prepared.open(COOL_SCHOOL.programme)} className="min-h-12 border-2 border-brand px-5 font-bold text-brand hover:bg-brand-soft">{pt.empty.eco}</button>
-          <Link href={plan.to("/project")} className="inline-flex min-h-12 items-center border-2 border-brand px-5 font-bold text-brand no-underline hover:bg-brand-soft">{pt.empty.project}</Link>
+          <Link href={plan.to("/plan")} className="inline-flex min-h-12 items-center bg-teal px-5 font-bold text-white no-underline hover:bg-teal-deep" data-primary>{pt.empty.plan}</Link>
+          <button type="button" onClick={() => void prepared.open(COOL_SCHOOL.plain)} className={other} data-open-prepared>{pt.empty.lesson}</button>
+          <Link href={plan.to("/project")} className={other}>{pt.empty.project}</Link>
         </div>
         {prepared.failed && <p role="alert" className="font-semibold text-red-800">{TEACHER_TEXT[lang].unavailable}</p>}
-        <p className="flex flex-wrap gap-x-6">
-          <Link href={plan.to("/offline")} className="inline-flex min-h-11 items-center font-semibold text-leaf underline">{pt.empty.saved}</Link>
-          <Link href={plan.to("/plan")} className="inline-flex min-h-11 items-center font-semibold text-leaf underline">{pt.empty.plan}</Link>
-        </p>
+        <Link href={plan.to("/offline")} className="inline-flex min-h-11 items-center font-semibold text-leaf underline">{pt.empty.saved}</Link>
       </div>
     );
   }
 
   const { input, label } = current;
   const { lesson } = adapted;
-  const inProject = plan.kind === "project";
   const labelText = lessonLabelText(label, r);
-  /** Nothing chosen and nothing decided: the first thing to do is to look at what the lesson needs. */
-  const first = !inProject && !plan.pending && !plan.decided;
-  const main = "inline-flex min-h-14 items-center bg-sun px-7 text-lg font-bold text-ink no-underline hover:bg-[#efd7a6]";
-  const other = "inline-flex min-h-12 items-center font-semibold text-white underline";
   const total = totalMinutes(lesson);
   const minutesClash = total !== input.durationMinutes;
   const kitHref = topicRule(input.topicId) ? (lang === "en" ? "/kit?lang=en" : "/kit") : null;
@@ -120,37 +109,24 @@ export default function ResultsView({ lang }: { lang: Lang }) {
   return (
     <>
     <div className="flex flex-col gap-5 print:hidden">
-      {!inProject && <PlanReview lang={lang} />}
-      {/* One decision at a time: while the changes wait for an answer, the lesson itself waits too. */}
-      {!(plan.pending && !inProject) && <>
-      {/* Round 2 lesson banner: title, choices and the main actions. */}
-      <header className="on-dark flex flex-col gap-5 bg-brand p-6 text-white sm:p-8" data-lesson-banner>
-        <div>
-          <p className="text-lg text-sun" data-plan-state={inProject ? "project" : lesson.manual ? "manual" : lesson.adapted ? "adapted" : plan.decided ? "kept" : "original"}>{r.form} {input.form} · {input.durationMinutes} {r.minutes}{inProject && ` · ${pt.project}, ${PROJECT_TEXT[lang].weeks.investigate.name}`}</p>
-          <h1 className="text-3xl font-semibold leading-tight md:text-4xl">{lesson.title}</h1>
-        </div>
-        <PlanLine lang={lang} picks={plan.choices.applied} />
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          {taught ? (
-            <Link href={plan.to("/measure")} className={main} data-primary data-finish>{w.finish}</Link>
-          ) : first ? (
-            <Link href={plan.to("/kit")} className={main} data-primary data-check-preparation>{pt.semak}</Link>
-          ) : null}
-          <button type="button" data-start-teaching data-primary={taught || first ? undefined : true} onClick={() => { setTaught(true); setSlidesOpen(true); }} className={taught || first ? other : main}>
-            {taught ? w.again : pt.start}
-          </button>
-          {!taught && !first && !inProject && <Link href={plan.to("/kit")} className={other} data-change-plan>{pt.ubah}</Link>}
-          {inProject && <Link href={plan.to("/project")} className={other} data-back-to-project>← {pt.project}</Link>}
-        </div>
-      </header>
-      {lesson.manual && <AdaptedCard lesson={lesson} lang={lang} />}
+      <PlanHead
+        kind={ct.lesson}
+        title={lesson.title}
+        meta={`${r.form} ${input.form} · ${input.durationMinutes} ${r.minutes}`}
+        programme={programmeName(bridge, input.topicId, lang) ?? lesson.programme?.name ?? null}
+        state={lesson.manual ? "manual" : lesson.adapted ? "adapted" : "original"}
+      />
+      <CompleteLesson
+        lesson={lesson}
+        lang={lang}
+        to={plan.to}
+        picks={plan.picks}
+        materials={{ slides: () => setSlidesOpen(true), print }}
+      />
       <details className="border-y border-line" data-full>
-        <summary className="min-h-14 cursor-pointer py-4 text-lg font-bold text-leaf underline">{pt.full}</summary>
+        <summary className="min-h-14 cursor-pointer py-4 text-lg font-bold text-leaf underline">{ct.edit}</summary>
         <div className="flex flex-col gap-5 pb-4 pt-2">
-          {!lesson.manual && <AdaptedCard lesson={lesson} lang={lang} />}
       <ProgrammeCycle lesson={lesson} lang={lang} />
-      <BridgeCarry lang={lang} topicId={input.topicId} />
-      <ReadinessCarry lang={lang} topicId={input.topicId} where="lesson" />
 
       <p role="note" className="flex items-start gap-3 rounded-lg border border-[#dcc48f] bg-sun-soft p-4 text-sun-ink">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7f5a16" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" className="shrink-0">
@@ -229,12 +205,10 @@ export default function ResultsView({ lang }: { lang: Lang }) {
 
       <PrintPanel lesson={lesson} input={input} lang={lang} t={t} label={label} onPrint={print} />
 
-      <Link href={createHref} className="w-fit text-muted underline">
-        {r.newLesson}
-      </Link>
         </div>
       </details>
-      </>}
+      <p><Link href={plan.to(bridge?.start === "programme" ? "/programme" : "/plan")} className="inline-flex min-h-11 items-center font-semibold text-muted underline" data-change-approach>{ct.other}</Link></p>
+      <PlanEnd href={plan.to("/measure")} label={ct.next} />
     </div>
     {slidesOpen && (
       <SlideMode

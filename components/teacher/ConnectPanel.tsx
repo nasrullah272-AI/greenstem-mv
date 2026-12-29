@@ -151,7 +151,7 @@ function Details({ lang, need, o, p, classInfo }: { lang: Lang; need: Need; o: O
   );
 }
 
-function Contact({ lang, need, o, p, classInfo, brief = false }: { lang: Lang; need: Need; o: Organisation; p: Opportunity; classInfo: Props["classInfo"]; brief?: boolean }) {
+export function Contact({ lang, need, o, p, classInfo, brief = false }: { lang: Lang; need: Need; o: Organisation; p: Opportunity; classInfo: Props["classInfo"]; brief?: boolean }) {
   const t = CONNECT_TEXT[lang];
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const text = enquiry(lang, need, p, classInfo);

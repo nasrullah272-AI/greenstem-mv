@@ -6,7 +6,7 @@ import type { Lang } from "@/lib/i18n";
 import { exemplarLabel } from "@/lib/labels";
 import { PACK_URL } from "@/lib/offline/config";
 import { packSchema, type OfflinePack } from "@/lib/offline/pack";
-import { useLessonState, type PlanKind } from "./LessonState";
+import { useLessonState, type CurrentLesson } from "./LessonState";
 import { useOffline } from "./offline/useOffline";
 
 /**
@@ -19,31 +19,35 @@ export function usePreparedLesson(lang: Lang) {
   const router = useRouter();
   const [failed, setFailed] = useState(false);
 
-  /** Puts the lesson in memory without leaving the screen. False if it is not available. */
-  const load = useCallback(async (id: string, within: PlanKind = "lesson") => {
-    setFailed(false);
-    const find = (p: OfflinePack | null) => p?.lessons.find((l) => l.exemplar.id === id);
-    let found = find(pack.active);
+  /** Reads a prepared lesson without opening it. */
+  const find = useCallback(async (id: string): Promise<CurrentLesson | null> => {
+    const from = (p: OfflinePack | null) => p?.lessons.find((l) => l.exemplar.id === id);
+    let found = from(pack.active);
     if (!found) {
       try {
-        found = find(packSchema.parse(await (await fetch(PACK_URL, { cache: "no-store" })).json()));
+        found = from(packSchema.parse(await (await fetch(PACK_URL, { cache: "no-store" })).json()));
       } catch {
-        // unreachable: the message below explains what to do
+        // unreachable: the caller explains what to do
       }
     }
-    if (!found) {
-      setFailed(true);
-      return false;
-    }
+    if (!found) return null;
     const { exemplar, input } = found;
-    setCurrent({ lesson: exemplar.lesson, input, reference: exemplar.id, label: exemplarLabel(exemplar), unsaved: false, fromPack: true }, within);
-    return true;
-  }, [pack.active, setCurrent]);
-  /** Opening the lesson that is already open keeps the teacher's edits and choices. */
-  async function open(id: string, within: PlanKind = "lesson") {
-    const again = current?.reference === id;
-    if (again) setPlan(within);
-    if (again || (await load(id, within))) router.push(lang === "en" ? "/results?lang=en" : "/results");
+    return { lesson: exemplar.lesson, input, reference: exemplar.id, label: exemplarLabel(exemplar), unsaved: false, fromPack: true };
+  }, [pack.active]);
+  /** Makes the lesson the open plan, without leaving the screen. A lesson that is already open keeps its edits and choices. */
+  async function load(id: string) {
+    setFailed(false);
+    if (current?.reference === id) {
+      setPlan("lesson");
+      return true;
+    }
+    const lesson = await find(id);
+    if (lesson) setCurrent(lesson);
+    else setFailed(true);
+    return lesson !== null;
   }
-  return { open, load, failed };
+  async function open(id: string) {
+    if (await load(id)) router.push(lang === "en" ? "/results?lang=en" : "/results");
+  }
+  return { open, load, find, failed };
 }

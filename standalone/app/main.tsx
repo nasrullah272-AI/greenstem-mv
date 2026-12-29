@@ -12,12 +12,10 @@ import { LessonStateProvider } from "@/components/LessonState";
 import Measure from "@/components/Measure";
 import Mobilise from "@/components/Mobilise";
 import ReadinessForm from "@/components/ReadinessForm";
-import ReadinessLink from "@/components/teacher/ReadinessLink";
 import ResultsView from "@/components/results/ResultsView";
 import Showcase from "@/components/showcase/Showcase";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
 import ConnectWorkspace from "@/components/teacher/ConnectWorkspace";
-import ModeChoice from "@/components/teacher/ModeChoice";
 import PlanBridge from "@/components/teacher/PlanBridge";
 import ProjectRoadmap from "@/components/teacher/ProjectRoadmap";
 import TeacherHome from "@/components/teacher/TeacherHome";
@@ -68,20 +66,13 @@ function Page({ path, lang }: { path: string; lang: Lang }): ReactNode {
       </>
     );
   if (path === "/project")
-    return (
-      <>
-        <ModeChoice lang={lang} current="project" />
-        <ProjectRoadmap lang={lang} />
-      </>
-    );
+    return <ProjectRoadmap lang={lang} />;
   if (path === "/programme") return <PlanBridge lang={lang} limits={limits} start="programme" />;
   if (path === "/plan") return <PlanBridge lang={lang} limits={limits} start="curriculum" />;
   if (path === "/create")
     return (
       <>
-        <ModeChoice lang={lang} current="lesson" />
         <h1 className="text-4xl">{dictionary(lang).create.title}</h1>
-        <ReadinessLink lang={lang} />
         <div className="mt-6">
           <LessonForm lang={lang} limits={limits} curriculumAvailable />
         </div>

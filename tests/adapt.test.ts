@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import exemplars from "../data/exemplars.json";
-import { ADDED, adaptLesson, changesOf, chosen, DIRECT, directItems, evidenceOf, expertiseFor, isPending, KITS, lessonPartOf, NO_CHOICES, NO_PICKS, picksSchema, RECOMMENDED, SUPPORTED, weekAdds, type Picks } from "../lib/adapt";
+import { ADDED, adaptLesson, changesOf, chosen, DIRECT, directItems, evidenceOf, expertiseFor, KITS, lessonPartOf, NO_PICKS, picksSchema, RECOMMENDED, SUPPORTED, weekAdds, withProgramme, type Picks } from "../lib/adapt";
 import { PRINT_PARTS, partText } from "../lib/export";
 import { dictionary } from "../lib/i18n";
 import { ADAPT_TEXT, PROJECT_ADDS } from "../lib/i18n/adapt";
-import { PLAN_TEXT } from "../lib/i18n/plan";
 import { exemplarInput } from "../lib/offline/lessons";
+import { newBridge, programmeLines, WEEK_OF } from "../lib/bridge";
 import { ARRANGEMENTS } from "../lib/mobilise";
 import { WEEKS } from "../lib/project";
 import { totalMinutes } from "../lib/results";
@@ -89,7 +89,6 @@ describe("one plan, adapted by the teacher's choices (SPEC 18.30)", () => {
     expect(l.worksheet).toEqual(own.worksheet);
     expect(l.manual).toHaveLength(3);
     expect(l.materialsPreparation.materials[0]).toMatch(/^KitDirect: .*belum ada/);
-    expect(PLAN_TEXT.en.review.manualText).toMatch(/will not be changed automatically/);
     expect(directItems(own, "ms")[0]).toMatchObject({ purpose: null, essential: null });
   });
   it("print, copy and slides all carry the adapted plan", () => {
@@ -147,15 +146,6 @@ describe("recommendations and review", () => {
   it("expertise follows the topic", () => {
     expect([expertiseFor("energy", "f2-haba-suhu"), expertiseFor("energy", "x"), expertiseFor("water", "x"), expertiseFor("biodiversity", "x"), expertiseFor("waste", "x")]).toEqual(["building", "energy", "water", "ecology", "waste"]);
   });
-  it("review waits only when the choices differ from the plan in use, and stays quiet after 'keep the original'", () => {
-    expect(isPending(NO_CHOICES)).toBe(false);
-    expect(isPending({ picks: FULL, applied: null, kept: false })).toBe(true);
-    expect(isPending({ picks: FULL, applied: FULL, kept: false })).toBe(false);
-    expect(isPending({ picks: FULL, applied: null, kept: true })).toBe(false);
-    expect(isPending({ picks: NO_PICKS, applied: FULL, kept: false })).toBe(true);
-    // An organisation with no way of working together is not a change.
-    expect(isPending({ picks: picks({ organisation: "st" }), applied: null, kept: false })).toBe(false);
-  });
   it("evidence stays inside PBD: no score, no level, and it matches the changes shown", () => {
     for (const l of LANGS) {
       expect(evidenceOf(FULL, l).map((e) => e.id)).toEqual(["camera", "loggers", "expertToSchool"]);
@@ -163,4 +153,22 @@ describe("recommendations and review", () => {
     }
     expect(changesOf(FULL, "ms", "lesson").map((c) => c.id)).toEqual(["camera", "loggers", "expertToSchool", "evidence"]);
   });
+});
+
+describe("the school's programme stays with the plan (SPEC 18.32)", () => {
+  const b = { ...newBridge("programme"), context: "energy" as const, topicId: "f2-haba-suhu", form: 2 as const, activity: "Rondaan tenaga", resources: ["records" as const, "partners" as const] };
+  it("puts what the school has into named stages, in the lesson's language, and leaves the original alone", () => {
+    const before = JSON.stringify(lesson("E-05"));
+    const l = withProgramme(lesson("E-05"), programmeLines(b, "f2-haba-suhu", "ms"));
+    expect(l.teachingSequence[0].studentActions.filter((x) => x.startsWith("Program sekolah: "))).toHaveLength(2);
+    expect(l.teachingSequence[4].studentActions.at(-1)).toMatch(/^Program sekolah: Bentangkan/);
+    expect(totalMinutes(l)).toBe(120);
+    expect(JSON.stringify(lesson("E-05"))).toBe(before);
+  });
+  it("says nothing without a programme, or for another topic", () => {
+    expect(programmeLines({ ...b, has: "no" }, "f2-haba-suhu", "ms")).toEqual({});
+    expect(programmeLines(b, "f1-air-larutan", "ms")).toEqual({});
+    expect(withProgramme(lesson("E-04"), {})).toBe(lesson("E-04"));
+  });
+  it("every stage has its project week", () => expect(Object.values(WEEK_OF).sort()).toEqual(["communicate", "discover", "innovate", "investigate", "investigate"]));
 });

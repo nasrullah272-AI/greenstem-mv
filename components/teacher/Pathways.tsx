@@ -10,7 +10,7 @@ export const PATHWAYS = [
   { id: "remote", scene: "connect-1" },
 ] as const satisfies readonly { id: ArrangementId; scene: SceneId }[];
 
-/** Three ways to work with an expert, and a fourth: none. No plan needs an expert. */
+/** Three ways to work with an expert. Pressing the chosen one again takes it back. */
 export default function Pathways({ lang, value, onChange }: { lang: Lang; value: ArrangementId | null; onChange: (value: ArrangementId | null) => void }) {
   const t = PLAN_TEXT[lang].connect;
   return (
@@ -18,7 +18,7 @@ export default function Pathways({ lang, value, onChange }: { lang: Lang; value:
       <ul className="grid gap-3 sm:grid-cols-3 sm:gap-5">
         {PATHWAYS.map((p) => (
           <li key={p.id}>
-            <button type="button" aria-pressed={value === p.id} onClick={() => onChange(p.id)} className={`grid h-full w-full grid-cols-[6.5rem_1fr] content-start border-t-[6px] text-left sm:flex sm:flex-col ${value === p.id ? "border-teal bg-brand-soft" : "border-edge bg-white hover:border-teal"}`} data-pathway={p.id}>
+            <button type="button" aria-pressed={value === p.id} onClick={() => onChange(value === p.id ? null : p.id)} className={`grid h-full w-full grid-cols-[6.5rem_1fr] content-start border-t-[6px] text-left sm:flex sm:flex-col ${value === p.id ? "border-teal bg-brand-soft" : "border-edge bg-white hover:border-teal"}`} data-pathway={p.id}>
               <Frame32 lang={lang} id={p.scene} sizes="(min-width: 40rem) 22rem, 100vw" className="row-span-3 h-full w-full max-sm:aspect-auto sm:h-auto" />
               <span className="px-4 pt-3 text-lg font-bold leading-snug max-sm:col-start-2">{t.modes[p.id][0]}</span>
               <span className="px-4 text-sm text-muted max-sm:col-start-2">{t.modes[p.id][1]}</span>
@@ -27,9 +27,6 @@ export default function Pathways({ lang, value, onChange }: { lang: Lang; value:
           </li>
         ))}
       </ul>
-      <button type="button" aria-pressed={value === null} onClick={() => onChange(null)} className={`mt-4 flex min-h-14 w-full flex-wrap items-center gap-x-3 border-l-[6px] px-4 py-2 text-left ${value === null ? "border-teal bg-brand-soft" : "border-edge bg-white hover:border-teal"}`} data-pathway="none">
-        <strong>{value === null && "✓ "}{t.none}</strong> {t.noneText}
-      </button>
     </div>
   );
 }

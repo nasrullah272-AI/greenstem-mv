@@ -108,7 +108,7 @@ export const PROJECT_TEXT: Record<Lang, Words> = {
       investigate: {
         name: "Siasat",
         line: "Bina, uji dan ukur dengan adil",
-        guide: ["Gunakan pelajaran 120 minit seperti sedia ada, dalam satu atau dua sesi.", "Pastikan ujian adil: satu perubahan, satu model kawalan.", "Anggap cadangan di akhir pelajaran sebagai kesimpulan awal. Ia boleh berubah pada Minggu 3."],
+        guide: ["Jalankan siasatan 120 minit dalam satu atau dua sesi. Slaid dan lembaran kerja ada di bawah.", "Pastikan ujian adil: satu perubahan, satu model kawalan.", "Anggap cadangan di akhir siasatan sebagai kesimpulan awal. Ia boleh berubah pada Minggu 3."],
         students: ["Membina model kawalan dan model ujian.", "Mengukur suhu dan melukis graf.", "Menulis kesimpulan awal daripada data sendiri."],
         choice: "Perubahan pasif yang diuji oleh setiap kumpulan.",
         ready: ["Pelajaran 120 minit, slaid, lembaran kerja dan rubrik", "Senarai alatan untuk kelas anda"],
@@ -202,7 +202,7 @@ export const PROJECT_TEXT: Record<Lang, Words> = {
       investigate: {
         name: "Investigate",
         line: "Build, test and measure fairly",
-        guide: ["Use the 120-minute lesson as it is, in one or two sessions.", "Keep the test fair: one change, one control model.", "Treat the recommendation at the end as a first conclusion. It can change in Week 3."],
+        guide: ["Run the 120-minute investigation in one or two sessions. The slides and worksheet are below.", "Keep the test fair: one change, one control model.", "Treat the recommendation at the end of the investigation as a first conclusion. It can change in Week 3."],
         students: ["Build a control model and a test model.", "Measure temperature and draw a graph.", "Write a first conclusion from their own data."],
         choice: "Which passive change each group tests.",
         ready: ["The 120-minute lesson, slides, worksheet and rubric", "The equipment list for your class"],

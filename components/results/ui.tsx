@@ -32,7 +32,7 @@ export function List({ items, className = "" }: { items: string[]; className?: s
   );
 }
 
-const SERVICE = /^(KitDirect|KitShare|LocalConnect): (.*)$/s;
+const SERVICE = /^(KitDirect|KitShare|LocalConnect|Program sekolah|School programme): (.*)$/s;
 /** A line that came from the teacher's equipment or expert choices is marked with its service, on screen and on paper. */
 export function Line({ text }: { text: string }) {
   const m = SERVICE.exec(text);

@@ -4,7 +4,10 @@
  * Fixed rules only. Nothing here is saved, sent, retrieved from a programme, or checked against an official DSKP.
  */
 import type { Theme } from "./form";
+import type { Lang } from "./i18n";
+import { BRIDGE_TEXT } from "./i18n/bridge";
 import type { Competency } from "./pbd";
+import type { WeekId } from "./project";
 
 /** Everyday sustainability contexts, each with the lesson form's theme and the sample topics it may suit. */
 export const CONTEXTS = [
@@ -66,4 +69,25 @@ export const COOL_SCHOOL = { plain: "E-04", programme: "E-05" } as const;
 export function preparedFor(b: Bridge): (typeof COOL_SCHOOL)[keyof typeof COOL_SCHOOL] | null {
   if (b.topicId !== "f2-haba-suhu" || b.context !== "energy") return null;
   return b.has === "yes" ? COOL_SCHOOL.programme : COOL_SCHOOL.plain;
+}
+
+/** The project week in which each part of a lesson happens. */
+export const WEEK_OF: Record<Stage, WeekId> = { engage: "discover", explore: "investigate", explain: "investigate", elaborate: "innovate", evaluate: "communicate" };
+/** The school's programme as things students do, by lesson stage. Empty when there is no programme or it belongs to another topic. */
+export function programmeLines(b: Bridge | null, topicId: string, lang: Lang): Partial<Record<Stage, string[]>> {
+  if (!b || b.has !== "yes" || b.topicId !== topicId) return {};
+  const t = BRIDGE_TEXT[lang];
+  const own = b.context && b.context !== "other" ? t.contexts[b.context].uses : t.usesOther;
+  const mark = (x: string) => `${t.programme}: ${x}`;
+  const out: Partial<Record<Stage, string[]>> = {};
+  if (b.activity.trim()) out.engage = [mark(t.usesActivity.replace("{activity}", b.activity.trim()))];
+  for (const r of usesOf(b)) out[r.stage] = [...(out[r.stage] ?? []), mark(own[r.id])];
+  return out;
+}
+/** The programme's name for a heading: what the teacher picked, or its theme. */
+export function programmeName(b: Bridge | null, topicId: string, lang: Lang): string | null {
+  if (!b || b.has !== "yes" || b.topicId !== topicId) return null;
+  const t = BRIDGE_TEXT[lang];
+  const theme = b.context && b.context !== "other" ? t.contexts[b.context].name : t.otherTheme;
+  return b.programme ? `${t.programmes[b.programme]} · ${theme}` : theme;
 }

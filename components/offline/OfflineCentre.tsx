@@ -29,7 +29,7 @@ export default function OfflineCentre({ lang }: { lang: Lang }) {
   useEffect(() => void load(), [load]);
 
   const open = (lesson: CurrentLesson, applied?: SavedLesson["applied"]) => {
-    setCurrent(lesson, "lesson", applied);
+    setCurrent(lesson, applied);
     router.push(lang === "en" ? "/results?lang=en" : "/results");
   };
   const remove = async (id: string | "all") => {

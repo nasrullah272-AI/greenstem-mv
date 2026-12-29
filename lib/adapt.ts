@@ -33,15 +33,9 @@ export const picksSchema = z.strictObject({
 });
 export type Picks = z.infer<typeof picksSchema>;
 export const NO_PICKS: Picks = { direct: {}, kits: {}, connect: null, organisation: null };
-/** picks: chosen so far. applied: accepted for the plan. kept: the teacher chose the original for these picks. */
-export type Choices = { picks: Picks; applied: Picks | null; kept: boolean };
-export const NO_CHOICES: Choices = { picks: NO_PICKS, applied: null, kept: false };
-
 const order = (p: Picks) => JSON.stringify([Object.entries(p.direct).sort(), KITS.map((k) => p.kits[k] ?? null), p.connect, p.connect && p.organisation]);
 export const same = (a: Picks, b: Picks) => order(a) === order(b);
 export const isEmpty = (p: Picks) => same(p, NO_PICKS);
-/** There is something to review: the picks differ from what the plan already uses. */
-export const isPending = (c: Choices) => !c.kept && !same(c.picks, c.applied ?? NO_PICKS);
 
 /** The basic list for the prepared heat investigation. `line` finds the matching line in the lesson. */
 export const DIRECT = [
@@ -73,7 +67,7 @@ const candidate = (p: Picks, lang: Lang) => (p.connect && p.organisation ? (ORGA
 /** The template blocks that a set of picks brings in, in a fixed order. */
 export const chosen = (p: Picks): (Kit | ArrangementId)[] => [...KITS.filter((k) => p.kits[k]), ...(p.connect ? [p.connect] : [])];
 /** Every added line starts with its service, so that a reader sees on screen and on paper where it came from. */
-export const ADDED = /^(KitDirect|KitShare|LocalConnect): /;
+export const ADDED = /^(KitDirect|KitShare|LocalConnect|Program sekolah|School programme): /;
 
 /** Puts new lines after the last line that matches, or at the end when a teacher has rewritten it. */
 function after(list: string[], at: RegExp, added: string[]): string[] {
@@ -178,6 +172,16 @@ export function weekAdds(p: Picks | null, week: WeekId, lang: Lang): WeekAdds {
   if (week === "discover" && who) out.connect.push(`LocalConnect: ${ADAPT_TEXT[lang].candidate} ${who}. ${ADAPT_TEXT[lang].notAsked}`);
   return out;
 }
+/**
+ * What the school's own programme gives each stage (SPEC 18.32). Worked out, like the choices, so the original never changes.
+ * The lines come from lib/bridge.ts and are marked with the programme's name in front.
+ */
+export function withProgramme(lesson: Lesson, lines: Partial<Record<string, string[]>>): Lesson {
+  if (!Object.values(lines).some((x) => x?.length)) return lesson;
+  const teachingSequence = lesson.teachingSequence.map((s) => (lines[s.id]?.length ? { ...s, studentActions: [...s.studentActions, ...lines[s.id]!] } : s)) as Lesson["teachingSequence"];
+  return { ...lesson, teachingSequence };
+}
+
 /** The project's Week 2 lesson uses the project's equipment. The expert or the visit belongs to Week 3. */
 export const lessonPartOf = (p: Picks | null): Picks | null => (p ? { ...p, connect: null, organisation: null } : null);
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
-import { NO_CHOICES, type Choices, type Picks } from "@/lib/adapt";
+import { isEmpty, NO_PICKS, type Picks } from "@/lib/adapt";
 import type { LessonLabel } from "@/lib/labels";
 import type { Lesson, LessonInput } from "@/lib/schema";
 import { mergeSection, type SectionId, type SectionValue } from "@/lib/sections";
@@ -28,22 +28,28 @@ export type CurrentLesson = {
   fromPack?: boolean;
 };
 
-/** Which plan the teacher is working on. A lesson opened from the project is Week 2 of that project. */
+/** Which approach the teacher chose. It changes only when the teacher opens another plan. */
 export type PlanKind = "lesson" | "project";
 /** Kept for choices made while exploring with no plan. */
 export const LOOSE = "loose";
 export const PROJECT_KEY = "project";
 
+/** Choices made before there was a plan move into the first plan that has none of its own. */
+const adopt = (key: string) => (all: Record<string, Picks>) => {
+  const loose = all[LOOSE];
+  if (!loose || isEmpty(loose) || (all[key] && !isEmpty(all[key]))) return all;
+  return { ...all, [key]: loose, [LOOSE]: NO_PICKS };
+};
+
 type LessonState = {
   current: CurrentLesson | null;
-  setCurrent: (value: CurrentLesson | null, within?: PlanKind, applied?: Picks | null) => void;
+  setCurrent: (value: CurrentLesson | null, picks?: Picks | null) => void;
   /** The active plan. Null until a lesson or the project is opened. */
   plan: PlanKind | null;
   setPlan: (value: PlanKind) => void;
-  /** True while the teacher looks at a service apart from the plan. */
   /** Choices for each plan. Memory only: a reload clears them. */
-  choicesOf: (key: string) => Choices;
-  setChoices: (key: string, value: Partial<Choices>) => void;
+  choicesOf: (key: string) => Picks;
+  setChoices: (key: string, value: Partial<Picks>) => void;
   markSaved: (id: string) => void;
   markUnsaved: () => void;
   /** Replaces one section and leaves everything else, including other edits, as it is. */
@@ -55,19 +61,21 @@ const Context = createContext<LessonState | null>(null);
 export function LessonStateProvider({ children }: { children: ReactNode }) {
   const [current, setCurrentLesson] = useState<CurrentLesson | null>(null);
   const [plan, setPlanKind] = useState<PlanKind | null>(null);
-  const [all, setAll] = useState<Record<string, Choices>>({});
+  const [all, setAll] = useState<Record<string, Picks>>({});
 
-  const setCurrent = useCallback<LessonState["setCurrent"]>((value, within = "lesson", applied) => {
+  const setCurrent = useCallback<LessonState["setCurrent"]>((value, picks) => {
     setCurrentLesson(value);
-    setPlanKind((k) => (value ? within : k === "lesson" ? null : k));
-    // A saved lesson brings its accepted choices. A new draft starts with none, even if its number was used before.
-    if (value && (applied !== undefined || !value.fromPack)) setAll((x) => ({ ...x, [value.reference]: applied ? { picks: applied, applied, kept: false } : NO_CHOICES }));
+    setPlanKind((k) => (value ? "lesson" : k === "lesson" ? null : k));
+    // A saved lesson brings its choices. A new draft starts with none, even if its number was used before.
+    if (value && (picks !== undefined || !value.fromPack)) setAll((x) => ({ ...x, [value.reference]: picks ?? NO_PICKS }));
+    if (value) setAll(adopt(value.reference));
   }, []);
   const setPlan = useCallback((value: PlanKind) => {
     setPlanKind(value);
+    if (value === "project") setAll(adopt(PROJECT_KEY));
   }, []);
-  const choicesOf = useCallback((key: string) => all[key] ?? NO_CHOICES, [all]);
-  const setChoices = useCallback<LessonState["setChoices"]>((key, value) => setAll((x) => ({ ...x, [key]: { ...(x[key] ?? NO_CHOICES), ...value } })), []);
+  const choicesOf = useCallback((key: string) => all[key] ?? NO_PICKS, [all]);
+  const setChoices = useCallback<LessonState["setChoices"]>((key, value) => setAll((x) => ({ ...x, [key]: { ...(x[key] ?? NO_PICKS), ...value } })), []);
 
   const replaceSection = useCallback<LessonState["replaceSection"]>((id, value, how, sources) => {
     setCurrentLesson((prev) => {

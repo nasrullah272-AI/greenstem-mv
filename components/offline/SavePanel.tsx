@@ -18,7 +18,7 @@ export default function SavePanel({ lang }: { lang: Lang }) {
   const save = async () => {
     const id = savedId ?? crypto.randomUUID();
     try {
-      await saveLesson({ id, savedAt: new Date().toISOString(), lesson, input, reference, label, edited: edited ?? [], applied: choicesOf(reference).applied });
+      await saveLesson({ id, savedAt: new Date().toISOString(), lesson, input, reference, label, edited: edited ?? [], applied: choicesOf(reference) });
       markSaved(id);
       setAsking(false);
       setFailed(false);

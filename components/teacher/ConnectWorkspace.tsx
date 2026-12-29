@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { expertiseFor } from "@/lib/adapt";
 import type { Lang } from "@/lib/i18n";
@@ -11,35 +10,34 @@ import type { ArrangementId } from "@/lib/mobilise";
 import { NEEDS, needOf, type Need } from "@/lib/opportunities";
 import { chipClass } from "../fields";
 import { useJourney } from "../JourneyState";
+import { useLessonState } from "../LessonState";
 import { usePlan } from "../usePlan";
-import Contacts from "./Contacts";
+import NextBar from "./NextBar";
 import Pathways from "./Pathways";
 import ServiceHead from "./ServiceHead";
+import Suggestion, { suggestionFor } from "./Suggestion";
 
 const EXPERT_OF_NEED = { cooling: "building", energy: "energy", water: "water" } as const;
+const NEED_OF_THEME: Record<string, Need | undefined> = { energy: "energy", water: "water" };
 
 /**
- * CONNECT asks one question: who will question the students' ideas? With a plan open, the answer goes straight into the
- * plan. Whom to contact comes later, beside the finished plan. It contacts nobody.
+ * CONNECT: three photographs, one suggestion for the one that is chosen, and on to the complete plan. It contacts nobody.
  */
 export default function ConnectWorkspace({ lang }: { lang: Lang }) {
   const t = CONNECT_TEXT[lang];
-  const p = PLAN_TEXT[lang];
+  const p = PLAN_TEXT[lang].connect;
   const plan = usePlan(lang);
-  const router = useRouter();
-  const { picks } = plan.choices;
+  const { connect } = plan.picks;
   const { journey } = useJourney();
-  const [asked, setAsked] = useState<Need | null>(null);
-  const need = asked ?? needOf(journey.classInfo?.topicId);
-  const kind = plan.kind ? expertiseFor(plan.theme, plan.topicId) : need && EXPERT_OF_NEED[need];
-  const choose = (connect: ArrangementId | null) => {
-    plan.pick({ connect, organisation: null });
-    // Nothing chosen anywhere: the original is the answer, and teaching is the next step.
-    if (connect === null && !plan.choices.applied && Object.keys({ ...picks.kits, ...picks.direct }).length === 0) plan.keepOriginal();
-    if (plan.kind) router.push(plan.href);
-  };
+  const { current } = useLessonState();
+  const [asked, setAsked] = useState<Need>("cooling");
+  // With a plan, its topic decides. Without one, the teacher says what the class is working on.
+  const need = plan.kind ? (needOf(plan.topicId) ?? NEED_OF_THEME[plan.theme] ?? null) : asked;
+  const expertise = ADAPT_TEXT[lang].expertise[plan.kind ? expertiseFor(plan.theme, plan.topicId) : EXPERT_OF_NEED[asked]].name;
+  const form = plan.kind === "lesson" ? current!.input.form : plan.kind === "project" ? 2 : (journey.classInfo?.form ?? null);
+  const choose = (mode: ArrangementId | null) => plan.pick({ connect: mode, organisation: mode && (suggestionFor(need, mode)?.o.id ?? null) });
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-6">
       <ServiceHead lang={lang} pillar="connect" brand="LocalConnect" />
       {!plan.kind && (
         <fieldset>
@@ -47,23 +45,19 @@ export default function ConnectWorkspace({ lang }: { lang: Lang }) {
           <div className="flex flex-wrap gap-2">
             {NEEDS.map((n) => (
               <label key={n} className="cursor-pointer">
-                <input type="radio" name="need" value={n} checked={need === n} onChange={() => { setAsked(n); plan.pick({ organisation: null }); }} className="peer sr-only" />
+                <input type="radio" name="need" value={n} checked={asked === n} onChange={() => { setAsked(n); plan.pick({ organisation: null }); }} className="peer sr-only" />
                 <span className={chipClass}>{t.needs[n]}</span>
               </label>
             ))}
           </div>
         </fieldset>
       )}
-      {(plan.kind || need) && (
-        <>
-          <div>
-            <h2 className="text-3xl">{p.connect.question}</h2>
-            {kind && <p className="mt-1 text-lg" data-expertise={kind}>{p.connect.suggested}: <strong>{ADAPT_TEXT[lang].expertise[kind].name}</strong></p>}
-          </div>
-          <Pathways lang={lang} value={picks.connect} onChange={choose} />
-          {!plan.kind && picks.connect && need && <Contacts key={need} lang={lang} need={need} mode={picks.connect} classInfo={journey.classInfo} />}
-        </>
-      )}
+      <p className="text-lg" data-expertise>{p.suggested}: <strong>{expertise}</strong></p>
+      <Pathways lang={lang} value={connect} onChange={choose} />
+      {connect && <Suggestion lang={lang} need={need} mode={connect} expertise={expertise} classInfo={form ? { form } : null} />}
+      {plan.kind
+        ? <NextBar href={plan.href} label={p.next} skip={{ href: plan.href, label: p.skip, onClick: () => choose(null) }} />
+        : <NextBar href={plan.to("/plan")} label={p.planFirst} />}
     </div>
   );
 }

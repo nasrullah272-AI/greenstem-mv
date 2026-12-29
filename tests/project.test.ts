@@ -40,7 +40,7 @@ describe("Guided ESD project (SPEC 18.20)", () => {
     }
   });
   it("stores, sends and generates nothing", () => {
-    for (const f of ["components/teacher/ProjectRoadmap.tsx", "components/teacher/ModeChoice.tsx", "lib/project.ts"]) expect(readFileSync(f, "utf8")).not.toMatch(/fetch\(|localStorage|sessionStorage|indexedDB|lib\/ai/);
+    for (const f of ["components/teacher/ProjectRoadmap.tsx", "lib/project.ts"]) expect(readFileSync(f, "utf8")).not.toMatch(/fetch\(|localStorage|sessionStorage|indexedDB|lib\/ai/);
   });
   it("the showcase moves through the weeks in order", () => {
     const seen = STEPS.map((s) => WEEK_OF[s.id]).filter((w) => w !== undefined).map((id) => WEEKS.findIndex((w) => w.id === id));
