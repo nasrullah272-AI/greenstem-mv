@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LessonForm from "@/components/LessonForm";
+import ReadinessLink from "@/components/teacher/ReadinessLink";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
 import { CONFIG, hasCurriculum } from "@/lib/curriculum";
 import { dictionary, parseLang } from "@/lib/i18n";
@@ -26,6 +27,7 @@ export default async function CreatePage({ searchParams }: Props) {
       <main id="main" tabIndex={-1} className="page-bg flex-1">
         <div className="mx-auto w-full max-w-6xl px-6 py-8">
         <h1 className="text-4xl">{c.title}</h1>
+        <ReadinessLink lang={lang} />
 
         <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_20rem]">
           <LessonForm

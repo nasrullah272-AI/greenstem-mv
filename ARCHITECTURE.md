@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.24, 29 December 2026. Reads with BRIEF.md v2.27 (what and why), SPEC.md v2.27 (full detail), TICKETS.md v3.27 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.25, 29 December 2026. Reads with BRIEF.md v2.28 (what and why), SPEC.md v2.28 (full detail), TICKETS.md v3.28 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 
@@ -230,7 +230,11 @@ Why not a Vercel environment variable or a private server file: both would place
 
 ### 5.7 The open plan and its adaptation **[Built in T27; SPEC 18.30]**
 
-`components/LessonState.tsx` holds which plan is open (lesson or project), the original lesson, and for each plan the choices: `picks` (now on screen), `applied` (accepted) and `kept`. `components/usePlan.ts` is the only way screens read or change them. `lib/adapt.ts` is pure: original + choices → adapted copy. Screens, print, slides and exports receive the copy; editing and regeneration work on the original. The copy has type-only fields (`adapted`, `enrichment`, `manual`) that the Zod schema refuses, so a copy can never be saved or accepted from the AI as a lesson. Saved lessons store the original and the choices. Template wording is in `lib/i18n/adapt.ts`, journey wording in `lib/i18n/plan.ts`. Nothing is sent and no library was added.
+`components/LessonState.tsx` holds which plan is open (lesson or project), the original lesson, and for each plan the choices (`Picks`). Since T29 a choice is part of the plan at once. `components/usePlan.ts` is the only way screens read or change them. `lib/adapt.ts` is pure: original + choices → adapted copy. Screens, print, slides and exports receive the copy; editing and regeneration work on the original. The copy has type-only fields (`adapted`, `enrichment`, `manual`) that the Zod schema refuses, so a copy can never be saved or accepted from the AI as a lesson. Saved lessons store the original and the choices. Template wording is in `lib/i18n/adapt.ts`, journey wording in `lib/i18n/plan.ts`. Nothing is sent and no library was added. `programmeLines` in `lib/bridge.ts` gives the school's programme as activity lines; `withProgramme` adds them to the copy.
+
+### 5.8 PBD records **[Built in T29; SPEC 18.32]**
+
+`lib/pbd-record.ts` is pure except for its last four functions, which read and write `localStorage`. Every record is checked with Zod when read. `components/assess/store.ts` holds the open class in the tab's memory. No API route, cache or other screen reads either.
 
 ---
 
@@ -334,6 +338,7 @@ The owner creates every key and enters it in Vercel (T08). Server-only environme
 
 | Version | Date | Change |
 |---|---|---|
+| 1.25 | 29 Dec 2026 | Choices apply at once; PBD records (5.8). PlanLine and PlanReview removed. Aligned with BRIEF 2.28, SPEC 2.28, TICKETS 3.28 |
 | 1.24 | 29 Dec 2026 | Simple teacher screens: PlanLine and WorkspaceNav added; StageBar and LocalConnect removed. Aligned with BRIEF 2.27, SPEC 2.27, TICKETS 3.27 |
 | 1.23 | 29 Dec 2026 | The open plan and its adaptation (5.7). Aligned with BRIEF 2.26, SPEC 2.26, TICKETS 3.26 |
 | 1.22 | 29 Dec 2026 | Decision rules, stage gates, financial audit and homepage motion. Aligned with BRIEF 2.25, SPEC 2.25, TICKETS 3.25 |

@@ -10,8 +10,8 @@ Owner's laptop, phone and projector steps: [DEVICE-TESTS.md](DEVICE-TESTS.md). N
 
 | Area | Result |
 |---|---|
-| **One plan, adapted (T27):** the owner's Tests A to J | 309 of 309 on the website: Bahasa Melayu and English, desktop and 390-pixel phone, online and with the connection removed. 102 of 102 in the offline copy with all networking removed. 34 of 34 for a lesson without a template, a teacher's own edit, saving, reloading, reopening and printing |
-| Automated tests | 488 of 488. Tests of the retired GSCA rules, form and Excel file were removed with them; new ones cover the PBD–ESD guide, matched evidence, performance, scenario, What-if and governance |
+| **One continuous journey (T29):** the owner's Journeys A to E | 766 of 766 on the website: Bahasa Melayu and English, laptop and 390-pixel phone, online and with the connection removed. 250 of 250 in the offline copy with all networking removed. Edits, saving, printing and changing the approach: 40 of 40 and 30 of 30 |
+| Automated tests | 499 of 499. Tests of the retired GSCA rules, form and Excel file were removed with them; new ones cover the PBD–ESD guide, matched evidence, performance, scenario, What-if and governance |
 | **Checkpoint 1 (T24):** pillars, stages and toolkit | 106 of 106 on the website, both languages, online and then with the connection removed: the whole journey by main buttons only, each pillar opened alone, one main button on every stage, substitutes, loan request, 360 pixel width, nothing sent or stored |
 | PBD–ESD Toolkit (T24r) | Six PDFs, three in each language, download online, offline and from the offline copy. No field, score or total on any screen. 33.3%, 80% and +46.7 follow from 10 and 24 of 30. Not printed on paper |
 | Two ways of planning and both Cool School lessons (T19z) | 178 of 178 on the website, in both languages, online and then with the connection removed: all six themes, a teacher's own theme, Yes, No and Not sure, every programme box empty or filled, the form filled in, 360 and 768 pixel widths, nothing sent or stored. 28 of 28 in the offline copy, unzipped and with all networking removed, at laptop and phone size |
@@ -74,7 +74,9 @@ The browser tests were changed to follow the new navigation. Their checks of rul
 - **Adaptation is by fixed templates, not AI.** Templates exist for the two prepared lessons and the four-week project only. Any other lesson gets manual guidance and its activities stay as they were. No teacher, scientist or safety officer has reviewed the templates.
 - **The plan is lost on refresh**, unless the lesson was saved on the device. The project cannot be saved.
 - **The lesson templates are in Bahasa Melayu**, like the two lessons. The project has both languages.
-- **The PBD–ESD PDFs do not change with the choices.** The screen adds guidance beside them.
+- **The PBD–ESD PDFs do not change with the choices.**
+- **PBD records are in one browser.** They are not encrypted, backed up or shared. Clearing the browser deletes them. Export or print to keep them.
+- **A project exists for Heat and temperature only.**
 - Suggested organisations exist for cooling, energy and water only. None has been contacted.
 - An adapted one-page summary leaves out the success criteria, the science bridge and the dimension names, so that equipment and safety fit on the page.
 

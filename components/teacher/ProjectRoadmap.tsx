@@ -67,7 +67,7 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
           programme={programmeName(bridge, PROJECT_TOPIC, lang)}
           state={picks.connect || Object.keys(picks.kits).length ? "adapted" : "original"}
         >
-          <p className="mt-5 border-t border-white/40 pt-4 font-bold text-sun">{t.questionTitle}</p>
+          <p className="mt-5 border-t border-white/40 pt-4 font-bold text-sun print:border-line print:text-leaf">{t.questionTitle}</p>
           <p className="mt-1 max-w-4xl font-display text-2xl font-semibold leading-snug" data-question>{t.question}</p>
         </PlanHead>
         <Part title={c.objectives} id="objectives"><Lines items={[c.science, ...context.objectives]} className="text-lg" /></Part>
@@ -75,7 +75,7 @@ export default function ProjectRoadmap({ lang }: { lang: Lang }) {
           {visit && <p className="mb-3 font-semibold text-ochre" data-extra-time>{p.final.extraTime}</p>}
           <ol>
             {weeks.map((w) => (
-              <li key={w.id} className="grid gap-x-8 gap-y-3 border-t border-line py-5 first:border-t-0 first:pt-0 md:grid-cols-[9rem_1.2fr_1fr]" data-week={w.id}>
+              <li key={w.id} className="grid gap-x-8 gap-y-3 border-t border-line py-5 first:border-t-0 first:pt-0 md:grid-cols-[9rem_1.2fr_1fr] print:break-inside-avoid print:grid-cols-[6.5rem_1.2fr_1fr] print:gap-x-5 print:py-3" data-week={w.id}>
                 <div>
                   <p className="font-bold text-leaf">{format(t.week, { n: w.n })}</p>
                   <h3 className="font-display text-2xl font-semibold leading-tight">{w.w.name}</h3>

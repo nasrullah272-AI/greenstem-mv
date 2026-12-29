@@ -16,6 +16,7 @@ import ResultsView from "@/components/results/ResultsView";
 import Showcase from "@/components/showcase/Showcase";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
 import ConnectWorkspace from "@/components/teacher/ConnectWorkspace";
+import ReadinessLink from "@/components/teacher/ReadinessLink";
 import PlanBridge from "@/components/teacher/PlanBridge";
 import ProjectRoadmap from "@/components/teacher/ProjectRoadmap";
 import TeacherHome from "@/components/teacher/TeacherHome";
@@ -73,6 +74,7 @@ function Page({ path, lang }: { path: string; lang: Lang }): ReactNode {
     return (
       <>
         <h1 className="text-4xl">{dictionary(lang).create.title}</h1>
+        <ReadinessLink lang={lang} />
         <div className="mt-6">
           <LessonForm lang={lang} limits={limits} curriculumAvailable />
         </div>

@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.27, 29 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.28, 29 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -1108,10 +1108,26 @@ Replaces the screen layouts of 18.30, the stage bar of 18.25, and repeated notic
 - **Moved to Ruang KPM:** LocalConnect safeguarding and cost notes. **Removed:** the older LocalConnect screen with invented partners, its six-step journey, and "explore without this plan".
 - **Measured on the Cool School journey** (things to press, header and footer included): lesson 38 to 13, ACCESS 35 to 18, CONNECT 22 to 15, review 43 to 14. Words on the lesson screen: 863 to 75.
 
+### 18.32 One continuous journey, a complete plan, digital PBD **[Decided — owner, 29 Dec 2026, 20:44; built as T29, review pending]**
+
+Replaces the review step of 18.30, the lesson screen and "one press returns to the plan" of 18.31, the builder tabs of 18.20 and the no-field rule of 18.26.
+
+- **CREATE.** Two starts: curriculum, or an existing programme. Then one choice: **Lesson Plan** or **PBL**. Pressing it prepares the plan and opens ACCESS. A plan prepared here starts with no choices; "Continue your plan" on the homepage keeps the earlier ones. The approach changes only through "Change the approach" or by opening another plan.
+- **Four pathways.** Curriculum or programme, each to a lesson or the project. The programme's name, activity and resources appear inside the activities of either plan, marked "Program sekolah" / "School programme".
+- **Ready content** exists for Heat and temperature only. For another topic the lesson uses the AI form, and PBL is shown as not available with the reason.
+- **ACCESS** recommends from the activities. "How to Borrow Equipment" shows the steps, an invented hub and a request to copy.
+- **CONNECT** shows three photographs. The one chosen gives one suggested organisation, one activity and how to ask. The teacher is not asked to pick again.
+- **Complete plan.** One page: objectives, activities by time or by week, equipment and safety, expert, one materials section, assessment guidance. Choices are in the activities at once; removing one removes only its own lines. Editing, saving and copying a lesson are in one fold. The project never opens the ordinary lesson; it uses the slides and worksheet from its own page.
+- **No template:** a generated lesson keeps its activities, and the choices appear as suggestions for the teacher to add.
+- **MEASURE.** A class list from the invented class of 30, typed or pasted names, or a CSV. Only names are read from a CSV. Up to 60 students. One press sets a TP, a second press clears it; notes are optional. The rubric text of the TP stays beside the list. The summary counts students at each TP. No average, no ESD score, no automatic TP.
+- **Report.** School, class, subject, topic, date, students assessed, each student's TP, the count at each TP with a bar chart, remarks. Save (this browser, up to 30 records), export (CSV) and print (one A4 page for 30 students). It says that it is not an official KPM format and that a TP is not an ESD score.
+- **Privacy.** Records are in `localStorage` under one key, only after Save. No request carries them, the service worker does not hold them and the KPM Workspace cannot read them. Anyone who uses the same browser can open them; the teacher can delete them.
+
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.28 | 29 Dec 2026 | T29: one continuous journey, complete plan, digital PBD (18.32). Aligned with BRIEF 2.28, ARCHITECTURE 1.25, TICKETS 3.28 |
 | 2.27 | 29 Dec 2026 | T28: simple teacher screens (18.31). Aligned with BRIEF 2.27, ARCHITECTURE 1.24, TICKETS 3.27 |
 | 2.26 | 29 Dec 2026 | T27: one plan from CREATE to MEASURE, adaptation from templates, Ruang KPM (18.30). Aligned with BRIEF 2.26, ARCHITECTURE 1.23, TICKETS 3.26 |
 | 2.25 | 29 Dec 2026 | T26: feasibility pilot, five headlines, decision rules, stage gates, financial audit, visual lesson plan, homepage motion (18.29). Aligned with BRIEF 2.25, ARCHITECTURE 1.22, TICKETS 3.25 |

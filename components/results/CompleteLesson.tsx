@@ -14,10 +14,10 @@ export const planButton = "min-h-12 border-2 border-brand bg-white px-5 font-bol
 /** One part of the complete plan. The plan is read from top to bottom; nothing here opens another page of the plan. */
 export function Part({ title, id, change, children }: { title: string; id: string; change?: { href: string; label: string }; children: ReactNode }) {
   return (
-    <section aria-labelledby={`part-${id}`} className="bg-white p-5 sm:p-7" data-plan-part={id}>
+    <section aria-labelledby={`part-${id}`} className={`bg-white p-5 sm:p-7 print:p-0 ${id === "materials" ? "print:hidden" : ""}`} data-plan-part={id}>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-6">
         <h2 id={`part-${id}`} className="text-2xl">{title}</h2>
-        {change && <Link href={change.href} className="inline-flex min-h-11 items-center font-semibold text-leaf underline" data-change={id}>{change.label}<span className="sr-only">: {title}</span></Link>}
+        {change && <Link href={change.href} className="inline-flex min-h-11 items-center font-semibold text-leaf underline print:hidden" data-change={id}>{change.label}<span className="sr-only">: {title}</span></Link>}
       </div>
       {children}
     </section>
@@ -26,7 +26,7 @@ export function Part({ title, id, change, children }: { title: string; id: strin
 
 /** Safety is never folded away. */
 export const Safety = ({ title, items }: { title: string; items: string[] }) => (
-  <div className="mt-5 border-l-[6px] border-gold bg-sun-soft px-4 py-3 text-sun-ink" data-safety>
+  <div className="mt-5 border-l-[6px] border-gold bg-sun-soft px-4 py-3 text-sun-ink print:break-inside-avoid" data-safety>
     <h3 className="font-bold">{title}</h3>
     <List items={items} />
   </div>

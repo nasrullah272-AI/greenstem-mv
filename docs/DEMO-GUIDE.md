@@ -94,16 +94,17 @@ Say: "GreenSTEM is not another sustainability programme. It connects what school
 
 Both lessons also open directly from the bottom of the homepage.
 
-## Optional: show the plan adapting (about 90 seconds)
+## Optional: the teacher journey (about three minutes)
 
-Outside the three-minute showcase. It works offline. Do not refresh the page: the plan is held in the open tab.
+Works offline. Do not refresh: an unsaved plan is held in the open tab.
 
-1. Homepage → **Cool School** → **Sesuaikan ikut kelas saya / Adapt it to my class**.
-2. Press the thermal camera → **Seterusnya / Next**.
-3. Press the photograph **Jemput Pakar ke Sekolah / Invite an Expert to School**. The timeline shows both choices in place.
-4. **Gunakan Rancangan Ini / Use This Learning Plan** → **Mula mengajar / Start teaching**.
+1. Homepage → **Mulakan dengan kurikulum** → Tingkatan 2 → Haba dan suhu → **Lesson Plan: Pilih**.
+2. Thermal camera → **Teruskan ke LocalConnect** → **Jemput Pakar ke Sekolah** → **Lihat Rancangan PdP Lengkap**. Point to the coloured lines in Kembang.
+3. **Teruskan ke Pentaksiran Murid** → **Gunakan Kelas Contoh**. Change one student's TP; the summary changes.
+4. **Lihat Laporan Prestasi Murid** → **Cetak**.
 
-Say: "GreenSTEM recommends. The teacher decides. The learning plan adapts." Do not say that AI adapted it: these are prepared templates for this lesson. Nothing has been booked.
+For PBL, choose **PBL** in step 1 and **Lawatan Pendidikan** in step 2; point to weeks 2 to 4.
+Do not say that AI adapted the plan: these are prepared templates. The class and the results are invented.
 
 ## Questions to expect
 

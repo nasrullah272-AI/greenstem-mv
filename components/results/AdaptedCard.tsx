@@ -1,30 +1,7 @@
-"use client";
-
-import { useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import { PLAN_TEXT } from "@/lib/i18n/plan";
-import type { Enrichment, Lesson } from "@/lib/schema";
-import { copyText } from "../teacher/ConnectPanel";
+import type { Enrichment } from "@/lib/schema";
 import { Card, List } from "./ui";
-
-/** What the teacher's choices changed. The changes themselves are in the activities, the worksheet and the assessment below. */
-export default function AdaptedCard({ lesson, lang }: { lesson: Lesson; lang: Lang }) {
-  const t = PLAN_TEXT[lang].final;
-  const [copied, setCopied] = useState(false);
-  if (!lesson.adapted) return null;
-  return (
-    <section className="border-l-[6px] border-teal bg-white px-5 py-4" data-adapted>
-      {lesson.adapted.length > 0 && <><h2 className="font-sans text-lg font-bold">{t.added}</h2><List items={lesson.adapted} /></>}
-      {lesson.manual && (
-        <div data-manual>
-          <h2 className="mt-1 font-sans text-lg font-bold text-ochre">{t.manual}</h2>
-          <List items={lesson.manual} />
-          <button type="button" onClick={async () => setCopied(await copyText(lesson.manual!.join("\n")))} className="min-h-11 font-semibold text-leaf underline">{t.copyManual} {copied && "✓"}</button>
-        </div>
-      )}
-    </section>
-  );
-}
 
 /** The separate session for a visit, in the teaching guide on screen and on paper. */
 export function EnrichmentCard({ x, lang }: { x: Enrichment; lang: Lang }) {
