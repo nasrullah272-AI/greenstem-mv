@@ -16,6 +16,7 @@ import { changeOf, ILLUSTRATION, oneDecimal, signed } from "@/lib/pbd";
 import { checkConnection, reportAi } from "@/lib/offline/store";
 import { READY_WEEK, WEEKS } from "@/lib/project";
 import { studentWorksheet } from "@/lib/results";
+import { PROGRAMME_ROWS } from "@/lib/showcase";
 import { STANDALONE } from "@/lib/runtime";
 import type { Lesson } from "@/lib/schema";
 import { buildSlides } from "@/lib/slides";
@@ -44,6 +45,34 @@ export function SlidePreview({ current, index, zoom }: { current: CurrentLesson;
   );
 }
 
+/** Create, first: a school that already runs a programme starts from it. Nothing new is added to the school's year. */
+export function ProgrammePanel({ lang, onIntegrate }: { lang: Lang; onIntegrate: () => void }) {
+  const t = SHOWCASE_TEXT[lang].programme;
+  const p = PROJECT_TEXT[lang];
+  return (
+    <div className="flex flex-col gap-5" data-panel="programme">
+      <div className="bg-brand px-5 py-3.5 text-white">
+        <p className="font-bold text-sun">{t.already}</p>
+        <p className="font-display text-2xl font-semibold leading-snug">{t.name}</p>
+      </div>
+      <table className="w-full table-fixed border-collapse text-left">
+        <colgroup><col className="w-[42%]" /><col /></colgroup>
+        <thead><tr className="border-b-2 border-ink">{t.head.map((h) => <th key={h} scope="col" className="py-2 pr-4">{h}</th>)}</tr></thead>
+        <tbody>
+          {PROGRAMME_ROWS.map((r, i) => (
+            <tr key={r.id} className="anim-rise border-b border-line" style={{ animationDelay: `${i * 0.35}s` }} data-programme-row={r.id}>
+              <th scope="row" className="py-3 pr-4 align-top text-lg">{t.rows[r.id].has}</th>
+              <td className="py-3 align-top text-lg"><strong className="text-leaf">{format(p.week, { n: WEEKS.findIndex((w) => w.id === r.week) + 1 })}.</strong> {t.rows[r.id].use}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <button type="button" onClick={onIntegrate} className={`${primary} w-fit`} data-integrate>{t.button}</button>
+      <p className={note}>{t.note}</p>
+    </div>
+  );
+}
+
 const MATERIALS = ["plan", "slides", "worksheet", "guide", "challenge", "rubric"] as const;
 type Material = (typeof MATERIALS)[number];
 
@@ -56,6 +85,7 @@ export function CreatePanel({ lang, ready, onPrepare }: { lang: Lang; ready: boo
   const [open, setOpen] = useState<Material>("slides");
   const r = readinessOf(journey);
   const info = journey.classInfo;
+  const used = (week: string) => PROGRAMME_ROWS.filter((x) => x.week === week).map((x) => SHOWCASE_TEXT[lang].programme.rows[x.id].short);
   if (!r || !info || !current) return null;
   const facts: [string, string][] = [
     [t.topic, t.topicText],
@@ -87,6 +117,7 @@ export function CreatePanel({ lang, ready, onPrepare }: { lang: Lang; ready: boo
                 </p>
                 <p className="text-xl font-bold">{p.weeks[w.id].name}</p>
                 <p className="text-lg leading-snug">{p.weeks[w.id].line}</p>
+                {used(w.id).length > 0 && <p className="mt-1 text-sm font-semibold text-leaf" data-programme-week={w.id}>{SHOWCASE_TEXT[lang].programme.mark}: {used(w.id).join(", ")}</p>}
               </li>
             ))}
           </ol>

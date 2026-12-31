@@ -9,21 +9,31 @@ import type { WeekId } from "./project";
 import type { SceneId } from "./scenes";
 
 export const DEMO_LESSON = "E-04";
+/** The showcase follows a school that already runs an energy programme, so it opens the edition that uses it. */
+export const SHOW_LESSON = "E-05";
+/** What such a school already has, by the project week that uses it (the same rule as lib/bridge.ts). */
+export const PROGRAMME_ROWS = [
+  { id: "patrol", week: "discover" },
+  { id: "audit", week: "discover" },
+  { id: "tools", week: "investigate" },
+  { id: "committee", week: "communicate" },
+] as const satisfies readonly { id: string; week: WeekId }[];
 export const PARTS = ["open", "create", "access", "connect", "measure", "fairness", "close"] as const;
 export type Part = (typeof PARTS)[number];
 
 export const STEPS = [
-  { id: "open", part: "open", seconds: 15 },
-  { id: "roadmap", part: "create", seconds: 22 },
-  { id: "lesson", part: "create", seconds: 18 },
+  { id: "open", part: "open", seconds: 12 },
+  { id: "programme", part: "create", seconds: 18 },
+  { id: "roadmap", part: "create", seconds: 18 },
+  { id: "lesson", part: "create", seconds: 14 },
   { id: "assets", part: "access", seconds: 12 },
   { id: "request", part: "access", seconds: 18 },
   { id: "matches", part: "connect", seconds: 12 },
   { id: "together", part: "connect", seconds: 18 },
   { id: "evidence", part: "measure", seconds: 8 },
   { id: "profile", part: "measure", seconds: 12 },
-  { id: "connection", part: "fairness", seconds: 15 },
-  { id: "offline", part: "fairness", seconds: 20 },
+  { id: "connection", part: "fairness", seconds: 12 },
+  { id: "offline", part: "fairness", seconds: 16 },
   { id: "close", part: "close", seconds: 10 },
 ] as const satisfies readonly { id: string; part: Part; seconds: number }[];
 export type StepId = (typeof STEPS)[number]["id"];
@@ -41,7 +51,8 @@ export const WEEK_OF: Partial<Record<StepId, WeekId>> = {
 
 /** The photographs that play once after a step's action. The other steps show the first one, still. */
 export const FILMS: Partial<Record<StepId, readonly SceneId[]>> = {
-  roadmap: ["create-1", "create-1-laptop", "create-2"],
+  programme: ["create-1", "create-1-laptop"],
+  roadmap: ["create-2"],
   lesson: ["create-3", "create-4"],
   assets: ["access-1"],
   request: ["access-1", "access-2", "access-3"],

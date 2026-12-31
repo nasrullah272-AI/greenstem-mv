@@ -13,7 +13,7 @@ import { PATHWAYS } from "../components/teacher/Pathways";
 import { CONNECT_TEXT } from "../lib/i18n/connect";
 import { ARRANGEMENTS } from "../lib/mobilise";
 import { SCENES, srcOf } from "../lib/scenes";
-import { clock, DEMO_LESSON, FILMS, PARTS, showcaseJourney, startOf, stepInAddress, stepIndex, STEPS, TOTAL_SECONDS } from "../lib/showcase";
+import { clock, DEMO_LESSON, FILMS, PARTS, PROGRAMME_ROWS, SHOW_LESSON, showcaseJourney, startOf, stepInAddress, stepIndex, STEPS, TOTAL_SECONDS } from "../lib/showcase";
 import { BASELINE, breakEven, costOf } from "../lib/value";
 import { APP_TEXT } from "../standalone/app/text";
 
@@ -24,7 +24,7 @@ describe("Product Showcase (V3.1)", () => {
     expect([...new Set(STEPS.map((s) => s.part))]).toEqual([...PARTS]);
     expect(TOTAL_SECONDS).toBe(180);
     const begins = (id: Parameters<typeof stepIndex>[0]) => startOf(stepIndex(id));
-    expect([begins("roadmap"), begins("assets"), begins("matches"), begins("evidence"), begins("connection"), begins("close")]).toEqual([15, 55, 85, 115, 135, 170]);
+    expect([begins("roadmap"), begins("assets"), begins("matches"), begins("evidence"), begins("connection"), begins("close")]).toEqual([30, 62, 92, 122, 142, 170]);
     expect(OFFLINE_PAGES).toContain("/showcase");
     const code = ["Showcase", "Panels", "Film"].map((f) => readFileSync(`components/showcase/${f}.tsx`, "utf8")).join("\n");
     expect(code).not.toMatch(/Simulator|ContractView|PilotView|lib\/value|lib\/(performance|scenario|whatif|governance)|components\/government|\/decide/);
@@ -94,8 +94,16 @@ describe("Product Showcase (V3.1)", () => {
   it("reads the step from an address, and ignores nonsense", () => {
     expect(stepInAddress("https://x.test/showcase?lang=en&step=4#a")).toBe(3);
     expect(stepInAddress("file:///D:/a b/index.html#/showcase?step=12")).toBe(11);
-    for (const bad of ["/showcase", "/showcase?step=0", "/showcase?step=13", "/showcase?step=x", "/showcase?mystep=3"]) expect(stepInAddress(bad)).toBeNull();
+    for (const bad of ["/showcase", "/showcase?step=0", "/showcase?step=14", "/showcase?step=x", "/showcase?mystep=3"]) expect(stepInAddress(bad)).toBeNull();
     expect([clock(0), clock(65), clock(180)]).toEqual(["0:00", "1:05", "3:00"]);
+  });
+
+  it("starts from the programme the school already runs, claims no partner, and opens the lesson that uses it", () => {
+    expect(STEPS[1].id).toBe("programme");
+    expect(PROGRAMME_ROWS.map((x) => x.week)).toEqual(["discover", "discover", "investigate", "communicate"]);
+    expect(SHOWCASE_TEXT.en.programme.note).toMatch(/not a GreenSTEM partner/);
+    expect(SHOWCASE_TEXT.ms.programme.note).toMatch(/bukan rakan kongsi/);
+    expect((exemplarsJson as { id: string; lesson: { programme?: unknown } }[]).find((e) => e.id === SHOW_LESSON)!.lesson.programme).toBeTruthy();
   });
 
   it("the lesson it opens exists", () => {

@@ -1,4 +1,4 @@
-import type { Part, StepId } from "../showcase";
+import type { Part, PROGRAMME_ROWS, StepId } from "../showcase";
 import type { Lang } from "./index";
 
 type Panel = Exclude<Part, "open" | "close" | "fairness">;
@@ -22,6 +22,7 @@ type Words = {
   skip: string;
   parts: Record<Panel, { headline: string; benefit: string }>;
   now: Record<StepId, string>;
+  programme: { headline: string; benefit: string; already: string; name: string; head: [string, string]; rows: Record<(typeof PROGRAMME_ROWS)[number]["id"], { has: string; use: string; short: string }>; button: string; mark: string; note: string };
   create: { topic: string; topicText: string; className: string; classText: string; minutes: string; minutesText: string; projectTime: string; internet: string; internetText: string; proposal: string; prepare: string; ready: string; materials: { slides: string; worksheet: string; guide: string; challenge: string; plan: string; rubric: string }; origin: string };
   live: { button: string; needs: string; standalone: string; waiting: string; done: string; mock: string; failed: string; seconds: string };
   access: { question: string; head: [string, string, string]; school: string; count: string; air: string; without: string; request: string; states: [string, string, string, string]; simulated: string };
@@ -45,7 +46,18 @@ export const SHOWCASE_TEXT: Record<Lang, Words> = {
       connect: { headline: "Komuniti menjadi sebahagian bilik darjah", benefit: "Maklum balas pakar untuk reka bentuk murid." },
       measure: { headline: "Ukur perkara yang penting", benefit: "Satu aktiviti pembelajaran. Satu proses pentaksiran." },
     },
-    now: { open: "Pengenalan", roadmap: "Satu masalah, empat minggu", lesson: "Bahan Minggu 2 sudah ada", assets: "Semak alat sekolah dahulu", request: "Daripada permintaan ke bilik darjah", matches: "Siapa boleh membantu", together: "Cara bertanya", evidence: "PBD biasa, dua jenis bukti", profile: "Daripada bukti kepada dapatan program", connection: "Bagaimana jika internet gagal?", offline: "Pelajaran masih di sini", close: "Penutup" },
+    now: { open: "Pengenalan", programme: "Mula dengan program sekolah", roadmap: "Satu masalah, empat minggu", lesson: "Bahan Minggu 2 sudah ada", assets: "Semak alat sekolah dahulu", request: "Daripada permintaan ke bilik darjah", matches: "Siapa boleh membantu", together: "Cara bertanya", evidence: "PBD biasa, dua jenis bukti", profile: "Daripada bukti kepada dapatan program", connection: "Bagaimana jika internet gagal?", offline: "Pelajaran masih di sini", close: "Penutup" },
+    programme: {
+      headline: "Guna program yang sudah ada", benefit: "Bukan aktiviti baharu. Program sekolah masuk ke dalam PdP Sains.",
+      already: "Sekolah ini sudah menjalankan", name: "Eco-Schools: kecekapan tenaga", head: ["Yang sudah ada", "Digunakan dalam PdP"],
+      rows: {
+        patrol: { has: "Rondaan tenaga", use: "Mulakan soalan murid.", short: "rondaan tenaga" },
+        audit: { has: "Laporan audit tenaga", use: "Pilih bilik untuk dikaji.", short: "laporan audit" },
+        tools: { has: "Termometer dan bilik sekolah", use: "Ukur dan bandingkan.", short: "termometer sekolah" },
+        committee: { has: "Jawatankuasa program", use: "Dengar cadangan murid.", short: "jawatankuasa program" },
+      },
+      button: "Integrasikan ke dalam PdP", mark: "Program sekolah", note: "Sekolah contoh. Eco-Schools bukan rakan kongsi GreenSTEM. Program lain juga boleh digunakan.",
+    },
     create: { topic: "Topik", topicText: "Haba dan suhu", className: "Kelas", classText: "Tingkatan {form}, {n} murid", minutes: "Masa", minutesText: "{n} minit", projectTime: "4 minggu", internet: "Internet sekolah", internetText: "Lemah", proposal: "Cadangan: 6 jam mengajar dalam 4 minggu. Bahan lengkap hanya untuk Minggu 2.", prepare: "Buka Minggu 2", ready: "Sedia digunakan", materials: { plan: "Rancangan pelajaran", slides: "{n} slaid mengajar", worksheet: "Lembaran kerja murid", guide: "Panduan eksperimen", challenge: "Cabaran reka bentuk", rubric: "Rubrik taksiran" }, origin: "Disediakan lebih awal oleh model AI, bukan langsung. Belum disemak pakar. Guru yang memutuskan." },
     live: { button: "Sesuaikan satu bahagian dengan AI", needs: "AI langsung memerlukan internet.", standalone: "AI langsung tiada dalam salinan luar talian ini.", waiting: "AI sedang menulis", done: "Draf AI langsung, baru dijana. Guru perlu menyemaknya.", mock: "Teks contoh, bukan AI. Tiada perkhidmatan AI dihubungkan di sini.", failed: "AI tidak menjawab kali ini. Pelajaran yang disediakan masih ada di sini.", seconds: "saat" },
     access: { question: "Murid mahu tahu: di manakah haba masuk ke dalam bangunan?", head: ["Alat", "Apa yang ditunjukkan", "Dari mana"], school: "Ada di sekolah", air: "Berapakah suhu udara dalam setiap model?", count: "{have} daripada {need} ada di sekolah", without: "Pelajaran ini boleh dibuat tanpa kit ini.", request: "Cuba permintaan simulasi", states: ["Diminta", "Disediakan", "Dihantar", "Di kelas"], simulated: "Simulasi. Tiada apa-apa ditempah, dibeli atau dihantar." },
@@ -76,7 +88,18 @@ export const SHOWCASE_TEXT: Record<Lang, Words> = {
       connect: { headline: "The community becomes an extension of the classroom", benefit: "Expert feedback on students' designs." },
       measure: { headline: "Measure what matters", benefit: "One learning activity. One assessment process." },
     },
-    now: { open: "Introduction", roadmap: "One problem, four weeks", lesson: "Week 2 materials are ready", assets: "School equipment first", request: "From request to classroom", matches: "Who can help", together: "How to ask", evidence: "Ordinary PBD, two kinds of evidence", profile: "From evidence to programme insight", connection: "What if the internet fails?", offline: "The lesson is still here", close: "Closing" },
+    now: { open: "Introduction", programme: "Start from the school's programme", roadmap: "One problem, four weeks", lesson: "Week 2 materials are ready", assets: "School equipment first", request: "From request to classroom", matches: "Who can help", together: "How to ask", evidence: "Ordinary PBD, two kinds of evidence", profile: "From evidence to programme insight", connection: "What if the internet fails?", offline: "The lesson is still here", close: "Closing" },
+    programme: {
+      headline: "Use the programme you already have", benefit: "No new activity. The school's programme joins the Science lesson.",
+      already: "This school already runs", name: "Eco-Schools: energy efficiency", head: ["Already there", "Used in the lesson"],
+      rows: {
+        patrol: { has: "Energy patrol", use: "Starts the students' questions.", short: "energy patrol" },
+        audit: { has: "Energy audit report", use: "Choose the room to study.", short: "audit report" },
+        tools: { has: "Thermometers and school rooms", use: "Measure and compare.", short: "school thermometers" },
+        committee: { has: "Programme committee", use: "Hears the students' recommendation.", short: "programme committee" },
+      },
+      button: "Integrate into the lesson", mark: "School programme", note: "An example school. Eco-Schools is not a GreenSTEM partner. Other programmes can be used too.",
+    },
     create: { topic: "Topic", topicText: "Heat and temperature", className: "Class", classText: "Form {form}, {n} students", minutes: "Time", minutesText: "{n} minutes", projectTime: "4 weeks", internet: "School internet", internetText: "Weak", proposal: "A proposal: 6 teaching hours over 4 weeks. Only Week 2 has complete materials.", prepare: "Open Week 2", ready: "Ready to teach", materials: { plan: "Lesson plan", slides: "{n} teaching slides", worksheet: "Student worksheet", guide: "Experiment guide", challenge: "Design challenge", rubric: "Assessment rubric" }, origin: "Prepared earlier by an AI model, not live. Not yet reviewed by an expert. The teacher decides." },
     live: { button: "Adapt one part with AI", needs: "Live AI needs the internet.", standalone: "Live AI is not in this offline copy.", waiting: "AI is writing", done: "Live AI draft, generated just now. A teacher must review it.", mock: "Sample text, not AI. No AI service is connected here.", failed: "The AI did not answer this time. The prepared lesson is still here.", seconds: "seconds" },
     access: { question: "Students want to know: where does heat enter the building?", head: ["Instrument", "What it shows", "Where from"], school: "At school", air: "How warm is the air in each model?", count: "{have} of {need} at school", without: "The lesson works without this kit.", request: "Try a simulated request", states: ["Requested", "Prepared", "Delivered", "In class"], simulated: "Simulated. Nothing was reserved, bought or delivered." },

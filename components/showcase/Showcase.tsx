@@ -12,7 +12,7 @@ import { IDENTITY } from "@/lib/identity";
 import { WEEKS } from "@/lib/project";
 import { setAddress } from "@/lib/runtime";
 import { srcOf } from "@/lib/scenes";
-import { clock, DEMO_LESSON, FILMS, showcaseJourney, stepInAddress, stepIndex, STEPS, TOTAL_SECONDS, WEEK_OF } from "@/lib/showcase";
+import { clock, FILMS, SHOW_LESSON, showcaseJourney, stepInAddress, stepIndex, STEPS, TOTAL_SECONDS, WEEK_OF } from "@/lib/showcase";
 import { ACTIONS } from "@/lib/teacher";
 import { useJourney } from "../JourneyState";
 import LanguageSwitch from "../LanguageSwitch";
@@ -24,7 +24,7 @@ import ConnectPanel from "../teacher/ConnectPanel";
 import { usePreparedLesson } from "../usePreparedLesson";
 import Tagline from "../Tagline";
 import Film from "./Film";
-import { AccessPanel, CreatePanel, FairnessPanel, MeasurePanel } from "./Panels";
+import { AccessPanel, CreatePanel, FairnessPanel, MeasurePanel, ProgrammePanel } from "./Panels";
 
 const LAST = STEPS.length - 1;
 /** The proposal that the story follows. A viewer may choose another; "Next" always goes on. */
@@ -55,7 +55,7 @@ export default function Showcase({ lang }: { lang: Lang }) {
   /** The lesson goes back to its original too, so every start is the same. */
   const begin = useCallback(
     async (step = 0) => {
-      if (await load(DEMO_LESSON)) go(step, Date.now());
+      if (await load(SHOW_LESSON)) go(step, Date.now());
     },
     [go, load],
   );
@@ -162,8 +162,8 @@ export default function Showcase({ lang }: { lang: Lang }) {
                     {TEACHER_TEXT[lang].actions[step.part].word}
                     {week && ` · ${format(PROJECT_TEXT[lang].week, { n: WEEKS.findIndex((w) => w.id === week) + 1 })}: ${PROJECT_TEXT[lang].weeks[week].name}`}
                   </p>
-                  <h1 className="mt-1 text-[2.5rem] leading-[1.08]">{t.parts[step.part].headline}</h1>
-                  <p className="mb-4 mt-2 text-lg text-muted">{t.parts[step.part].benefit}</p>
+                  <h1 className="mt-1 text-[2.5rem] leading-[1.08]">{step.id === "programme" ? t.programme.headline : t.parts[step.part].headline}</h1>
+                  <p className="mb-4 mt-2 text-lg text-muted">{step.id === "programme" ? t.programme.benefit : t.parts[step.part].benefit}</p>
                 </>
               )}
               {step.id === "offline" && (
@@ -176,7 +176,8 @@ export default function Showcase({ lang }: { lang: Lang }) {
               )}
               {film && <Film lang={lang} scenes={film} />}
             </div>
-            {step.part === "create" && <CreatePanel lang={lang} ready={has("lesson")} onPrepare={next} />}
+            {step.id === "programme" && <ProgrammePanel lang={lang} onIntegrate={next} />}
+            {step.part === "create" && step.id !== "programme" && <CreatePanel lang={lang} ready={has("lesson")} onPrepare={next} />}
             {step.part === "access" && <AccessPanel lang={lang} requested={has("request")} onRequest={next} onBorrow={toBorrow} />}
             {step.part === "connect" && <Connect key={step.id} lang={lang} told={has("together")} onTold={next} />}
             {step.part === "measure" && <MeasurePanel lang={lang} seen={step.id === "profile"} onSeen={next} />}
