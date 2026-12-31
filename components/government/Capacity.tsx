@@ -6,6 +6,7 @@ import { format, type Lang } from "@/lib/i18n";
 import { STRATEGY_TEXT } from "@/lib/i18n/strategy";
 import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
 import { rm } from "@/lib/value";
+import Play from "./Play";
 import { Assumptions, quiet, Reading, Slider } from "./ui";
 
 const n = (x: number) => x.toLocaleString("en-US");
@@ -42,6 +43,7 @@ export default function Capacity({ lang }: { lang: Lang }) {
           <Slider id="cap-hub" label={t.perHub} value={v.perHub} min={5} max={40} step={1} text={String(v.perHub)} onChange={(perHub) => setV({ ...v, perHub })} />
           <Slider id="cap-kits" label={t.kits} value={v.kits} min={1} max={6} step={1} text={String(v.kits)} onChange={(kits) => setV({ ...v, kits })} />
         </div>
+        <Play lang={lang} from={20} to={1500} step={5} onChange={(schools) => setV((now) => ({ ...now, schools }))} />
         {(v.schools !== START.schools || v.perHub !== START.perHub || v.kits !== START.kits) && <button type="button" onClick={() => setV(START)} className={quiet}>{w.reset}</button>}
         <Assumptions lang={lang} items={t.assume} />
       </div>

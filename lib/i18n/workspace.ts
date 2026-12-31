@@ -30,7 +30,7 @@ type Words = {
   data: { open: string; title: string; intro: string; groups: Record<PilotGroup, string>; fields: Record<PilotField, string>; fill: string; apply: string; close: string; clear: string; whole: string; over: string; privacy: string; blank: string; empty: string; unreported: string; yes: string; no: string };
   whatif: {
     title: string; intro: string; pick: string; scopes: { pilot: string; expansion: string; lifecycle: string };
-    threshold: string; heads: { changed: string; result: string; threshold: string; action: string }; reset: string;
+    threshold: string; heads: { changed: string; result: string; threshold: string; action: string }; reset: string; play: string; stop: string;
     differ: string; differItems: [string, string][]; audit: string;
   };
   gov: {
@@ -105,7 +105,7 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
     },
     whatif: {
       title: "Simulator What-if", intro: "Satu soalan, satu graf, satu tindakan. Semua angka ialah andaian.", pick: "Pilih soalan", scopes: { pilot: "Perintis", expansion: "Program diperluas", lifecycle: "Kitar hayat" },
-      threshold: "Titik sama", heads: { changed: "Apa yang berubah", result: "Kesan yang diunjurkan", threshold: "Had yang terlibat", action: "Tindakan untuk dipertimbangkan" }, reset: "Kembali kepada andaian asal",
+      threshold: "Titik sama", heads: { changed: "Apa yang berubah", result: "Kesan yang diunjurkan", threshold: "Had yang terlibat", action: "Tindakan untuk dipertimbangkan" }, reset: "Kembali kepada andaian asal", play: "Gerakkan graf", stop: "Henti",
       differ: "Lima perkara yang berbeza",
       differItems: [["Jumlah perbelanjaan terendah", "Berapa wang keluar."], ["Kos terendah setiap penggunaan", "Berapa nilai diperoleh daripada setiap penggunaan sebenar."], ["Keberkesanan pendidikan", "Adakah murid belajar. Belum diukur."], ["Akses saksama", "Siapa yang masih tertinggal."], ["Kebolehpercayaan perkhidmatan", "Adakah alat tiba, lengkap dan berfungsi."]],
       audit: "Audit aset diperlukan dahulu, jadi tiada unjuran penjimatan diberikan.",
@@ -183,7 +183,7 @@ export const WORKSPACE_TEXT: Record<Lang, Words> = {
     },
     whatif: {
       title: "What-if Simulator", intro: "One question, one graph, one action. Every figure is an assumption.", pick: "Choose a question", scopes: { pilot: "Pilot", expansion: "Expanded programme", lifecycle: "Lifecycle" },
-      threshold: "Equal cost", heads: { changed: "What changed", result: "Projected consequence", threshold: "Threshold affected", action: "Action to consider" }, reset: "Return to the original assumption",
+      threshold: "Equal cost", heads: { changed: "What changed", result: "Projected consequence", threshold: "Threshold affected", action: "Action to consider" }, reset: "Return to the original assumption", play: "Move the graph", stop: "Stop",
       differ: "Five different things",
       differItems: [["Lowest total spending", "How much money goes out."], ["Lowest cost for each use", "What each real use costs."], ["Educational effectiveness", "Whether students learn. Not yet measured."], ["Equitable access", "Who is still left out."], ["Service reliability", "Whether equipment arrives complete and working."]],
       audit: "An asset audit is needed first, so no savings projection is given.",

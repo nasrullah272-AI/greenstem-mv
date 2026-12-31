@@ -112,16 +112,17 @@ Do not say that AI adapted the plan: these are prepared templates. The class and
 
 ## Optional: one minute for KPM
 
-Separate from the three-minute showcase. Works offline. Bottom of any page → **Ruang KPM** → **Demo 1 minit**. Press Next or Page Down seven times.
+Separate from the three-minute showcase. Works offline. Bottom of any page → **Ruang KPM** → **Demo 1 minit**. **It plays by itself.** Speak over it. Press **Jeda** to hold a screen. Any press of Next, Back or a choice also stops the automatic play; **Main sendiri** starts it again.
 
-| Step | Start | Press | Say (English) | Sebut (BM) |
-|---|---|---|---|---|
-| 1 Real position | 0:00 | – | The pilot has not started. Six schools, 12 weeks, RM45,000 planned. None of the 13 preparations is done. | Perintis belum bermula. Enam sekolah, 12 minggu, RM45,000 dirancang. Belum ada satu pun daripada 13 persediaan yang siap. |
-| 2 Who is left out | 0:12 | Next, then Next | This is a simulation. 96% of requests are met, but remote schools are behind. If KPM helps them first and the target is reached, 18 more schools get a kit. | Ini simulasi. 96% permintaan dipenuhi, tetapi pedalaman ketinggalan. Jika KPM bantu pedalaman dahulu dan sasaran dicapai, 18 lagi sekolah mendapat kit. |
-| 3 A kit breaks | 0:30 | Wait, then Next, then Next | One kit is away for four weeks: one school loses its turn. Repair it within three weeks, and all six keep theirs. | Satu kit rosak empat minggu: satu sekolah hilang giliran. Baiki dalam tiga minggu, semua enam sekolah kekal dapat giliran. |
-| 4 Decide | 0:45 | Next | Five indicators: operations, teacher workload, ESD, money and student voice. If all are met, the rules suggest going on. KPM decides. | Lima penunjuk: operasi, beban guru, ESD, kewangan dan suara murid. Jika semua dipenuhi, peraturan mencadangkan teruskan. KPM yang memutuskan. |
+| Step | Start | Say (English) | Sebut (BM) |
+|---|---|---|---|
+| 1 Real position | 0:00 | The pilot has not started. Sustainability will be judged by five indicators. | Perintis belum bermula. Kelestarian akan dinilai melalui lima penunjuk. |
+| 2 One year | 0:08 | This is a simulation. The graph runs for a year and checks each target by itself: teachers' time first, then kit requests. Students' systems thinking grows too. | Ini simulasi. Graf bergerak selama setahun dan menyemak sasaran sendiri: masa guru dahulu, kemudian permintaan kit. Pemikiran sistem murid turut berkembang. |
+| 3 Who is left out | 0:22 | Remote schools are behind. If KPM helps them first and the target is reached, 18 more schools get a kit. | Pedalaman ketinggalan. Jika KPM bantu pedalaman dahulu dan sasaran dicapai, 18 lagi sekolah mendapat kit. |
+| 4 A kit breaks | 0:35 | Four weeks away: one school loses its turn. Repaired in three: every school keeps it. | Rosak empat minggu: satu sekolah hilang giliran. Baiki dalam tiga minggu: semua kekal dapat giliran. |
+| 5 Is it sustainable? | 0:47 | If all five are met, the rules suggest going on. KPM decides. | Jika lima penunjuk dipenuhi, peraturan mencadangkan teruskan. KPM yang memutuskan. |
 
-On step 4, press **5** or **4** to show the other answers. Do not say that these figures are results.
+On step 5, press **5** or **4** to show the other answers. Do not say that these figures are results.
 
 ## Questions to expect
 

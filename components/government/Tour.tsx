@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { statusOf } from "@/lib/decision";
-import { READINESS } from "@/lib/governance";
 import { format, type Lang } from "@/lib/i18n";
 import { STRATEGY_TEXT } from "@/lib/i18n/strategy";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
@@ -10,7 +9,7 @@ import { TOUR_TEXT } from "@/lib/i18n/tour";
 import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
 import { HEADLINES, INDICATORS, resultsOf, type HeadlineId, type PilotData } from "@/lib/performance";
 import type { AreaId } from "@/lib/scenario";
-import { AWAY, breakdown, FINISHED, helpFirst, pilotResult, TOUR } from "@/lib/tour";
+import { AWAY, breakdown, FINISHED, helpFirst, pilotResult, reachedAt, TOUR, valueAt, YEAR, type YearId } from "@/lib/tour";
 import { PILOT, rm } from "@/lib/value";
 import Timetable from "./Timetable";
 
@@ -75,10 +74,79 @@ function Real({ lang }: { lang: Lang }) {
         <Figure id="planned" name={t.planned} value={PILOT.planned} from={0} show={money} />
       </dl>
       <div>
-        <p className="text-2xl font-bold" data-prepared>{format(t.confirmed, { n: 0, all: READINESS.length })}</p>
-        <div aria-hidden="true" className="mt-3 flex gap-1.5">{READINESS.map((r, i) => <span key={r.id} className="anim-rise h-8 flex-1 border-2 border-dashed border-ochre bg-white" style={{ animationDelay: `${0.4 + i * 0.08}s` }} />)}</div>
+        <p className="mb-3 text-xl font-bold">{t.five}</p>
+        <ul className="grid gap-x-5 gap-y-2 sm:grid-cols-3 lg:grid-cols-5" data-five-names>{HEADLINES.map((id, i) => <li key={id} className="anim-rise border-l-[6px] border-edge bg-paper px-4 py-3 text-lg font-bold leading-snug" style={{ animationDelay: `${0.8 + i * 0.25}s` }}>{STRATEGY_TEXT[lang].headlines.items[id].name}</li>)}</ul>
       </div>
       <Message>{t.note}</Message>
+    </>
+  );
+}
+
+const LINE: Record<YearId, string> = { met: "#087f8c", thinking: "#3f5fc4", time: "#b06f00" };
+const RUN = 8500;
+/** A simulated year that draws itself. Each target is checked at the moment its line crosses it. */
+function Year({ lang }: { lang: Lang }) {
+  const t = TOUR_TEXT[lang].year;
+  const [at, setAt] = useState(0);
+  const [run, setRun] = useState(0);
+  useEffect(() => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let began: number | null = null;
+    let id = 0;
+    const tick = (time: number) => {
+      began ??= time + 500;
+      const part = still ? 1 : Math.max(0, Math.min(1, (time - began) / RUN));
+      setAt(part * 3);
+      if (part < 1) id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [run]);
+  const W = 720, H = 372, L = 46, R = 26, T = 14, B = 34;
+  const x = (q: number) => L + 14 + (q / 3) * (W - L - R - 14);
+  const y = (v: number) => T + (1 - v / 100) * (H - T - B);
+  const done = at >= 3;
+  const hits = YEAR.map((s) => reachedAt(s.values, s.target));
+  const drawn = (values: readonly number[]) => [...values.slice(0, Math.floor(at) + 1).map((v, i) => `${x(i)},${y(v)}`), `${x(at)},${y(valueAt(values, at))}`].join(" ");
+  const grown = YEAR[1].values[3]! - YEAR[1].values[0]!;
+  return (
+    <>
+      <div className="grid items-center gap-x-10 gap-y-5 lg:grid-cols-[1.65fr_1fr]" data-year={done ? "done" : "running"}>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={YEAR.map((s) => `${t.names[s.id]}: ${s.values[0]!.toFixed(0)}% – ${s.values[3]!.toFixed(0)}%`).join(". ")} className="w-full">
+          {[0, 25, 50, 75, 100].map((v) => <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="#d5dde2" /><text x={L - 8} y={y(v) + 5} textAnchor="end" fontSize="15" fill="#465a66">{v}</text></g>)}
+          {[0, 1, 2, 3].map((q) => <text key={q} x={x(q)} y={H - 8} textAnchor={q === 3 ? "end" : "middle"} fontSize="16" fontWeight={at >= q ? 700 : 400} fill={at >= q ? "#172b36" : "#465a66"}>{format(t.quarter, { n: q + 1 })}</text>)}
+          {YEAR.map((s) => s.target !== null && <line key={s.id} x1={L} x2={W - R} y1={y(s.target)} y2={y(s.target)} stroke={LINE[s.id]} strokeWidth="1.5" strokeDasharray="3 6" />)}
+          <line x1={x(at)} x2={x(at)} y1={T} y2={H - B} stroke="#172b36" strokeWidth="1.5" opacity="0.35" />
+          {YEAR.map((s) => (
+            <g key={s.id}>
+              <polyline points={drawn(s.values)} fill="none" stroke={LINE[s.id]} strokeWidth="5" strokeLinejoin="round" strokeDasharray={s.guide ? "11 7" : undefined} />
+              <circle cx={x(at)} cy={y(valueAt(s.values, at))} r="9" fill={LINE[s.id]} stroke="#ffffff" strokeWidth="3" />
+            </g>
+          ))}
+          {YEAR.map((s, i) => hits[i] !== null && at >= hits[i]! && (
+            <g key={s.id} className="anim-rise" data-flag={s.id}>
+              <circle cx={x(hits[i]!)} cy={y(s.target!)} r="15" fill="#ffffff" stroke={LINE[s.id]} strokeWidth="3" />
+              <text x={x(hits[i]!)} y={y(s.target!) + 6} textAnchor="middle" fontSize="18" fontWeight="700" fill={LINE[s.id]}>✓</text>
+            </g>
+          ))}
+        </svg>
+        <ul className="flex flex-col gap-3">
+          {YEAR.map((s, i) => {
+            const hit = hits[i] !== null && at >= hits[i]!;
+            return (
+              <li key={s.id} className="border-l-[8px] bg-paper px-4 py-2.5" style={{ borderColor: LINE[s.id] }} data-series={s.id} data-hit={s.target === null ? "none" : hit}>
+                <p className="font-bold leading-snug">{t.names[s.id]}</p>
+                <p className="flex flex-wrap items-baseline gap-x-4"><strong className="text-4xl tabular-nums" data-running>{valueAt(s.values, at).toFixed(0)}%</strong><span className={`font-semibold ${hit ? "text-leaf" : "text-muted"}`}>{s.target === null ? t.open : hit ? `✓ ${t.reached}` : t.notYet}{s.target !== null && ` · ${format(t.target, { n: s.target })}`}</span></p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div aria-live="polite" className="flex min-h-16 flex-wrap items-center gap-x-6 gap-y-2">
+        {done ? <Message good>{format(t.done, { n: hits.filter((h) => h !== null).length, all: YEAR.filter((s) => s.target !== null).length, p: grown.toFixed(0) })}</Message> : <p className="text-xl text-muted">{t.running}</p>}
+        {done && <button type="button" onClick={() => { setAt(0); setRun(run + 1); }} className="min-h-11 font-semibold text-leaf underline" data-replay>↻ {t.replay}</button>}
+      </div>
+      <p className="-mt-3 text-sm text-muted">{t.guide}</p>
     </>
   );
 }
@@ -199,7 +267,7 @@ function Rules({ lang, choice, onChoose }: { lang: Lang; choice: Finished | null
   );
 }
 
-/** One minute for decision-makers. "Next" first makes the suggested decision, so that the figures move, and then goes on. */
+/** One minute for decision-makers. It plays by itself, decisions included; any press hands control to the presenter. "Next" first makes the suggested decision, then goes on. */
 export default function Tour({ lang, onClose }: { lang: Lang; onClose: () => void }) {
   const t = TOUR_TEXT[lang];
   const box = useRef<HTMLDialogElement>(null);
@@ -207,6 +275,7 @@ export default function Tour({ lang, onClose }: { lang: Lang; onClose: () => voi
   const [area, setArea] = useState<AreaId | null>(null);
   const [repair, setRepair] = useState<Repair | null>(null);
   const [finished, setFinished] = useState<Finished | null>(null);
+  const [auto, setAuto] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const step = TOUR[at]!;
   const last = at === TOUR.length - 1;
   const undecided = (step.id === "gap" && area === null) || (step.id === "breakdown" && repair === null) || (step.id === "rules" && finished === null);
@@ -228,6 +297,22 @@ export default function Tour({ lang, onClose }: { lang: Lang; onClose: () => voi
     else if (last) onClose();
     else open(at + 1);
   };
+  /** What a person presses. The demonstration stops playing by itself, so that it never moves under their hand. */
+  const press = (act: () => void) => {
+    setAuto(false);
+    act();
+  };
+  const forward = useRef(next);
+  useEffect(() => {
+    forward.current = next;
+  });
+  useEffect(() => {
+    if (!auto) return;
+    const wait = undecided ? step.wait! : step.seconds - (step.wait ?? 0);
+    // The last screen stays: the presenter ends the demonstration.
+    const timer = setTimeout(() => (last && !undecided ? setAuto(false) : forward.current()), wait * 1000);
+    return () => clearTimeout(timer);
+  }, [auto, step, undecided, last]);
   const button = "min-h-12 px-5 font-bold";
   return (
     <dialog
@@ -236,8 +321,8 @@ export default function Tour({ lang, onClose }: { lang: Lang; onClose: () => voi
       onClose={onClose}
       onKeyDown={(e) => {
         if (e.key === "PageDown" || e.key === "PageUp") e.preventDefault();
-        if (e.key === "PageDown") next();
-        if (e.key === "PageUp" && at > 0) open(at - 1);
+        if (e.key === "PageDown") press(next);
+        if (e.key === "PageUp" && at > 0) press(() => open(at - 1));
       }}
       className="m-0 h-dvh max-h-none w-screen max-w-none bg-white p-0 text-ink"
       data-tour={step.id}
@@ -250,17 +335,19 @@ export default function Tour({ lang, onClose }: { lang: Lang; onClose: () => voi
             <p className="text-xl text-muted">{t.steps[step.id].ask}</p>
           </div>
           {step.id === "real" && <Real lang={lang} />}
-          {step.id === "gap" && <Gap lang={lang} choice={area} onChoose={setArea} />}
-          {step.id === "breakdown" && <Breakdown lang={lang} choice={repair} onChoose={setRepair} />}
-          {step.id === "rules" && <Rules lang={lang} choice={finished} onChoose={setFinished} />}
+          {step.id === "year" && <Year lang={lang} />}
+          {step.id === "gap" && <Gap lang={lang} choice={area} onChoose={(a) => press(() => setArea(a))} />}
+          {step.id === "breakdown" && <Breakdown lang={lang} choice={repair} onChoose={(x) => press(() => setRepair(x))} />}
+          {step.id === "rules" && <Rules lang={lang} choice={finished} onChoose={(n) => press(() => setFinished(n))} />}
         </main>
         <div className="on-dark sticky bottom-0 bg-ink text-white">
           <div aria-hidden="true" className="h-1 bg-white/15"><div className="h-full bg-teal transition-[width] duration-500" style={{ width: `${((at + 1) / TOUR.length) * 100}%` }} /></div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-6 py-2 lg:px-12">
             <p className="min-w-40 flex-1 text-sm">{format(t.step, { n: at + 1, all: TOUR.length })} · {WORKSPACE_TEXT[lang].prototype}</p>
             <button type="button" onClick={onClose} className="min-h-11 text-sm font-semibold underline" data-tour-close>{t.close}</button>
-            <button type="button" disabled={at === 0} onClick={() => open(at - 1)} className={`${button} border border-white/50 disabled:opacity-40`} data-tour-back>{t.back}</button>
-            <button type="button" autoFocus onClick={next} className={`${button} bg-white text-brand`} data-tour-next>{undecided ? t.decide : last ? t.end : `${t.next} →`}</button>
+            <button type="button" aria-pressed={auto} onClick={() => setAuto(!auto)} disabled={last && !undecided && !auto} className={`${button} border border-white/50 disabled:opacity-40`} data-tour-auto={auto}>{auto ? `❚❚ ${t.pause}` : `▶ ${t.play}`}</button>
+            <button type="button" disabled={at === 0} onClick={() => press(() => open(at - 1))} className={`${button} border border-white/50 disabled:opacity-40`} data-tour-back>{t.back}</button>
+            <button type="button" autoFocus onClick={() => press(next)} className={`${button} bg-white text-brand`} data-tour-next>{undecided ? t.decide : last ? t.end : `${t.next} →`}</button>
           </div>
         </div>
       </div>

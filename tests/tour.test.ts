@@ -2,10 +2,17 @@ import { describe, expect, it } from "vitest";
 import { statusOf } from "../lib/decision";
 import { TOUR_TEXT } from "../lib/i18n/tour";
 import { AREAS, MET, RESULTS } from "../lib/scenario";
-import { breakdown, AWAY, helpFirst, pilotResult, TOUR } from "../lib/tour";
+import { breakdown, AWAY, helpFirst, pilotResult, reachedAt, TOUR, valueAt, YEAR } from "../lib/tour";
 
 describe("one-minute KPM demonstration (SPEC 18.36)", () => {
   it("lasts one minute", () => expect(TOUR.reduce((n, s) => n + s.seconds, 0)).toBe(60));
+  it("the moving graph draws the scenario's own figures and finds when each target is reached", () => {
+    expect(YEAR.map((s) => [s.values[0], Math.round(s.values[3]!)])).toEqual([[90, 96], [34, 67], [12, 33]]);
+    expect(YEAR.map((s) => reachedAt(s.values, s.target))).toEqual([2, null, 8 / 9]);
+    expect(valueAt([90, 93, 95, 96], 1.5)).toBe(94);
+    expect([valueAt([0, 1, 2, 3], 3), reachedAt([1, 2], 5), reachedAt([6, 7], 5)]).toEqual([3, null, 0]);
+    expect(TOUR_TEXT.en.year.open).toMatch(/No target agreed/);
+  });
   it("starts from the scenario's own figures, and only an area below the target changes them", () => {
     expect(helpFirst(null)).toMatchObject({ met: MET, share: RESULTS.fulfilment, waiting: 60, gained: 0 });
     expect([helpFirst("urban").gained, helpFirst("rural").gained]).toEqual([0, 0]);

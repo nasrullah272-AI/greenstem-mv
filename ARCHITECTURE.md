@@ -1,6 +1,6 @@
 # ARCHITECTURE: GreenSTEM
 
-Version 1.25, 29 December 2026. Reads with BRIEF.md v2.29 (what and why), SPEC.md v2.33 (full detail), TICKETS.md v3.32 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
+Version 1.25, 29 December 2026. Reads with BRIEF.md v2.29 (what and why), SPEC.md v2.34 (full detail), TICKETS.md v3.32 (build order), AGENTS.md (house rules), the Round 2 design (visual style) and the Round 1 mockups in `mockups/` (layout and wording).
 
 **In one sentence:** the teacher's browser talks only to our server. The server holds the curriculum data, the AI key and every rule, calls the AI provider, checks what comes back, and returns a lesson the teacher edits and prints. Nothing is stored after the session.
 

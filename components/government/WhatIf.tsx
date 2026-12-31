@@ -11,6 +11,7 @@ import { oneDecimal } from "@/lib/pbd";
 import { ASSUMPTIONS } from "@/lib/scenario";
 import { costOf, HORIZONS, MODELS, rm } from "@/lib/value";
 import { SCALE_QUESTIONS, SETUPS, sideOf, type Question } from "@/lib/whatif";
+import Play from "./Play";
 import Capacity from "./Capacity";
 import FiveYear from "./FiveYear";
 import PilotCost from "./PilotCost";
@@ -91,7 +92,8 @@ function Scale({ lang, q, sim }: { lang: Lang; q: Question; sim: boolean }) {
           <div className="mt-3">
             <label htmlFor="whatif-range" className="flex flex-wrap items-baseline justify-between gap-2 font-semibold"><span>{t.axis}</span><output htmlFor="whatif-range" className="text-3xl font-bold tabular-nums" data-value>{show(x)}</output></label>
             <input id="whatif-range" type="range" min={s.min} max={s.max} step={s.step} value={x} aria-valuetext={show(x)} onChange={(e) => setMoved({ ...moved, [q]: Number(e.target.value) })} className="mt-2 h-11 w-full accent-teal" />
-            {x !== s.start ? <button type="button" onClick={() => setMoved({ ...moved, [q]: s.start })} className={quiet} data-reset-whatif>{w.reset}</button> : <p className="flex min-h-11 items-center text-muted">{format(t.now, { x: show(s.start) })}</p>}
+            <Play key={q} lang={lang} from={s.min} to={s.max} step={s.step} onChange={(n) => setMoved((m) => ({ ...m, [q]: n }))} />
+            {x !== s.start ? <button type="button" onClick={() => setMoved({ ...moved, [q]: s.start })} className={quiet} data-reset-whatif>{w.reset}</button> : <p className="inline-flex min-h-11 items-center text-muted">{format(t.now, { x: show(s.start) })}</p>}
           </div>
         </div>
         <dl className="flex flex-col" aria-live="polite" data-reading={side}>

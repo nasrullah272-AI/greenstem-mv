@@ -6,6 +6,7 @@ import { STRATEGY_TEXT } from "@/lib/i18n/strategy";
 import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
 import { costPerPupil, perLoan, PILOT, PILOT_BASE, PLANNED_SERVICE, rm } from "@/lib/value";
 import { useJourney } from "../JourneyState";
+import Play from "./Play";
 import { Assumptions, quiet, Reading, Slider } from "./ui";
 
 const FEWEST = 30, LOWEST = 30000, HIGHEST = 60000, TOP = 1600, TICK = 400;
@@ -56,6 +57,7 @@ export default function PilotCost({ lang }: { lang: Lang }) {
           <Slider id="cost-loans" label={t.loans} value={loans} min={0} max={PILOT.schools} step={1} text={`${loans}/${PILOT.schools}`} onChange={setLoans} />
           <Slider id="cost-spend" label={t.spend} value={spend} min={LOWEST} max={HIGHEST} step={1000} text={rm(spend)} onChange={(n) => set({ spend: n })} />
         </div>
+        <Play lang={lang} from={PILOT.pupils} to={FEWEST} step={5} onChange={(n) => set({ participants: n })} />
         {(people || money) && <button type="button" onClick={() => { set(PILOT_BASE); setLoans(PILOT.schools); }} className={quiet} data-reset-cost>{w.reset}</button>}
         <Assumptions lang={lang} items={t.assume} />
       </div>

@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM
 
-Version 3.32, 29 December 2026. Aligned with BRIEF.md v2.29, SPEC.md v2.33, ARCHITECTURE.md v1.25 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
+Version 3.32, 29 December 2026. Aligned with BRIEF.md v2.29, SPEC.md v2.34, ARCHITECTURE.md v1.25 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
