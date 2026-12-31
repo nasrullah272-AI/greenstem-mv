@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Dictionary, Lang } from "@/lib/i18n";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { IDENTITY } from "@/lib/identity";
-import JourneyBar from "./JourneyBar";
 import LanguageSwitch from "./LanguageSwitch";
 import StatusBar from "./offline/StatusBar";
 import WorkspaceNav from "./teacher/WorkspaceNav";
@@ -19,8 +18,8 @@ export function LeafMark() {
 }
 
 /**
- * One header for both workspaces (V3.1). A teacher sees one menu: the four pillars. The eight-stage journey is
- * shown only in the KPM Workspace.
+ * One header for both workspaces (V3.1). A teacher sees one menu: the four pillars. The KPM
+ * Workspace has its own four tabs and nothing else.
  */
 export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string; t: Dictionary["common"] }) {
   const w = TEACHER_TEXT[lang];
@@ -58,7 +57,6 @@ export default function SiteHeader({ lang, path, t }: { lang: Lang; path: string
           <StatusBar lang={lang} />
         </div>
       </div>
-      {government && <JourneyBar lang={lang} path={path} />}
     </header>
   );
 }

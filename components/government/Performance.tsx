@@ -1,7 +1,5 @@
-import { Fragment } from "react";
 import { format, type Lang } from "@/lib/i18n";
 import { DASHBOARD_TEXT } from "@/lib/i18n/dashboard";
-import { SCALE_TEXT } from "@/lib/i18n/scale";
 import { STRATEGY_TEXT } from "@/lib/i18n/strategy";
 import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
 import { oneDecimal, signed } from "@/lib/pbd";
@@ -53,6 +51,7 @@ export default function Performance({ lang, sim, data, onData }: { lang: Lang; s
 function Table({ lang, ids, shown }: { lang: Lang; ids: readonly IndicatorId[]; shown: Shown }) {
   const w = WORKSPACE_TEXT[lang];
   const t = w.perf;
+  const none = shown.kind === "none";
   const now = shown.kind === "none" ? t.head.actual : t.head[shown.kind];
   const value = (id: IndicatorId, v: number): string => {
     if (id === "prepTime") return format(t.less, { n: oneDecimal(v) });
@@ -64,37 +63,38 @@ function Table({ lang, ids, shown }: { lang: Lang; ids: readonly IndicatorId[]; 
     return `${oneDecimal(v)}%`;
   };
   return (
-    <ul className="border-t-2 border-ink" data-indicators>
-      <li aria-hidden="true" className="hidden gap-x-6 border-b border-line py-2 text-sm font-bold text-muted lg:grid lg:grid-cols-[1.5fr_1fr_1.4fr_1.2fr]">
-        {[t.head.indicator, t.head.baseline, t.head.target, now].map((h) => <span key={h}>{h}</span>)}
-      </li>
-      {ids.map((id) => {
-        const rule = INDICATORS[id];
-        const x = w.indicators[id];
-        const v = shown.results[id];
-        const learned = id === "competency" && shown.learning && !shown.learning.hidden;
-        const at = v === undefined ? null : reached(id, v);
-        const facts: [string, string][] = [[t.head.source, x.source], [t.head.reporter, w.reporters[rule.reporter]], [t.head.horizon, w.horizons[rule.horizon].when]];
-        const small = "text-sm font-semibold text-muted lg:hidden";
-        return (
-          <li key={id} className="grid gap-x-6 gap-y-1 border-b border-line py-3 lg:grid-cols-[1.5fr_1fr_1.4fr_1.2fr]" data-indicator={id} data-measured={v !== undefined || Boolean(learned)}>
-            <div>
-              <h4 className="font-sans text-lg font-bold leading-snug">{x.name}</h4>
-              <p className="text-sm text-leaf">{w.dimensions[rule.dimension]}</p>
-            </div>
-            <p><span className={small}>{t.head.baseline}: </span>{id === "prepTime" && shown.prep ? format(t.minutes, { n: shown.prep.before }) : learned ? shown.learning!.rows.map((r) => `${oneDecimal(r.before)}%`).join(" · ") : t.baselineNone}</p>
-            <p><span className={small}>{t.head.target}: </span>{x.target ? format(x.target, { n: rule.target ?? "" }) : t.noTarget}</p>
-            <div>
-              <span className={small}>{now}: </span>
-              {learned ? <strong>{shown.learning!.rows.map((r) => signed(r.points)).join(" · ")} <span className="font-normal">{t.points}</span></strong> : v === undefined ? <span className="text-muted">{shown.kind === "simulation" && (id === "spend" || id === "completion" || id === "voice") ? t.notHere : t.actualNone}</span> : <strong className="text-xl tabular-nums">{value(id, v)}</strong>}
-              {at !== null && <span className="block text-sm">{at ? t.at : t.notYet}</span>}
-            </div>
-            <p className="text-sm text-muted lg:col-span-4">{facts.map(([k, y], i) => <Fragment key={k}>{i > 0 && " · "}{k}: {y}</Fragment>)}</p>
-            {shown.kind === "simulation" && id in SCALE_TEXT[lang].actions && <p className="text-sm lg:col-span-4"><strong className="text-leaf">{DASHBOARD_TEXT[lang].action}:</strong> {SCALE_TEXT[lang].actions[id as keyof (typeof SCALE_TEXT)["en"]["actions"]]}</p>}
-          </li>
-        );
-      })}
-    </ul>
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t.head.indicator}>
+      <table className="w-full min-w-[44rem] table-fixed border-collapse text-left" data-indicators>
+        <colgroup><col className="w-[31%]" /><col className="w-[23%]" /><col className="w-[23%]" /><col className="w-[23%]" /></colgroup>
+        <thead><tr className="border-b-2 border-ink">{(none ? [t.head.indicator, t.head.target, t.head.source, t.head.reporter] : [t.head.indicator, t.head.baseline, t.head.target, now]).map((h) => <th key={h} scope="col" className="py-2 pr-5 text-sm">{h}</th>)}</tr></thead>
+        <tbody>
+          {ids.map((id) => {
+            const rule = INDICATORS[id];
+            const x = w.indicators[id];
+            const v = shown.results[id];
+            const learned = id === "competency" && shown.learning && !shown.learning.hidden;
+            const at = v === undefined ? null : reached(id, v);
+            const target = x.target ? format(x.target, { n: rule.target ?? "" }) : t.noTarget;
+            const cell = "py-2.5 pr-5 align-top";
+            return (
+              <tr key={id} className="border-b border-line" data-indicator={id} data-measured={v !== undefined || Boolean(learned)}>
+                <th scope="row" className={`${cell} font-bold leading-snug`}>{x.name}</th>
+                {none ? <><td className={cell}>{target}</td><td className={cell}>{x.source}</td><td className={cell}>{w.reporters[rule.reporter]}</td></> : (
+                  <>
+                    <td className={cell}>{id === "prepTime" && shown.prep ? format(t.minutes, { n: shown.prep.before }) : learned ? shown.learning!.rows.map((r) => `${oneDecimal(r.before)}%`).join(" · ") : t.baselineNone}</td>
+                    <td className={cell}>{target}</td>
+                    <td className={cell}>
+                      {learned ? <strong>{shown.learning!.rows.map((r) => signed(r.points)).join(" · ")} <span className="font-normal">{t.points}</span></strong> : v === undefined ? <span className="text-muted">{shown.kind === "simulation" && (id === "spend" || id === "completion" || id === "voice") ? t.notHere : t.actualNone}</span> : <strong className="tabular-nums">{value(id, v)}</strong>}
+                      {at !== null && <span className="block text-sm">{at ? t.at : t.notYet}</span>}
+                    </td>
+                  </>
+                )}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -111,8 +111,8 @@ function Usage({ lang }: { lang: Lang }) {
   const facts: [string, string][] = [[String(c.slots), t.slots], [String(c.needed), t.loans], [`${c.utilisation.toFixed(0)}%`, t.use], [`${((c.met / c.needed) * 100).toFixed(0)}%`, t.met]];
   return (
     <section aria-label={t.title} data-usage>
-      <dl className="mt-3 flex flex-wrap gap-x-12 gap-y-4">
-        {facts.map(([v, k]) => <div key={k} className="flex flex-col-reverse"><dt className="max-w-44">{k}</dt><dd className="text-3xl font-bold tabular-nums">{v}</dd></div>)}
+      <dl className="mt-3 grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4">
+        {facts.map(([v, k]) => <div key={k} className="flex flex-col-reverse justify-end"><dt>{k}</dt><dd className="text-3xl font-bold tabular-nums">{v}</dd></div>)}
       </dl>
       <div className="mt-4 grid gap-x-12 gap-y-4 lg:grid-cols-2">
         <p>{t.text} {t.separate}</p>

@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.29, 29 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.30, 29 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -1133,10 +1133,18 @@ Changes 18.32.
 - The plan shows what students do. "Tunjuk nota guru" opens the teacher's column; print always has both.
 - Shorter words on every step, and shorter objectives and student activities in the two Cool School lessons. The method, times, teacher's notes and safety text did not change.
 
+### 18.34 A shorter KPM Workspace **[Built 31 Dec 2026 as T31 from the owner's comments, review pending]**
+
+- The eight-step bar is removed. It repeated the teacher's journey and led out of the workspace. The four views are the only menu. "The need" stays as a fold under Decisions and Governance.
+- Readiness is two lists: nine items with no funding, four in the budget. No figure or status changed: 0 of 13 confirmed.
+- Indicator tables have fixed columns. Before any data: target, source, reporter. With trial or simulated data: baseline, target, result.
+- The eight checks before buying more equipment moved into a fold. The method, rules, targets and money did not change; their wording is shorter.
+
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.30 | 31 Dec 2026 | T31: shorter KPM Workspace, eight-step bar removed (18.34) |
 | 2.29 | 29 Dec 2026 | T30: the plan first, Rancangan Pengajaran Harian, expert list, shorter words (18.33) |
 | 2.28 | 29 Dec 2026 | T29: one continuous journey, complete plan, digital PBD (18.32). Aligned with BRIEF 2.28, ARCHITECTURE 1.25, TICKETS 3.28 |
 | 2.27 | 29 Dec 2026 | T28: simple teacher screens (18.31). Aligned with BRIEF 2.27, ARCHITECTURE 1.24, TICKETS 3.27 |

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import { SCALE_TEXT } from "@/lib/i18n/scale";
 import { VIEWS, WORKSPACE_TEXT, type View } from "@/lib/i18n/workspace";
@@ -22,7 +22,6 @@ export default function Decide({ lang }: { lang: Lang }) {
   const [sim, setSim] = useState(false);
   const [data, setData] = useState<PilotData | null>(null);
   const [form, setForm] = useState(false);
-  const [need, setNeed] = useState(false);
   const buttons = useRef<Partial<Record<View, HTMLButtonElement | null>>>({});
   const open = (v: View) => {
     setView(v);
@@ -32,22 +31,6 @@ export default function Decide({ lang }: { lang: Lang }) {
     open(v);
     buttons.current[v]?.focus();
   };
-  // The Identify link of the journey leads to the need; Improve leads to the first view. Both also work from inside this page.
-  useEffect(() => {
-    const show = (identify: boolean) => {
-      setForm(false);
-      setNeed(identify);
-      setView(identify ? "governance" : "overview");
-      if (identify) requestAnimationFrame(() => document.getElementById("need")?.scrollIntoView({ block: "start" }));
-    };
-    if (window.location.href.endsWith("#need")) requestAnimationFrame(() => show(true));
-    const onClick = (e: MouseEvent) => {
-      const link = e.target instanceof Element ? e.target.closest('nav[data-journey] a[href*="/decide"]') : null;
-      if (link) show(link.getAttribute("href")!.endsWith("#need"));
-    };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
-  }, []);
   const mode = SCALE_TEXT[lang].mode;
   return (
     <div className="flex flex-col gap-7">
@@ -108,7 +91,7 @@ export default function Decide({ lang }: { lang: Lang }) {
           }} />
         ) : <Performance lang={lang} sim={sim} data={data} onData={() => setForm(true)} />)}
         {view === "whatif" && <WhatIf key={String(sim)} lang={lang} sim={sim} />}
-        {view === "governance" && <Governance lang={lang} sim={sim} need={need} />}
+        {view === "governance" && <Governance lang={lang} sim={sim} />}
       </div>
     </div>
   );

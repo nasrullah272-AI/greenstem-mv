@@ -21,7 +21,7 @@ export default function Stages({ lang }: { lang: Lang }) {
               <p className="text-lg font-bold leading-snug">{x.name}</p>
               <p className="text-sm text-muted">{format(t.need, need).replace(/^1 hubs/, "1 hub")}</p>
               <div aria-hidden="true" className={`mt-2 hidden lg:block ${i === 0 ? "bg-teal" : last ? "border-2 border-b-0 border-dashed border-edge" : "bg-[#8fb9bd]"}`} style={{ height: `${2 + i * 1.6}rem` }} />
-              <div className={`border-t-4 pt-2 lg:min-h-36 ${i === 0 ? "border-teal" : last ? "border-dashed border-edge" : "border-[#8fb9bd]"}`}>
+              <div className={`border-t-4 pt-2 lg:min-h-32 ${i === 0 ? "border-teal" : last ? "border-dashed border-edge" : "border-[#8fb9bd]"}`}>
                 {i === 0 && <p className="font-bold text-leaf">{t.now}</p>}
                 <p className="text-sm">{x.text}</p>
                 <p className="mt-1 text-sm"><strong>{t.gate}:</strong> {x.gate}</p>

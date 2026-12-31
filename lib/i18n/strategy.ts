@@ -12,7 +12,7 @@ type Words = {
   priority: { title: string; text: string; why: string; open: string };
   rules: { title: string; note: string; safety: string; gap: string; columns: Record<"continue" | "adapt" | "pause", { name: string; text: string; items: string[] }>; verdict: string; outcomes: Record<Outcome, string>; reasons: string; missing: string; missingNote: string; person: string };
   pause: Record<PauseReason, string>; adapt: Record<AdaptReason, string>; gaps: Record<Missing, string>;
-  ready: { title: string; text: string; funded: string; open: string; count: string; note: string; items: Record<(typeof READINESS)[number]["id"], string> };
+  ready: { title: string; text: string; funded: string; line: string; open: string; count: string; note: string; items: Record<(typeof READINESS)[number]["id"], string> };
   stages: { title: string; text: string; items: Record<StageId, { name: string; schools: string; text: string; gate: string }>; need: string; now: string; gate: string; note: string };
   cost: { name: string; intro: string; students: string; loans: string; spend: string; perStudent: string; perLoan: string; perService: string; perServiceNote: string; none: string; y: string; plan: string; change: { none: string; student: string; loan: string }; reading: { people: string; money: string; both: string; same: string }; threshold: string; action: { less: string; plan: string }; assume: string[] };
   capacity: { name: string; schools: string; perHub: string; kits: string; hubs: string; kitsOut: string; slots: string; use: string; buy: string; run: string; y: string; needed: string; possible: string; changed: string; result: { enough: string; exact: string; short: string }; threshold: string; action: { enough: string; exact: string; short: string }; assume: string[] };
@@ -25,25 +25,25 @@ type Words = {
 export const STRATEGY_TEXT: Record<Lang, Words> = {
   ms: {
     headlines: {
-      title: "Lima penunjuk utama", proposed: "Syarat kejayaan perintis yang dicadangkan, bukan piawaian rasmi.",
+      title: "Lima penunjuk utama", proposed: "Syarat cadangan, bukan piawaian rasmi.",
       items: {
-        completion: { name: "Kebolehpercayaan operasi", when: "Semua 6 sekolah selesai pembelajaran dengan kit" },
-        prepTime: { name: "Beban kerja guru", when: "Median masa penyediaan kurang sekurang-kurangnya 20%" },
-        competency: { name: "Kompetensi ESD", when: "Perkembangan dalam 2 daripada 3 kompetensi, dengan bukti mencukupi" },
+        completion: { name: "Kebolehpercayaan operasi", when: "Semua 6 sekolah selesai" },
+        prepTime: { name: "Beban kerja guru", when: "Masa penyediaan kurang 20%" },
+        competency: { name: "Kompetensi ESD", when: "2 daripada 3 kompetensi berkembang" },
         spend: { name: "Daya maju kewangan", when: "Dalam siling yang diluluskan" },
-        voice: { name: "Suara dan tindakan murid", when: "Semua 6 sekolah menjawab cadangan murid dengan sebab" },
+        voice: { name: "Suara dan tindakan murid", when: "Semua 6 sekolah menjawab murid" },
       },
       status: { met: "Syarat dipenuhi", notYet: "Belum memenuhi syarat", unknown: "Bukti belum mencukupi" }, empty: "Belum diukur", of: "{n} daripada {all}", cut: "−{n}%", more: "Lihat semua penunjuk",
     },
-    rotation: { title: "Pusingan kit: 12 minggu", reserve: "Simpanan dan penilaian", text: "Jadual nominal. Belum ada sekolah dipilih.", downtime: "Hantar, kutip, semak dan bersih termasuk dalam masa henti 10%, iaitu kira-kira 1.2 minggu bagi setiap kit. Ia tidak ditolak dua kali. Selepas itu, hanya kira-kira 1.8 minggu tinggal untuk kerosakan dan penilaian." },
-    money: { title: "Kedudukan kewangan", base: "Kos asas", contingency: "Luar jangka", planned: "Dirancang", reserve: "Simpanan bersyarat", ceiling: "Siling cadangan", committed: "Komitmen diluluskan", actual: "Perbelanjaan sebenar", none: "Tiada", reserveNote: "Simpanan hanya boleh digunakan dengan kelulusan. Ia bukan perbelanjaan.", notMeasured: "Belum bermula" },
-    priority: { title: "Tindakan utama sekarang", text: "Lengkapkan kesediaan sebelum Minggu 1. Peluasan belum wajar.", why: "0 daripada 13 perkara disahkan. Sembilan belum mempunyai sumber dana yang dikenal pasti.", open: "Lihat senarai kesediaan" },
+    rotation: { title: "Pusingan kit: 12 minggu", reserve: "Simpanan dan penilaian", text: "Jadual contoh. Sekolah belum dipilih.", downtime: "Hantar, semak dan bersih mengambil kira-kira 1.2 minggu bagi setiap kit. Baki untuk kerosakan dan penilaian: kira-kira 1.8 minggu." },
+    money: { title: "Kedudukan kewangan", base: "Kos asas", contingency: "Luar jangka", planned: "Dirancang", reserve: "Simpanan bersyarat", ceiling: "Siling cadangan", committed: "Komitmen diluluskan", actual: "Perbelanjaan sebenar", none: "Tiada", reserveNote: "Simpanan perlu kelulusan. Ia bukan perbelanjaan.", notMeasured: "Belum bermula" },
+    priority: { title: "Tindakan utama sekarang", text: "Lengkapkan persediaan dahulu. Peluasan kemudian.", why: "0 daripada 13 perkara disahkan. Sembilan belum ada dana.", open: "Lihat senarai" },
     rules: {
-      title: "Bila teruskan, ubah atau berhenti", note: "Peraturan cadangan untuk dibincangkan. Bukan dasar rasmi.", safety: "Isu keselamatan yang serius mengatasi semua keputusan baik.", gap: "Bukti yang tiada dilaporkan sebagai tidak mencukupi, bukan prestasi lemah.",
+      title: "Bila teruskan, ubah atau berhenti", note: "Cadangan. Bukan dasar rasmi.", safety: "Isu keselamatan yang serius mengatasi semua keputusan baik.", gap: "Tiada bukti tidak bermaksud prestasi lemah.",
       columns: {
-        continue: { name: "Teruskan", text: "Ke fasa replikasi. Ini bukan kelulusan nasional.", items: ["Semua 6 sekolah selesai", "Masa penyediaan kurang 20% atau lebih", "Bukti ESD mencukupi dan positif", "Belanja dalam had yang diluluskan", "Semua sekolah menjawab murid", "Operasi masih berdaya maju"] },
-        adapt: { name: "Ubah suai", text: "Baiki, kemudian uji semula.", items: ["Hanya 5 sekolah selesai", "Beban guru tidak cukup berkurang", "Bukti tidak lengkap atau tidak konsisten", "Kos logistik atau pembaikan melebihi jangkaan", "Mana-mana syarat perlu dibaiki"] },
-        pause: { name: "Jeda atau henti", text: "Jangan luaskan.", items: ["4 sekolah atau kurang selesai", "Tiada susunan operasi yang mampan", "Isu keselamatan atau data yang serius", "Belanja melebihi had tanpa kebenaran", "Keperluan asas operasi gagal dipenuhi"] },
+        continue: { name: "Teruskan", text: "Ke fasa replikasi, bukan nasional.", items: ["Semua 6 sekolah selesai", "Masa penyediaan kurang 20%", "Bukti ESD cukup dan positif", "Belanja dalam had", "Semua sekolah menjawab murid", "Operasi berdaya maju"] },
+        adapt: { name: "Ubah suai", text: "Baiki, kemudian uji semula.", items: ["Hanya 5 sekolah selesai", "Beban guru masih tinggi", "Bukti tidak lengkap", "Kos operasi melebihi rancangan", "Mana-mana syarat perlu dibaiki"] },
+        pause: { name: "Jeda atau henti", text: "Jangan luaskan.", items: ["4 sekolah atau kurang selesai", "Tiada pengendali yang mampan", "Isu keselamatan atau data yang serius", "Belanja melebihi had tanpa kebenaran", "Keperluan asas tidak dipenuhi"] },
       },
       verdict: "Apa yang dicadangkan oleh peraturan ini", outcomes: { continue: "Pertimbangkan fasa seterusnya", adapt: "Ubah suai dan uji semula", pause: "Jeda atau hentikan", insufficient: "Bukti belum mencukupi untuk memutuskan" }, reasons: "Sebab", missing: "Belum dilaporkan", missingNote: "Jurang bukti, bukan prestasi lemah.", person: "Peraturan ini mencadangkan. Pihak yang bertanggungjawab memutuskan.",
     },
@@ -51,22 +51,22 @@ export const STRATEGY_TEXT: Record<Lang, Words> = {
     adapt: { fiveSchools: "Hanya lima sekolah selesai.", workload: "Masa penyediaan belum berkurang 20%.", thinEvidence: "Tidak semua sekolah mempunyai 80% bukti berpadanan.", learning: "Kurang daripada dua kompetensi menunjukkan perkembangan.", voice: "Tidak semua sekolah menjawab cadangan murid.", serviceCost: "Kos operasi melebihi RM12,000 yang dirancang.", overCeiling: "Perbelanjaan melebihi siling, dengan kebenaran.", reserve: "Simpanan digunakan tanpa kelulusan yang direkodkan." },
     gaps: { completed: "Sekolah yang selesai", prepCut: "Perubahan masa guru", learning: "Bukti kompetensi", adequate: "Kecukupan bukti di setiap sekolah", spend: "Perbelanjaan", responses: "Jawapan sekolah", concerns: "Isu keselamatan dan data", operator: "Susunan operasi" },
     ready: {
-      title: "Kesediaan sebelum Minggu 1", text: "Dua hingga empat minggu persediaan, di luar 12 minggu pelaksanaan. Belum ada yang disahkan.", funded: "Dalam belanjawan: {line}", open: "Sumber dana belum dikenal pasti", count: "{n} daripada {all} mempunyai peruntukan", note: "Persediaan bukan percuma. Peruntukan RM45,000 tidak menampung perkara yang bertanda belum dikenal pasti.",
-      items: { schools: "Sekolah peserta disahkan", calendar: "Kalendar dan jadual waktu disemak", orientation: "Orientasi guru", validation: "Kurikulum dan PBD–ESD disahkan", baseline: "Garis dasar sekolah", audit: "Audit aset sedia ada", operator: "Pengendali disahkan", custodian: "Penjaga aset dibenarkan", storage: "Lokasi simpanan dan operasi diluluskan", logistics: "Logistik disahkan", repair: "Pembaikan dan gantian sementara", approval: "Belanjawan dan kelulusan", privacy: "Penyelidikan, privasi dan perlindungan data" },
+      title: "Kesediaan sebelum Minggu 1", text: "2 hingga 4 minggu persediaan, sebelum 12 minggu perintis.", funded: "Ada dalam belanjawan", line: "Bahagian belanjawan", open: "Belum ada dana", count: "{n} daripada {all} disahkan", note: "RM45,000 tidak menampung sembilan perkara ini.",
+      items: { schools: "Sekolah peserta", calendar: "Kalendar dan jadual waktu", orientation: "Orientasi guru", validation: "Pengesahan kurikulum dan PBD–ESD", baseline: "Garis dasar sekolah", audit: "Audit aset sedia ada", operator: "Pengendali", custodian: "Penjaga aset", storage: "Lokasi simpanan dan operasi", logistics: "Logistik", repair: "Pembaikan dan gantian", approval: "Kelulusan belanjawan", privacy: "Penyelidikan dan perlindungan data" },
     },
     stages: {
-      title: "Laluan peluasan berpintu", text: "Kemajuan bergantung pada bukti dan kelulusan, bukan tarikh.", need: "{hubs} hab · {kits} kit", now: "Dicadangkan sekarang", gate: "Pintu", note: "Julat perancangan yang dicadangkan. Hab bermaksud kluster operasi, bukan bangunan. Keperluan hab dan kit dikira pada had atas julat.",
+      title: "Fasa peluasan", text: "Ikut bukti dan kelulusan, bukan tarikh.", need: "{hubs} hab · {kits} kit", now: "Dicadangkan sekarang", gate: "Syarat", note: "Bilangan ialah julat cadangan. Hab ialah kluster operasi, bukan bangunan.",
       items: {
-        feasibility: { name: "Kebolehlaksanaan", schools: "6", text: "Uji bahan, beban kerja, pentaksiran dan pergerakan kit.", gate: "Lima syarat perintis dipenuhi" },
-        replication: { name: "Replikasi", schools: "18–24", text: "Guru, sekolah dan keadaan yang berbeza.", gate: "Hasil yang serupa di sekolah baharu" },
-        validation: { name: "Pengesahan pelbagai tapak", schools: "48–60", text: "Lebih daripada satu kluster atau penyedia.", gate: "Penilaian lebih kukuh, dengan perbandingan" },
-        regional: { name: "Peluasan wilayah", schools: "150–155", text: "Kapasiti dan perkhidmatan pada skala sebenar.", gate: "Kos, kapasiti dan kebolehpercayaan terbukti" },
-        strategic: { name: "Senario strategik", schools: "hingga 1,500", text: "Pilihan pemodelan sahaja.", gate: "Bukan sasaran komited" },
+        feasibility: { name: "Kebolehlaksanaan", schools: "6", text: "Uji bahan, masa guru dan kit.", gate: "Lima syarat perintis dipenuhi" },
+        replication: { name: "Replikasi", schools: "18–24", text: "Uji di sekolah berbeza.", gate: "Hasil serupa di sekolah baharu" },
+        validation: { name: "Pengesahan", schools: "48–60", text: "Lebih daripada satu kluster.", gate: "Ada kumpulan perbandingan" },
+        regional: { name: "Peluasan wilayah", schools: "150–155", text: "Uji pada skala sebenar.", gate: "Kos dan kapasiti terbukti" },
+        strategic: { name: "Senario strategik", schools: "hingga 1,500", text: "Model sahaja.", gate: "Bukan sasaran" },
       },
     },
     cost: {
       name: "Jika kurang murid atau sekolah selesai?", intro: "Penyertaan membahagikan wang yang sama. Perbelanjaan mengubah jumlah wang itu.",
-      students: "Murid yang menyertai", loans: "Sekolah yang selesai pinjaman", spend: "Andaian perbelanjaan", perStudent: "Kos penuh setiap murid", perLoan: "Kos penuh setiap pinjaman selesai", perService: "Kos operasi langsung setiap pinjaman", perServiceNote: "Penyelarasan, pengangkutan, penyelenggaraan dan pembaikan yang dirancang, RM12,000", none: "Tidak dapat dikira", y: "Kos penuh setiap murid", plan: "Rancangan",
+      students: "Murid yang menyertai", loans: "Sekolah yang selesai pinjaman", spend: "Andaian perbelanjaan", perStudent: "Kos penuh setiap murid", perLoan: "Kos penuh setiap pinjaman selesai", perService: "Kos operasi langsung setiap pinjaman", perServiceNote: "RM12,000 ÷ {n}", none: "Tidak dapat dikira", y: "Kos penuh setiap murid", plan: "Rancangan",
       change: { none: "Tiada perubahan daripada rancangan.", student: "Setiap murid: {n} berbanding rancangan.", loan: "Setiap pinjaman selesai: {n} berbanding rancangan." },
       reading: { people: "Penyertaan berubah. Perbelanjaan kekal, jadi wang yang sama dibahagi kepada bilangan yang berbeza.", money: "Perbelanjaan berubah. Penyertaan kekal seperti rancangan.", both: "Penyertaan dan perbelanjaan kedua-duanya berubah.", same: "Mengikut rancangan: 180 murid, 6 sekolah, RM45,000." },
       threshold: "Lima sekolah: ubah suai. Empat atau kurang: jeda. Kos setiap murid yang boleh diterima belum dipersetujui.",
@@ -89,31 +89,31 @@ export const STRATEGY_TEXT: Record<Lang, Words> = {
     },
     cycle: { title: "Pembelajaran → Bukti → Tindakan", text: "Murid membentangkan cadangan kepada wakil sekolah. Sekolah menjawab dengan satu sebab ringkas.", answers: [["Laksana", "Sekolah akan mencubanya."], ["Ubah suai", "Idea diterima dengan perubahan."], ["Tidak diterima", "Penolakan yang bersebab juga pembelajaran."]], note: "Persetujui tarikh jawapan dengan sekolah sebelum bermula. Kejayaan bukan bilangan cadangan yang diterima." },
     method: {
-      title: "Cara pembelajaran dinilai", items: ["Semua 180 murid menerima pengalaman yang sama. Tiada kumpulan tanpa kit.", "Kira-kira 10 murid bagi setiap sekolah dipilih lebih awal untuk sampel: kira-kira 60 murid.", "Bukti sebelum dan selepas dipadankan tanpa nama, dan disemak oleh penilai yang dilantik. Penilai kedua menyemak sebahagian jika boleh.", "Sekurang-kurangnya 8 daripada 10 pasangan lengkap di setiap sekolah. Ini kriteria kebolehlaksanaan, bukan saiz sampel statistik.", "Masa orientasi guru dilaporkan berasingan. Masa menyelaras alat dan pentaksiran dikira sebagai beban guru."],
-      limits: "Had yang perlu dinyatakan", limitItems: ["Perubahan sebelum dan selepas tidak membuktikan punca.", "Sekolah pedalaman didahulukan, jadi kesan lokasi dan masa bercampur.", "Hanya enam sekolah. Murid dalam sekolah yang sama bukan pemerhatian bebas.", "Pusingan kit ini bukan kajian rawak berperingkat."],
+      title: "Cara pembelajaran dinilai", items: ["Semua 180 murid menggunakan kit.", "Sampel: kira-kira 10 murid setiap sekolah, 60 semuanya.", "Bukti sebelum dan selepas dipadankan tanpa nama oleh penilai yang dilantik.", "Sasaran: 8 daripada 10 pasangan lengkap di setiap sekolah. Bukan saiz sampel statistik.", "Masa orientasi guru dilaporkan berasingan."],
+      limits: "Had yang perlu dinyatakan", limitItems: ["Perubahan sebelum dan selepas tidak membuktikan punca.", "Sekolah pedalaman didahulukan, jadi kesan lokasi dan masa bercampur.", "Hanya enam sekolah.", "Ini bukan kajian rawak."],
     },
   },
   en: {
     headlines: {
       title: "Five headline indicators", proposed: "Proposed pilot success conditions, not official standards.",
       items: {
-        completion: { name: "Operational reliability", when: "All 6 schools complete their learning with the kit" },
-        prepTime: { name: "Teacher workload", when: "Median preparation time falls by at least 20%" },
-        competency: { name: "ESD competencies", when: "Growth in 2 of 3 competencies, with adequate evidence" },
+        completion: { name: "Operational reliability", when: "All 6 schools complete" },
+        prepTime: { name: "Teacher workload", when: "Preparation time falls 20%" },
+        competency: { name: "ESD competencies", when: "Growth in 2 of 3 competencies" },
         spend: { name: "Financial viability", when: "Within the approved ceiling" },
-        voice: { name: "Student voice and action", when: "All 6 schools answer students' recommendations, with reasons" },
+        voice: { name: "Student voice and action", when: "All 6 schools answer students" },
       },
       status: { met: "Condition met", notYet: "Condition not yet met", unknown: "Not enough evidence" }, empty: "Not yet measured", of: "{n} of {all}", cut: "−{n}%", more: "See every indicator",
     },
-    rotation: { title: "Kit rotation: 12 weeks", reserve: "Reserve and evaluation", text: "A nominal timetable. No school has been chosen.", downtime: "Delivery, collection, checks and cleaning are inside the 10% downtime, about 1.2 weeks for each kit. It is not taken off twice. That leaves only about 1.8 weeks for breakdowns and evaluation." },
-    money: { title: "Financial position", base: "Base cost", contingency: "Contingency", planned: "Planned", reserve: "Conditional reserve", ceiling: "Proposed ceiling", committed: "Approved commitments", actual: "Actual spending", none: "None", reserveNote: "The reserve needs approval before use. It is not spending.", notMeasured: "Not started" },
-    priority: { title: "The priority now", text: "Complete readiness before Week 1. Do not scale yet.", why: "0 of 13 items confirmed. Nine have no identified source of funding.", open: "See the readiness list" },
+    rotation: { title: "Kit rotation: 12 weeks", reserve: "Reserve and evaluation", text: "An example timetable. No school has been chosen.", downtime: "Delivery, checks and cleaning take about 1.2 weeks for each kit. Left for breakdowns and evaluation: about 1.8 weeks." },
+    money: { title: "Financial position", base: "Base cost", contingency: "Contingency", planned: "Planned", reserve: "Conditional reserve", ceiling: "Proposed ceiling", committed: "Approved commitments", actual: "Actual spending", none: "None", reserveNote: "The reserve needs approval. It is not spending.", notMeasured: "Not started" },
+    priority: { title: "The priority now", text: "Finish preparing first. Expansion comes later.", why: "0 of 13 items confirmed. Nine have no funding.", open: "See the list" },
     rules: {
-      title: "When to continue, adapt or stop", note: "Proposed rules for discussion. Not official policy.", safety: "A serious safety concern outweighs every good result.", gap: "Missing evidence is reported as not enough evidence, not as poor performance.",
+      title: "When to continue, adapt or stop", note: "Proposed. Not official policy.", safety: "A serious safety concern outweighs every good result.", gap: "Missing evidence does not mean poor performance.",
       columns: {
-        continue: { name: "Continue", text: "To the replication phase. This is not national approval.", items: ["All 6 schools complete", "Preparation time falls 20% or more", "ESD evidence is adequate and positive", "Spending is within approved limits", "Every school answers its students", "Operations remain viable"] },
-        adapt: { name: "Adapt", text: "Fix it, then test again.", items: ["Only 5 schools complete", "Teacher workload falls too little", "Evidence is incomplete or inconsistent", "Logistics or repair costs exceed the plan", "Any condition needs improvement"] },
-        pause: { name: "Pause or stop", text: "Do not expand.", items: ["4 schools or fewer complete", "No sustainable operating arrangement", "A serious safety or data concern", "Spending over the limit without authorisation", "Basic operating needs cannot be met"] },
+        continue: { name: "Continue", text: "To the replication phase. This is not national approval.", items: ["All 6 schools complete", "Preparation time falls 20%", "ESD evidence is adequate and positive", "Spending is within the limit", "Every school answers its students", "Operations are viable"] },
+        adapt: { name: "Adapt", text: "Fix it, then test again.", items: ["Only 5 schools complete", "Teacher workload is still high", "Evidence is incomplete", "Operating costs exceed the plan", "Any condition needs improvement"] },
+        pause: { name: "Pause or stop", text: "Do not expand.", items: ["4 schools or fewer complete", "No sustainable operator", "A serious safety or data concern", "Spending over the limit without authorisation", "Basic needs are not met"] },
       },
       verdict: "What these rules suggest", outcomes: { continue: "Consider the next phase", adapt: "Adapt and test again", pause: "Pause or stop", insufficient: "Not enough evidence to decide" }, reasons: "Reasons", missing: "Not yet reported", missingNote: "A gap in the evidence, not poor performance.", person: "The rules suggest. An accountable person decides.",
     },
@@ -121,22 +121,22 @@ export const STRATEGY_TEXT: Record<Lang, Words> = {
     adapt: { fiveSchools: "Only five schools completed.", workload: "Preparation time has not fallen by 20%.", thinEvidence: "Not every school has 80% matched evidence.", learning: "Fewer than two competencies show growth.", voice: "Not every school answered its students.", serviceCost: "Operating cost is above the planned RM12,000.", overCeiling: "Spending is over the ceiling, with authorisation.", reserve: "The reserve was used with no approval recorded." },
     gaps: { completed: "Schools that completed", prepCut: "Change in teachers' time", learning: "Competency evidence", adequate: "Adequate evidence in each school", spend: "Spending", responses: "Schools' answers", concerns: "Safety and data concerns", operator: "Operating arrangement" },
     ready: {
-      title: "Readiness before Week 1", text: "Two to four weeks of preparation, outside the 12 delivery weeks. Nothing has been confirmed.", funded: "In the budget: {line}", open: "No funding source identified", count: "{n} of {all} have an allocation", note: "Preparation is not free. The RM45,000 does not cover the items marked as having no source.",
-      items: { schools: "Participating schools confirmed", calendar: "Calendar and timetables reviewed", orientation: "Teacher orientation", validation: "Curriculum and PBD–ESD validated", baseline: "School baseline", audit: "Audit of existing assets", operator: "Operator confirmed", custodian: "Asset custodian authorised", storage: "Storage and operating location approved", logistics: "Logistics confirmed", repair: "Repair and temporary replacement", approval: "Budget and approvals", privacy: "Research, privacy and data protection" },
+      title: "Readiness before Week 1", text: "2 to 4 weeks of preparation, before the 12-week pilot.", funded: "In the budget", line: "Budget line", open: "No funding yet", count: "{n} of {all} confirmed", note: "The RM45,000 does not cover these nine items.",
+      items: { schools: "Participating schools", calendar: "Calendar and timetables", orientation: "Teacher orientation", validation: "Curriculum and PBD–ESD validation", baseline: "School baseline", audit: "Audit of existing assets", operator: "Operator", custodian: "Asset custodian", storage: "Storage and operating location", logistics: "Logistics", repair: "Repair and replacement", approval: "Budget approval", privacy: "Research and data protection" },
     },
     stages: {
-      title: "Stage-gate expansion", text: "Progress depends on evidence and approval, not on a date.", need: "{hubs} hubs · {kits} kits", now: "Proposed now", gate: "Gate", note: "Proposed planning ranges. A hub is an operating cluster, not a building. Hubs and kits are worked out at the top of each range.",
+      title: "Expansion stages", text: "Depends on evidence and approval, not on a date.", need: "{hubs} hubs · {kits} kits", now: "Proposed now", gate: "Condition", note: "Numbers are proposed ranges. A hub is an operating cluster, not a building.",
       items: {
-        feasibility: { name: "Feasibility", schools: "6", text: "Test materials, workload, assessment and kit movement.", gate: "The five pilot conditions are met" },
-        replication: { name: "Replication", schools: "18–24", text: "Different teachers, schools and conditions.", gate: "Similar results in new schools" },
-        validation: { name: "Multi-site validation", schools: "48–60", text: "More than one cluster or provider.", gate: "A stronger evaluation, with a comparison" },
-        regional: { name: "Regional expansion", schools: "150–155", text: "Capacity and service at real scale.", gate: "Cost, capacity and reliability shown" },
-        strategic: { name: "Strategic scenario", schools: "up to 1,500", text: "A modelling option only.", gate: "Not a committed target" },
+        feasibility: { name: "Feasibility", schools: "6", text: "Test materials, teachers' time and kits.", gate: "The five pilot conditions are met" },
+        replication: { name: "Replication", schools: "18–24", text: "Test in different schools.", gate: "Similar results in new schools" },
+        validation: { name: "Validation", schools: "48–60", text: "More than one cluster.", gate: "There is a comparison group" },
+        regional: { name: "Regional expansion", schools: "150–155", text: "Test at real scale.", gate: "Cost and capacity shown" },
+        strategic: { name: "Strategic scenario", schools: "up to 1,500", text: "A model only.", gate: "Not a target" },
       },
     },
     cost: {
       name: "What if fewer students or schools complete?", intro: "Participation divides the same money. Spending changes the money itself.",
-      students: "Students taking part", loans: "Schools that complete a loan", spend: "Assumed spending", perStudent: "Full cost for each student", perLoan: "Full cost for each completed loan", perService: "Direct operating cost for each loan", perServiceNote: "Planned coordination, transport, maintenance and repair, RM12,000", none: "Cannot be worked out", y: "Full cost for each student", plan: "Plan",
+      students: "Students taking part", loans: "Schools that complete a loan", spend: "Assumed spending", perStudent: "Full cost for each student", perLoan: "Full cost for each completed loan", perService: "Direct operating cost for each loan", perServiceNote: "RM12,000 ÷ {n}", none: "Cannot be worked out", y: "Full cost for each student", plan: "Plan",
       change: { none: "No change from the plan.", student: "Each student: {n} against the plan.", loan: "Each completed loan: {n} against the plan." },
       reading: { people: "Participation changed. Spending did not, so the same money is divided differently.", money: "Spending changed. Participation is as planned.", both: "Participation and spending both changed.", same: "As planned: 180 students, 6 schools, RM45,000." },
       threshold: "Five schools: adapt. Four or fewer: pause. An acceptable cost for each student has not been agreed.",
@@ -159,8 +159,8 @@ export const STRATEGY_TEXT: Record<Lang, Words> = {
     },
     cycle: { title: "Learning → Evidence → Action", text: "Students present a recommendation to a school representative. The school answers with a short reason.", answers: [["Implement", "The school will try it."], ["Adapt", "The idea is accepted, with changes."], ["Decline", "A refusal with a reason is learning too."]], note: "Agree the answer date with the school before starting. Success is not the number of recommendations accepted." },
     method: {
-      title: "How learning is evaluated", items: ["All 180 students get the same experience. No group goes without a kit.", "About 10 students in each school are chosen in advance for the sample: about 60 students.", "Before-and-after evidence is matched without names and reviewed by an appointed evaluator. A second evaluator checks a part where feasible.", "At least 8 of 10 complete pairs in every school. This is a feasibility criterion, not a statistical sample size.", "Teachers' orientation time is reported separately. Time to coordinate equipment and assess counts as teacher workload."],
-      limits: "Limits to state", limitItems: ["A before-and-after change does not prove its cause.", "Remote schools go first, so the effects of place and timing are mixed.", "There are only six schools. Students in one school are not independent observations.", "This rotation is not a randomised stepped-wedge trial."],
+      title: "How learning is evaluated", items: ["All 180 students use a kit.", "Sample: about 10 students in each school, 60 in all.", "Before-and-after evidence is matched without names by an appointed evaluator.", "Goal: 8 of 10 complete pairs in every school. Not a statistical sample size.", "Teachers' orientation time is reported separately."],
+      limits: "Limits to state", limitItems: ["A before-and-after change does not prove its cause.", "Remote schools go first, so the effects of place and timing are mixed.", "There are only six schools.", "This is not a randomised trial."],
     },
   },
 };

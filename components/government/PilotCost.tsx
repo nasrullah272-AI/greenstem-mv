@@ -24,7 +24,7 @@ export default function PilotCost({ lang }: { lang: Lang }) {
   const facts: [string, string, string, string][] = [
     ["student", t.perStudent, or(costPerPupil({ participants, spend })), `${rm(spend)} ÷ ${participants}`],
     ["loan", t.perLoan, or(perLoan(spend, loans)), loans ? `${rm(spend)} ÷ ${loans}` : ""],
-    ["service", t.perService, or(perLoan(PLANNED_SERVICE, loans)), t.perServiceNote],
+    ["service", t.perService, or(perLoan(PLANNED_SERVICE, loans)), loans ? format(t.perServiceNote, { n: loans }) : ""],
   ];
   const change = (now: number | null, plan: number) => (now === null || Math.abs(now - plan) < 0.005 ? null : `${now > plan ? "+" : ""}${rm(now - plan, true)}`);
   const student = change(costPerPupil({ participants, spend }), PILOT.planned / PILOT.pupils), loan = change(perLoan(spend, loans), PILOT.planned / PILOT.schools);

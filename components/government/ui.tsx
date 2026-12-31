@@ -43,3 +43,7 @@ export function Reading({ rows }: { rows: [string, string][] }) {
 export function Assumptions({ lang, items }: { lang: Lang; items: string[] }) {
   return <Fold title={STRATEGY_TEXT[lang].assumptions} name="assumptions"><ul className="list-disc space-y-1 pl-5">{items.map((x) => <li key={x}>{x}</li>)}</ul></Fold>;
 }
+/** One line of a list where nothing has been confirmed: an empty box and a few words, always in one column. */
+export function Unchecked({ children, id }: { children: ReactNode; id?: string }) {
+  return <li className="flex items-center gap-3 border-b border-line py-2.5 font-semibold" data-ready-item={id}><span aria-hidden="true" className="h-4 w-4 shrink-0 border-2 border-edge" />{children}</li>;
+}

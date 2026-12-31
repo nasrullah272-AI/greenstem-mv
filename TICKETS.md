@@ -1,6 +1,6 @@
 # TICKETS: GreenSTEM
 
-Version 3.29, 29 December 2026. Aligned with BRIEF.md v2.29, SPEC.md v2.29, ARCHITECTURE.md v1.25 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
+Version 3.30, 29 December 2026. Aligned with BRIEF.md v2.29, SPEC.md v2.30, ARCHITECTURE.md v1.25 and AGENTS.md. The Lesson Builder tickets (T00–T11, T06a–T06d) come first; the V3.0 demonstration (T13–T22) follows them.
 
 **The MVP is exactly BRIEF's "Done means":** on a phone and a laptop, choose Form 2, a topic and standard, 60 minutes, water, mixed ability, BM → generate → see all 14 parts with the correct DSKP code and 2–3 ESD competencies → edit one line → regenerate the decision task and keep the edit → print the worksheet with no answers. Everything below serves that path. Everything else is listed under **After the MVP**.
 
@@ -252,6 +252,8 @@ If time runs short, protect in this order: reliability; curriculum integrity; on
 
 **T26 · Final strategic refinement (owner approved, 29 Dec 2026, 01:50).** Built; review pending. SPEC 18.29. A: simpler teacher pages and homepage motion. B: pilot, indicators and decision rules. C: budget, audit and stage gates. D: showcase, documents, regression and packaging. If motion adds risk, keep the still photograph. An amount that cannot be reconciled leaves the active screens. Freeze stays 2 January 2027.
 
+**T31 · Shorter KPM Workspace (owner comments, 31 Dec 2026).** Built; review pending. SPEC 18.34. Checkpoint before it: `aaccbdf`.
+
 **T30 · The plan first (owner approved, 29 Dec 2026, 21:51).** Built; review pending. SPEC 18.33. Checkpoint before it: `db67c91`.
 
 **T29 · One continuous journey, complete plan, digital PBD (owner approved, 29 Dec 2026, 20:44).** Built; review pending. SPEC 18.32. Checkpoint before it: `48ff41e`. Out: student accounts, sending records, automatic TP, new rubric, projects for other topics.
@@ -289,6 +291,7 @@ Revisit after the first user test with a real teacher: build only the items teac
 
 | Version | Date | Change |
 |---|---|---|
+| 3.30 | 31 Dec 2026 | T31 built |
 | 3.29 | 29 Dec 2026 | T30 built |
 | 3.28 | 29 Dec 2026 | T29 built |
 | 3.27 | 29 Dec 2026 | T28 built |
