@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import { SCALE_TEXT } from "@/lib/i18n/scale";
+import { TOUR_TEXT } from "@/lib/i18n/tour";
 import { VIEWS, WORKSPACE_TEXT, type View } from "@/lib/i18n/workspace";
 import type { PilotData } from "@/lib/performance";
 import Governance from "./government/Governance";
@@ -10,6 +11,7 @@ import Overview from "./government/Overview";
 import Performance from "./government/Performance";
 import PilotDataForm from "./government/PilotDataForm";
 import { SimulationBanner } from "./government/ui";
+import Tour from "./government/Tour";
 import WhatIf from "./government/WhatIf";
 
 /**
@@ -22,6 +24,7 @@ export default function Decide({ lang }: { lang: Lang }) {
   const [sim, setSim] = useState(false);
   const [data, setData] = useState<PilotData | null>(null);
   const [form, setForm] = useState(false);
+  const [tour, setTour] = useState(false);
   const buttons = useRef<Partial<Record<View, HTMLButtonElement | null>>>({});
   const open = (v: View) => {
     setView(v);
@@ -42,6 +45,8 @@ export default function Decide({ lang }: { lang: Lang }) {
           <p className="text-muted">{w.promise}</p>
           <p className="text-sm font-semibold text-ochre" data-prototype>{w.prototype}</p>
         </div>
+        <div className="flex flex-wrap items-center gap-3">
+        <button type="button" onClick={() => setTour(true)} className="min-h-12 bg-teal px-5 text-lg font-bold text-white hover:bg-teal-deep" data-open-tour>▶ {TOUR_TEXT[lang].open}</button>
         <fieldset data-mode={sim ? "simulation" : "actual"}>
           <legend className="sr-only">{mode.label}</legend>
           <div className="flex border-2 border-brand bg-white">
@@ -56,7 +61,9 @@ export default function Decide({ lang }: { lang: Lang }) {
             ))}
           </div>
         </fieldset>
+        </div>
       </div>
+      {tour && <Tour lang={lang} onClose={() => setTour(false)} />}
       <div role="tablist" aria-label={w.title} className="flex flex-wrap gap-x-7 border-b border-line print:hidden">
         {VIEWS.map((id, i) => (
           <button

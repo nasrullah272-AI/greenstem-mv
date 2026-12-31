@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.32, 29 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.33, 29 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -1147,10 +1147,18 @@ Changes 18.32.
 - The showcase opens E-05, the Eco-Schools edition, instead of E-04. The rest of the product is unchanged.
 - The step says that it is an example school and that Eco-Schools is not a partner.
 
+### 18.36 One-minute KPM demonstration **[Decided — owner, 31 Dec 2026, 13:09; built as T33, review pending]**
+
+- "Demo 1 minit" at the top of the KPM Workspace opens four full-screen steps, 60 seconds: the real position, who is left out, a kit that breaks, and continue, adapt or stop. The teacher showcase does not change.
+- Three steps hold a decision. Figures run from the old value to the new one. "Next" first makes the suggested decision, then goes on: seven presses in all. Any other choice can be pressed.
+- Every figure is worked out from the existing models (`lib/tour.ts`): helping remote schools to the 95% target, a repair in three weeks instead of four, and the proposed rules on 6, 5 or 4 completed schools. No outcome was added. Each step says whether its figures are real, invented or assumed.
+- With reduced motion the final figures appear at once. Nothing is stored or sent.
+
 ## 19. Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 2.33 | 31 Dec 2026 | T33: one-minute KPM demonstration (18.36) |
 | 2.32 | 31 Dec 2026 | Showcase: a choice of two ways in (18.35) |
 | 2.31 | 31 Dec 2026 | T32: school programme in the showcase (18.35) |
 | 2.30 | 31 Dec 2026 | T31: shorter KPM Workspace, eight-step bar removed (18.34) |

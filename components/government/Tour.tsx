@@ -1,0 +1,242 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { READINESS } from "@/lib/governance";
+import { format, type Lang } from "@/lib/i18n";
+import { STRATEGY_TEXT } from "@/lib/i18n/strategy";
+import { TEACHER_TEXT } from "@/lib/i18n/teacher";
+import { TOUR_TEXT } from "@/lib/i18n/tour";
+import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
+import { INDICATORS } from "@/lib/performance";
+import type { AreaId } from "@/lib/scenario";
+import { AWAY, breakdown, FINISHED, helpFirst, pilotResult, TOUR } from "@/lib/tour";
+import { PILOT, rm } from "@/lib/value";
+import Timetable from "./Timetable";
+
+/** A figure that runs to its new value when a decision changes it. Assistive technology reads only the final value. */
+function Count({ to, show, from = to }: { to: number; show: (n: number) => string; from?: number }) {
+  const [now, setNow] = useState(from);
+  const last = useRef(from);
+  useEffect(() => {
+    const start = last.current;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let began: number | null = null;
+    let id = 0;
+    const tick = (time: number) => {
+      began ??= time;
+      const part = still ? 1 : Math.min(1, (time - began) / 1300);
+      last.current = part === 1 ? to : start + (to - start) * (1 - (1 - part) ** 3);
+      setNow(last.current);
+      if (part < 1) id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [to]);
+  return <><span className="sr-only">{show(to)}</span><span aria-hidden="true">{show(now)}</span></>;
+}
+
+function Figure({ name, id, value, from, show, tone = "text-ink" }: { name: string; id: string; value: number; from?: number; show: (n: number) => string; tone?: string }) {
+  return (
+    <div className="flex flex-col-reverse justify-end border-t-4 border-teal pt-2" data-figure={id} data-value={value}>
+      <dt className="leading-snug sm:text-lg">{name}</dt>
+      <dd className={`text-2xl font-bold sm:text-5xl tabular-nums transition-colors duration-700 ${tone}`}><Count to={value} from={from} show={show} /></dd>
+    </div>
+  );
+}
+
+function Choices<T extends string | number>({ title, options, value, onChoose }: { title: string; options: readonly (readonly [T, string])[]; value: T | null; onChoose: (v: T) => void }) {
+  return (
+    <fieldset>
+      <legend className="mb-2 text-lg font-bold">{title}</legend>
+      <div className="flex flex-wrap gap-3">
+        {options.map(([id, name]) => (
+          <button key={id} type="button" aria-pressed={value === id} onClick={() => onChoose(id)} className={`min-h-14 border-2 border-brand px-6 text-lg font-bold ${value === id ? "bg-brand text-white" : "bg-white text-brand hover:bg-brand-soft"}`} data-choice={id}>
+            {value === id && "✓ "}{name}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+const Message = ({ children, good }: { children: ReactNode; good?: boolean }) => <p className={`anim-rise w-fit border-l-8 px-5 py-3 text-2xl font-bold ${good ? "border-teal bg-brand-soft text-leaf" : "border-gold bg-sun-soft text-sun-ink"}`} data-message>{children}</p>;
+const whole = (n: number) => Math.round(n).toLocaleString("en-US");
+const percent = (n: number) => `${n.toFixed(1)}%`;
+const money = (n: number) => rm(Math.round(n));
+
+function Real({ lang }: { lang: Lang }) {
+  const t = TOUR_TEXT[lang].real;
+  return (
+    <>
+      <dl className="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-4">
+        <Figure id="schools" name={t.schools} value={PILOT.schools} from={0} show={whole} />
+        <Figure id="students" name={t.students} value={PILOT.pupils} from={0} show={(n) => `±${whole(n)}`} />
+        <Figure id="weeks" name={t.weeks} value={PILOT.weeks} from={0} show={whole} />
+        <Figure id="planned" name={t.planned} value={PILOT.planned} from={0} show={money} />
+      </dl>
+      <div>
+        <p className="text-2xl font-bold"><span className="text-5xl tabular-nums">0/{READINESS.length}</span> {t.confirmed}</p>
+        <div aria-hidden="true" className="mt-3 flex gap-1.5">{READINESS.map((r, i) => <span key={r.id} className="anim-rise h-8 flex-1 border-2 border-dashed border-ochre bg-white" style={{ animationDelay: `${0.4 + i * 0.08}s` }} />)}</div>
+      </div>
+      <Message>{t.note}</Message>
+    </>
+  );
+}
+
+function Gap({ lang, choice, onChoose }: { lang: Lang; choice: AreaId | null; onChoose: (a: AreaId) => void }) {
+  const t = TOUR_TEXT[lang].gap;
+  const target = INDICATORS.fulfilment.target;
+  const r = helpFirst(choice);
+  return (
+    <>
+      <div className="grid items-start gap-x-14 gap-y-6 lg:grid-cols-[1fr_1.3fr]">
+        <dl className="grid grid-cols-2 gap-x-8">
+          <Figure id="met" name={t.met} value={r.share} from={0} show={percent} />
+          <Figure id="waiting" name={t.waiting} value={r.waiting} from={0} show={whole} tone={r.gained ? "text-leaf" : "text-ochre"} />
+        </dl>
+        <div>
+          <ul className="flex flex-col gap-4">
+            {r.areas.map((a) => (
+              <li key={a.id} className="grid grid-cols-[7.5rem_1fr_5.5rem] items-center gap-3 text-lg" data-area-bar={a.id}>
+                <span className="font-bold">{t.help[a.id]}</span>
+                <span aria-hidden="true" className="relative block h-9 bg-[#e3e9ec]">
+                  <span className={`block h-full transition-[width,background-color] duration-[1300ms] ease-out ${a.share < target ? "bg-[#c77f00]" : "bg-teal"}`} style={{ width: `${a.share}%` }} />
+                  <span className="absolute -inset-y-1 w-1 bg-ink" style={{ left: `${target}%` }} />
+                </span>
+                <strong className="text-right tabular-nums"><Count to={a.share} from={0} show={percent} /></strong>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-right font-semibold">| {format(t.target, { n: target })}</p>
+        </div>
+      </div>
+      <Choices title={t.choose} options={r.areas.map((a) => [a.id, t.help[a.id]] as const)} value={choice} onChoose={onChoose} />
+      <div aria-live="polite" className="min-h-24">
+        {choice === null ? <p className="text-xl text-muted">{t.before}</p> : <Message key={choice} good={r.gained > 0}>{r.gained ? format(t.after, { n: r.gained }) : t.same}</Message>}
+        {choice !== null && <p className="mt-2 text-muted">{t.note}</p>}
+      </div>
+    </>
+  );
+}
+
+type Repair = keyof typeof AWAY;
+function Breakdown({ lang, choice, onChoose }: { lang: Lang; choice: Repair | null; onChoose: (r: Repair) => void }) {
+  const t = TOUR_TEXT[lang].breakdown;
+  const goal = AWAY[choice ?? "leave"];
+  const [weeks, setWeeks] = useState(0);
+  // The kit stays away one more week at a time, so that the room can see the turn being lost.
+  useEffect(() => {
+    if (weeks === goal) return;
+    const timer = setTimeout(() => setWeeks(weeks + Math.sign(goal - weeks)), weeks === 0 ? 900 : 450);
+    return () => clearTimeout(timer);
+  }, [weeks, goal]);
+  const r = breakdown(weeks);
+  const all = r.served === PILOT.schools;
+  return (
+    <>
+      <dl className="grid grid-cols-3 gap-x-4 sm:gap-x-8">
+        <Figure id="served" name={t.served} value={r.served} show={(n) => `${whole(n)}/${PILOT.schools}`} tone={all ? "text-leaf" : "text-ochre"} />
+        <Figure id="students" name={t.students} value={r.students} show={whole} />
+        <Figure id="each" name={t.each} value={r.each} show={money} />
+      </dl>
+      <div data-weeks={weeks}><Timetable lang={lang} loans={r.loans} away={weeks} /></div>
+      <Choices title={t.choose} options={[["leave", t.leave], ["repair", t.repair]] as const} value={choice} onChoose={onChoose} />
+      <div aria-live="polite" className="min-h-16">{weeks < AWAY.repair ? <p className="text-xl text-muted">{t.start}</p> : <Message key={String(all)} good={all}>{all ? t.saved : t.lost}</Message>}</div>
+    </>
+  );
+}
+
+const TONE = { continue: "bg-teal", adapt: "bg-[#8a5a00]", pause: "bg-ink" } as const;
+type Finished = (typeof FINISHED)[number];
+function Rules({ lang, choice, onChoose }: { lang: Lang; choice: Finished | null; onChoose: (n: Finished) => void }) {
+  const t = TOUR_TEXT[lang].rules;
+  const r = pilotResult(choice ?? 6);
+  const outcome = r.outcome === "insufficient" ? "adapt" : r.outcome;
+  return (
+    <>
+      <Choices title={t.choose} options={FINISHED.map((n) => [n, format(t.option, { n })] as const)} value={choice} onChoose={onChoose} />
+      {choice === null ? <p className="min-h-72 text-xl text-muted">{t.waiting}</p> : (
+        <>
+          <dl className="grid grid-cols-3 gap-x-4 sm:gap-x-8">
+            <Figure id="each" name={t.each} value={r.each} from={0} show={money} />
+            <Figure id="prep" name={t.prep} value={r.data.prepCut!} from={0} show={(n) => `−${whole(n)}%`} />
+            <Figure id="spend" name={t.spend} value={r.data.spend!} from={0} show={money} />
+          </dl>
+          <div key={choice} aria-live="polite" className={`on-dark anim-rise grid gap-x-10 gap-y-3 p-7 text-white sm:grid-cols-2 ${TONE[outcome]}`} data-outcome={outcome}>
+            <div><p className="font-bold">{t.result}</p><p className="font-display text-4xl font-semibold leading-tight">{STRATEGY_TEXT[lang].rules.columns[outcome].name}</p></div>
+            <div><p className="font-bold">{t.then}</p><p className="text-3xl font-bold leading-tight">{t.next[outcome]}</p></div>
+          </div>
+          <p className="text-muted">{t.person}</p>
+        </>
+      )}
+    </>
+  );
+}
+
+/** One minute for decision-makers. "Next" first makes the suggested decision, so that the figures move, and then goes on. */
+export default function Tour({ lang, onClose }: { lang: Lang; onClose: () => void }) {
+  const t = TOUR_TEXT[lang];
+  const box = useRef<HTMLDialogElement>(null);
+  const [at, setAt] = useState(0);
+  const [area, setArea] = useState<AreaId | null>(null);
+  const [repair, setRepair] = useState<Repair | null>(null);
+  const [finished, setFinished] = useState<Finished | null>(null);
+  const step = TOUR[at]!;
+  const last = at === TOUR.length - 1;
+  const undecided = (step.id === "gap" && area === null) || (step.id === "breakdown" && repair === null) || (step.id === "rules" && finished === null);
+  useEffect(() => {
+    const d = box.current;
+    if (d && !d.open) d.showModal();
+  }, []);
+  /** Every screen starts undecided, whichever way it is reached. */
+  const open = (n: number) => {
+    setArea(null);
+    setRepair(null);
+    setFinished(null);
+    setAt(n);
+  };
+  const next = () => {
+    if (step.id === "gap" && area === null) setArea("remote");
+    else if (step.id === "breakdown" && repair === null) setRepair("repair");
+    else if (step.id === "rules" && finished === null) setFinished(6);
+    else if (last) onClose();
+    else open(at + 1);
+  };
+  const button = "min-h-12 px-5 font-bold";
+  return (
+    <dialog
+      ref={box}
+      aria-label={t.open}
+      onClose={onClose}
+      onKeyDown={(e) => {
+        if (e.key === "PageDown" || e.key === "PageUp") e.preventDefault();
+        if (e.key === "PageDown") next();
+        if (e.key === "PageUp" && at > 0) open(at - 1);
+      }}
+      className="m-0 h-dvh max-h-none w-screen max-w-none bg-white p-0 text-ink"
+      data-tour={step.id}
+    >
+      <div className="flex min-h-full flex-col">
+        <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-6 py-6" key={step.id}>
+          <div>
+            <p className={`font-bold ${step.id === "real" ? "text-leaf" : "text-ochre"}`} data-tour-label>{TEACHER_TEXT[lang].government} · {t.steps[step.id].label}</p>
+            <h2 className="text-[2.5rem] leading-tight">{t.steps[step.id].title}</h2>
+            <p className="text-xl text-muted">{t.steps[step.id].ask}</p>
+          </div>
+          {step.id === "real" && <Real lang={lang} />}
+          {step.id === "gap" && <Gap lang={lang} choice={area} onChoose={setArea} />}
+          {step.id === "breakdown" && <Breakdown lang={lang} choice={repair} onChoose={setRepair} />}
+          {step.id === "rules" && <Rules lang={lang} choice={finished} onChoose={setFinished} />}
+        </main>
+        <div className="on-dark sticky bottom-0 bg-ink text-white">
+          <div aria-hidden="true" className="h-1 bg-white/15"><div className="h-full bg-teal transition-[width] duration-500" style={{ width: `${((at + 1) / TOUR.length) * 100}%` }} /></div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-6 py-2 lg:px-12">
+            <p className="min-w-40 flex-1 text-sm">{format(t.step, { n: at + 1, all: TOUR.length })} · {WORKSPACE_TEXT[lang].prototype}</p>
+            <button type="button" onClick={onClose} className="min-h-11 text-sm font-semibold underline" data-tour-close>{t.close}</button>
+            <button type="button" disabled={at === 0} onClick={() => open(at - 1)} className={`${button} border border-white/50 disabled:opacity-40`} data-tour-back>{t.back}</button>
+            <button type="button" autoFocus onClick={next} className={`${button} bg-white text-brand`} data-tour-next>{undecided ? t.decide : last ? t.end : `${t.next} →`}</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  );
+}

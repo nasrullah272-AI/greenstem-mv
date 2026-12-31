@@ -110,6 +110,19 @@ Works offline. Do not refresh: an unsaved plan is held in the open tab.
 For PBL, choose **Projek (PBL)** in step 1 and **Lawatan Pendidikan** in step 2; point to weeks 2 to 4.
 Do not say that AI adapted the plan: these are prepared templates. The class and the results are invented.
 
+## Optional: one minute for KPM
+
+Separate from the three-minute showcase. Works offline. Bottom of any page → **Ruang KPM** → **Demo 1 minit**. Press Next or Page Down seven times.
+
+| Step | Start | Press | Say (English) | Sebut (BM) |
+|---|---|---|---|---|
+| 1 Real position | 0:00 | – | The pilot has not started. Six schools, 12 weeks, RM45,000 planned. No readiness item is confirmed. | Perintis belum bermula. Enam sekolah, 12 minggu, RM45,000 dirancang. Belum ada perkara kesediaan yang disahkan. |
+| 2 Who is left out | 0:12 | Next, then Next | This is a simulation. 96% of requests are met, but remote schools are behind. If KPM helps them first and the target is reached, 18 more schools get a kit. | Ini simulasi. 96% permintaan dipenuhi, tetapi pedalaman ketinggalan. Jika KPM bantu pedalaman dahulu dan sasaran dicapai, 18 lagi sekolah mendapat kit. |
+| 3 A kit breaks | 0:30 | Wait, then Next, then Next | One kit is away for four weeks: one school loses its turn. Repair it within three weeks, and all six keep theirs. | Satu kit rosak empat minggu: satu sekolah hilang giliran. Baiki dalam tiga minggu, semua enam sekolah kekal dapat giliran. |
+| 4 Decide | 0:45 | Next | After the pilot, the rules suggest: continue, adapt or stop. KPM decides. | Selepas perintis, peraturan mencadangkan: teruskan, ubah suai atau berhenti. KPM yang memutuskan. |
+
+On step 4, press **5** or **4** to show the other answers. Do not say that these figures are results.
+
 ## Questions to expect
 
 Open **Ruang KPM / KPM Workspace** at the bottom of any page.
