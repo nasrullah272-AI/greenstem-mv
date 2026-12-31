@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { statusOf } from "@/lib/decision";
 import { READINESS } from "@/lib/governance";
 import { format, type Lang } from "@/lib/i18n";
 import { STRATEGY_TEXT } from "@/lib/i18n/strategy";
 import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { TOUR_TEXT } from "@/lib/i18n/tour";
 import { WORKSPACE_TEXT } from "@/lib/i18n/workspace";
-import { INDICATORS } from "@/lib/performance";
+import { HEADLINES, INDICATORS, resultsOf, type HeadlineId, type PilotData } from "@/lib/performance";
 import type { AreaId } from "@/lib/scenario";
 import { AWAY, breakdown, FINISHED, helpFirst, pilotResult, TOUR } from "@/lib/tour";
 import { PILOT, rm } from "@/lib/value";
@@ -74,7 +75,7 @@ function Real({ lang }: { lang: Lang }) {
         <Figure id="planned" name={t.planned} value={PILOT.planned} from={0} show={money} />
       </dl>
       <div>
-        <p className="text-2xl font-bold"><span className="text-5xl tabular-nums">0/{READINESS.length}</span> {t.confirmed}</p>
+        <p className="text-2xl font-bold" data-prepared>{format(t.confirmed, { n: 0, all: READINESS.length })}</p>
         <div aria-hidden="true" className="mt-3 flex gap-1.5">{READINESS.map((r, i) => <span key={r.id} className="anim-rise h-8 flex-1 border-2 border-dashed border-ochre bg-white" style={{ animationDelay: `${0.4 + i * 0.08}s` }} />)}</div>
       </div>
       <Message>{t.note}</Message>
@@ -146,28 +147,54 @@ function Breakdown({ lang, choice, onChoose }: { lang: Lang; choice: Repair | nu
 }
 
 const TONE = { continue: "bg-teal", adapt: "bg-[#8a5a00]", pause: "bg-ink" } as const;
+const EDGE = { met: "border-teal", notYet: "border-gold", unknown: "border-edge" } as const;
+const MARK = { met: "✓", notYet: "!", unknown: "?" } as const;
 type Finished = (typeof FINISHED)[number];
+
+/** The five main indicators of the workspace. Unmeasured until a result is chosen; then each runs to its value and says whether its condition is met. */
+function Indicators({ lang, data }: { lang: Lang; data: PilotData | null }) {
+  const t = STRATEGY_TEXT[lang].headlines;
+  const values = data ? resultsOf(data) : {};
+  const status = data ? statusOf(data) : null;
+  const show = (id: HeadlineId) => (n: number) => (id === "spend" ? money(n) : id === "prepTime" ? `−${whole(n)}%` : `${whole(n)}/${id === "competency" ? 3 : PILOT.schools}`);
+  return (
+    <section aria-labelledby="tour-five">
+      <h3 id="tour-five" className="mb-2 font-sans text-lg font-bold">{TOUR_TEXT[lang].rules.five}</h3>
+      <ul className="grid grid-cols-2 gap-x-5 gap-y-4 lg:grid-cols-5">
+        {HEADLINES.map((id) => {
+          const v = values[id];
+          const s = status?.[id];
+          return (
+            <li key={id} className={`border-t-[6px] pt-2 transition-colors duration-700 ${s ? EDGE[s] : "border-line"}`} data-five={id} data-status={s ?? "none"}>
+              <p className="text-sm font-semibold text-leaf lg:min-h-10">{WORKSPACE_TEXT[lang].dimensions[INDICATORS[id].dimension]}</p>
+              <h4 className="font-sans font-bold leading-snug lg:min-h-11">{t.items[id].name}</h4>
+              <p className={`flex min-h-11 items-center ${v === undefined ? "text-lg text-muted" : "text-3xl font-bold tabular-nums"}`}>{v === undefined ? t.empty : <span><Count to={v} from={0} show={show(id)} /></span>}</p>
+              <p className={`text-sm font-bold ${s === "met" ? "text-leaf" : s ? "text-ochre" : "font-normal text-muted"}`}>{s ? `${MARK[s]} ${t.status[s]}` : t.items[id].when}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 function Rules({ lang, choice, onChoose }: { lang: Lang; choice: Finished | null; onChoose: (n: Finished) => void }) {
   const t = TOUR_TEXT[lang].rules;
-  const r = pilotResult(choice ?? 6);
-  const outcome = r.outcome === "insufficient" ? "adapt" : r.outcome;
+  const r = choice === null ? null : pilotResult(choice);
+  const outcome = r && (r.outcome === "insufficient" ? "adapt" : r.outcome);
   return (
     <>
       <Choices title={t.choose} options={FINISHED.map((n) => [n, format(t.option, { n })] as const)} value={choice} onChoose={onChoose} />
-      {choice === null ? <p className="min-h-72 text-xl text-muted">{t.waiting}</p> : (
-        <>
-          <dl className="grid grid-cols-3 gap-x-4 sm:gap-x-8">
-            <Figure id="each" name={t.each} value={r.each} from={0} show={money} />
-            <Figure id="prep" name={t.prep} value={r.data.prepCut!} from={0} show={(n) => `−${whole(n)}%`} />
-            <Figure id="spend" name={t.spend} value={r.data.spend!} from={0} show={money} />
-          </dl>
-          <div key={choice} aria-live="polite" className={`on-dark anim-rise grid gap-x-10 gap-y-3 p-7 text-white sm:grid-cols-2 ${TONE[outcome]}`} data-outcome={outcome}>
+      <Indicators lang={lang} data={r?.data ?? null} />
+      {outcome ? (
+        <div>
+          <div key={choice} aria-live="polite" className={`on-dark anim-rise grid gap-x-10 gap-y-3 px-7 py-5 text-white sm:grid-cols-2 ${TONE[outcome]}`} data-outcome={outcome}>
             <div><p className="font-bold">{t.result}</p><p className="font-display text-4xl font-semibold leading-tight">{STRATEGY_TEXT[lang].rules.columns[outcome].name}</p></div>
             <div><p className="font-bold">{t.then}</p><p className="text-3xl font-bold leading-tight">{t.next[outcome]}</p></div>
           </div>
-          <p className="text-muted">{t.person}</p>
-        </>
-      )}
+          <p className="mt-2 text-muted">{t.person}</p>
+        </div>
+      ) : <p className="text-xl text-muted">{t.waiting}</p>}
     </>
   );
 }

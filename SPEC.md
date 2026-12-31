@@ -1152,6 +1152,7 @@ Changes 18.32.
 - "Demo 1 minit" at the top of the KPM Workspace opens four full-screen steps, 60 seconds: the real position, who is left out, a kit that breaks, and continue, adapt or stop. The teacher showcase does not change.
 - Three steps hold a decision. Figures run from the old value to the new one. "Next" first makes the suggested decision, then goes on: seven presses in all. Any other choice can be pressed.
 - Every figure is worked out from the existing models (`lib/tour.ts`): helping remote schools to the 95% target, a repair in three weeks instead of four, and the proposed rules on 6, 5 or 4 completed schools. No outcome was added. Each step says whether its figures are real, invented or assumed.
+- **Changed the same day (owner, 13:30):** step 4 shows the five main sustainability indicators. They start unmeasured and, for each result, run to their values and say whether the condition is met. Step 1 says "0 of 13 preparations done", because the 13 are preparations and not indicators.
 - With reduced motion the final figures appear at once. Nothing is stored or sent.
 
 ## 19. Change log

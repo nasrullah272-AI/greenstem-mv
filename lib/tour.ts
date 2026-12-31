@@ -29,9 +29,9 @@ export function breakdown(weeks: number) {
   return { loans: s.loans, served: s.served, students: (PILOT.pupils / PILOT.schools) * s.served, each: PILOT.planned / s.served };
 }
 
-/** An invented pilot result with 6, 5 or 4 schools completed, put through the proposed rules. */
+/** An invented pilot result with 6, 5 or 4 schools completed: the five main sustainability indicators, and what the proposed rules suggest. */
 export const FINISHED = [6, 5, 4] as const;
-export function pilotResult(completed: (typeof FINISHED)[number]): { data: PilotData; outcome: Outcome; each: number } {
+export function pilotResult(completed: (typeof FINISHED)[number]): { data: PilotData; outcome: Outcome } {
   const data: PilotData = { ...TRIAL, completed, responses: completed, adequate: completed, prepCut: 24 };
-  return { data, outcome: decide(data).outcome, each: data.spend! / completed };
+  return { data, outcome: decide(data).outcome };
 }

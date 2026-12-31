@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { statusOf } from "../lib/decision";
 import { TOUR_TEXT } from "../lib/i18n/tour";
 import { AREAS, MET, RESULTS } from "../lib/scenario";
 import { breakdown, AWAY, helpFirst, pilotResult, TOUR } from "../lib/tour";
@@ -21,6 +22,9 @@ describe("one-minute KPM demonstration (SPEC 18.36)", () => {
   });
   it("the suggestion comes from the proposed rules", () => {
     expect([6, 5, 4].map((n) => pilotResult(n as 6).outcome)).toEqual(["continue", "adapt", "pause"]);
+    const five = (n: 6 | 5 | 4) => Object.values(statusOf(pilotResult(n).data));
+    expect(five(6)).toEqual(["met", "met", "met", "met", "met"]);
+    expect(statusOf(pilotResult(5).data)).toEqual({ completion: "notYet", prepTime: "met", competency: "unknown", spend: "met", voice: "notYet" });
   });
   it("says what is invented, and who decides", () => {
     expect(TOUR_TEXT.en.steps.gap.label).toMatch(/invented/);
