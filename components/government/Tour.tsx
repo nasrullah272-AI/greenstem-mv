@@ -39,7 +39,7 @@ function Figure({ name, id, value, from, show, tone = "text-ink" }: { name: stri
   return (
     <div className="flex flex-col-reverse justify-end border-t-4 border-teal pt-2" data-figure={id} data-value={value}>
       <dt className="leading-snug sm:text-lg">{name}</dt>
-      <dd className={`text-2xl font-bold sm:text-5xl tabular-nums transition-colors duration-700 ${tone}`}><Count to={value} from={from} show={show} /></dd>
+      <dd className={`text-xl font-bold sm:text-5xl tabular-nums transition-colors duration-700 ${tone}`}><Count to={value} from={from} show={show} /></dd>
     </div>
   );
 }
