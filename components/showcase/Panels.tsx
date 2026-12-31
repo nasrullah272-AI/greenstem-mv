@@ -12,6 +12,7 @@ import { SHOWCASE_TEXT } from "@/lib/i18n/showcase";
 import { SPECIALIST_TEXT } from "@/lib/i18n/specialist";
 import { readinessOf } from "@/lib/journey";
 import { allocate, type Line } from "@/lib/mobilise";
+import { TEACHER_TEXT } from "@/lib/i18n/teacher";
 import { changeOf, ILLUSTRATION, oneDecimal, signed } from "@/lib/pbd";
 import { checkConnection, reportAi } from "@/lib/offline/store";
 import { READY_WEEK, WEEKS } from "@/lib/project";
@@ -45,7 +46,28 @@ export function SlidePreview({ current, index, zoom }: { current: CurrentLesson;
   );
 }
 
-/** Create, first: a school that already runs a programme starts from it. Nothing new is added to the school's year. */
+/** Create, first: the same two ways in as the teacher's homepage. Both work. */
+export function StartPanel({ lang, onOwn, onProgramme }: { lang: Lang; onOwn: () => void; onProgramme: () => void }) {
+  const t = TEACHER_TEXT[lang].starts;
+  const s = SHOWCASE_TEXT[lang].begin;
+  return (
+    <div data-panel="start">
+      <p className="mb-4 text-2xl font-bold">{s.question}</p>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {([["own", t.curriculum, s.own, onOwn, "border-brand"], ["programme", t.programme, s.programme, onProgramme, "border-teal"]] as const).map(([id, name, steps, on, edge]) => (
+          <button key={id} type="button" onClick={on} className={`flex min-h-80 flex-col border-2 border-t-[10px] bg-white p-6 text-left hover:bg-brand-soft ${edge}`} data-start-choice={id}>
+            <span className="font-display text-3xl font-semibold leading-tight">{name.name}</span>
+            <span className="mt-2 text-lg text-muted">{name.text}</span>
+            <span className="mt-5 flex flex-col gap-1.5 text-lg">{steps.map((x) => <span key={x}><span aria-hidden="true" className="mr-2 font-bold text-leaf">✓</span>{x}</span>)}</span>
+            <span className="mt-auto pt-5 text-lg font-bold text-leaf underline">{s.choose} →</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Create, next: a school that already runs a programme starts from it. Nothing new is added to the school's year. */
 export function ProgrammePanel({ lang, onIntegrate }: { lang: Lang; onIntegrate: () => void }) {
   const t = SHOWCASE_TEXT[lang].programme;
   const p = PROJECT_TEXT[lang];
@@ -77,7 +99,7 @@ const MATERIALS = ["plan", "slides", "worksheet", "guide", "challenge", "rubric"
 type Material = (typeof MATERIALS)[number];
 
 /** Create: the proposed project, then the real lesson and its real materials for Week 2. */
-export function CreatePanel({ lang, ready, onPrepare }: { lang: Lang; ready: boolean; onPrepare: () => void }) {
+export function CreatePanel({ lang, own, ready, onPrepare }: { lang: Lang; own: boolean; ready: boolean; onPrepare: () => void }) {
   const t = SHOWCASE_TEXT[lang].create;
   const p = PROJECT_TEXT[lang];
   const { journey } = useJourney();
@@ -85,7 +107,7 @@ export function CreatePanel({ lang, ready, onPrepare }: { lang: Lang; ready: boo
   const [open, setOpen] = useState<Material>("slides");
   const r = readinessOf(journey);
   const info = journey.classInfo;
-  const used = (week: string) => PROGRAMME_ROWS.filter((x) => x.week === week).map((x) => SHOWCASE_TEXT[lang].programme.rows[x.id].short);
+  const used = (week: string) => PROGRAMME_ROWS.filter((x) => !own && x.week === week).map((x) => SHOWCASE_TEXT[lang].programme.rows[x.id].short);
   if (!r || !info || !current) return null;
   const facts: [string, string][] = [
     [t.topic, t.topicText],

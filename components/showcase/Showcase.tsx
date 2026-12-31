@@ -12,7 +12,7 @@ import { IDENTITY } from "@/lib/identity";
 import { WEEKS } from "@/lib/project";
 import { setAddress } from "@/lib/runtime";
 import { srcOf } from "@/lib/scenes";
-import { clock, FILMS, SHOW_LESSON, showcaseJourney, stepInAddress, stepIndex, STEPS, TOTAL_SECONDS, WEEK_OF } from "@/lib/showcase";
+import { clock, DEMO_LESSON, FILMS, ownInAddress, SHOW_LESSON, showcaseJourney, stepFrom, stepInAddress, stepIndex, STEPS, TOTAL_SECONDS, WEEK_OF } from "@/lib/showcase";
 import { ACTIONS } from "@/lib/teacher";
 import { useJourney } from "../JourneyState";
 import LanguageSwitch from "../LanguageSwitch";
@@ -24,7 +24,7 @@ import ConnectPanel from "../teacher/ConnectPanel";
 import { usePreparedLesson } from "../usePreparedLesson";
 import Tagline from "../Tagline";
 import Film from "./Film";
-import { AccessPanel, CreatePanel, FairnessPanel, MeasurePanel, ProgrammePanel } from "./Panels";
+import { AccessPanel, CreatePanel, FairnessPanel, MeasurePanel, ProgrammePanel, StartPanel } from "./Panels";
 
 const LAST = STEPS.length - 1;
 /** The proposal that the story follows. A viewer may choose another; "Next" always goes on. */
@@ -44,20 +44,27 @@ export default function Showcase({ lang }: { lang: Lang }) {
   const at = demo?.step ?? null;
 
   const go = useCallback(
-    (step: number, startedAt: number) => {
-      start(showcaseJourney(step, startedAt));
+    (step: number, startedAt: number, own = false) => {
+      start(showcaseJourney(step, startedAt, own));
       // Only the address changes. A page move would ask the server, and offline that is slow or reloads.
-      setAddress(`/showcase?${lang === "en" ? "lang=en&" : ""}step=${step + 1}`);
+      setAddress(`/showcase?${lang === "en" ? "lang=en&" : ""}step=${step + 1}${own ? "&own=1" : ""}`);
       window.scrollTo(0, 0);
     },
     [lang, start],
   );
   /** The lesson goes back to its original too, so every start is the same. */
   const begin = useCallback(
-    async (step = 0) => {
-      if (await load(SHOW_LESSON)) go(step, Date.now());
+    async (step = 0, own = false) => {
+      if (await load(own ? DEMO_LESSON : SHOW_LESSON)) go(step, Date.now(), own);
     },
     [go, load],
+  );
+  /** Another step. The lesson changes only when the way in does. */
+  const move = useCallback(
+    async (to: { step: number; own: boolean } | null) => {
+      if (to && demo && (to.own === demo.own || (await load(to.own ? DEMO_LESSON : SHOW_LESSON)))) go(to.step, demo.startedAt, to.own);
+    },
+    [demo, go, load],
   );
 
   // After a refresh the address still holds the step. Wait until the downloaded content has been
@@ -67,7 +74,7 @@ export default function Showcase({ lang }: { lang: Lang }) {
     if (resumed.current || demo || !packKnown) return;
     resumed.current = true;
     const step = stepInAddress(window.location.href);
-    if (step !== null) void begin(step);
+    if (step !== null) void begin(step, ownInAddress(window.location.href));
   }, [demo, begin, packKnown]);
 
   useEffect(() => {
@@ -93,12 +100,11 @@ export default function Showcase({ lang }: { lang: Lang }) {
       const by = e.key === "PageDown" ? 1 : e.key === "PageUp" ? -1 : 0;
       if (!by || (e.target instanceof HTMLElement && e.target.matches("textarea, select, input:not([type=checkbox])"))) return;
       e.preventDefault();
-      const to = demo.step + by;
-      if (to >= 0 && to <= LAST) go(to, demo.startedAt);
+      void move(stepFrom(demo.step, by, demo.own));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [demo, go]);
+  }, [demo, move]);
 
   const home = lang === "en" ? "/?lang=en" : "/";
   const exit = () => {
@@ -143,13 +149,14 @@ export default function Showcase({ lang }: { lang: Lang }) {
     );
 
   const step = STEPS[at]!;
-  const next = () => at < LAST && go(at + 1, demo.startedAt);
+  const next = () => void move(stepFrom(at, 1, demo.own));
   const has = (id: Parameters<typeof stepIndex>[0]) => at >= stepIndex(id);
+  const early = step.id === "start" ? t.begin : step.id === "programme" ? t.programme : null;
   const film = FILMS[step.id];
   const week = WEEK_OF[step.id];
   const button = "min-h-11 px-3 font-bold sm:px-5 disabled:opacity-40";
   return (
-    <Frame lang={lang} path={`/showcase?step=${at + 1}`}>
+    <Frame lang={lang} path={`/showcase?step=${at + 1}${demo.own ? "&own=1" : ""}`}>
       <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none" data-step={step.id} data-part={step.part}>
         {step.part === "open" && <Opening lang={lang} />}
         {step.part === "close" && <Closing lang={lang} />}
@@ -162,8 +169,8 @@ export default function Showcase({ lang }: { lang: Lang }) {
                     {TEACHER_TEXT[lang].actions[step.part].word}
                     {week && ` · ${format(PROJECT_TEXT[lang].week, { n: WEEKS.findIndex((w) => w.id === week) + 1 })}: ${PROJECT_TEXT[lang].weeks[week].name}`}
                   </p>
-                  <h1 className="mt-1 text-[2.5rem] leading-[1.08]">{step.id === "programme" ? t.programme.headline : t.parts[step.part].headline}</h1>
-                  <p className="mb-4 mt-2 text-lg text-muted">{step.id === "programme" ? t.programme.benefit : t.parts[step.part].benefit}</p>
+                  <h1 className="mt-1 text-[2.5rem] leading-[1.08]">{early ? early.headline : t.parts[step.part].headline}</h1>
+                  <p className="mb-4 mt-2 text-lg text-muted">{early ? early.benefit : t.parts[step.part].benefit}</p>
                 </>
               )}
               {step.id === "offline" && (
@@ -176,8 +183,9 @@ export default function Showcase({ lang }: { lang: Lang }) {
               )}
               {film && <Film lang={lang} scenes={film} />}
             </div>
+            {step.id === "start" && <StartPanel lang={lang} onOwn={() => void move({ step: stepIndex("roadmap"), own: true })} onProgramme={next} />}
             {step.id === "programme" && <ProgrammePanel lang={lang} onIntegrate={next} />}
-            {step.part === "create" && step.id !== "programme" && <CreatePanel lang={lang} ready={has("lesson")} onPrepare={next} />}
+            {step.part === "create" && !early && <CreatePanel lang={lang} own={demo.own} ready={has("lesson")} onPrepare={next} />}
             {step.part === "access" && <AccessPanel lang={lang} requested={has("request")} onRequest={next} onBorrow={toBorrow} />}
             {step.part === "connect" && <Connect key={step.id} lang={lang} told={has("together")} onTold={next} />}
             {step.part === "measure" && <MeasurePanel lang={lang} seen={step.id === "profile"} onSeen={next} />}
@@ -204,7 +212,7 @@ export default function Showcase({ lang }: { lang: Lang }) {
             <button type="button" onClick={() => void begin()} className={`${button} text-sm font-semibold underline`} data-restart>
               {t.restart}
             </button>
-            <button type="button" disabled={at === 0} onClick={() => go(at - 1, demo.startedAt)} className={`${button} border border-white/50`} data-previous>
+            <button type="button" disabled={at === 0} onClick={() => void move(stepFrom(at, -1, demo.own))} className={`${button} border border-white/50`} data-previous>
               {t.previous}
             </button>
             <button type="button" disabled={at === LAST} onClick={next} className={`${button} bg-white text-brand`} data-next>

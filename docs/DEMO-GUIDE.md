@@ -22,32 +22,35 @@ Use B only after five clean rehearsals on the presentation laptop. Before B: ope
 3. Choose BM or EN. Press F11 for full screen.
 4. At the bottom of the page, open **3-minute showcase / Tayangan 3 minit**. Leave the first screen on **Start**.
 
+**At step 2,** Next follows the programme. To show the other way, press **Mulakan dengan kurikulum**: the story continues without the programme.
+
 **During the showcase:** press **Next**, or Page Down on a remote. Page Up goes back. The clock at the bottom right shows your time.
 
 ## What to say
 
 | Step | Start | Say (English) | Sebut (BM) |
 |---|---|---|---|
-| 1 Opening | 0:00 | From policy to meaningful learning. One teacher. One class. One sustainability challenge. STEM is how they learn; AI only supports. | Daripada dasar kepada pembelajaran bermakna. Seorang guru. Satu kelas. Satu cabaran kelestarian. STEM cara belajarnya; AI hanya menyokong. |
-| 2 School programme | 0:12 | This school already runs an energy programme. The teacher does not add another activity. The patrol, the audit report and the committee become part of the Science lesson. | Sekolah ini sudah ada program tenaga. Guru tidak menambah aktiviti baharu. Rondaan, laporan audit dan jawatankuasa menjadi sebahagian PdP Sains. |
-| 3 Four weeks | 0:30 | Their classroom is hot. How can they cool it without more electricity? They discover, investigate, innovate, then act. The green lines show where the school programme is used. This is a proposed plan: six teaching hours. | Kelas mereka panas. Bagaimana menyejukkannya tanpa tambahan elektrik? Mereka meneroka, menyiasat, berinovasi dan bertindak. Baris hijau menunjukkan di mana program sekolah digunakan. Ini pelan cadangan: enam jam mengajar. |
-| 4 Week 2 lesson | 0:48 | Week 2 is ready to open: lesson, slides, worksheet and rubric. It was drafted earlier with AI. The teacher reviews it and decides. | Minggu 2 sedia dibuka: pelajaran, slaid, lembaran kerja dan rubrik. Ia didraf lebih awal dengan AI. Guru menyemak dan memutuskan. |
-| 5 Equipment | 1:02 | Students ask where the heat enters. The teacher first checks what the school already has. | Murid bertanya di mana haba masuk. Guru menyemak dahulu alat yang ada di sekolah. |
-| 6 Request | 1:14 | Only what is missing would be borrowed. This request is simulated, and the lesson also works without it. | Hanya yang tiada akan dipinjam. Permintaan ini simulasi, dan pelajaran boleh dibuat tanpanya. |
-| 7 Who can help | 1:32 | In Week 3, students need feedback from an expert. The expert can come to school, students can visit, or they talk online. The teacher chooses one. | Pada Minggu 3, murid perlukan maklum balas pakar. Pakar boleh datang, murid boleh melawat, atau berbincang dalam talian. Guru memilih satu. |
-| 8 Feedback | 1:44 | Two of these organisations are real, but they are not partners. GreenSTEM prepares an enquiry to copy. Nothing has been sent. The expert would question the design. Students would revise it and test again. | Dua organisasi ini sebenar, tetapi bukan rakan kongsi. GreenSTEM menyediakan pertanyaan untuk disalin. Tiada apa-apa dihantar. Pakar akan menyoal reka bentuk. Murid akan menambah baik dan menguji semula. |
-| 9 Ordinary PBD | 2:02 | In Week 4, the teacher does her usual PBD. One answer shows both Science learning and sustainability thinking. No second form. | Pada Minggu 4, guru menjalankan PBD seperti biasa. Satu jawapan menunjukkan pembelajaran Sains dan pemikiran kelestarian. Tiada borang kedua. |
-| 10 Programme insight | 2:10 | First: more air conditioners. After: shade first, with evidence and trade-offs. For the programme, only group figures, without names. This example is illustrative. | Mula-mula: tambah penghawa dingin. Selepas: teduhan dahulu, dengan bukti dan pertimbangan. Untuk program, hanya angka kumpulan tanpa nama. Contoh ini ilustrasi. |
-| 11 Internet | 2:22 | Every school is different. What happens when the internet is weak or unavailable? **(B: turn Wi-Fi off now)** | Setiap sekolah berbeza. Apa berlaku apabila internet lemah atau tiada? **(B: matikan Wi-Fi sekarang)** |
-| 12 Still here | 2:34 | The lesson is still here; live AI is not. A child's opportunity to learn should not depend on the strength of their school's internet connection. | Pelajaran masih di sini; AI langsung tidak. Peluang seorang murid untuk belajar tidak sepatutnya bergantung pada kekuatan internet sekolahnya. |
-| 13 Close | 2:50 | Every child deserves the opportunity to learn, think and act for a sustainable future. | Setiap anak berhak mendapat peluang untuk belajar, berfikir dan bertindak demi masa depan yang lestari. |
+| 1 Opening | 0:00 | From policy to meaningful learning. One teacher. One class. One sustainability challenge. | Daripada dasar kepada pembelajaran bermakna. Seorang guru. Satu kelas. Satu cabaran kelestarian. |
+| 2 Two ways to start | 0:10 | The teacher chooses: build a lesson from the curriculum, or use a programme the school already has. Today, the second. | Guru memilih: bina PdP daripada kurikulum, atau guna program yang sudah ada. Hari ini, pilihan kedua. |
+| 3 School programme | 0:18 | This school already runs an energy programme. The patrol, the audit report and the committee become part of the Science lesson. | Sekolah ini sudah ada program tenaga. Rondaan, laporan audit dan jawatankuasa menjadi sebahagian PdP Sains. |
+| 4 Four weeks | 0:30 | Their classroom is hot. How can they cool it without more electricity? They discover, investigate, innovate, then act. The green lines show where the school programme is used. This is a proposed plan: six teaching hours. | Kelas mereka panas. Bagaimana menyejukkannya tanpa tambahan elektrik? Mereka meneroka, menyiasat, berinovasi dan bertindak. Baris hijau menunjukkan di mana program sekolah digunakan. Ini pelan cadangan: enam jam mengajar. |
+| 5 Week 2 lesson | 0:48 | Week 2 is ready to open: lesson, slides, worksheet and rubric. It was drafted earlier with AI. The teacher reviews it and decides. | Minggu 2 sedia dibuka: pelajaran, slaid, lembaran kerja dan rubrik. Ia didraf lebih awal dengan AI. Guru menyemak dan memutuskan. |
+| 6 Equipment | 1:02 | Students ask where the heat enters. The teacher first checks what the school already has. | Murid bertanya di mana haba masuk. Guru menyemak dahulu alat yang ada di sekolah. |
+| 7 Request | 1:14 | Only what is missing would be borrowed. This request is simulated, and the lesson also works without it. | Hanya yang tiada akan dipinjam. Permintaan ini simulasi, dan pelajaran boleh dibuat tanpanya. |
+| 8 Who can help | 1:32 | In Week 3, students need feedback from an expert. The expert can come to school, students can visit, or they talk online. The teacher chooses one. | Pada Minggu 3, murid perlukan maklum balas pakar. Pakar boleh datang, murid boleh melawat, atau berbincang dalam talian. Guru memilih satu. |
+| 9 Feedback | 1:44 | Two of these organisations are real, but they are not partners. GreenSTEM prepares an enquiry to copy. Nothing has been sent. The expert would question the design. Students would revise it and test again. | Dua organisasi ini sebenar, tetapi bukan rakan kongsi. GreenSTEM menyediakan pertanyaan untuk disalin. Tiada apa-apa dihantar. Pakar akan menyoal reka bentuk. Murid akan menambah baik dan menguji semula. |
+| 10 Ordinary PBD | 2:02 | In Week 4, the teacher does her usual PBD. One answer shows both Science learning and sustainability thinking. No second form. | Pada Minggu 4, guru menjalankan PBD seperti biasa. Satu jawapan menunjukkan pembelajaran Sains dan pemikiran kelestarian. Tiada borang kedua. |
+| 11 Programme insight | 2:10 | First: more air conditioners. After: shade first, with evidence and trade-offs. For the programme, only group figures, without names. This example is illustrative. | Mula-mula: tambah penghawa dingin. Selepas: teduhan dahulu, dengan bukti dan pertimbangan. Untuk program, hanya angka kumpulan tanpa nama. Contoh ini ilustrasi. |
+| 12 Internet | 2:22 | Every school is different. What happens when the internet is weak or unavailable? **(B: turn Wi-Fi off now)** | Setiap sekolah berbeza. Apa berlaku apabila internet lemah atau tiada? **(B: matikan Wi-Fi sekarang)** |
+| 13 Still here | 2:34 | The lesson is still here; live AI is not. A child's opportunity to learn should not depend on the strength of their school's internet connection. | Pelajaran masih di sini; AI langsung tidak. Peluang seorang murid untuk belajar tidak sepatutnya bergantung pada kekuatan internet sekolahnya. |
+| 14 Close | 2:50 | Every child deserves the opportunity to learn, think and act for a sustainable future. | Setiap anak berhak mendapat peluang untuk belajar, berfikir dan bertindak demi masa depan yang lestari. |
 
 ## Do not say
 
 - That GreenSTEM improves results, saves money or saves teachers' time. Nothing has been measured.
 - That KPM, any school or any organisation has approved it or is a partner. Suruhanjaya Tenaga and UTM are named only from their public pages.
 - That the photographs show real GreenSTEM lessons or a real visit. They are AI-generated illustrations. The visit building is invented; it is not Suruhanjaya Tenaga or UTM.
-- That the AI screen in the step 11 photograph is GreenSTEM. It is invented, and its caption says so.
+- That the AI screen in the step 12 photograph is GreenSTEM. It is invented, and its caption says so.
 - That GreenSTEM has been tested on phones. It has been checked at phone and tablet sizes in Chrome, not on real devices.
 - That the prepared lesson is being generated now, or that AI generation works offline.
 - That a school was connected and then lost its connection, when you are using copy A.

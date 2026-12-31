@@ -22,6 +22,7 @@ type Words = {
   skip: string;
   parts: Record<Panel, { headline: string; benefit: string }>;
   now: Record<StepId, string>;
+  begin: { headline: string; benefit: string; question: string; own: string[]; programme: string[]; choose: string };
   programme: { headline: string; benefit: string; already: string; name: string; head: [string, string]; rows: Record<(typeof PROGRAMME_ROWS)[number]["id"], { has: string; use: string; short: string }>; button: string; mark: string; note: string };
   create: { topic: string; topicText: string; className: string; classText: string; minutes: string; minutesText: string; projectTime: string; internet: string; internetText: string; proposal: string; prepare: string; ready: string; materials: { slides: string; worksheet: string; guide: string; challenge: string; plan: string; rubric: string }; origin: string };
   live: { button: string; needs: string; standalone: string; waiting: string; done: string; mock: string; failed: string; seconds: string };
@@ -46,7 +47,8 @@ export const SHOWCASE_TEXT: Record<Lang, Words> = {
       connect: { headline: "Komuniti menjadi sebahagian bilik darjah", benefit: "Maklum balas pakar untuk reka bentuk murid." },
       measure: { headline: "Ukur perkara yang penting", benefit: "Satu aktiviti pembelajaran. Satu proses pentaksiran." },
     },
-    now: { open: "Pengenalan", programme: "Mula dengan program sekolah", roadmap: "Satu masalah, empat minggu", lesson: "Bahan Minggu 2 sudah ada", assets: "Semak alat sekolah dahulu", request: "Daripada permintaan ke bilik darjah", matches: "Siapa boleh membantu", together: "Cara bertanya", evidence: "PBD biasa, dua jenis bukti", profile: "Daripada bukti kepada dapatan program", connection: "Bagaimana jika internet gagal?", offline: "Pelajaran masih di sini", close: "Penutup" },
+    now: { open: "Pengenalan", start: "Dua cara untuk mula", programme: "Guna program sekolah", roadmap: "Satu masalah, empat minggu", lesson: "Bahan Minggu 2 sudah ada", assets: "Semak alat sekolah dahulu", request: "Daripada permintaan ke bilik darjah", matches: "Siapa boleh membantu", together: "Cara bertanya", evidence: "PBD biasa, dua jenis bukti", profile: "Daripada bukti kepada dapatan program", connection: "Bagaimana jika internet gagal?", offline: "Pelajaran masih di sini", close: "Penutup" },
+    begin: { headline: "Guru pilih cara untuk mula", benefit: "Dua pilihan. Kedua-duanya menjadi PdP Sains.", question: "Bagaimana cikgu mahu mula?", own: ["Pilih tingkatan dan topik", "Bina PdP sendiri"], programme: ["Pilih program yang sudah ada", "Masukkan ke dalam PdP"], choose: "Pilih" },
     programme: {
       headline: "Guna program yang sudah ada", benefit: "Bukan aktiviti baharu. Program sekolah masuk ke dalam PdP Sains.",
       already: "Sekolah ini sudah menjalankan", name: "Eco-Schools: kecekapan tenaga", head: ["Yang sudah ada", "Digunakan dalam PdP"],
@@ -88,7 +90,8 @@ export const SHOWCASE_TEXT: Record<Lang, Words> = {
       connect: { headline: "The community becomes an extension of the classroom", benefit: "Expert feedback on students' designs." },
       measure: { headline: "Measure what matters", benefit: "One learning activity. One assessment process." },
     },
-    now: { open: "Introduction", programme: "Start from the school's programme", roadmap: "One problem, four weeks", lesson: "Week 2 materials are ready", assets: "School equipment first", request: "From request to classroom", matches: "Who can help", together: "How to ask", evidence: "Ordinary PBD, two kinds of evidence", profile: "From evidence to programme insight", connection: "What if the internet fails?", offline: "The lesson is still here", close: "Closing" },
+    now: { open: "Introduction", start: "Two ways to start", programme: "Use the school's programme", roadmap: "One problem, four weeks", lesson: "Week 2 materials are ready", assets: "School equipment first", request: "From request to classroom", matches: "Who can help", together: "How to ask", evidence: "Ordinary PBD, two kinds of evidence", profile: "From evidence to programme insight", connection: "What if the internet fails?", offline: "The lesson is still here", close: "Closing" },
+    begin: { headline: "The teacher chooses how to start", benefit: "Two choices. Both become a Science lesson.", question: "How would you like to start?", own: ["Choose the form and topic", "Build your own lesson"], programme: ["Choose a programme you already have", "Bring it into the lesson"], choose: "Choose" },
     programme: {
       headline: "Use the programme you already have", benefit: "No new activity. The school's programme joins the Science lesson.",
       already: "This school already runs", name: "Eco-Schools: energy efficiency", head: ["Already there", "Used in the lesson"],

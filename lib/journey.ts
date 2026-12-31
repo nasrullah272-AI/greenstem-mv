@@ -36,7 +36,7 @@ export type Journey = {
   value: Assumptions;
   pilot: PilotInput;
   /** The guided demonstration, while it runs. */
-  demo: { step: number; startedAt: number } | null;
+  demo: { step: number; startedAt: number; own: boolean } | null;
   /** True while the prepared, synthetic Cool School class is in use. */
   example: boolean;
 };

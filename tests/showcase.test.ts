@@ -13,7 +13,7 @@ import { PATHWAYS } from "../components/teacher/Pathways";
 import { CONNECT_TEXT } from "../lib/i18n/connect";
 import { ARRANGEMENTS } from "../lib/mobilise";
 import { SCENES, srcOf } from "../lib/scenes";
-import { clock, DEMO_LESSON, FILMS, PARTS, PROGRAMME_ROWS, SHOW_LESSON, showcaseJourney, startOf, stepInAddress, stepIndex, STEPS, TOTAL_SECONDS } from "../lib/showcase";
+import { clock, DEMO_LESSON, FILMS, ownInAddress, PARTS, PROGRAMME_ROWS, SHOW_LESSON, showcaseJourney, startOf, stepFrom, stepInAddress, stepIndex, STEPS, TOTAL_SECONDS } from "../lib/showcase";
 import { BASELINE, breakEven, costOf } from "../lib/value";
 import { APP_TEXT } from "../standalone/app/text";
 
@@ -94,12 +94,21 @@ describe("Product Showcase (V3.1)", () => {
   it("reads the step from an address, and ignores nonsense", () => {
     expect(stepInAddress("https://x.test/showcase?lang=en&step=4#a")).toBe(3);
     expect(stepInAddress("file:///D:/a b/index.html#/showcase?step=12")).toBe(11);
-    for (const bad of ["/showcase", "/showcase?step=0", "/showcase?step=14", "/showcase?step=x", "/showcase?mystep=3"]) expect(stepInAddress(bad)).toBeNull();
+    for (const bad of ["/showcase", "/showcase?step=0", "/showcase?step=15", "/showcase?step=x", "/showcase?mystep=3"]) expect(stepInAddress(bad)).toBeNull();
     expect([clock(0), clock(65), clock(180)]).toEqual(["0:00", "1:05", "3:00"]);
   });
 
-  it("starts from the programme the school already runs, claims no partner, and opens the lesson that uses it", () => {
-    expect(STEPS[1].id).toBe("programme");
+  it("offers both ways in, and a teacher who starts from the curriculum never meets the programme", () => {
+    const at = (id: Parameters<typeof stepIndex>[0]) => stepIndex(id);
+    expect([STEPS[1].id, STEPS[2].id, STEPS[3].id]).toEqual(["start", "programme", "roadmap"]);
+    expect(stepFrom(at("start"), 1, false)).toEqual({ step: at("programme"), own: false });
+    expect(stepFrom(at("roadmap"), -1, true)).toEqual({ step: at("start"), own: false });
+    expect(stepFrom(at("roadmap"), 1, true)).toEqual({ step: at("lesson"), own: true });
+    expect([stepFrom(0, -1, false), stepFrom(STEPS.length - 1, 1, true)]).toEqual([null, null]);
+    expect([ownInAddress("/showcase?step=4&own=1"), ownInAddress("/showcase?step=4")]).toEqual([true, false]);
+  });
+
+  it("the programme step claims no partner, and opens the lesson that uses it", () => {
     expect(PROGRAMME_ROWS.map((x) => x.week)).toEqual(["discover", "discover", "investigate", "communicate"]);
     expect(SHOWCASE_TEXT.en.programme.note).toMatch(/not a GreenSTEM partner/);
     expect(SHOWCASE_TEXT.ms.programme.note).toMatch(/bukan rakan kongsi/);

@@ -6,7 +6,7 @@ Belum dilakukan oleh sesiapa. Tulis tarikh, peranti dan keputusan. / Nobody has 
 1. Nyahzip `GreenSTEM-V3.1-Teacher-Journey-standalone.zip` ke cakera laptop. Jangan buka terus dari dalam ZIP.
 2. Matikan Wi-Fi. Buka `index.html` dengan Chrome, kemudian ulang dengan Edge.
 3. MEASURE: muat turun ketiga-tiga PDF dalam BM dan EN. Buka setiap satu. Cetak satu muka surat Instrumen PBD.
-4. Tayangan 3 minit: jalankan semua 13 langkah. Semak langkah 2, 9 dan 10.
+4. Tayangan 3 minit: jalankan semua 14 langkah. Semak langkah 2, 10 dan 11.
 5. Ruang KPM: buka simulasi, pastikan label kekal kelihatan, kemudian kembali kepada keadaan sebenar.
 6. Simulator What-if: pilih “Jika satu kit rosak atau lewat”, gerakkan kelewatan ke 4 minggu. Skrin mesti menunjukkan 5/6 sekolah. Halaman utama: gambar bertukar setiap 7 saat, butang jeda berfungsi, dan tulisan tidak bergerak.
 7. Buka pelajaran Cool School, eksport PowerPoint dan buka dalam Microsoft PowerPoint.

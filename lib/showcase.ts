@@ -22,8 +22,9 @@ export const PARTS = ["open", "create", "access", "connect", "measure", "fairnes
 export type Part = (typeof PARTS)[number];
 
 export const STEPS = [
-  { id: "open", part: "open", seconds: 12 },
-  { id: "programme", part: "create", seconds: 18 },
+  { id: "open", part: "open", seconds: 10 },
+  { id: "start", part: "create", seconds: 8 },
+  { id: "programme", part: "create", seconds: 12 },
   { id: "roadmap", part: "create", seconds: 18 },
   { id: "lesson", part: "create", seconds: 14 },
   { id: "assets", part: "access", seconds: 12 },
@@ -51,7 +52,8 @@ export const WEEK_OF: Partial<Record<StepId, WeekId>> = {
 
 /** The photographs that play once after a step's action. The other steps show the first one, still. */
 export const FILMS: Partial<Record<StepId, readonly SceneId[]>> = {
-  programme: ["create-1", "create-1-laptop"],
+  start: ["create-1"],
+  programme: ["create-1-laptop"],
   roadmap: ["create-2"],
   lesson: ["create-3", "create-4"],
   assets: ["access-1"],
@@ -65,11 +67,21 @@ export const FILMS: Partial<Record<StepId, readonly SceneId[]>> = {
 };
 
 /** The class at a step. "request" and later: the simulated kit has reached the classroom. */
-export const showcaseJourney = (index: number, startedAt: number): Journey => ({
+export const showcaseJourney = (index: number, startedAt: number, own = false): Journey => ({
   ...COOL_SCHOOL_JOURNEY,
   step: index >= stepIndex("request") ? 5 : 0,
-  demo: { step: index, startedAt },
+  demo: { step: index, startedAt, own },
 });
+
+/** The step before or after. A teacher who starts from the curriculum ("own") never meets the programme step; forward from the choice follows the story. */
+export function stepFrom(index: number, by: 1 | -1, own: boolean): { step: number; own: boolean } | null {
+  const step = index + by;
+  if (step < 0 || step >= STEPS.length) return null;
+  if (STEPS[index]!.id === "start") return { step, own: false };
+  return own && STEPS[step]!.id === "programme" ? { step: step + by, own: by > 0 } : { step, own };
+}
+/** The way in that an address remembers beside its step. */
+export const ownInAddress = (href: string) => /[?&]own=1\b/.test(href);
 
 /** The step written in an address, so that a refresh in the middle of a presentation can continue. */
 export function stepInAddress(href: string): number | null {

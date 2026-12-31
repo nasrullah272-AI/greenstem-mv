@@ -3,7 +3,7 @@
 **Capstone:** GreenSTEM — From Policy to Practice: ESD through STEM in Malaysian Schools
 **Owner:** Muhammad Nasrul bin Abu Bakar, Pusat Pendidikan STEM (PPSTEM), Ministry of Education Malaysia (KPM)
 **Programme:** LEADERISE-PRESTIJ, Certified Public Sector Sustainability Consultant (CPS-SC) 2026
-**Version:** 2.31, 29 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
+**Version:** 2.32, 29 December 2026. Replaces v1.10 (4 December) and the separate design-line v1.9 (10 December). The original long brief of 30 November 2026 is archived at `docs/brief-v1.0-2026-11-30.md`
 **Status:** Lesson Builder built (T01–T11, T06a–T06d) and combined on `feature/greenstem-v3` (T13). All curriculum content is SAMPLE. No teacher has used it and nothing has been piloted. V3.0 is a demonstration (section 18).
 
 ---
@@ -1142,7 +1142,8 @@ Changes 18.32.
 
 ### 18.35 The showcase starts from the school's programme **[Built 31 Dec 2026 as T32 from the owner's comment, review pending]**
 
-- New step 2 of 13, 18 seconds: a school that already runs an energy programme, what it has, and the project week that uses each part. The roadmap marks the same three weeks. The total stays 3:00; steps 1, 3, 4, 11 and 12 are shorter.
+- **Corrected the same day (owner, 12:22):** step 2 of 14 now offers the two ways in of the homepage. Curriculum goes to the roadmap with E-04 and no programme. Programme goes to step 3. "Next" follows the programme; the address keeps the choice.
+- Step 3, 12 seconds: a school that already runs an energy programme, what it has, and the project week that uses each part. The roadmap marks the same three weeks. The total stays 3:00; five other steps are shorter.
 - The showcase opens E-05, the Eco-Schools edition, instead of E-04. The rest of the product is unchanged.
 - The step says that it is an example school and that Eco-Schools is not a partner.
 
@@ -1150,6 +1151,7 @@ Changes 18.32.
 
 | Version | Date | Change |
 |---|---|---|
+| 2.32 | 31 Dec 2026 | Showcase: a choice of two ways in (18.35) |
 | 2.31 | 31 Dec 2026 | T32: school programme in the showcase (18.35) |
 | 2.30 | 31 Dec 2026 | T31: shorter KPM Workspace, eight-step bar removed (18.34) |
 | 2.29 | 29 Dec 2026 | T30: the plan first, Rancangan Pengajaran Harian, expert list, shorter words (18.33) |
